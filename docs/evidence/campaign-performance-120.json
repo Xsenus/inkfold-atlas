@@ -23,20 +23,20 @@
       "solverNodes": 39163,
       "phases": {
         "baselineSolve": {
-          "medianMs": 273.0957,
-          "p95Ms": 325.4616
+          "medianMs": 306.7036,
+          "p95Ms": 343.6051
         },
         "optimizedSolve": {
-          "medianMs": 6.957,
-          "p95Ms": 16.0443
+          "medianMs": 7.9177,
+          "p95Ms": 15.9424
         },
         "canonicalize": {
-          "medianMs": 33.4275,
-          "p95Ms": 41.1485
+          "medianMs": 34.6068,
+          "p95Ms": 43.4002
         },
         "editorProfile": {
-          "medianMs": 140.2167,
-          "p95Ms": 150.6126
+          "medianMs": 145.9134,
+          "p95Ms": 159.567
         }
       }
     },
@@ -46,20 +46,20 @@
       "solverNodes": 5,
       "phases": {
         "baselineSolve": {
-          "medianMs": 0.0021,
-          "p95Ms": 0.003
+          "medianMs": 0.0023,
+          "p95Ms": 0.0054
         },
         "optimizedSolve": {
-          "medianMs": 0.0026,
-          "p95Ms": 0.0028
+          "medianMs": 0.0035,
+          "p95Ms": 0.01
         },
         "canonicalize": {
-          "medianMs": 0.0856,
-          "p95Ms": 0.125
+          "medianMs": 0.0873,
+          "p95Ms": 0.1704
         },
         "editorProfile": {
-          "medianMs": 0.0069,
-          "p95Ms": 0.0085
+          "medianMs": 0.0076,
+          "p95Ms": 0.0121
         }
       }
     },
@@ -69,20 +69,20 @@
       "solverNodes": 49,
       "phases": {
         "baselineSolve": {
-          "medianMs": 0.1888,
-          "p95Ms": 0.2866
+          "medianMs": 0.2074,
+          "p95Ms": 0.4149
         },
         "optimizedSolve": {
-          "medianMs": 0.0143,
-          "p95Ms": 0.016
+          "medianMs": 0.0183,
+          "p95Ms": 0.0336
         },
         "canonicalize": {
-          "medianMs": 0.1519,
-          "p95Ms": 0.3198
+          "medianMs": 0.1566,
+          "p95Ms": 0.2175
         },
         "editorProfile": {
-          "medianMs": 0.0759,
-          "p95Ms": 0.1159
+          "medianMs": 0.08,
+          "p95Ms": 0.1161
         }
       }
     },
@@ -92,20 +92,20 @@
       "solverNodes": 8,
       "phases": {
         "baselineSolve": {
-          "medianMs": 0.0363,
-          "p95Ms": 0.0453
+          "medianMs": 0.0364,
+          "p95Ms": 0.0461
         },
         "optimizedSolve": {
-          "medianMs": 0.0149,
-          "p95Ms": 0.0186
+          "medianMs": 0.0194,
+          "p95Ms": 0.0282
         },
         "canonicalize": {
-          "medianMs": 0.2616,
-          "p95Ms": 0.2947
+          "medianMs": 0.2637,
+          "p95Ms": 0.5464
         },
         "editorProfile": {
-          "medianMs": 0.4059,
-          "p95Ms": 0.819
+          "medianMs": 0.4089,
+          "p95Ms": 0.6071
         }
       }
     },
@@ -115,20 +115,20 @@
       "solverNodes": 15433,
       "phases": {
         "baselineSolve": {
-          "medianMs": 117.4538,
-          "p95Ms": 127.1532
+          "medianMs": 125.4584,
+          "p95Ms": 144.4851
         },
         "optimizedSolve": {
-          "medianMs": 2.1542,
-          "p95Ms": 3.1533
+          "medianMs": 2.2461,
+          "p95Ms": 3.6474
         },
         "canonicalize": {
-          "medianMs": 0.405,
-          "p95Ms": 0.5166
+          "medianMs": 0.4168,
+          "p95Ms": 0.6007
         },
         "editorProfile": {
-          "medianMs": 15.849,
-          "p95Ms": 17.1747
+          "medianMs": 16.3209,
+          "p95Ms": 19.3017
         }
       }
     }
