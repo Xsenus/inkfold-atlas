@@ -95,6 +95,14 @@ try:
                     assert page.locator('#rotate').is_disabled()
                     assert '», 180°' in page.locator('#inspect').inner_text()
                 regression_wrong={
+                    'IA-0169':[('pivot',0),('plain',0),('stop',0)],
+                    'IA-0171':[('a',0),('prep',0),('o',0),('spare',0),('end',0)],
+                    'IA-0174':[('base',0),('probe-a',0),('probe-b',0),('patch',0)],
+                    'IA-0177':[('base',0),('trial',2),('cap',0)],
+                    'IA-0178':[('first',0),('underline',0),('blue',0),('dark',0),('correct',2)],
+                    'IA-0182':[('regulator',0),('body',0),('refine',0)],
+                    'IA-0188':[('l',0),('r',0),('trial',0),('edge',0)],
+                    'IA-0192':[('sheet',0),('o',0),('small-a',0),('small-b',0),('end',0)],
                     'IA-0145':[('blue',0),('restore',0),('orange',0)],
                     'IA-0147':[('blue',0),('base',0),('orange',3),('shade',0)],
                     'IA-0151':[('dot',0),('track',0),('pivot',2),('burn',0)],
@@ -126,14 +134,23 @@ try:
                     solution=[{'id':part,'turn':turn} for part,turn in
                         [('bridge',0),('end-ink',2-original),('binder',0),('stripe',0),('note',0)]]
                 if width>=500 and order['id'] in ('IA-0057','IA-0072','IA-0096','IA-0111','IA-0115','IA-0124','IA-0143','IA-0125','IA-0129','IA-0132','IA-0137','IA-0141','IA-0144','IA-0147','IA-0151','IA-0153','IA-0157',
-                                             'IA-0161','IA-0162','IA-0167','IA-0168'):
+                                             'IA-0161','IA-0162','IA-0167','IA-0168','IA-0169','IA-0171','IA-0174',
+                                             'IA-0177','IA-0178','IA-0182','IA-0188','IA-0192'):
                     alternatives={
                         'IA-0057':[('reversible',2),('ground',0),('correction',0),('index',0)],
                         'IA-0072':[('bypass',0),('foundation',0),('repair',2),('seal',0)],
                         'IA-0096':[('background',0),('left-cap',0),('arrow',1),('right-cap',0),('ribbon',0),('seal',0)],
                         'IA-0111':[('pair-a',2),('pair-b',2),('divider',0),('check',0)],
                         'IA-0115':[('field',0),('cap',0),('half-one',0),('half-two',0),('serial',0)],
-                        'IA-0145':[('blue',0),('restore',0),('orange',0)],
+                        'IA-0169':[('pivot',0),('plain',0),('stop',0)],
+                    'IA-0171':[('a',0),('prep',0),('o',0),('spare',0),('end',0)],
+                    'IA-0174':[('base',0),('probe-a',0),('probe-b',0),('patch',0)],
+                    'IA-0177':[('base',0),('trial',2),('cap',0)],
+                    'IA-0178':[('first',0),('underline',0),('blue',0),('dark',0),('correct',2)],
+                    'IA-0182':[('regulator',0),('body',0),('refine',0)],
+                    'IA-0188':[('l',0),('r',0),('trial',0),('edge',0)],
+                    'IA-0192':[('sheet',0),('o',0),('small-a',0),('small-b',0),('end',0)],
+                    'IA-0145':[('blue',0),('restore',0),('orange',0)],
                     'IA-0147':[('blue',0),('base',0),('orange',3),('shade',0)],
                     'IA-0151':[('dot',0),('track',0),('pivot',2),('burn',0)],
                     'IA-0153':[('dark',0),('whole',0),('blue',0)],
@@ -157,6 +174,14 @@ try:
                         'IA-0162':[('bar',0),('base',0),('shade',0),('extra-o',0)],
                         'IA-0167':[('base',0),('riser',0),('edge',0),('shade',0),('lower',0)],
                         'IA-0168':[('piece-a',0),('piece-b',0),('spine',0),('cap',0),('tag',0)],
+                        'IA-0169':[('pivot',2),('stop',0),('plain',0)],
+                        'IA-0171':[('a',0),('prep',0),('spare',0),('o',0),('end',0)],
+                        'IA-0174':[('base',0),('probe-b',0),('patch',2)],
+                        'IA-0177':[('base',0),('trial',0),('cap',0)],
+                        'IA-0178':[('first',0),('blue',0),('dark',0),('underline',0),('correct',2)],
+                        'IA-0182':[('stop',0),('body',0),('regulator',2),('refine',0)],
+                        'IA-0188':[('l',0),('r',0),('trial',2),('edge',0)],
+                        'IA-0192':[('sheet',0),('small-a',0),('small-b',0),('o',0),('end',0)],
                     }
                     solution=[{'id':part,'turn':turn} for part,turn in alternatives[order['id']]]
                 for move in solution:
@@ -196,8 +221,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

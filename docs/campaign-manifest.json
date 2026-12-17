@@ -5050,5 +5050,725 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0169",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Пластина, которую стоит приберечь",
+    "teachingObjective": "Оставьте первый след неподвижной литерой или сразу поверните подвижную к дальнему краю. Подвижная в нуле расходуется впустую: повторить её нельзя.",
+    "signatureVersion": 2,
+    "signature": "fef071639556bd473c20bd9683383695117adf04c91775f665497c630c165128",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "pivot",
+        "turn": 2
+      },
+      {
+        "id": "stop",
+        "turn": 0
+      },
+      {
+        "id": "plain",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0170",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Два разных замка для двух нитей",
+    "teachingObjective": "У поворотной нити правильный полуоборот. Тёмное поле и кирпичная связка соединяют края, после двух нитей их можно поменять местами.",
+    "signatureVersion": 2,
+    "signature": "2b201bdaaa23fc3fc71b5c6b79efb8d56d7a6ae4f8c8361124e85cbbaf2b694e",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0171",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Запасной маршрут после занятого угла",
+    "teachingObjective": "У запасной формы два лишних зубца. Оранжевый угол и тёмная накладка затем должны скрыть их оба.",
+    "signatureVersion": 2,
+    "signature": "c4e046f676f0cf7b32aa4299416cd1aa9144300c69ebadfd7f2a11df3d10ba2a",
+    "nodes": 593,
+    "verifiedRecipe": [
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "prep",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0172",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Два угла одного отпечатка",
+    "teachingObjective": "0° и 180° синей метки физически совпадают. Тёмная риска допускает только 180° или 270°, и верный край остаётся при 180° после кирпичного фиксатора.",
+    "signatureVersion": 2,
+    "signature": "46df6d49ebaeb6415f2e98075c23c3e65d3175dc333bc609870ffbe9433a997a",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "stop",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 2
+      },
+      {
+        "id": "dash",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0173",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Передышка: две ненулевые стороны",
+    "teachingObjective": "Синяя метка встаёт под кирпичную. Поверните обе до печати: поменять цвета на стыке потом не получится.",
+    "signatureVersion": 2,
+    "signature": "262755ad420d4aaac9e6905b508babd0d047a950f1223d755c2854a22e41ab72",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0174",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Одна заплатка на две ошибки",
+    "teachingObjective": "Заплатка также оставляет обязательный знак. Поверните её к испорченной стороне. Если обе пробы уже разложены, сначала отмените одну.",
+    "signatureVersion": 2,
+    "signature": "4ea53c40d88484f47e2d04fc3e70016e3633073f72521db74ea3fb0fd58fd101",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "probe-a",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "probe-b",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0175",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Кромка между фигурой и точкой",
+    "teachingObjective": "Неподвижная красная форма должна идти до синей метки. Подвижная тоже нужна, но должна сначала пройти под тёмной кромкой.",
+    "signatureVersion": 2,
+    "signature": "489d9130afc01b315a031d0710b13c39780cf7fd986ad530ec4bc3220b1dff62",
+    "nodes": 50,
+    "verifiedRecipe": [
+      {
+        "id": "turn",
+        "turn": 0
+      },
+      {
+        "id": "stop",
+        "turn": 0
+      },
+      {
+        "id": "fixed",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0176",
+    "revision": 1,
+    "family": "type-inventory",
+    "seriesId": "type-inventory",
+    "series": "Касса пластин",
+    "name": "Правый угол можно собрать двумя способами",
+    "teachingObjective": "Верхняя синяя накладка сама ждёт тёмную рамку. Кирпичный номер печатается поверх неё, независимо от угла поворотной детали.",
+    "signatureVersion": 2,
+    "signature": "5d9c1460243fd25e2538e490e8729436f15e95b7a74411648d1138f6e2b2eab0",
+    "nodes": 239,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "edge-a",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "wheel",
+        "turn": 2
+      },
+      {
+        "id": "cover-b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0177",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Одинаковое число ошибок, два разных исхода",
+    "teachingObjective": "У подсказки важны не число, а адрес ошибки. Точка на синей подложке справа уже не исправится, если подложку отпечатали.",
+    "signatureVersion": 2,
+    "signature": "a43da79cdad8f7aa399c3bea2667c9985fb3dc898abe4f2665f4f8d13f5becc9",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "trial",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0178",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Две поправки до закрытия окна",
+    "teachingObjective": "Левый след восстановит неподвижная поправка. После правого пробника нужен поворот угловой накладки к правому краю.",
+    "signatureVersion": 2,
+    "signature": "507550f1dd28efd422a62aca80cf0d252cfde5e95ecc71b6fab251c2af5f252a",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "correct",
+        "turn": 0
+      },
+      {
+        "id": "first",
+        "turn": 0
+      },
+      {
+        "id": "underline",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0179",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Неподвижный щит для плохо повернутой печати",
+    "teachingObjective": "Сначала проверяйте открытое поле. Щит прячет один контакт, последняя полоска исправляет другой.",
+    "signatureVersion": 2,
+    "signature": "8bbf846b70cf0592eceaf68bbe2cf1f1e4a59d112b4847561b3be45245765036",
+    "nodes": 134,
+    "verifiedRecipe": [
+      {
+        "id": "shield",
+        "turn": 0
+      },
+      {
+        "id": "axis",
+        "turn": 0
+      },
+      {
+        "id": "fence",
+        "turn": 0
+      },
+      {
+        "id": "finish",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0180",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Один чужой выступ в двух местах",
+    "teachingObjective": "Найдите подложку, синюю разметку и тёмную накладку в этом порядке. Затем оба финиша возвращают цвет на своих местах.",
+    "signatureVersion": 2,
+    "signature": "040aeb966f57efdc7ef53082fb518c7ad01c6079a1f910be47d2e9d40e9a99bd",
+    "nodes": 189,
+    "verifiedRecipe": [
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "ink",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "o-one",
+        "turn": 0
+      },
+      {
+        "id": "o-two",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0181",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Передышка: поправка следует за углом",
+    "teachingObjective": "Поправка должна повернуться на сторону лишнего зубца. Левый и правый выступ требуют разных поз.",
+    "signatureVersion": 2,
+    "signature": "9ec3e9c0baeb8b7b4c75b9cb7cd83ebf67ae995051fae428becadb320d37b5d3",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "turn",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0182",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Исчезнувшая печать, потраченный инструмент",
+    "teachingObjective": "Невидимый ранний оттиск не возвращает пластину. Если регулируемая уже была под синей, отмените её или переиграйте; неподвижный прижим использовать не обязательно.",
+    "signatureVersion": 2,
+    "signature": "396e5acd4616bb33ab8e2bf4550037e3265c383db74a14877634187e1d223659",
+    "nodes": 52,
+    "verifiedRecipe": [
+      {
+        "id": "regulator",
+        "turn": 2
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "refine",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0183",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Стык проверяет оба оттенка",
+    "teachingObjective": "Тёмное начало и кирпичный верх должны лечь под синей планкой. После неё нижняя масса и тёмная подпись закрывают разные части.",
+    "signatureVersion": 2,
+    "signature": "86b8e0842ae21a78fcca27960bc24f411687696f1f86e674d772f4cac8684696",
+    "nodes": 317,
+    "verifiedRecipe": [
+      {
+        "id": "start",
+        "turn": 0
+      },
+      {
+        "id": "north",
+        "turn": 0
+      },
+      {
+        "id": "mid",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "note",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0184",
+    "revision": 1,
+    "family": "checkpoint-sheet",
+    "seriesId": "checkpoint-sheet",
+    "series": "Контрольный лист",
+    "name": "Пришитая нижняя полоска",
+    "teachingObjective": "Не ставьте финиш до проверки: сторона с поворотом собирается независимо, но боковые штампы ещё должны подойти к середине.",
+    "signatureVersion": 2,
+    "signature": "8f335a85c58871564718fa050420211a8e87f8d1331c0dbde16a7713b1afe6d0",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "shelf",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "tone",
+        "turn": 0
+      },
+      {
+        "id": "hem",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0185",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Через две контрольные метки",
+    "teachingObjective": "Проверяйте следы там, где обе предыдущие краски уже видны. Цельной форме нужен правильный порядок сразу с двумя метками.",
+    "signatureVersion": 2,
+    "signature": "a850558894a00ff6e687b1358134ac2c5856a6e307fc0439153d0f9f950d1759",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0186",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Переставить можно, повернуть нельзя",
+    "teachingObjective": "Очередь подсказывают общие клетки: синяя под кирпичной, тёмная подвязка возвращает центральный контакт. Торец перекрывает боковой след.",
+    "signatureVersion": 2,
+    "signature": "50a1cb465f74c863a30382234f3f1289f20a66a67f76d510f7534065e84cd3ca",
+    "nodes": 34,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "meta",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0187",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Две перемычки и одна восстановимая лужа",
+    "teachingObjective": "Сверьте, где есть поздний кирпичный оттиск. Его хватает для узкого центрального участка, но не для дальнего поля.",
+    "signatureVersion": 2,
+    "signature": "8092ef7db6e52bcd6918fe53d65bf166aa4bbf93c3ea44cc3598a9afbe0b6b8a",
+    "nodes": 299,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0188",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Клин с разными сроками укрытия",
+    "teachingObjective": "Тёмный край ставится после клина при обоих углах. Если правая створка уже готова, используйте полуоборот, иначе её рисунок испортится.",
+    "signatureVersion": 2,
+    "signature": "cb482be44c8292e8b6d0e851eaa7535392ad0d09971686817e7fe62233eb2641",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "l",
+        "turn": 0
+      },
+      {
+        "id": "trial",
+        "turn": 2
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0189",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Два способа вернуть цвет стыка",
+    "teachingObjective": "Если одна кирпичная деталь уже была, не страшно. Оставьте вторую, чтобы вернуть кирпичный цвет после синего.",
+    "signatureVersion": 2,
+    "signature": "4513eaf0dbad29e4a505d37a049f9bcd01b0fc7377c11932b94da9421b9a7070",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0190",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Не закрывайте обе полосы перед возвратом",
+    "teachingObjective": "После синей основы и тёмной поправки можно заняться обоими кирпичными краями. Синий правый конец ставится позже полосы справа.",
+    "signatureVersion": 2,
+    "signature": "49e54104a4ad937953b9a1b5c682fa4e71cd3d61265d39c6b4b54909d0245cf0",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "corr",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "l",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0191",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Скоба между двумя попытками",
+    "teachingObjective": "Сверьте её допустимый поворот по дальнему белому квадрату. Сверху и снизу закрываются разные клетки, так что оба последних оттиска нужны.",
+    "signatureVersion": 2,
+    "signature": "d68f2d025b78a7ded8647cafef60d8ffec66588782e178e560e93874fce2e834",
+    "nodes": 60,
+    "verifiedRecipe": [
+      {
+        "id": "first",
+        "turn": 0
+      },
+      {
+        "id": "second",
+        "turn": 0
+      },
+      {
+        "id": "bridge",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "footer",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0192",
+    "revision": 1,
+    "family": "edition-proofs",
+    "seriesId": "edition-proofs",
+    "series": "Три эталона",
+    "name": "Контроль тиража: две дороги в один цвет",
+    "teachingObjective": "Сначала решите, какую сторону закрывает каждая поправка. Цельный путь короче, но при раздельном можно отдельно закончить верх и низ.",
+    "signatureVersion": 2,
+    "signature": "ed893ab552e7b52f027896e0d71dcc3773441c714ecd704c9bd374001df25474",
+    "nodes": 535,
+    "verifiedRecipe": [
+      {
+        "id": "sheet",
+        "turn": 0
+      },
+      {
+        "id": "small-b",
+        "turn": 0
+      },
+      {
+        "id": "small-a",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
   }
 ]

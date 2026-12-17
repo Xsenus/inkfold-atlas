@@ -7,6 +7,7 @@ import {quaternaryOrders} from './orders-quaternary.js';
 import {fifthOrders} from './orders-fifth.js';
 import {sixthOrders} from './orders-sixth.js';
 import {seventhOrders} from './orders-seventh.js';
+import {eighthOrders} from './orders-eighth.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -30,7 +31,10 @@ export const chapterDefinitions = [
   {id:'restoration-circuit',title:'Контур исправления',first:137,last:144},
   {id:'trial-press',title:'Пробный пресс',first:145,last:152},
   {id:'register-table',title:'Стол наладки',first:153,last:160},
-  {id:'edition-layout',title:'Вёрстка тиража',first:161,last:168}
+  {id:'edition-layout',title:'Вёрстка тиража',first:161,last:168},
+  {id:'type-inventory',title:'Касса пластин',first:169,last:176},
+  {id:'checkpoint-sheet',title:'Контрольный лист',first:177,last:184},
+  {id:'edition-proofs',title:'Три эталона',first:185,last:192}
 ] as const;
 
 export const levels: Level[] = [
@@ -47,7 +51,8 @@ export const levels: Level[] = [
   ...quaternaryOrders,
   ...fifthOrders,
   ...sixthOrders,
-  ...seventhOrders
+  ...seventhOrders,
+  ...eighthOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);
