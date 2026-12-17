@@ -12,13 +12,39 @@ export function referencePaint(level:Level, moves:readonly Move[]):string {
 }
 export function solve(level:Level,budget=20_000):{solution:Move[]|null;nodes:number;exhausted:boolean}{
   if(!Number.isSafeInteger(budget)||budget<1)throw Error('invalid budget');
-  const target=level.target.join(''); let nodes=0, exhausted=false;
-  function visit(path:Move[]):Move[]|null{
-    if(nodes>=budget){exhausted=true;return null;}nodes++;
-    if(referencePaint(level,path)===target)return path;
-    for(const p of level.plates) if(!path.some(m=>m.id===p.id))for(const turn of p.turns){
-      const r=visit([...path,{id:p.id,turn}]);if(r)return r;if(exhausted)return null;
-    }return null;
+  const target=level.target.join('');
+  const blank=Array<string>(target.length).fill('.');
+  const incorrect=blank.reduce((count,cell,i)=>count+Number(cell!==target[i]),0);
+  if(incorrect===0)return {solution:[],nodes:1,exhausted:false};
+  // Compute each legal placement once using the inverse-coordinate renderer, not
+  // gameplay coverage. The visited node order and budget checks stay unchanged.
+  const footprints=level.plates.map(plate=>plate.turns.map(turn=>{
+    const move={id:plate.id,turn}, indices:number[]=[];
+    const sheet=referencePaint(level,[move]);
+    for(let i=0;i<sheet.length;i++)if(sheet[i]!=='.')indices.push(i);
+    return {move,indices,ink:plate.ink};
+  }));
+  const path:Move[]=[];
+  let nodes=0,exhausted=false;
+  function visit(board:string[],used:number,mismatch:number):boolean {
+    if(nodes>=budget){exhausted=true;return false;}nodes++;
+    if(mismatch===0)return true;
+    for(const [p,options] of footprints.entries()){
+      const flag=1<<p; // Valid campaign levels have at most six plates.
+      if(used&flag)continue;
+      for(const option of options){
+        const next=board.slice();let misses=mismatch;
+        for(const i of option.indices){
+          misses+=Number(option.ink!==target[i])-Number(board[i]!==target[i]);
+          next[i]=option.ink;
+        }
+        path.push(option.move);
+        if(visit(next,used|flag,misses))return true;
+        path.pop();
+        if(exhausted)return false;
+      }
+    }
+    return false;
   }
-  const solution=visit([]);return {solution,nodes,exhausted};
+  return {solution:visit(blank,0,incorrect)?path:null,nodes,exhausted};
 }

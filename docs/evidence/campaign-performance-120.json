@@ -1,0 +1,137 @@
+{
+  "baselineAlgorithm": "70c50c1db3511a64697eafef90be7bd1969be810",
+  "catalogBase": "e18243851c0aa045a6e78c48a3d3f9ddc9b36db5",
+  "catalogSHA256": "01770ac76ad2f433f1095db8058f82982beb9f765dbad101e6c03e4c4e586485",
+  "rounds": 30,
+  "warmups": 4,
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+    "logicalCpu": 8,
+    "ramGiB": 15.9,
+    "os": "win32",
+    "kernel": "10.0.19045",
+    "arch": "x64",
+    "node": "v22.14.0",
+    "v8": "12.4.254.21-node.22"
+  },
+  "solverBudget": 20000,
+  "editorBudget": 40000,
+  "measured": [
+    {
+      "scope": "catalog-120",
+      "levels": 120,
+      "solverNodes": 39163,
+      "phases": {
+        "baselineSolve": {
+          "medianMs": 273.0957,
+          "p95Ms": 325.4616
+        },
+        "optimizedSolve": {
+          "medianMs": 6.957,
+          "p95Ms": 16.0443
+        },
+        "canonicalize": {
+          "medianMs": 33.4275,
+          "p95Ms": 41.1485
+        },
+        "editorProfile": {
+          "medianMs": 140.2167,
+          "p95Ms": 150.6126
+        }
+      }
+    },
+    {
+      "scope": "IA-0003",
+      "levels": 1,
+      "solverNodes": 5,
+      "phases": {
+        "baselineSolve": {
+          "medianMs": 0.0021,
+          "p95Ms": 0.003
+        },
+        "optimizedSolve": {
+          "medianMs": 0.0026,
+          "p95Ms": 0.0028
+        },
+        "canonicalize": {
+          "medianMs": 0.0856,
+          "p95Ms": 0.125
+        },
+        "editorProfile": {
+          "medianMs": 0.0069,
+          "p95Ms": 0.0085
+        }
+      }
+    },
+    {
+      "scope": "IA-0088",
+      "levels": 1,
+      "solverNodes": 49,
+      "phases": {
+        "baselineSolve": {
+          "medianMs": 0.1888,
+          "p95Ms": 0.2866
+        },
+        "optimizedSolve": {
+          "medianMs": 0.0143,
+          "p95Ms": 0.016
+        },
+        "canonicalize": {
+          "medianMs": 0.1519,
+          "p95Ms": 0.3198
+        },
+        "editorProfile": {
+          "medianMs": 0.0759,
+          "p95Ms": 0.1159
+        }
+      }
+    },
+    {
+      "scope": "IA-0115",
+      "levels": 1,
+      "solverNodes": 8,
+      "phases": {
+        "baselineSolve": {
+          "medianMs": 0.0363,
+          "p95Ms": 0.0453
+        },
+        "optimizedSolve": {
+          "medianMs": 0.0149,
+          "p95Ms": 0.0186
+        },
+        "canonicalize": {
+          "medianMs": 0.2616,
+          "p95Ms": 0.2947
+        },
+        "editorProfile": {
+          "medianMs": 0.4059,
+          "p95Ms": 0.819
+        }
+      }
+    },
+    {
+      "scope": "IA-0112",
+      "levels": 1,
+      "solverNodes": 15433,
+      "phases": {
+        "baselineSolve": {
+          "medianMs": 117.4538,
+          "p95Ms": 127.1532
+        },
+        "optimizedSolve": {
+          "medianMs": 2.1542,
+          "p95Ms": 3.1533
+        },
+        "canonicalize": {
+          "medianMs": 0.405,
+          "p95Ms": 0.5166
+        },
+        "editorProfile": {
+          "medianMs": 15.849,
+          "p95Ms": 17.1747
+        }
+      }
+    }
+  ],
+  "sink": 13418372
+}
