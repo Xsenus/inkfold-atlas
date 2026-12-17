@@ -78,3 +78,17 @@ test('authored alternative sequences win for the first time; counterexamples do 
  assert.equal(sheet(621,'a:2 c')[7],'K');
  assert.equal(sheet(621,'a:2 c e')[7],'O');
 });
+
+test('reviewed qualifiers account for six alternative routes and distinguish unusable late strokes',()=>{
+ const check=(i,yes,no)=>{
+  const level=order(idFor(i));
+  for(const p of yes)assert.ok(won(level,decode(p)),i+' '+p);
+  for(const p of no)assert.ok(!won(level,decode(p)),i+' '+p);
+ };
+ check(603,['b f a e c d','b a c d e'],['b f a c d','b a c d']);
+ check(605,['c a b d','a b c e'],['c a b','a b c']);
+ check(609,['d:2 b e c','d:2 e b c','d:2 a c b'],['d:2 b c']);
+ check(612,['a c f d e'],['a c b d e','a c b f d e']);
+ check(615,['b a c f e d'],['b a c e d']);
+ check(621,['a c e b','a:2 c e b','c a:2 d b'],['a c b','a:2 c b']);
+});
