@@ -24,15 +24,16 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(channel='msedge',headless=True)
   for w,h in [(320,740),(390,844),(1440,900)]:
-   def new(mode,*,backup=False,preset=seed):
+   def new(mode,*,backup=False,preset=seed,backup_preset=None):
     page=browser.new_page(viewport={'width':w,'height':h},has_touch=w<500,reduced_motion='reduce')
     errors=[]; external=[]
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.on('request',lambda req:external.append(req.url)if not req.url.startswith(url) else None)
-    init="""({seed,mode,backup,P,B})=>{
+    init="""({seed,mode,backup,backupPreset,P,B})=>{
     if(!localStorage.getItem(P)&&!localStorage.getItem(B)){
      localStorage.setItem(backup?B:P,JSON.stringify(seed));
      if(backup)localStorage.setItem(P,'{');
+     if(backupPreset!==null)localStorage.setItem(B,backupPreset);
     }
     window.draftWrites=[];
     const put=Storage.prototype.setItem;
@@ -41,9 +42,9 @@ try:
      return put.call(this,k,v);
     }
     }"""
-    page.add_init_script('('+init+')('+json.dumps(dict(seed=preset,mode=mode,backup=backup,P=P,B=B))+')')
+    page.add_init_script('('+init+')('+json.dumps(dict(seed=preset,mode=mode,backup=backup,backupPreset=backup_preset,P=P,B=B))+')')
     page.goto(url)
-    assert page.locator('#title').inner_text()==a['name']
+    assert page.locator('#title').inner_text()==orders[int(preset['data']['levelId'][3:])-1]['name']
     return page,errors,external
    def open_chooser(page):
     page.locator('#draft-open').click()
@@ -100,6 +101,26 @@ try:
    page.locator('#draft-cancel').click()
    assert page.locator('#draft-open').is_disabled()
    finish(page,errors,external)
+   primary={**seed,'data':{**seed['data'],'levelId':b['id'],'current':{'revision':b['revision'],'moves':long},'held':[]}}
+   older_backup=json.dumps(seed)
+   page,errors,external=new('history',preset=primary,backup_preset=older_backup)
+   assert not page.locator('#draft-open').is_visible()
+   page.locator('#draft-backup-open').click()
+   assert page.locator('#draft-dialog').is_visible()
+   assert 'более ранний снимок' in page.locator('#draft-historical-note').inner_text()
+   assert page.locator('#draft-select').evaluate('(e)=>Array.from(e.options,x=>x.value)')==['','0']
+   assert page.evaluate('draftWrites')==[]
+   assert page.locator('#draft-dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
+   page.locator('#draft-select').select_option('0')
+   page.locator('#draft-apply').click()
+   assert not page.locator('#draft-dialog').is_visible()
+   assert page.locator('#counter').inner_text().startswith('1 /')
+   assert page.evaluate('draftWrites')==[P]
+   assert page.evaluate("(key)=>localStorage.getItem(key)",B)==older_backup
+   page.locator('#draft-backup-open').click()
+   assert not page.locator('#draft-dialog').is_visible()
+   assert 'Отдельных резервных черновиков нет' in page.locator('#draft-status').inner_text()
+   finish(page,errors,external)
    if w==320:
     variants=[[{'id':part,'turn':turn}] for part,turn in [
      ('thin',0),('wide',0),('cap',0),('cap',2),('o',0),('dot',0),('dot',1),('rain',0)]]+[long]
@@ -116,7 +137,7 @@ try:
     assert page.locator('#draft-select').evaluate('(e)=>e.options.length')==9
     assert page.evaluate('draftWrites')==[]
     finish(page,errors,external)
-   print(f'{w}x{h}: exact two drafts, Escape no writes, saved selection after reload; backup-only quota and stale tab unchanged')
+   print(f'{w}x{h}: exact two drafts, Escape no writes, saved selection after reload; backup-only quota, historical read-only slot and stale tab unchanged')
   browser.close()
 finally:
  server.shutdown();server.server_close()

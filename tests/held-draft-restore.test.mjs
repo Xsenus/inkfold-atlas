@@ -142,3 +142,59 @@ test('future envelope and merged receipts over the archive limit block without w
  assert.equal(confirmHeldDraft(saturated,current,s,panel,panel.choices[0].index).status,'too-large');
  assert.deepEqual(snap(saturated),before);assert.deepEqual(saturated.writes,[]);
 });
+
+test('explicit restore never touches backup, even if the first write races a fresh or future snapshot',()=>{
+ for(const replacement of [seed(a,[],[draft(current[530],solved(current[530]).slice(0,1))]),'{"schema":400,"data":{"new":true}}']){
+  const storage=memory(seed(a,[],[draft(b,long)]),seed(a,[]));
+  const {panel,s}=opening(storage);
+  const changed={
+   getItem:storage.getItem,
+   setItem(key,value){
+    storage.setItem(key,value);
+    if(key===PRIMARY)storage.files.set(BACKUP,replacement);
+   }
+  };
+  const result=confirmHeldDraft(changed,current,s,panel,panel.choices[0].index);
+  assert.equal(result.status,'restored');
+  assert.deepEqual(storage.writes,[PRIMARY]);
+  assert.equal(storage.getItem(BACKUP),replacement);
+ }
+});
+
+test('a primary write that returns normally but has no effect does not rotate backup',()=>{
+ const storage=memory(seed(a,[],[draft(b,long)]),seed(a,[])),before=snap(storage);
+ const {panel,s}=opening(storage);
+ const seen=[];
+ const noOp={getItem:storage.getItem,setItem(key,value){seen.push(key);if(key!==PRIMARY)storage.setItem(key,value);}};
+ assert.equal(confirmHeldDraft(noOp,current,s,panel,panel.choices[0].index).status,'not-written');
+ assert.deepEqual(seen,[PRIMARY]);assert.deepEqual(snap(storage),before);
+});
+
+test('only explicitly opening the healthy historical backup offers its otherwise hidden draft',()=>{
+ const another=current[530];
+ const use=solved(another).slice(0,1);
+ const historic=seed(a,[],[draft(another,use),draft(b,long)]);
+ const storage=memory(seed(b,long),historic);
+ const s=loadSession(storage,current).s;
+ assert.equal(openHeldDrafts(storage,current,s).status,'empty');
+ const before=snap(storage);
+ const panel=openHeldDrafts(storage,current,s,'historical');
+ assert.equal(panel.status,'ready');
+ assert.deepEqual(panel.choices,[{index:0,id:another.id,moves:use}]);
+ assert.deepEqual(snap(storage),before);assert.deepEqual(storage.writes,[]);
+ const applied=confirmHeldDraft(storage,current,s,panel,panel.choices[0].index);
+ assert.equal(applied.status,'restored');
+ assert.equal(storage.getItem(BACKUP),historic);
+ assert.deepEqual(storage.writes,[PRIMARY]);
+ assert.deepEqual(applied.s.held,[draft(b,long)]);
+ const reopened=loadSession(storage,current).s;
+ assert.equal(openHeldDrafts(storage,current,reopened,'historical').status,'empty');
+ assert.equal(openHeldDrafts(storage,current,reopened).status,'ready');
+ // After a later unrelated primary-only snapshot, an explicitly requested earlier backup can
+ // offer its archived copy again. There is deliberately no V2 tombstone or private marker.
+ storage.files.set(PRIMARY,seed(a,[]));
+ const changed=loadSession(storage,current).s;
+ assert.equal(openHeldDrafts(storage,current,changed).status,'empty');
+ assert.equal(openHeldDrafts(storage,current,changed,'historical').status,'ready');
+ assert.equal(storage.getItem(BACKUP),historic);
+});

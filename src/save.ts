@@ -133,26 +133,22 @@ function encodeSession(catalog:Level[],s:Session):string|null {
 export type SlotSnapshot=readonly [string|null,string|null];
 const capture=(store:Store):SlotSnapshot=>[store.getItem(SLOTS[0]),store.getItem(SLOTS[1])];
 const sameSlots=(a:SlotSnapshot,b:SlotSnapshot)=>a[0]===b[0]&&a[1]===b[1];
-function persist(store:Store,catalog:Level[],raw:string,expected?:SlotSnapshot):'saved'|'stale'{
+function persist(store:Store,catalog:Level[],raw:string):void {
   const snapshot=capture(store);
-  if(expected&&!sameSlots(snapshot,expected))return 'stale';
   const [old,backup]=snapshot.map(stored=>{
     if(stored===null)return null;
     try{return {raw:stored,session:read(stored,catalog).session};}
     catch(err){if(err instanceof ProtectedPersistence)throw err;return null;}
   });
   const protectsBackup=old&&backup?coversBackup(old.session,backup.session):true;
-  // Check again before the first write, not after a failed backup rotation.
-  if(expected&&!sameSlots(capture(store),expected))return 'stale';
   store.setItem(SLOTS[0],raw);
   if(old&&protectsBackup){
     try{store.setItem(SLOTS[1],old.raw);}catch{/* Keep the existing backup. */}
   }
-  return 'saved';
 }
 
 export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
-  try{const raw=encodeSession(catalog,s);return raw!==null&&persist(store,catalog,raw)==='saved';}
+  try{const raw=encodeSession(catalog,s);if(raw===null)return false;persist(store,catalog,raw);return true;}
   catch{return false;}
 }
 
@@ -178,17 +174,36 @@ function comparable(s:Session):string {
   return JSON.stringify([s.levelId,s.moves,Object.keys(s.album).sort().map(id=>[id,s.album[id]]),
     s.muted,s.patterns,s.held.map(heldKey)]);
 }
-type DraftOpen={status:'ready';slots:SlotSnapshot;initial:string;choices:DraftChoice[]}
+type DraftOrigin='primary'|'historical';
+type DraftOpen={status:'ready';origin:DraftOrigin;slots:SlotSnapshot;initial:string;choices:DraftChoice[]}
   |{status:'stale'|'blocked'|'empty'};
-export function openHeldDrafts(store:Store,catalog:Level[],s:Session):DraftOpen{
+function historicSource(catalog:Level[],slots:SlotSnapshot):Session|null {
+  if(slots[0]===null||slots[1]===null)return null;
+  try{
+    // If primary is unusable, loadSession already reads backup as the workspace, not as an extra archive.
+    read(slots[0],catalog);
+    return read(slots[1],catalog).session;
+  }catch{return null;}
+}
+function choicesFor(catalog:Level[],s:Session,scope:DraftOrigin,slots:SlotSnapshot):DraftChoice[]{
+  const current=listHeldDrafts(catalog,s);
+  if(scope==='primary')return current;
+  const previous=historicSource(catalog,slots);
+  if(!previous)return [];
+  // All returned candidates already match the catalogue revision and contain only normalized moves.
+  const token=(id:string,moves:Move[])=>JSON.stringify([id,moves]);
+  const present=new Set([...current.map(d=>token(d.id,d.moves)),token(s.levelId,s.moves)]);
+  return listHeldDrafts(catalog,previous).filter(d=>!present.has(token(d.id,d.moves)));
+}
+export function openHeldDrafts(store:Store,catalog:Level[],s:Session,origin:DraftOrigin='primary'):DraftOpen{
   try{
     const slots=capture(store),snapshot={getItem:(k:string)=>k===SLOTS[0]?slots[0]:slots[1],setItem:()=>{throw Error('read only')}};
     const loaded=loadSession(snapshot,catalog);
     if(!loaded.writable)return {status:'blocked'};
     const initial=comparable(s);
     if(comparable(loaded.s)!==initial)return {status:'stale'};
-    const choices=listHeldDrafts(catalog,s);
-    return choices.length?{status:'ready',slots,initial,choices}:{status:'empty'};
+    const choices=choicesFor(catalog,s,origin,slots);
+    return choices.length?{status:'ready',origin,slots,initial,choices}:{status:'empty'};
   }catch{return {status:'blocked'};}
 }
 
@@ -199,10 +214,11 @@ export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
   let intended:string|null=null,next:Session|undefined;
   try{
     if(comparable(s)!==selection.initial||!sameSlots(capture(store),selection.slots))return {status:'stale'};
-    if(!selection.choices.some(c=>c.index===index)||!Object.hasOwn(s.held,index))return {status:'missing'};
-    const selected=s.held[index], l=catalog.find(l=>l.id===selected.id), moves=draftMoves(l,selected);
-    if(!moves)return {status:'missing'};
-    const held=s.held.filter((_,i)=>i!==index);
+    if(!selection.choices.some(c=>c.index===index))return {status:'missing'};
+    const selected=choicesFor(catalog,s,selection.origin,selection.slots).find(c=>c.index===index);
+    if(!selected)return {status:'missing'};
+    const moves=selected.moves;
+    const held=selection.origin==='primary'?s.held.filter((_,i)=>i!==index):[...s.held];
     const current=catalog.find(l=>l.id===s.levelId);
     if(!current||!recipe(current,s.moves))return {status:'blocked'};
     if(s.moves.length&&!won(current,s.moves)){
@@ -215,7 +231,10 @@ export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
     catch(err){return {status:err instanceof ProtectedPersistence?'too-large':'blocked'};}
     if(intended===null)return {status:'blocked'};
   }catch{return {status:'blocked'};}
-  try{if(persist(store,catalog,intended,selection.slots)==='stale')return {status:'stale'};}
+  // Restoring is not an ordinary autosave: never rotate or touch the historical slot.
+  try{if(!sameSlots(capture(store),selection.slots))return {status:'stale'};}
+  catch{return {status:'blocked'};}
+  try{store.setItem(SLOTS[0],intended);}
   catch{/* A failing adapter may not know whether the write took effect. Read it back. */}
   try{
     const primary=store.getItem(SLOTS[0]);

@@ -3,7 +3,7 @@ import {coverage,inks,replay,won,type Cell,type Ink,type Move,type Turn,type Lev
 import type {Campaign,Order} from './campaign.js';
 import {mountAlbum} from './album.js';
 import {describePreview} from './preview.js';
-import {confirmHeldDraft,listHeldDrafts,loadSession,openHeldDrafts,saveSession} from './save.js';
+import {confirmHeldDraft,listHeldDrafts,loadSession,openHeldDrafts,saveSession,SLOTS} from './save.js';
 
 export function startGame(catalog:Campaign){
   const levels=catalog.orders.map(o=>o.level);
@@ -14,12 +14,14 @@ export function startGame(catalog:Campaign){
   let saveUnavailable=false,writesBlocked=false;
   const draftDialog=el<HTMLDialogElement>('draft-dialog'),draftSelect=el<HTMLSelectElement>('draft-select');
   let draftView:Extract<ReturnType<typeof openHeldDrafts>,{status:'ready'}>|null=null,draftPage=0;
-  let lastDraftArchive:typeof s.held|undefined,hasDrafts=false;
+  let lastDraftArchive:typeof s.held|undefined,hasDrafts=false,hasBackup=false;
+  function probeBackup(){try{hasBackup=safeStore.getItem(SLOTS[1])!==null;}catch{hasBackup=false;}}
+  probeBackup();
   let selected:string|null=null, turn:Turn=0, message='',audio:AudioContext|null=null;
   const order=()=>catalog.get(s.levelId)!;
   const level=()=>order().level;
   const setText=(id:string,t:string)=>{el(id).textContent=t};
-  function keep(){if(state.writable&&!writesBlocked)saveUnavailable=!saveSession(safeStore,levels,s);showWarning();}
+  function keep(){if(state.writable&&!writesBlocked){saveUnavailable=!saveSession(safeStore,levels,s);if(!hasBackup&&!saveUnavailable)probeBackup();}showWarning();}
   function showWarning(){setText('warning',[state.warning,saveUnavailable?'В этой вкладке игра продолжается, но ход не удалось сохранить.':''].filter(Boolean).join(' '));}
   function chooseFirst(){const p=level().plates.find(p=>!s.moves.some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
   function chime(success:boolean){
@@ -41,7 +43,9 @@ export function startGame(catalog:Campaign){
   const draftPageSize=8;
   function offerDrafts(){
     if(lastDraftArchive!==s.held){lastDraftArchive=s.held;hasDrafts=listHeldDrafts(levels,s).length>0;}
-    const offer=btn('draft-open');offer.hidden=!hasDrafts;offer.disabled=!state.writable||writesBlocked;
+    const disabled=!state.writable||writesBlocked;
+    const offer=btn('draft-open');offer.hidden=!hasDrafts;offer.disabled=disabled;
+    const historic=btn('draft-backup-open');historic.hidden=!hasBackup;historic.disabled=disabled;
   }
   function draftDetails(){
     const entry=draftView?.choices.find(c=>String(c.index)===draftSelect.value);
@@ -119,17 +123,22 @@ export function startGame(catalog:Campaign){
   btn('next').onclick=()=>{const next=catalog.orders[order().index+1];if(next)openLevel(next)};
   btn('sound').onclick=()=>{s.muted=!s.muted;keep();chime(false);render()};
   btn('pattern').onclick=()=>{s.patterns=!s.patterns;keep();render()};
-  btn('draft-open').onclick=()=>{
+  function showDrafts(origin:'primary'|'historical'){
     if(!state.writable||writesBlocked||draftDialog.open)return;
-    const request=openHeldDrafts(safeStore,levels,s);
+    const request=openHeldDrafts(safeStore,levels,s,origin);
     setText('draft-status','');
     if(request.status!=='ready'){
       if(request.status==='stale'){writesBlocked=true;offerDrafts();}
-      setText('draft-status',draftMessage(request.status));return;
+      setText('draft-status',request.status==='empty'&&origin==='historical'?'Отдельных резервных черновиков нет.':draftMessage(request.status));return;
     }
-    draftView=request;draftPage=0;setText('draft-error','');draftList();
+    draftView=request;draftPage=0;setText('draft-error','');
+    el('draft-historical-note').hidden=origin!=='historical';
+    setText('draft-title',origin==='historical'?'Резервные черновики':'Восстановление черновика');draftList();
     draftDialog.showModal();draftSelect.focus();
-  };
+  }
+  btn('draft-open').onclick=()=>showDrafts('primary');
+  btn('draft-backup-open').onclick=()=>showDrafts('historical');
+  window.addEventListener('storage',e=>{if(e.key===SLOTS[1]||e.key===null){probeBackup();offerDrafts();}});
   draftSelect.onchange=draftDetails;
   btn('draft-prev').onclick=()=>{if(draftPage>0){draftPage--;draftList();draftSelect.focus();}};
   btn('draft-next').onclick=()=>{
