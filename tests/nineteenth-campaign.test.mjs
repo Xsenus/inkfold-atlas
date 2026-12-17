@@ -134,3 +134,11 @@ test('a prior choice closes one route without closing every other route',()=>{
  assert.equal(canWin(456,'patch','body','b'),false);
  assert.equal(canWin(456,'patch','body',mv('b',3)),true);
 });
+
+test('IA-0455 late brick repair leaves the late holder available',()=>{
+ assert.match(level(455).note,/поздний держатель — после риски/);
+ assert.ok(succeeds(455,'dark end tiny orange k'));
+ assert.ok(succeeds(455,'dark orange k tiny end'));
+ assert.equal(succeeds(455,'dark end k tiny orange'),false);
+ assert.equal(succeeds(455,'dark orange end k tiny'),false);
+});
