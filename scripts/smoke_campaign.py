@@ -33,20 +33,34 @@ try:
             page.on('pageerror',lambda err: errors.append(str(err)))
             page.goto(url)
             use=lambda selector: page.locator(selector).tap() if width<500 else page.locator(selector).press('Enter')
+            def lay(move,order_id):
+                use('#p-'+move['id'])
+                for _ in range(4):
+                    if f"», {move['turn']*90}°" in page.locator('#inspect').inner_text():
+                        break
+                    use('#rotate')
+                else:
+                    raise AssertionError(('turn unreachable',order_id,move))
+                use('#press')
             for i,order in enumerate(sample):
                 assert page.locator('#title').inner_text()==order['name'], order['id']
+                assert page.locator('#album-'+order['id']).get_attribute('aria-current')=='page', order['id']
+                if not i or sample[i-1]['seriesId']!=order['seriesId']:
+                    assert page.locator('#album-series-title').inner_text().startswith(order['series']+' · ')
+                    assert page.locator('#album-orders button').count()<=8
+                    if i:
+                        assert page.locator('#album-'+sample[i-1]['id']).count()==0
                 if order['id']=='IA-0011':
                     use('#p-test-ink');use('#press');assert not page.locator('#next').is_visible()
                     use('#undo')
+                if order['id']=='IA-0028':
+                    for id in ('patch','tunnel','edge'):
+                        lay({'id':id,'turn':0},order['id'])
+                    assert not page.locator('#next').is_visible(), 'Cover applied too early accepted'
+                    for _ in range(3):
+                        use('#undo')
                 for move in order['verifiedRecipe']:
-                    use('#p-'+move['id'])
-                    for _ in range(4):
-                        if f"», {move['turn']*90}°" in page.locator('#inspect').inner_text():
-                            break
-                        use('#rotate')
-                    else:
-                        raise AssertionError(('turn unreachable',order['id'],move))
-                    use('#press')
+                    lay(move,order['id'])
                 assert page.locator('#album-'+order['id']).inner_text().startswith('✓'),order['id']
                 assert page.locator('#target .cell').all_text_contents()==page.locator('#sheet .cell').all_text_contents()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,order['id'])
@@ -76,9 +90,10 @@ try:
                     use('#album-next-page')
                 end+=len(seen)
             assert end==count
+            assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count==24:
-                page.screenshot(path=str(evidence/f'series-album-{width}.png'),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48):
+                page.screenshot(path=str(evidence/(f'secondary-{width}.png' if count==48 else f'series-album-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {count} accepted and restored, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

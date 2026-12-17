@@ -610,5 +610,733 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0025",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Туман у мола",
+    "teachingObjective": "Найдите наклон тумана по пустым окнам; потом проверьте два места перекрытия.",
+    "signatureVersion": 2,
+    "signature": "2b935f3ab505c028e35e95f526989782c6165511898c61aa9be85f591b218f70",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "mist",
+        "turn": 3
+      },
+      {
+        "id": "pier",
+        "turn": 0
+      },
+      {
+        "id": "buoy",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0026",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Пролёт на белом",
+    "teachingObjective": "При ошибочном повороте линии оказываются там, где последующие слои не вернут бумагу.",
+    "signatureVersion": 2,
+    "signature": "29c950f5e7bb140d67efb46eb3285d587b41556ee658d9ead4f1b1b8757ba52f",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "spans",
+        "turn": 0
+      },
+      {
+        "id": "beacons",
+        "turn": 0
+      },
+      {
+        "id": "posts",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0027",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Косая тропа",
+    "teachingObjective": "Одна тёмная отметка прячет пересечение, но соседнее раскрывает верный порядок.",
+    "signatureVersion": 2,
+    "signature": "9ac66439380ce1a622ae4b0610e3a416f7e4305cb3411b786bf334f9c721a76f",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "slope",
+        "turn": 0
+      },
+      {
+        "id": "track",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0028",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Тоннель под линией",
+    "teachingObjective": "Попробуйте два положения входа: у них одна видимая перемычка, а концы скрывает плашка.",
+    "signatureVersion": 2,
+    "signature": "1d7143eef905e72c7f903bdab4ee68a665b6bee829f430f4f7f5312403794922",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "tunnel",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0029",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Огни на изгибе",
+    "teachingObjective": "Цвет фонаря на перекрёстке не подсказать по форме. Сверяйте обе клетки на ступени тумана.",
+    "signatureVersion": 2,
+    "signature": "e32887428b45a5ed3f130b36101c6eb94b8b58ecfcb0e3d7eee4661fab621152",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "shore",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "fogbank",
+        "turn": 0
+      },
+      {
+        "id": "lights",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0030",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Канава, разрыв, настил",
+    "teachingObjective": "Здесь легко принять верный силуэт за верный лист; слой должен совпасть ещё и по краске.",
+    "signatureVersion": 2,
+    "signature": "1a19594c0608be2b2fe227e1a16736f68a16850a9fa1439ab38e3d13b08bbc17",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "date",
+        "turn": 0
+      },
+      {
+        "id": "ditch",
+        "turn": 0
+      },
+      {
+        "id": "gaps",
+        "turn": 0
+      },
+      {
+        "id": "deck",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0031",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Два слоя инея",
+    "teachingObjective": "Оба синих узора нужны. Тёмные грани определяют, какой окажется сверху в каждом месте.",
+    "signatureVersion": 2,
+    "signature": "14542ddffa3121808d921086e3bfd16ad23edf4fd2b8f4f6ed41dd0478c9eb81",
+    "nodes": 82,
+    "verifiedRecipe": [
+      {
+        "id": "frost-left",
+        "turn": 0
+      },
+      {
+        "id": "edging",
+        "turn": 0
+      },
+      {
+        "id": "frost-right",
+        "turn": 0
+      },
+      {
+        "id": "legend",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0032",
+    "revision": 1,
+    "family": "mist-maps",
+    "seriesId": "mist-maps",
+    "series": "Карты тумана",
+    "name": "Устье на рассвете",
+    "teachingObjective": "Сверяйте карту по участкам: пара слоёв образует канал, а другая пара закрепляет цвет устья.",
+    "signatureVersion": 2,
+    "signature": "ffb57ca1e8b49f76bd834cc4ae057a4b86db664ccccf23dcd5aaef41da1f8f98",
+    "nodes": 698,
+    "verifiedRecipe": [
+      {
+        "id": "banks",
+        "turn": 0
+      },
+      {
+        "id": "stem",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "serial",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0033",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Стрелки на полу депо",
+    "teachingObjective": "Проход стрелок читается по углам, а общая середина должна остаться видимой.",
+    "signatureVersion": 2,
+    "signature": "235e3845457fb84aa16a3603e0a9141fd3d1d22847246fcbc2b9c0b9bfc9f6b1",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 1
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "split",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0034",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Кромки двух путей",
+    "teachingObjective": "Обе цепочки не пересекаются: начните с любой стороны, но соблюдайте порядок внутри каждой.",
+    "signatureVersion": 2,
+    "signature": "e6c11711b26a4c8b005c187633ef72ac810c297b3234432696fa21838c66681a",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "left-bed",
+        "turn": 0
+      },
+      {
+        "id": "left-cap",
+        "turn": 0
+      },
+      {
+        "id": "right-bed",
+        "turn": 0
+      },
+      {
+        "id": "right-cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0035",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Лента закрывает две рамы",
+    "teachingObjective": "Рамы можно менять местами, но объединяющая пластина должна быть выше обеих.",
+    "signatureVersion": 2,
+    "signature": "6c33a644fdb782337113845ca36edc17d2531f25b055aecc0fcb577f6c913793",
+    "nodes": 40,
+    "verifiedRecipe": [
+      {
+        "id": "north",
+        "turn": 0
+      },
+      {
+        "id": "south",
+        "turn": 0
+      },
+      {
+        "id": "tick",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0036",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Три плитки под глазурью",
+    "teachingObjective": "Не ищите единственный порядок у одинаковой краски; найдите повороты по тому, что выходит за ряд.",
+    "signatureVersion": 2,
+    "signature": "6f64081203eabcbebab05a3ec01be982cf17d5ed1f0352a76770357f0468f4d9",
+    "nodes": 268,
+    "verifiedRecipe": [
+      {
+        "id": "middle",
+        "turn": 0
+      },
+      {
+        "id": "start",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "glaze",
+        "turn": 0
+      },
+      {
+        "id": "blemish",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0037",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Указатель под трафаретом",
+    "teachingObjective": "Смотрите на обе стороны общей клетки: она требует определённой верхушки, а знак не скрывает весь след.",
+    "signatureVersion": 2,
+    "signature": "9c9ad7d5de6f91ae04866c5994bdd7a863a5d66125c0682a4518eec6225e2807",
+    "nodes": 53,
+    "verifiedRecipe": [
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "lane",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0038",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Замок из четырёх кромок",
+    "teachingObjective": "Каждая пара соприкасается по-разному: ищите не общий первый слой, а конкретную зависимость пары.",
+    "signatureVersion": 2,
+    "signature": "319e26f8a02879ba2df425067740a17fc289cd1d76e7301859a2574d5ef1d17d",
+    "nodes": 76,
+    "verifiedRecipe": [
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "lid",
+        "turn": 0
+      },
+      {
+        "id": "plate",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0039",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Стык мозаики",
+    "teachingObjective": "Одна верхняя клетка не восстановит ошибку на нижних креплениях. Проверьте оба места.",
+    "signatureVersion": 2,
+    "signature": "3a6eee4a0afc6ff35d5017f6dedf0fa5e56d9e73a836e9a88a740833dd454094",
+    "nodes": 68,
+    "verifiedRecipe": [
+      {
+        "id": "rivet",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "corner",
+        "turn": 0
+      },
+      {
+        "id": "joint",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0040",
+    "revision": 1,
+    "family": "depot-mosaic",
+    "seriesId": "depot-mosaic",
+    "series": "Мозаика депо",
+    "name": "Сводная карта депо",
+    "teachingObjective": "Независимый порядок на дорожках допустим, но планка и пломба требуют свои перекрытия на обоих краях.",
+    "signatureVersion": 2,
+    "signature": "1ef28e0f99ded87f0abbfdcd29325292165c6ce57b810bc70c3976adc2a8e832",
+    "nodes": 1386,
+    "verifiedRecipe": [
+      {
+        "id": "route-a",
+        "turn": 0
+      },
+      {
+        "id": "stripe-a",
+        "turn": 0
+      },
+      {
+        "id": "route-b",
+        "turn": 0
+      },
+      {
+        "id": "stripe-b",
+        "turn": 0
+      },
+      {
+        "id": "beam",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0041",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Резервная пломба",
+    "teachingObjective": "Не считайте второй штамп обязательным: в минимальном рецепте хватает одного из двух.",
+    "signatureVersion": 2,
+    "signature": "a5cc68c9b44dc7289fabb7588cd35fdbeea82a9af9a0e6918a1bdee3a6073efa",
+    "nodes": 25,
+    "verifiedRecipe": [
+      {
+        "id": "blue-label",
+        "turn": 0
+      },
+      {
+        "id": "seal-a",
+        "turn": 0
+      },
+      {
+        "id": "guard",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0042",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Фальшивая бирка",
+    "teachingObjective": "Отличайте обязательный силуэт от похожего штампа, который оставляет лишнюю точку.",
+    "signatureVersion": 2,
+    "signature": "04d9f617c6a95f148f85ade57a13dd95b73f1791a599d37bf89aa96b3394011b",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "index",
+        "turn": 0
+      },
+      {
+        "id": "name-tag",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0043",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Штамп можно спрятать",
+    "teachingObjective": "Отделяйте минимальный рецепт от допустимого более длинного. Лишний слой не всегда портит лист.",
+    "signatureVersion": 2,
+    "signature": "528ca8ebae374af90ab8017e4a4713c80d166157ca3d772e8d9a6c73748c1819",
+    "nodes": 41,
+    "verifiedRecipe": [
+      {
+        "id": "foil",
+        "turn": 0
+      },
+      {
+        "id": "orange-tip",
+        "turn": 0
+      },
+      {
+        "id": "top-seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0044",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Печать для двух граф",
+    "teachingObjective": "Два штампа имеют общую точку; только один сохраняет открытым правый столбец.",
+    "signatureVersion": 2,
+    "signature": "948ca376761231ff08e2a64383af4fcf4b924d7f4b085539bcfce2ce955124ad",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "footer",
+        "turn": 0
+      },
+      {
+        "id": "header",
+        "turn": 0
+      },
+      {
+        "id": "square",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0045",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Два оттиска без лишних краёв",
+    "teachingObjective": "Сначала найдите клетки чистой бумаги у вспомогательной печати; потом сравните цвет общей кромки.",
+    "signatureVersion": 2,
+    "signature": "b0120daa7ea1d66879604ad94f890be9e5ac80c11a0f395f7a4253f04015bff7",
+    "nodes": 25,
+    "verifiedRecipe": [
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "document",
+        "turn": 0
+      },
+      {
+        "id": "right-seal",
+        "turn": 0
+      },
+      {
+        "id": "assist",
+        "turn": 0
+      },
+      {
+        "id": "left-seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0046",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Подлинная карточка",
+    "teachingObjective": "Выберите страницу по силуэту, а затем совместите по цвету подпись, рамку и знак.",
+    "signatureVersion": 2,
+    "signature": "d9b77bfa3275c94d5657250f16bee9bc4103c3ac848ba371ab57c4faaf03eafa",
+    "nodes": 236,
+    "verifiedRecipe": [
+      {
+        "id": "form",
+        "turn": 0
+      },
+      {
+        "id": "stripes",
+        "turn": 0
+      },
+      {
+        "id": "registry",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0047",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Наложение двух легенд",
+    "teachingObjective": "Один цвет возвращается сверху после другого слоя. Последний штамп не чинит бока: проверяйте их отдельно.",
+    "signatureVersion": 2,
+    "signature": "242514c270048b4d047cbd14ba18dcee0112e2c1e8c7b1b731d64d28d6a1a598",
+    "nodes": 139,
+    "verifiedRecipe": [
+      {
+        "id": "label-a",
+        "turn": 0
+      },
+      {
+        "id": "legend",
+        "turn": 0
+      },
+      {
+        "id": "label-b",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "rule",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0048",
+    "revision": 1,
+    "family": "labels-and-seals",
+    "seriesId": "labels-and-seals",
+    "series": "Бирки и штампы",
+    "name": "Герб штемпельной палаты",
+    "teachingObjective": "Проверьте каждую кромку по слою. Одна ошибка наверху не исправляет ошибку внизу, даже если цвета совпадают.",
+    "signatureVersion": 2,
+    "signature": "4fc016fb3375d013936fe3d672408f759606c2fef4ac8b11d08e0272126b0f3b",
+    "nodes": 648,
+    "verifiedRecipe": [
+      {
+        "id": "field",
+        "turn": 0
+      },
+      {
+        "id": "diagonal",
+        "turn": 0
+      },
+      {
+        "id": "outline",
+        "turn": 0
+      },
+      {
+        "id": "clasp",
+        "turn": 0
+      },
+      {
+        "id": "badge",
+        "turn": 0
+      },
+      {
+        "id": "issue",
+        "turn": 0
+      }
+    ]
   }
 ]

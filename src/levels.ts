@@ -1,12 +1,13 @@
 import {validate, type Level} from './core.js';
 import {makeCampaign} from './campaign.js';
 import {controlOrders} from './orders-control.js';
+import {secondaryOrders} from './orders-secondary.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
   {id:'glasshouse',title:'Оранжерея',first:9,last:16},
   {id:'night',title:'Ночная афиша',first:17,last:24},
-  // Planned series never create gameplay entries without an authored Level.
+  // The next editorial block follows the same immutable ID sequence.
   {id:'mist-maps',title:'Карты тумана',first:25,last:32},
   {id:'depot-mosaic',title:'Мозаика депо',first:33,last:40},
   {id:'labels-and-seals',title:'Бирки и штампы',first:41,last:48}
@@ -20,7 +21,8 @@ export const levels: Level[] = [
   {id:'IA-0004',revision:1,title:'Окно во дворе',brief:'Сложите две рамы. Сквозь центр должно быть видно небо цвета бумаги.',note:'Совпадающие по цвету края не мешают друг другу.',target:['KKK','K.K','KKK'],plates:[{id:'lintels',title:'Перемычки',ink:'K',mask:['###','...','###'],turns:[0]},{id:'posts',title:'Стойки',ink:'K',mask:['#.#','#.#','#.#'],turns:[0]}]},
   {id:'IA-0005',revision:1,title:'Город после дождя',brief:'Отпечатайте улицу поверх синего водостока. Два фонаря можно зажечь в любой момент.',note:'Не у каждой задачи один порядок. Сверяйте сам лист с заказом.',target:['KBK','OOO','.B.'],plates:[
     {id:'lanterns',title:'Фонари',ink:'K',mask:['#.#','...','...'],turns:[0]}, {id:'street',title:'Улица',ink:'O',mask:['...','###','...'],turns:[0]}, {id:'drain',title:'Водосток',ink:'B',mask:['.#.','.#.','.#.'],turns:[0]}]},
-  ...controlOrders
+  ...controlOrders,
+  ...secondaryOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);

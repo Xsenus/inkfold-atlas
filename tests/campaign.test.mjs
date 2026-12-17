@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {makeCampaign} from '../.test-build/campaign.js';
-import {catalog,chapterDefinitions,levels} from '../.test-build/levels.js';
+import {chapterDefinitions,levels} from '../.test-build/levels.js';
 const order=n=>({...levels[0],id:'IA-'+String(n).padStart(4,'0')});
 const s=(id,first,last)=>({id,title:id,first,last});
 const first=()=>s('street',1,8);
 
 test('IA-0025 is accepted into its declared series without changing the existing anchor',()=>{
-  const expanded=makeCampaign(chapterDefinitions,[...levels,order(25)]);
-  assert.equal(catalog.chapters.length,3);
+  const anchor=levels.slice(0,24), starter=makeCampaign(chapterDefinitions,anchor);
+  const expanded=makeCampaign(chapterDefinitions,[...anchor,order(25)]);
+  assert.equal(starter.chapters.length,3);
   assert.equal(expanded.chapters.length,4);
   assert.equal(expanded.chapters[3].orders.length,1);
   assert.equal(expanded.get('IA-0025')?.index,24);
