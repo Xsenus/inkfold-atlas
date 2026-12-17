@@ -2,7 +2,7 @@
 import {referencePaint} from '../.test-build/solver.js';
 
 const sort=(a,b)=>a<b?-1:a>b?1:0;
-export function profile(level,budget=40_000){
+export function profile(level,budget=40_000,{sequences=false}={}){
   const goal=level.target.join('');
   const poses=level.plates.map(p=>{
     const group=new Map();
@@ -24,8 +24,8 @@ export function profile(level,budget=40_000){
       const edges=new Set();
       for(let i=0;i<path.length;i++)for(let j=i+1;j<path.length;j++)edges.add(path[i][0]+':'+path[j][0]);
       const known=groups.get(key);
-      if(!known)groups.set(key,{domain,edges,orders:1});
-      else {known.orders++;for(const pair of known.edges)if(!edges.has(pair))known.edges.delete(pair);}
+      if(!known)groups.set(key,{domain,edges,orders:1,paths:sequences?[path.map(([p])=>p)]:null});
+      else {known.orders++;if(known.paths)known.paths.push(path.map(([p])=>p));for(const pair of known.edges)if(!edges.has(pair))known.edges.delete(pair);}
     };
     function walk(sheet,used,path){
       if(++visited>budget)return false;
@@ -39,11 +39,11 @@ export function profile(level,budget=40_000){
     }
     if(!walk(Array(goal.length).fill('.'),0,[]))return {id:level.id,status:'budget',visited};
     if(!groups.size)continue;
-    const plans=[...groups.values()].map(({domain,edges,orders})=>{
+    const plans=[...groups.values()].map(({domain,edges,orders,paths})=>{
       const reduced=[...edges].map(x=>x.split(':').map(Number))
         .filter(([a,b])=>!domain.some(([c])=>edges.has(a+':'+c)&&edges.has(c+':'+b)));
       const graph=domain.map(([p])=>''+reduced.filter(([,b])=>b===p).length+':'+reduced.filter(([a])=>a===p).length).sort().join(',');
-      return {orders,graph,placements:domain.map(([p,t])=>({id:level.plates[p].id,turns:poses[p][t].turns})),
+      return {orders,graph,...(paths?{sequences:paths.map(items=>items.map(p=>level.plates[p].id))}:{}),placements:domain.map(([p,t])=>({id:level.plates[p].id,turns:poses[p][t].turns})),
         before:reduced.map(([a,b])=>[level.plates[a].id,level.plates[b].id]).sort(([a,b],[c,d])=>sort(a,c)||sort(b,d))};
     });
     const cards=level.plates.map(p=>({id:p.id,allowed:p.turns,

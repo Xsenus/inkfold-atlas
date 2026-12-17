@@ -3622,5 +3622,709 @@
         "turn": 2
       }
     ]
+  },
+  {
+    "id": "IA-0121",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Корешок между двумя оттисками",
+    "teachingObjective": "Корешок можно печатать первым или между синими деталями. Если оставить его напоследок, синий узел пропадёт.",
+    "signatureVersion": 2,
+    "signature": "589459fc2d33dc40046d94ad16bf5f6c15ba75388319b23632d195661c170bb1",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "pad",
+        "turn": 0
+      },
+      {
+        "id": "spine",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0122",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Кронштейн с двумя посадками",
+    "teachingObjective": "Кронштейн ставится перед скобой при обоих углах. Для самого края пригодится промежуточная метка, она кладётся после скобы.",
+    "signatureVersion": 2,
+    "signature": "ab3f926d91610a2e412bed2cfc7ae5d3b90e5bddb07d5c0f98e203d20c79c29c",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "span",
+        "turn": 0
+      },
+      {
+        "id": "rest",
+        "turn": 0
+      },
+      {
+        "id": "marker",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0123",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Дублирующий цветной стык",
+    "teachingObjective": "Северную форму достаточно закрыть кирпичной биркой. Южная оставляет синий след на двух участках: её закрывают и бирка, и тёмная полоса.",
+    "signatureVersion": 2,
+    "signature": "8435390b0cd2fb77e8d4237c70f995fe0a86c16ef7417ae298352b5b18dbda9a",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "north",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0124",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Страница на петлях",
+    "teachingObjective": "Замок всегда идёт после левой петли. С правой есть свобода: замок или заплатка должны лечь после неё, чтобы вернуть синий зубец.",
+    "signatureVersion": 2,
+    "signature": "62a85611fc93096ec5158f42d4ec91807d6472adad92b832d78a275e9c6428f2",
+    "nodes": 216,
+    "verifiedRecipe": [
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "leaf",
+        "turn": 0
+      },
+      {
+        "id": "hinge-l",
+        "turn": 0
+      },
+      {
+        "id": "hinge-r",
+        "turn": 0
+      },
+      {
+        "id": "zip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0125",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Открытое четвёртое плечо",
+    "teachingObjective": "Сначала скоба, затем кромка. Попробуйте 0°, 90° или 180°: кромка скроет хвост слева, сверху или справа. Снизу его нечем закрыть.",
+    "signatureVersion": 2,
+    "signature": "ac20e3ba00c54351abb00ed97d13ef0e1a4fbce49b6e05c1a5d0ae0efd4bf6c4",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "wedge",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0126",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Одна буква, две опоры",
+    "teachingObjective": "Синяя литера, планка, синяя точка: не меняйте этот порядок. Кирпичную литеру можно поставить до планки или после неё, но не после точки.",
+    "signatureVersion": 2,
+    "signature": "0a4ceed284b16fa4f313dd8d20f79847ce77fa9ddc0cd433999b685fab141dd5",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0127",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Метка с двумя положениями хвоста",
+    "teachingObjective": "Сначала прочитайте, какая кромка должна лежать сверху на их стыке. Угол номера определяет, на каком этапе можно его поставить.",
+    "signatureVersion": 2,
+    "signature": "228e1a7e07b2aa268b4fea474bfdf79119a02385030760f50e0bff82cd1e4ed2",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 2
+      },
+      {
+        "id": "trim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0128",
+    "revision": 1,
+    "family": "shelf-print",
+    "seriesId": "shelf-print",
+    "series": "Оттиски для полки",
+    "name": "Переплёт через общую затяжку",
+    "teachingObjective": "Смотрите на стыки пары. Круглая метка требует левую полку и затяжку. Торец требует правую полку и тоже затяжку.",
+    "signatureVersion": 2,
+    "signature": "d317d40dd3d067cd55d050c5732c6b29cb602fb81630b04f272a8dd00b2743e1",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "tie",
+        "turn": 0
+      },
+      {
+        "id": "ring",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0129",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Три адреса одной бирки",
+    "teachingObjective": "Печатайте бирку до той накладки, которая закрывает выбранный хвост. Белое нижнее поле не принимает ни один дополнительный след.",
+    "signatureVersion": 2,
+    "signature": "a319dd1e500dee359917b6ad8f2aeec0a12ba45f14af0335f2985fa8b51587f0",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "north",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 1
+      },
+      {
+        "id": "right",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0130",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Две ветви к синему замку",
+    "teachingObjective": "Дождитесь тёмного замка и нижнего зубца. Синий знак возвращает их общий край и завершает заказ.",
+    "signatureVersion": 2,
+    "signature": "11291ead7d9719726950ef535ada037833694364672278e830c90be1394d9dbd",
+    "nodes": 45,
+    "verifiedRecipe": [
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0131",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Два следа на одном бортике",
+    "teachingObjective": "Перед бортиком нужны и плита, и шарнир, но пятно шарнира закроет отдельная заплатка. Чистое поле снизу подсказывает угол плиты.",
+    "signatureVersion": 2,
+    "signature": "ead79aa21e7f994c28352f206d417272b1ed3602f424a5d4cfed50929580bd17",
+    "nodes": 40,
+    "verifiedRecipe": [
+      {
+        "id": "fold",
+        "turn": 0
+      },
+      {
+        "id": "arch",
+        "turn": 0
+      },
+      {
+        "id": "o-stop",
+        "turn": 0
+      },
+      {
+        "id": "recover",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0132",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Две пробы у кирпичного угла",
+    "teachingObjective": "Полезная проба ложится до кирпичного угла и прячется под ним. Штамп с дальним зубцом оставьте на столе.",
+    "signatureVersion": 2,
+    "signature": "1197013c128dfba91b459eb72519dea043ec51da23cbe76a8b08525d4c57a148",
+    "nodes": 24,
+    "verifiedRecipe": [
+      {
+        "id": "type",
+        "turn": 0
+      },
+      {
+        "id": "shield",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0133",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Пятая черта перепутана с третьей",
+    "teachingObjective": "Рейка и широкий упор готовят место для номера. После номера узкий крюк и последнюю черту можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "e6755c3f2e541229b8e6a6f61b0eddb83865f9906a0a84524e0ac5c69fff3f39",
+    "nodes": 201,
+    "verifiedRecipe": [
+      {
+        "id": "guide",
+        "turn": 0
+      },
+      {
+        "id": "first",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      },
+      {
+        "id": "third",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0134",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Нижний край из двух оттисков",
+    "teachingObjective": "Сначала посмотрите, что именно закрывает каждая полоса. Нижнюю литеру можно поставить уже после тёмной полосы, до синей накладки.",
+    "signatureVersion": 2,
+    "signature": "d3aa788385de25972d5492562848b04c42cb535df6eeab3d2aa11d59ce51c986",
+    "nodes": 50,
+    "verifiedRecipe": [
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "upper",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0135",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Кант можно собрать по частям",
+    "teachingObjective": "С цельным кантом следов нет, но у неверного поворота появляется пятно. Раздельные части используйте до соответствующих кромок.",
+    "signatureVersion": 2,
+    "signature": "cc43dd258d608ef187ef49d4d7477cbc852588bdfe4d6cc4e7178df448c55c1b",
+    "nodes": 43,
+    "verifiedRecipe": [
+      {
+        "id": "edge-a",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "edge-b",
+        "turn": 0
+      },
+      {
+        "id": "full",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0136",
+    "revision": 1,
+    "family": "labels-in-motion",
+    "seriesId": "labels-in-motion",
+    "series": "Бирки на шарнирах",
+    "name": "Перемычка с пропущенным нулём",
+    "teachingObjective": "Синяя метка и кант могут меняться местами после перемычки. Но для канта нужны ещё кирпичные ножки.",
+    "signatureVersion": 2,
+    "signature": "172ea6dd5c7458a9372a7e2da93704768561c3b1c639b7e2b2a6b5380f7eb479",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "span",
+        "turn": 1
+      },
+      {
+        "id": "sig",
+        "turn": 0
+      },
+      {
+        "id": "legs",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0137",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Пятно, которое исправляют с двух сторон",
+    "teachingObjective": "Проба не обязательна. Если пробу уже сделали, обе кромки должны быть позже неё, а связь — последней.",
+    "signatureVersion": 2,
+    "signature": "4da7e7aee95670898cda44b89baead8d2acaa930b6c99a96374426629ed4f44b",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "upper",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "connect",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0138",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Три угла под разворотной планкой",
+    "teachingObjective": "Сверьте три черты у стыка: кирпичное поле держит низ, тёмная планка закрывает середину, синяя завершает край.",
+    "signatureVersion": 2,
+    "signature": "affd3ea35ed4f0477f67b15230ce1f1568e984491d23b8097a216853d3e10cea",
+    "nodes": 431,
+    "verifiedRecipe": [
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "flap",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "tiny",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0139",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Два штампа на одно окно",
+    "teachingObjective": "Если тёмный край уже готов, запасной оттиск оставит зубец. Одного из двух штампов достаточно.",
+    "signatureVersion": 2,
+    "signature": "72b827ea0c1ce89ad29ed22113e8c1abbdfab90f5fa9031efaddb7c39d6a9365",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "fine",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0140",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Плашки угла с разным временем",
+    "teachingObjective": "Сначала разверните левую метку по чистому углу. Пояс закрывает оба поворотных знака, после него две короткие полосы можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "41212e072de74b0c6e9eca56ce76a86bbc26eb6112760c6b34b69028130a7aa5",
+    "nodes": 87,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0141",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Заказ с двумя картами поворота",
+    "teachingObjective": "Два синих плеча смотрят в противоположные стороны. После них обе накладки: одна прячет боковой хвост, другая закрывает верхний.",
+    "signatureVersion": 2,
+    "signature": "581fd8069e5dd24ebf973c291423da4757c7f33e997013871f0ae985aa079749",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "b-b",
+        "turn": 0
+      },
+      {
+        "id": "b-a",
+        "turn": 2
+      },
+      {
+        "id": "gate",
+        "turn": 0
+      },
+      {
+        "id": "floor",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0142",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Две безопасные очереди к кассе",
+    "teachingObjective": "Пружина и кирпичный край могут меняться местами. Правильный поворот пружины подскажет открытая сторона торца.",
+    "signatureVersion": 2,
+    "signature": "6b891cf8809ce5493889cd09e1e2dff0c9c8147939969545a4db8aa2c9806096",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "turn",
+        "turn": 1
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0143",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Резервная краска для неверного порядка",
+    "teachingObjective": "Синяя деталь остаётся первой. Если накладка уже скрыла конец подписи, резервный штамп при 0° вернёт нужную клетку. Поворот пачкает белое поле.",
+    "signatureVersion": 2,
+    "signature": "03b38a169f645a61c7ee0a5a7b0f42df343b1ecfc3a8516bc0fe261e7d3a2c01",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "z",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "extra",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0144",
+    "revision": 1,
+    "family": "restoration-circuit",
+    "seriesId": "restoration-circuit",
+    "series": "Контур исправления",
+    "name": "Контрольный отпечаток с альтернативной сборкой",
+    "teachingObjective": "Короткой литере мешает только синяя метка снизу. Цельную форму печатайте до синей линии, тёмного торца и последней метки.",
+    "signatureVersion": 2,
+    "signature": "b9677b3e25bead5e6c0bde136c0305811aece3b8b66d84830c8f40d3132ffb27",
+    "nodes": 96,
+    "verifiedRecipe": [
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "back",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
   }
 ]

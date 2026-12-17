@@ -5,6 +5,7 @@ import {secondaryOrders} from './orders-secondary.js';
 import {tertiaryOrders} from './orders-tertiary.js';
 import {quaternaryOrders} from './orders-quaternary.js';
 import {fifthOrders} from './orders-fifth.js';
+import {sixthOrders} from './orders-sixth.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -22,7 +23,10 @@ export const chapterDefinitions = [
   {id:'last-proof',title:'Последняя правка',first:89,last:96},
   {id:'typecase-branches',title:'Развилки наборной кассы',first:97,last:104},
   {id:'scales-and-locks',title:'Шкалы и блокировки',first:105,last:112},
-  {id:'batch-inspection',title:'Контроль партии',first:113,last:120}
+  {id:'batch-inspection',title:'Контроль партии',first:113,last:120},
+  {id:'shelf-print',title:'Оттиски для полки',first:121,last:128},
+  {id:'labels-in-motion',title:'Бирки на шарнирах',first:129,last:136},
+  {id:'restoration-circuit',title:'Контур исправления',first:137,last:144}
 ] as const;
 
 export const levels: Level[] = [
@@ -37,7 +41,8 @@ export const levels: Level[] = [
   ...secondaryOrders,
   ...tertiaryOrders,
   ...quaternaryOrders,
-  ...fifthOrders
+  ...fifthOrders,
+  ...sixthOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);
