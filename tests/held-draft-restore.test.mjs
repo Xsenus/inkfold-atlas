@@ -198,3 +198,63 @@ test('only explicitly opening the healthy historical backup offers its otherwise
  assert.equal(openHeldDrafts(storage,current,changed,'historical').status,'ready');
  assert.equal(storage.getItem(BACKUP),historic);
 });
+
+const aliasMoves=moves=>moves.map(({id,turn})=>({turn,id}));
+const aliasDraft=(level,moves)=>({kind:'current',id:level.id,value:{moves:aliasMoves(moves),revision:level.revision}});
+
+test('a legal active recipe is not itself an archive choice, regardless of move key order',()=>{
+ const historic=seed(a,[],[draft(b,long)]);
+ const storage=memory(seed(b,aliasMoves(long),[draft(b,long)]),historic);
+ const s=loadSession(storage,current).s,before=snap(storage);
+ assert.deepEqual(Object.keys(s.moves[0]),['turn','id']);
+ assert.equal(openHeldDrafts(storage,current,s,'historical').status,'empty');
+ assert.equal(openHeldDrafts(storage,current,s).status,'empty');
+ assert.deepEqual(snap(storage),before);assert.deepEqual(storage.writes,[]);
+});
+
+test('field order aliases collapse per archive view, not stored records or distinct recipe order',()=>{
+ const reversed=[...long].reverse();
+ assert.equal(won(b,reversed),false);
+ const duplicate=aliasDraft(b,long), first=draft(b,long), second=draft(b,reversed);
+ const preserve=aliasDraft(b,short);
+ const primary=seed(a,[],[preserve]), historical=seed(b,long,[first,duplicate,second,draft(b,short)]);
+ const storage=memory(primary,historical);
+ const {panel:live,s}=opening(storage);
+ assert.deepEqual(live.choices,[{index:0,id:b.id,moves:short}]);
+ const panel=openHeldDrafts(storage,current,s,'historical');
+ assert.equal(panel.status,'ready');
+ assert.deepEqual(panel.choices,[{index:0,id:b.id,moves:long},{index:2,id:b.id,moves:reversed}]);
+ const applied=confirmHeldDraft(storage,current,s,panel,2);
+ assert.equal(applied.status,'restored');
+ assert.deepEqual(applied.s.moves,reversed);
+ assert.equal(storage.getItem(BACKUP),historical);
+ assert.deepEqual(storage.writes,[PRIMARY]);
+ assert.equal(JSON.stringify(JSON.parse(storage.getItem(PRIMARY)).data.held),JSON.stringify([preserve]));
+ const reopened=loadSession(storage,current).s;
+ assert.deepEqual(openHeldDrafts(storage,current,reopened,'historical').choices,[{index:0,id:b.id,moves:long}]);
+
+ const withPrimaryAliases=memory(seed(a,[],[first,duplicate,second]),historical);
+ const normal=opening(withPrimaryAliases);
+ assert.deepEqual(normal.panel.choices,panel.choices);
+ const appliedNormal=confirmHeldDraft(withPrimaryAliases,current,normal.s,normal.panel,2);
+ assert.equal(appliedNormal.status,'restored');
+ assert.equal(JSON.stringify(appliedNormal.s.held),JSON.stringify([first,duplicate]));
+ assert.equal(withPrimaryAliases.getItem(BACKUP),historical);
+});
+
+test('restoring a distinct recipe does not add a fallback alias when an exact-revision archived recipe exists',()=>{
+ const activeAlias=aliasDraft(b,long), kept=draft(b,short);
+ const oldRevision={...draft(b,long),value:{...record(b,long),revision:0}};
+ const storage=memory(seed(b,long,[activeAlias,kept,oldRevision]));
+ const {panel,s}=opening(storage);
+ assert.deepEqual(panel.choices,[{index:1,id:b.id,moves:short}]);
+ const applied=confirmHeldDraft(storage,current,s,panel,1);
+ assert.equal(applied.status,'restored');
+ assert.equal(JSON.stringify(applied.s.held),JSON.stringify([activeAlias,oldRevision]));
+ assert.deepEqual(loadSession(storage,current).s.moves,short);
+ const wrongOnly=memory(seed(b,long,[kept,oldRevision]));
+ const alternate=opening(wrongOnly);
+ const fromWrong=confirmHeldDraft(wrongOnly,current,alternate.s,alternate.panel,0);
+ assert.equal(fromWrong.status,'restored');
+ assert.deepEqual(fromWrong.s.held,[oldRevision,draft(b,long)]);
+});

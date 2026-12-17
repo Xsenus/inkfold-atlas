@@ -162,12 +162,22 @@ function draftMoves(l:Level|undefined,h:Held):Move[]|null {
   if(m.some((_,i)=>won(l,m.slice(0,i+1))))return null;
   return m.map(({id,turn})=>({id,turn}));
 }
-export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
+// Only the chooser compares the transcript semantically. The raw records and
+// storage snapshots still retain their original field order and stay exact.
+const draftKey=(id:string,moves:Move[]):string=>JSON.stringify([id,moves.map(({id,turn})=>[id,turn])]);
+function distinctDrafts(catalog:Level[],held:Held[],seen:Set<string>):DraftChoice[]{
   const all=new Map(catalog.map(l=>[l.id,l]));
-  return s.held.flatMap((h,index)=>{
+  return held.flatMap((h,index)=>{
     const moves=draftMoves(all.get(h.id),h);
-    return moves?[{index,id:h.id,moves}]:[];
+    if(!moves)return [];
+    const key=draftKey(h.id,moves);
+    if(seen.has(key))return [];
+    seen.add(key);
+    return [{index,id:h.id,moves}];
   });
+}
+export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
+  return distinctDrafts(catalog,s.held,new Set([draftKey(s.levelId,s.moves)]));
 }
 
 function comparable(s:Session):string {
@@ -190,10 +200,9 @@ function choicesFor(catalog:Level[],s:Session,scope:DraftOrigin,slots:SlotSnapsh
   if(scope==='primary')return current;
   const previous=historicSource(catalog,slots);
   if(!previous)return [];
-  // All returned candidates already match the catalogue revision and contain only normalized moves.
-  const token=(id:string,moves:Move[])=>JSON.stringify([id,moves]);
-  const present=new Set([...current.map(d=>token(d.id,d.moves)),token(s.levelId,s.moves)]);
-  return listHeldDrafts(catalog,previous).filter(d=>!present.has(token(d.id,d.moves)));
+  // Exclude the live workspace and current archive, but not the inactive workspace of that copy.
+  const present=new Set([draftKey(s.levelId,s.moves),...current.map(d=>draftKey(d.id,d.moves))]);
+  return distinctDrafts(catalog,previous.held,present);
 }
 export function openHeldDrafts(store:Store,catalog:Level[],s:Session,origin:DraftOrigin='primary'):DraftOpen{
   try{
@@ -224,7 +233,13 @@ export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
     if(s.moves.length&&!won(current,s.moves)){
       const fallback={kind:'current' as const,id:current.id,value:{revision:current.revision,moves:s.moves}};
       if(!draftMoves(current,fallback))return {status:'blocked'};
-      if(s.levelId!==selected.id||JSON.stringify(s.moves)!==JSON.stringify(moves))held.push(fallback);
+      const key=draftKey(current.id,s.moves);
+      const alreadyHeld=held.some(h=>{
+        if(h.id!==current.id)return false;
+        const archived=draftMoves(current,h);
+        return archived!==null&&draftKey(h.id,archived)===key;
+      });
+      if(key!==draftKey(selected.id,moves)&&!alreadyHeld)held.push(fallback);
     }
     next={...s,levelId:selected.id,moves,held:uniqueHeld(held)};
     try{intended=encodeSession(catalog,next);}

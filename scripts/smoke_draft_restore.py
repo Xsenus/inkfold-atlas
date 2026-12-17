@@ -101,8 +101,13 @@ try:
    page.locator('#draft-cancel').click()
    assert page.locator('#draft-open').is_disabled()
    finish(page,errors,external)
-   primary={**seed,'data':{**seed['data'],'levelId':b['id'],'current':{'revision':b['revision'],'moves':long},'held':[]}}
-   older_backup=json.dumps(seed)
+   alias=lambda moves:[{'turn':m['turn'],'id':m['id']} for m in moves]
+   current_alias={**archive[1],'value':{'moves':alias(long),'revision':b['revision']}}
+   short_alias={**archive[0],'value':{'moves':alias(short),'revision':b['revision']}}
+   primary={**seed,'data':{**seed['data'],'levelId':b['id'],
+                            'current':{'revision':b['revision'],'moves':alias(long)},'held':[archive[1]]}}
+   older_backup=json.dumps({**seed,'data':{**seed['data'],
+                            'held':[archive[0],archive[1],short_alias,current_alias,older]}})
    page,errors,external=new('history',preset=primary,backup_preset=older_backup)
    assert not page.locator('#draft-open').is_visible()
    page.locator('#draft-backup-open').click()
@@ -117,6 +122,8 @@ try:
    assert page.locator('#counter').inner_text().startswith('1 /')
    assert page.evaluate('draftWrites')==[P]
    assert page.evaluate("(key)=>localStorage.getItem(key)",B)==older_backup
+   retained=page.evaluate("(key)=>JSON.stringify(JSON.parse(localStorage.getItem(key)).data.held)",P)
+   assert retained==json.dumps([archive[1]],separators=(',',':'))
    page.locator('#draft-backup-open').click()
    assert not page.locator('#draft-dialog').is_visible()
    assert 'Отдельных резервных черновиков нет' in page.locator('#draft-status').inner_text()
