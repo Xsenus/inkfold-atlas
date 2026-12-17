@@ -12062,5 +12062,845 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0385",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Минута на стекле",
+    "teachingObjective": "Сектор 0° печатается раньше луча, а луч раньше тёмного края. Малую поправку вместо сектора можно поставить и после края. Сектор 180° нуждается ещё и в малой поправке.",
+    "signatureVersion": 2,
+    "signature": "c538fa6b34ce1256cc15b7f9251285053678807a5f69eb2316680ca451485cd4",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "dial",
+        "turn": 0
+      },
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0386",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Пружина под осью",
+    "teachingObjective": "В 0° пружина нужна перед синим выходом. В 180° она ставится также до оси и кирпичной опоры: обе закрывают новые следы. Запасной синий шток может заменить основной, если его поставить до пружины.",
+    "signatureVersion": 2,
+    "signature": "d2ecafd681512b7b5ba25188f7c64f2c6fe2d029e690f5c5bf0905733bbe2db8",
+    "nodes": 1270,
+    "verifiedRecipe": [
+      {
+        "id": "axle",
+        "turn": 0
+      },
+      {
+        "id": "spring",
+        "turn": 0
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "rod",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0387",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Риска на часах",
+    "teachingObjective": "Цельный циферблат после риски закроет две клетки. Если риска была позже, обе синие клетки можно вернуть малым сектором в 0°. Верхняя синяя пара и малый сектор вместе также заменяют цельный отпечаток.",
+    "signatureVersion": 2,
+    "signature": "ed265452123de6cb704830fdd2f1eb7acf8b7191c82d499372fcaf04c34b167d",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "high",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0388",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Заводная головка",
+    "teachingObjective": "В 0° головка нужна до кирпичного узора и синего края. В 180° появляется ещё тёмный след под кирпичным зубцом: его печатайте позже. Пропущенную крайнюю клетку вернёт запасная тёмная точка.",
+    "signatureVersion": 2,
+    "signature": "70f82dcad828d3e9dfa9ae025946a33f65af1fe69f5d391fc2468cace1a37a2e",
+    "nodes": 821,
+    "verifiedRecipe": [
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "head",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0389",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Стык зубчатого колеса",
+    "teachingObjective": "Без зажима тёмный упор нужен до синей линии. Если повернули зажим на 180°, он должен быть ещё до упора, линии и шестерни: они скроют его лишние клетки. Ветвь всё равно нужна для кирпичных следов.",
+    "signatureVersion": 2,
+    "signature": "d87626f335691168caec9121b407e7c5c43c3dd9924090e12cc1c1f812f3fdc8",
+    "nodes": 337,
+    "verifiedRecipe": [
+      {
+        "id": "knot",
+        "turn": 0
+      },
+      {
+        "id": "wheel",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "stripe",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0390",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Пара штифтов",
+    "teachingObjective": "Опора 0° идёт до левого штифта, но кольцо можно ставить раньше. При 180° опора нужна до кольца и кирпичного напыления, а синий торец возвращает её пропущенные места. Правый штифт не обязателен.",
+    "signatureVersion": 2,
+    "signature": "619653b4b1ba9ac6fb25bc03dc0869af28980e52f3f6da640d0d645716887530",
+    "nodes": 45,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "ring",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0391",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Грузик и подвес",
+    "teachingObjective": "В обоих углах подвес нужен до тёмной пластины, гайки и кирпичного кожуха. В 180° две внешние синие клетки возвращает край проволоки. Его печатайте после тёмной пластины и гайки.",
+    "signatureVersion": 2,
+    "signature": "fb1bbf30571de116bd49184652343bafe4b57157d1e045b0d92a6e47bcff51e1",
+    "nodes": 4338,
+    "verifiedRecipe": [
+      {
+        "id": "wire",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "shell",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "case",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0392",
+    "revision": 1,
+    "family": "clock-workbench",
+    "seriesId": "clock-workbench",
+    "series": "Стол часовщика",
+    "name": "Стекло перед сборкой",
+    "teachingObjective": "В 0° печатайте кирпичный угол после стекла, в 180° после стекла нужна тёмная скоба. Тёмная рама и кирпичный номер идут до синей ручки при любом угле.",
+    "signatureVersion": 2,
+    "signature": "f8686a2a1dec04081a88798ed9ed08750eb2d45aa4cabbe4d028232d731c0622",
+    "nodes": 364,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "face",
+        "turn": 2
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "wire",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0393",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Цена под навесом",
+    "teachingObjective": "В 0° точка сорта не задаёт очередь синей планке. При 90° планка и тёмная опора нужны после неё. Тёмная вывеска идёт до кирпичной цены, синей планки и опоры.",
+    "signatureVersion": 2,
+    "signature": "9b0ebf972cc28926950c61b08b9ef3ff30e1f5a9233688d813ded486c2a01616",
+    "nodes": 636,
+    "verifiedRecipe": [
+      {
+        "id": "board",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "num",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "kind",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0394",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Верёвка на корзине",
+    "teachingObjective": "Печатайте верёвку после корзины и дощечки, а тёмную заклёпку после верёвки. Пробная метка 180° допустима только первой: иначе один из её синих следов уже нечем закрыть.",
+    "signatureVersion": 2,
+    "signature": "cf191ffa9062e5aa2ae0a87877245db69c80e854a35107d980802ce7c7374f1f",
+    "nodes": 1977,
+    "verifiedRecipe": [
+      {
+        "id": "patch",
+        "turn": 2
+      },
+      {
+        "id": "back",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "cord",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "slot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0395",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Карточка у весов",
+    "teachingObjective": "Широкая карточка идёт раньше крючка. Если карточка перекрыла уже готовый крючок, тёмная точка в 0° вернёт его клетку. Узкая плашка вместо карточки оставляет порядок свободным.",
+    "signatureVersion": 2,
+    "signature": "f8d3994e10508ca1c0ad87e46ddced426da9e9c68cc41f0712983204cb4d1feb",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "y",
+        "turn": 0
+      },
+      {
+        "id": "h",
+        "turn": 0
+      },
+      {
+        "id": "x",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0396",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Кромка деревянного ящика",
+    "teachingObjective": "В 180° риска должна быть до тёмного дерева, синей кромки и кирпичной подписи. В 0° этот порядок со штампом и деревом свободнее; сама подпись всё равно нужна после дерева и синей кромки.",
+    "signatureVersion": 2,
+    "signature": "596531507fa95008d44a420678c5f0a0dc73a785037235f30fe6fb79ab85fc01",
+    "nodes": 62,
+    "verifiedRecipe": [
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "lead",
+        "turn": 0
+      },
+      {
+        "id": "wood",
+        "turn": 0
+      },
+      {
+        "id": "print",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0397",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Лавка у угловой стойки",
+    "teachingObjective": "Ткань в 180° ставится до тёмной рамы. Синяя черта возвращает две пропущенные клетки. Кирпичная метка и синяя черта при 180° могут меняться местами, но в 0° метка нужна раньше черты.",
+    "signatureVersion": 2,
+    "signature": "7b37223b4d83f3e285ec20fc54437396228610ed1f0de3531e293d6a45eb253b",
+    "nodes": 1641,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "cloth",
+        "turn": 2
+      },
+      {
+        "id": "ground",
+        "turn": 0
+      },
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "point",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0398",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Две половины ценника",
+    "teachingObjective": "Хватает одной кирпичной половины. Если она легла после синей полоски, точка 0° исправит левый след, а 180° — правый. Не ставьте обе половины поверх полоски: одной точки на два следа не хватит.",
+    "signatureVersion": 2,
+    "signature": "862c4d43daef0dc1d8811848621a4d8f08ed193be8d0231d0753f211b14a27bc",
+    "nodes": 43,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0399",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Синий ряд на полке",
+    "teachingObjective": "В 180° широкая полоса нужна до тёмной полки, кирпичной метки и окантовки. В 0° она может лечь после полки. Синее окончание добавляет пропущенные места в обоих случаях.",
+    "signatureVersion": 2,
+    "signature": "6498e5c61b934bb19ebdd9b47888f5b994c0b7fd1eeb09aca77a5bb4764e8b39",
+    "nodes": 38,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "row",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0400",
+    "revision": 1,
+    "family": "street-market",
+    "seriesId": "street-market",
+    "series": "Уличный рынок",
+    "name": "Последний ящик на рынке",
+    "teachingObjective": "Без верёвки крышка идёт до наклейки, а наклейка до пряжки. Верёвку 180° ставьте до крышки и обеих меток. При 90° держите поздними обе метки, пряжку и кромку; крышку можно ставить первой.",
+    "signatureVersion": 2,
+    "signature": "5b2748918b290e19496a09af66e327c7322b7d18f4339424003b068aa20586a9",
+    "nodes": 1814,
+    "verifiedRecipe": [
+      {
+        "id": "lid",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0401",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Две фаски окна",
+    "teachingObjective": "В 0° большая фаска нужна после рамы и до тёмной середины. Малая деталь берёт только нужные кирпичные клетки: тёмную середину можно сделать раньше. Фаска 180° сама эти клетки не достроит.",
+    "signatureVersion": 2,
+    "signature": "51d53c0f6eecab87a7e5df968181dc7b46de28203a027963fc9965f925e3b62f",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "glow",
+        "turn": 0
+      },
+      {
+        "id": "bridge",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0402",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Линии под куполом",
+    "teachingObjective": "При 90° кирпичное поле и тёмный центр нужны после широкой линии. При 0° такая очередь не обязательна. В обоих случаях тёмный контур оставьте до кирпичного поля и тонкой линии.",
+    "signatureVersion": 2,
+    "signature": "3533c59910a5e9611bf4c41cc94b469a8385dac050ba73223b3fa441fcc28ebd",
+    "nodes": 266,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "outer",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "center",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0403",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Два окна на сквозняке",
+    "teachingObjective": "Широкий проём печатается до синей вставки и тёмной планки. Если взяли вместо него осколок, его можно напечатать позже. Тёмная планка всё равно закрывает след синей вставки.",
+    "signatureVersion": 2,
+    "signature": "7c573b0615ccb0e1e82b49c2c7287b044889eb5eae8d05ddb5ee7d78acc58234",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0404",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Ломаный витраж",
+    "teachingObjective": "В 180° малая ветка возвращает три клетки. Сама повёрнутая ветка нужна до тёмного края и обеих кирпичных деталей, чтобы они скрыли лишние следы. В 0° малую ветку можно оставить.",
+    "signatureVersion": 2,
+    "signature": "17ee84c5ea3102721c03704c20b3c25f8f6ec7a54e186f5cb646afdc50c92d07",
+    "nodes": 2131,
+    "verifiedRecipe": [
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "white",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0405",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Кромка со светлым окном",
+    "teachingObjective": "В 0° синее крыло идёт после кирпичной рамы. При 90° крыло идёт до неё, до тёмной кромки и кирпичной точки. Малую синюю форму печатайте после рамы, чтобы вернуть цвет.",
+    "signatureVersion": 2,
+    "signature": "4564ad86a45a879b4363727301a3f73abe01708396f49ee87c26191e8c5a9812",
+    "nodes": 242,
+    "verifiedRecipe": [
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "point",
+        "turn": 0
+      },
+      {
+        "id": "close",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0406",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Подложка к розетке",
+    "teachingObjective": "Розетка 180° должна быть до основы и тёмного крепления; при 0° крепление можно поставить раньше. Синий кант нужен после розетки и основы в любом случае.",
+    "signatureVersion": 2,
+    "signature": "33a08540162bb85f5cd9a5ac67d1b01beda4278e3d4280d7ba6dc5fb8d75060c",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "ring",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0407",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Нижний рычаг окна",
+    "teachingObjective": "Рычаг 90° идёт до кирпичного паза. Крюк 180° не достаёт до всех синих клеток, их вернёт отдельная правка. В обычных углах рычаг всё равно должен быть до синего крюка и заклёпки.",
+    "signatureVersion": 2,
+    "signature": "cb584d90429d31a8a7dc089175c2c7a6988b97ac8517e15cce9636ccc018f59f",
+    "nodes": 1207,
+    "verifiedRecipe": [
+      {
+        "id": "lever",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "slot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0408",
+    "revision": 1,
+    "family": "stained-glass",
+    "seriesId": "stained-glass",
+    "series": "Стёкла и фаски",
+    "name": "Верхний край витража",
+    "teachingObjective": "В 0° нижний элемент печатается после дуги. В 90° после дуги нужна опорная рама. В 180° оставьте на потом раму, обе средние линии и тёмный разделитель. Кирпичная средняя дуга всегда раньше разделителя.",
+    "signatureVersion": 2,
+    "signature": "46fbbb561f41d71cbdfe2c99f210587e9b5e329fc3d202ece0291c8020845dc1",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blade",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ]
   }
 ]
