@@ -129,6 +129,20 @@ try:
    assert 'Отдельных резервных черновиков нет' in page.locator('#draft-status').inner_text()
    finish(page,errors,external)
    if w==320:
+    page,errors,external=new('undo-visibility',preset=primary)
+    assert page.locator('#counter').inner_text().startswith('2 /')
+    assert not page.locator('#draft-open').is_visible()
+    page.locator('#undo').click()
+    assert page.locator('#counter').inner_text().startswith('1 /')
+    assert page.locator('#draft-open').is_visible(), 'Undo should expose the archived complete prefix'
+    page.locator('#draft-open').click()
+    assert page.locator('#draft-select').evaluate('(e)=>Array.from(e.options,x=>x.value)')==['','0']
+    page.keyboard.press('Escape')
+    page.locator('#press').click()
+    assert page.locator('#counter').inner_text().startswith('2 /')
+    assert not page.locator('#draft-open').is_visible(), 'printing the same prefix should hide its alias again'
+    assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).data.held",P)==[archive[1]]
+    finish(page,errors,external)
     variants=[[{'id':part,'turn':turn}] for part,turn in [
      ('thin',0),('wide',0),('cap',0),('cap',2),('o',0),('dot',0),('dot',1),('rain',0)]]+[long]
     nine=[{'kind':'current','id':b['id'],'value':{'revision':b['revision'],'moves':moves}} for moves in variants]

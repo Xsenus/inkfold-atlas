@@ -3,7 +3,7 @@ import test from 'node:test';
 import {levels} from '../.test-build/levels.js';
 import {solve} from '../.test-build/solver.js';
 import {won} from '../.test-build/core.js';
-import {confirmHeldDraft,listHeldDrafts,loadSession,openHeldDrafts,saveSession,SLOTS} from '../.test-build/save.js';
+import {confirmHeldDraft,listHeldDrafts,loadSession,makeDraftOffer,openHeldDrafts,saveSession,SLOTS} from '../.test-build/save.js';
 
 const [PRIMARY,BACKUP]=SLOTS, old=levels.slice(0,528), current=levels.slice(0,552);
 const a=current[528],b=current[529], solved=level=>solve(level).solution;
@@ -257,4 +257,18 @@ test('restoring a distinct recipe does not add a fallback alias when an exact-re
  const fromWrong=confirmHeldDraft(wrongOnly,current,alternate.s,alternate.panel,0);
  assert.equal(fromWrong.status,'restored');
  assert.deepEqual(fromWrong.s.held,[oldRevision,draft(b,long)]);
+});
+
+
+test('a cached archive offer tracks both workspace ID and ordered moves, not raw field order',()=>{
+ const before=memory(seed(b,aliasMoves(long),[draft(b,long),aliasDraft(b,long)]));
+ const s=loadSession(before,current).s,cached=makeDraftOffer(current,s);
+ assert.equal(cached(s),false);
+ assert.equal(cached({...s,moves:short}),true);
+ assert.equal(cached({...s,moves:long}),false);
+ assert.equal(cached({...s,levelId:a.id,moves:long}),true);
+ assert.equal(cached({...s,moves:[...long].reverse()}),true);
+ assert.equal(makeDraftOffer(current,{...s,held:[]})(s),false);
+ assert.equal(makeDraftOffer(current,{...s,held:[...s.held,draft(b,short)]})(s),true);
+ assert.deepEqual(before.writes,[]);
 });

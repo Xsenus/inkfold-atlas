@@ -3,7 +3,7 @@ import {coverage,inks,replay,won,type Cell,type Ink,type Move,type Turn,type Lev
 import type {Campaign,Order} from './campaign.js';
 import {mountAlbum} from './album.js';
 import {describePreview} from './preview.js';
-import {confirmHeldDraft,listHeldDrafts,loadSession,openHeldDrafts,saveSession,SLOTS} from './save.js';
+import {confirmHeldDraft,loadSession,makeDraftOffer,openHeldDrafts,saveSession,SLOTS} from './save.js';
 
 export function startGame(catalog:Campaign){
   const levels=catalog.orders.map(o=>o.level);
@@ -14,7 +14,8 @@ export function startGame(catalog:Campaign){
   let saveUnavailable=false,writesBlocked=false;
   const draftDialog=el<HTMLDialogElement>('draft-dialog'),draftSelect=el<HTMLSelectElement>('draft-select');
   let draftView:Extract<ReturnType<typeof openHeldDrafts>,{status:'ready'}>|null=null,draftPage=0;
-  let lastDraftArchive:typeof s.held|undefined,hasDrafts=false,hasBackup=false;
+  let lastDraftArchive:typeof s.held|undefined,hasBackup=false;
+  let draftOffer:ReturnType<typeof makeDraftOffer>=()=>false;
   function probeBackup(){try{hasBackup=safeStore.getItem(SLOTS[1])!==null;}catch{hasBackup=false;}}
   probeBackup();
   let selected:string|null=null, turn:Turn=0, message='',audio:AudioContext|null=null;
@@ -42,9 +43,9 @@ export function startGame(catalog:Campaign){
   function makeBtn(label:string,click:()=>void){const b=document.createElement('button');b.textContent=label;b.onclick=click;return b;}
   const draftPageSize=8;
   function offerDrafts(){
-    if(lastDraftArchive!==s.held){lastDraftArchive=s.held;hasDrafts=listHeldDrafts(levels,s).length>0;}
+    if(lastDraftArchive!==s.held){lastDraftArchive=s.held;draftOffer=makeDraftOffer(levels,s);}
     const disabled=!state.writable||writesBlocked;
-    const offer=btn('draft-open');offer.hidden=!hasDrafts;offer.disabled=disabled;
+    const offer=btn('draft-open');offer.hidden=!draftOffer(s);offer.disabled=disabled;
     const historic=btn('draft-backup-open');historic.hidden=!hasBackup;historic.disabled=disabled;
   }
   function draftDetails(){

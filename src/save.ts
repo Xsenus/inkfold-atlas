@@ -180,6 +180,16 @@ export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
   return distinctDrafts(catalog,s.held,new Set([draftKey(s.levelId,s.moves)]));
 }
 
+// Cache the archive independently of the workspace: a press or an undo can
+// change the offer without touching the archived array. Only one matching
+// transcript can be hidden from the already-distinct choices.
+export function makeDraftOffer(catalog:Level[],s:Session):(workspace:Pick<Session,'levelId'|'moves'>)=>boolean {
+  const choices=distinctDrafts(catalog,s.held,new Set());
+  if(choices.length!==1){const multiple=choices.length>1;return ()=>multiple;}
+  const only=choices[0], key=draftKey(only.id,only.moves);
+  return ({levelId,moves})=>draftKey(levelId,moves)!==key;
+}
+
 function comparable(s:Session):string {
   return JSON.stringify([s.levelId,s.moves,Object.keys(s.album).sort().map(id=>[id,s.album[id]]),
     s.muted,s.patterns,s.held.map(heldKey)]);
