@@ -122,3 +122,31 @@ test('different feasible repairs depend on which plates remain unused',()=>{
  assert.notEqual(projected(390).key,projected(79).key);
  assert.notEqual(projected(402).key,projected(113).key);
 });
+
+test('IA-0401 tells the player which plate the four edges replace',()=>{
+ const l=level(401);
+ assert.match(l.brief,/Кирпичную малую фаску/);
+ assert.match(l.note,/«Кирпичная малая фаска» идёт после тёмного обрамления и до тёмной середины/);
+ assert.ok(succeeds(401,'frame right bridge glow left')); // The blue large facet can be last.
+ assert.ok(succeeds(401,'frame left bridge glow spare'));
+ assert.equal(succeeds(401,'frame left bridge right glow'),false);
+});
+
+test('IA-0387 names the same spare as the plate tray',()=>{
+ const l=level(387), spare=l.plates.find(p=>p.id==='high');
+ assert.equal(spare.title,'Вторая синяя точка');
+ assert.ok(l.note.includes(spare.title));
+ assert.ok(succeeds(387,'high line low'));
+});
+test('IA-0390, IA-0405 and IA-0407 explain the changed order when a repair is used',()=>{
+ const cases=[
+  [390,'tip ring o left blue','right','Без правого штифта'],
+  [405,'wing left point close right','spare','Без малой фрамуги'],
+  [407,'dark hook pin lever slot','reserve','Без этой правки']
+ ];
+ for(const [i,early,repair,copy] of cases){
+  assert.equal(succeeds(i,early),false,i);
+  assert.ok(succeeds(i,early+' '+repair),i);
+  assert.ok(level(i).note.includes(copy),i);
+ }
+});
