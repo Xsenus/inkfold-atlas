@@ -1585,30 +1585,30 @@
   },
   {
     "id": "IA-0057",
-    "revision": 1,
+    "revision": 2,
     "family": "type-and-binding",
     "seriesId": "type-and-binding",
     "series": "Литеры и переплёт",
     "name": "Пара дорожек в кассе",
-    "teachingObjective": "Правильная крышка слева не помогает справа: зависимости двух строк считаются независимо.",
+    "teachingObjective": "Без добавочного мазка поворот 0 требует сначала положить синюю основу. При 180° поверните порядок: линия под основой, угловая поправка сверху.",
     "signatureVersion": 2,
-    "signature": "a3b0c93ea12cbb462660df3b4a27fc02f8c1c4a211b61543a466978d8281e3de",
-    "nodes": 23,
+    "signature": "a630f1288b09169830df9baa7cbdfa51316ff38f442eace83b29cd9e19a08478",
+    "nodes": 7,
     "verifiedRecipe": [
       {
-        "id": "north",
+        "id": "reversible",
         "turn": 0
       },
       {
-        "id": "north-cover",
+        "id": "index",
         "turn": 0
       },
       {
-        "id": "south",
+        "id": "ground",
         "turn": 0
       },
       {
-        "id": "south-cover",
+        "id": "correction",
         "turn": 0
       }
     ]
@@ -1854,7 +1854,7 @@
     "seriesId": "central-archive",
     "series": "Главный архив",
     "name": "Две звездчатые бирки",
-    "teachingObjective": "Две пластины закрывают всю цель. Диагональ уже есть в их следе, а пробная пылинка портит открытый край.",
+    "teachingObjective": "Две пластины закрывают все цветные вершины, но тёмная метка тоже обязательна. Диагональ уже есть в их следе; пробная пылинка портит открытый край.",
     "signatureVersion": 2,
     "signature": "756ea69c891128d867b4c2d545811b92106b7c24829d4f90e90965d1956f8f81",
     "nodes": 93,
@@ -2059,38 +2059,30 @@
   },
   {
     "id": "IA-0072",
-    "revision": 1,
+    "revision": 2,
     "family": "central-archive",
     "seriesId": "central-archive",
     "series": "Главный архив",
     "name": "Печать главного архива",
-    "teachingObjective": "Каждая из шести деталей видна хотя бы в одной клетке. Разбирайте перекрытия парами, а не цветами.",
+    "teachingObjective": "Прямой мост кладётся поверх основы при заплатке 0°. Обходной ложится под основу, а после неё заплатка поворачивается на 180°.",
     "signatureVersion": 2,
-    "signature": "bee2dac77d5ce087fa04968c6e0a4896fb8c8f6ac828bac45873524b9bcce626",
-    "nodes": 1170,
+    "signature": "6736287935416c853c71747c9ac45a3c04adb5bf9ed01ffc1adae93943c15598",
+    "nodes": 10,
     "verifiedRecipe": [
       {
-        "id": "negative",
+        "id": "seal",
         "turn": 0
       },
       {
-        "id": "handle",
+        "id": "repair",
         "turn": 0
       },
       {
-        "id": "profile",
+        "id": "foundation",
         "turn": 0
       },
       {
-        "id": "stamp",
-        "turn": 0
-      },
-      {
-        "id": "registry",
-        "turn": 0
-      },
-      {
-        "id": "edition",
+        "id": "direct",
         "turn": 0
       }
     ]

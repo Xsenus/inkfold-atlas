@@ -337,41 +337,33 @@
   },
   {
     "id": "IA-0057",
-    "minLayers": 4,
-    "distinctMinimumRecipes": 6,
+    "minLayers": 3,
+    "distinctMinimumRecipes": 3,
     "recipe": [
       {
-        "id": "north",
+        "id": "ground",
         "turn": 0
       },
       {
-        "id": "north-cover",
+        "id": "reversible",
         "turn": 0
       },
       {
-        "id": "south",
-        "turn": 0
-      },
-      {
-        "id": "south-cover",
+        "id": "index",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "north",
+        "id": "ground",
         "turn": 0
       },
       {
-        "id": "north-cover",
-        "turn": 0
+        "id": "reversible",
+        "turn": 2
       },
       {
-        "id": "south-cover",
-        "turn": 0
-      },
-      {
-        "id": "south",
+        "id": "index",
         "turn": 0
       }
     ]
@@ -992,57 +984,41 @@
   },
   {
     "id": "IA-0072",
-    "minLayers": 6,
-    "distinctMinimumRecipes": 1,
+    "minLayers": 4,
+    "distinctMinimumRecipes": 20,
     "recipe": [
       {
-        "id": "negative",
+        "id": "foundation",
         "turn": 0
       },
       {
-        "id": "handle",
+        "id": "direct",
         "turn": 0
       },
       {
-        "id": "profile",
+        "id": "repair",
         "turn": 0
       },
       {
-        "id": "stamp",
-        "turn": 0
-      },
-      {
-        "id": "registry",
-        "turn": 0
-      },
-      {
-        "id": "edition",
+        "id": "seal",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "negative",
+        "id": "foundation",
         "turn": 0
       },
       {
-        "id": "handle",
+        "id": "direct",
         "turn": 0
       },
       {
-        "id": "profile",
-        "turn": 0
+        "id": "repair",
+        "turn": 2
       },
       {
-        "id": "stamp",
-        "turn": 0
-      },
-      {
-        "id": "edition",
-        "turn": 0
-      },
-      {
-        "id": "registry",
+        "id": "seal",
         "turn": 0
       }
     ]

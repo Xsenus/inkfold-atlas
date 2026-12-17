@@ -10,6 +10,7 @@ import {canonical,campaignSignatures} from '../scripts/canonical.mjs';
 import {minimum} from './campaign-proof.mjs';
 
 const anchor=JSON.parse(readFileSync(new URL('./fixtures/anchor-48.json',import.meta.url),'utf8'));
+const oldRevisions=JSON.parse(readFileSync(new URL('./fixtures/revisions-57-72-v1.json',import.meta.url),'utf8')).records;
 const proofs=JSON.parse(readFileSync(new URL('./fixtures/tertiary-campaign.json',import.meta.url),'utf8'));
 const move=(id,turn=0)=>({id,turn});
 const find=id=>catalog.get(id).level;
@@ -47,17 +48,21 @@ test('IA-0049 disallows non-detent turns and IA-0055 rejects the decoy on bare p
   assert.ok(won(l,proof('IA-0049')));
   assert.equal(won(r,[move('detour'),...proof('IA-0055')]),false);
 });
-test('IA-0057 keeps the precedence chains independent; IA-0061 cannot skip the third mark',()=>{
-  const l=find('IA-0057');
-  function orders(a){return a.length?a.flatMap((m,i)=>orders(a.filter((_,j)=>j!==i)).map(v=>[m,...v])):[[]];}
-  const correct=orders(l.plates.map(p=>move(p.id))).filter(p=>won(l,p));
-  assert.equal(correct.length,6);
-  for(const p of correct){
-    const ids=p.map(m=>m.id);
-    assert.ok(ids.indexOf('north')<ids.indexOf('north-cover'));
-    assert.ok(ids.indexOf('south')<ids.indexOf('south-cover'));
-  }
-  assert.equal(won(find('IA-0061'),proof('IA-0061').filter(p=>p.id!=='pair')),false);
+test('IA-0057 v1 is two two-action chains; v2 supports a shorter route and a reversed, patched route',()=>{
+  const original=oldRevisions[0].level,newLevel=find('IA-0057');
+  assert.equal(original.revision,1);assert.equal(newLevel.revision,2);
+  assert.deepEqual(minimum(original),[4,6]);
+  assert.deepEqual(minimum(newLevel),[3,3]);
+  const index=move('index'), basis=move('ground'), regular=move('reversible'), flipped=move('reversible',2), patch=move('correction');
+  assert.ok(won(newLevel,[basis,regular,index]));
+  assert.equal(won(newLevel,[regular,basis,index]),false);
+  assert.ok(won(newLevel,[flipped,basis,patch,index]));
+  assert.equal(won(newLevel,[basis,flipped,patch,index]),false);
+  assert.equal(won(newLevel,[flipped,basis,index]),false);
+});
+test('IA-0061 cannot skip the three distinctive marks',()=>{
+  const l=find('IA-0061');
+  assert.equal(won(l,proof('IA-0061').filter(p=>p.id!=='pair')),false);
 });
 test('IA-0066/0069/0071 distinguish substitute, hideable, and irreversible decoy impressions',()=>{
   const alt=find('IA-0066'),fog=find('IA-0069'),both=find('IA-0071');
@@ -69,13 +74,52 @@ test('IA-0066/0069/0071 distinguish substitute, hideable, and irreversible decoy
   assert.ok(won(both,proof('IA-0071').map(m=>m.id==='small'?move('medium'):m)));
   assert.equal(won(both,proof('IA-0071').filter(m=>m.id!=='small')),false);
 });
-test('IA-0072 needs every piece and has a single minimum recipe',()=>{
-  const l=find('IA-0072'),p=proofs.at(-1);
-  assert.equal(p.minLayers,6);
-  assert.equal(p.distinctMinimumRecipes,1);
-  for(const missing of p.recipe)assert.equal(won(l,p.recipe.filter(m=>m.id!==missing.id)),false);
+test('IA-0072 v1 needs all six pieces in one order; v2 couples alternate tools, poses, and opposite precedence',()=>{
+  const old=oldRevisions[1], l=find('IA-0072');
+  assert.equal(old.level.revision,1);assert.equal(l.revision,2);
+  assert.deepEqual(minimum(old.level),[6,1]);
+  assert.deepEqual(minimum(l),[4,20]);
+  for(const missing of old.proof.recipe)assert.equal(won(old.level,old.proof.recipe.filter(m=>m.id!==missing.id)),false);
+  const basis=move('foundation'), direct=move('direct'), bypass=move('bypass'), patch=move('repair'), flip=move('repair',2), seal=move('seal');
+  assert.ok(won(l,[basis,direct,patch,seal]));
+  assert.ok(won(l,[bypass,basis,flip,seal]));
+  assert.equal(won(l,[basis,direct,flip,seal]),false);
+  assert.equal(won(l,[bypass,basis,patch,seal]),false);
+  assert.equal(won(l,[direct,basis,patch,seal]),false);
+  assert.equal(won(l,[basis,bypass,flip,seal]),false);
 });
 
+test('revision 1 receipts for IA-0057 and 0072 survive both slots without awarding revision 2',()=>{
+  const slots=new Map(),store={getItem:k=>slots.get(k)??null,setItem:(k,v)=>slots.set(k,v)};
+  const current=levels.slice(0,72), base=current.map(level=>oldRevisions.find(x=>x.level.id===level.id)?.level??level);
+  const previous=fresh(base);
+  previous.levelId='IA-0057';previous.moves=oldRevisions[0].proof.recipe.slice(0,1);
+  for(const l of base.slice(0,48))previous.album[l.id]=solve(l).solution;
+  for(const old of oldRevisions)previous.album[old.level.id]=old.proof.recipe;
+  assert.ok(saveSession(store,base,previous));
+  const upgrade=loadSession(store,current);
+  assert.ok(upgrade.writable);assert.match(upgrade.warning,/сохранены отдельно/);
+  assert.deepEqual(upgrade.s.moves,[]);
+  assert.deepEqual(upgrade.s.album,Object.fromEntries(Object.entries(previous.album).filter(([id])=>!oldRevisions.some(x=>x.level.id===id))));
+  const archived=oldRevisions.map(x=>({kind:'album',id:x.level.id,value:{revision:1,moves:x.proof.recipe}}));
+  for(const h of archived)assert.ok(upgrade.s.held.some(x=>JSON.stringify(x)===JSON.stringify(h)));
+  assert.ok(saveSession(store,current,upgrade.s));assert.ok(saveSession(store,current,upgrade.s));
+  for(const key of SLOTS){
+    const disk=JSON.parse(store.getItem(key)).data;
+    for(const h of archived){
+      assert.equal(disk.album[h.id],undefined);
+      assert.ok(disk.held.some(x=>JSON.stringify(x)===JSON.stringify(h)));
+    }
+  }
+  assert.deepEqual(loadSession(store,base).s.album,previous.album);
+  for(const h of archived)upgrade.s.album[h.id]=proof(h.id);
+  assert.ok(saveSession(store,current,upgrade.s));
+  const newData=loadSession(store,current).s;
+  for(const h of archived){
+    assert.deepEqual(newData.album[h.id],proof(h.id));
+    assert.ok(newData.held.some(x=>JSON.stringify(x)===JSON.stringify(h)));
+  }
+});
 test('older v2 saves retain the 48 solved records and an in-flight recipe across expansion and downgrade',()=>{
   const memory=new Map(),store={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
   const old=levels.slice(0,48),now=levels.slice(0,72);
