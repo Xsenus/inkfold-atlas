@@ -19534,5 +19534,817 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0601",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Подошва на верстаке",
+    "teachingObjective": "Рисунок в три оттиска: кирпичная выкройка, тёмный носок и синий край. Если носок уже накрыл синий зубец, малая синяя деталь его вернёт. Потом прикройте её лишний след кирпичным углом.",
+    "signatureVersion": 2,
+    "signature": "b782ca47dcb4e93f4b3ee866a23cd703be70fc03813cfa4943ebf9ec538be5ca",
+    "nodes": 34,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0602",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Четыре люверса",
+    "teachingObjective": "С целым пробойником прежде идёт кирпичная лента, затем он, затем синяя строчка. С двумя половинами верхняя нужна после ленты и до строчки, нижнюю можно поставить после строчки.",
+    "signatureVersion": 2,
+    "signature": "28b57bcda6febae56c49f3e338e8e5bfa16c542598c5d6d28c73908c74a90811",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0603",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Узел под стежком",
+    "teachingObjective": "Петля в 0° идёт после перетяжки, но до тёмного стежка. Петля в 180° должна лечь до перетяжки; короткая синяя вставка вернёт нужные клетки после неё.",
+    "signatureVersion": 2,
+    "signature": "78a9c11326c41303fc6d1a5b90d7101f1d68d88551967c91d95ecba7f8823943",
+    "nodes": 451,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0604",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Кант у пятки",
+    "teachingObjective": "Широкий кант идёт до тёмной пятки и номера. Малый можно после пятки, пока не напечатали малую синюю полоску и тёмный номер.",
+    "signatureVersion": 2,
+    "signature": "7d4108b0b157410d215973a241aafb9ba0c09abb31a62112db54f35ac36fe61e",
+    "nodes": 467,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0605",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Замкнутый след",
+    "teachingObjective": "С большой тёмной формой возьмите короткую кирпичную: тёмная, синяя, короткая кирпичная. Если хотите широкую кирпичную, сначала поставьте синюю метку, потом широкую кирпичную и малую тёмную. Две малые тоже подходят.",
+    "signatureVersion": 2,
+    "signature": "f9f94a61ac393daab2e31d4df3a213e255aba482498eb7dd865f775293c50905",
+    "nodes": 18,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0606",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Линия язычка",
+    "teachingObjective": "Кирпичную точку ставьте после широкого язычка, с узким можно раньше. Тёмная выемка идёт после выбранного язычка. Синий край наносите после выемки.",
+    "signatureVersion": 2,
+    "signature": "01cb293ccc16ad0ad63659efd4814018ecf3f0c68d25bf0585c9324cdd700d15",
+    "nodes": 216,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0607",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Шнурки крестом",
+    "teachingObjective": "На быстром пути два конца длинного шнурка скрывают скоба и кирпичный упор. Если берёте короткий вариант, скобу можно отпечатать раньше, но кирпичный упор оставьте на потом.",
+    "signatureVersion": 2,
+    "signature": "e1e0b22ef722ab0579221929e02c73b0e0181dbfb7c4c9861d9f18775ae21143",
+    "nodes": 504,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0608",
+    "revision": 1,
+    "family": "shoemakers-bench",
+    "seriesId": "shoemakers-bench",
+    "series": "Стол сапожника",
+    "name": "Глубокий каблук",
+    "teachingObjective": "Синяя пятка нужна до посада и боковины. Нижний упор идёт после боковины; номер после упора. Насечка нужна после посада и упора, с номером её можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "734f2725df34fbef6214b1a374a42fd2c84c3bb462a725636546dda481ec1db9",
+    "nodes": 1103,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0609",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Оттиск пешки",
+    "teachingObjective": "Прямая ножка идёт до синего поля и кирпичной отметки. Поворотную в 0° можно после отметки, но до синего поля. Если уже поставили её в 180°, верните тёмную клетку малой пяткой; оба цветных слоя оставьте на потом.",
+    "signatureVersion": 2,
+    "signature": "0967ffc6c17d0d2f8d82e2d583a8cd3cee8d1000484212f9ff337c4330bdf2c0",
+    "nodes": 68,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0610",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Белая ладья",
+    "teachingObjective": "Широкую ладью ставьте до синего квадрата. Узкая может идти после квадрата, но до кирпичного основания. Основание нужно после квадрата, угловая отметка после основания.",
+    "signatureVersion": 2,
+    "signature": "7b29e8088434d24ee53677359041ef7660367a4cf4068c000b16e4b500fc2612",
+    "nodes": 787,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0611",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Клетка без края",
+    "teachingObjective": "В коротком пути квадрат до рамки, рамка до кирпичной диагонали, диагональ до нижней линии. Если обычный квадрат уже лёг поверх рамки, верните две тёмные клетки запасной формой перед кирпичной диагональю. Поворот пробного квадрата на 90° пачкает белое поле.",
+    "signatureVersion": 2,
+    "signature": "6d946ed05e58e047d5bdbe01b61a109310b0285da9f82f45d22ceaefb4dd99e7",
+    "nodes": 544,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0612",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Конь над линией",
+    "teachingObjective": "Если широкий конь ещё не отпечатан, ставьте его до черты. Если черта уже готова, короткий конь не перекроет нужную клетку, но его конец должен уйти под поздний кирпичный знак.",
+    "signatureVersion": 2,
+    "signature": "2613ca421376dbb8d2333433a04fe1c6cea44aade9fcc898a429917209b52ec5",
+    "nodes": 48,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0613",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Клетка под ферзём",
+    "teachingObjective": "Корона в 0° идёт до тёмного поля; в 180° до синего. Если корона в 0° уже закрыла тёмный выступ, выручит тёмная точка. Если корона в 180° накрыла синий край, синяя точка восстановит его, но тёмное поле тогда ещё должно быть в запасе.",
+    "signatureVersion": 2,
+    "signature": "ef2e56be33c908d54269f8b9e95fc34c9c723ab92fda52f7e438004219609cdd",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0614",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Три грани кубка",
+    "teachingObjective": "Цельное основание ставьте до угла, надписи и верхней кромки. С двумя частями левая нужна до угла и надписи, правая до верхней кромки, в остальном порядок свободнее.",
+    "signatureVersion": 2,
+    "signature": "23c8ab6537a11bdb7c06c8a0fd09a82c3992bd5327e0bf2c831ee3f355c3b3ec",
+    "nodes": 397,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0615",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Линия рокировки",
+    "teachingObjective": "Широкий синий след идёт после левой отметки, но до боковой рамки и тёмного края доски. Короткий след можно отпечатать после рамки, пока ещё не поставили нижнюю метку и тёмный край.",
+    "signatureVersion": 2,
+    "signature": "416cbc6d88339d6301daed6a7f36c4a2ff32b5b341419de1021cbbe462e36eee",
+    "nodes": 332,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0616",
+    "revision": 1,
+    "family": "chess-impressions",
+    "seriesId": "chess-impressions",
+    "series": "Шахматные оттиски",
+    "name": "Шахматный набор",
+    "teachingObjective": "Тёмный указатель в 0° идёт до левой метки. В 180° его можно отпечатать после метки, но до центральной формы и дальней синей полосы. Нижняя метка идёт после обоих синих оттисков и правого края.",
+    "signatureVersion": 2,
+    "signature": "d20cbf45715195abc7bfa4a6ba4a12a32f1eec0d4aa0a2d1275e00ac1b454ec7",
+    "nodes": 1952,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0617",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Мел под лупой",
+    "teachingObjective": "Широкая крошка нужна до синей риски, короткая в 0° до тёмного края. Если широкая уже накрыла синюю риску, запасная синяя точка вернёт её клетку. Если короткая накрыла тёмный край, эта точка не поможет.",
+    "signatureVersion": 2,
+    "signature": "04db777b490d03283c4a41985d0a663e876e57d90cc1e156d0070e42d7365ccd",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0618",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Волокна бумаги",
+    "teachingObjective": "Длинное волокно идёт до тёмной рамки. Короткое можно после рамки. Насечка и синяя кромка идут после тёмной рамки; насечку также оставьте после короткого волокна.",
+    "signatureVersion": 2,
+    "signature": "22014f0863b3b74e154e5049deecab786a9cfcd8e206bdd78fd2667f85acb14d",
+    "nodes": 836,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0619",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Проволочная петля",
+    "teachingObjective": "В коротком пути риска нужна до тёмной петли в 0°. Кирпичная точка и дальняя полоса идут после петли и могут меняться местами. Полуоборот петли заходит на клетку чистой бумаги.",
+    "signatureVersion": 2,
+    "signature": "aa759c7250a086a034e90cc869db3e1e69c2ae47365f2d6abbfccb68977cd49d",
+    "nodes": 2859,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0620",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Три скола",
+    "teachingObjective": "Широкая черта идёт до синей полосы. Короткую можно после полосы, пока не напечатали дальний отблеск. Сам отблеск идёт после кирпичной точки, малый штрих после отблеска.",
+    "signatureVersion": 2,
+    "signature": "52663cd8f352921e73b4713d080c19d232b0405d1e133025a004a72e3183cb0d",
+    "nodes": 434,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0621",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Бумажный угол",
+    "teachingObjective": "В 0° ставьте метку между тёмным краем и синей полоской. В 180° нельзя обойтись теми же тремя пластинами. Если метка уже лежит под тёмным краем, верните кирпичную клетку запасным штрихом. Если метка накрыла тёмный край, возьмите тёмную точку. Синяя полоска нужна после поправки.",
+    "signatureVersion": 2,
+    "signature": "dcc7994af36bb2312355cbd9b2979d8d9424aadd42b612ec8f7eab6a2a9cd4b8",
+    "nodes": 237,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0622",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Гайка и риски",
+    "teachingObjective": "Любая гайка идёт до кирпичной точки. Синяя риска тоже идёт до точки и до тёмной подписи. С гайкой и риской можно начинать в любом порядке.",
+    "signatureVersion": 2,
+    "signature": "a602ee68e6d5f46a2929b916647109418a9033cfdef5b6833a295518a8928853",
+    "nodes": 401,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0623",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Фактура угля",
+    "teachingObjective": "В коротком пути основа и синий край идут до тени, потом кирпичная граница и дальняя полоса. Если основа уже закрыла тень, малая угольная пластина возвращает три тёмные клетки. Дальняя полоса закрывает лишний след поздней основы.",
+    "signatureVersion": 2,
+    "signature": "b0a7859e3371820e94c190ca3373a46274ccc9ec6939fc2026617592fa8ccdcc",
+    "nodes": 181,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0624",
+    "revision": 1,
+    "family": "magnified-marks",
+    "seriesId": "magnified-marks",
+    "series": "Мелочи под лупой",
+    "name": "Под стеклом",
+    "teachingObjective": "Первая тёмная сетка идёт до кирпичной метки и синего верхнего узла. Боковая линия и верхний узел оба должны предшествовать тёмному дальнему концу; микрориски ставьте после дальнего конца.",
+    "signatureVersion": 2,
+    "signature": "9fa92c807685299c0ad93ecab7489490dbe36568c25c8b726aa1343042d9e413",
+    "nodes": 1206,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
   }
 ]
