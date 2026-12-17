@@ -9594,5 +9594,773 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0313",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Северная поправка карты",
+    "teachingObjective": "В 0° стрелку закрывает кирпичный край, в 180° — синяя отметка. Сама стрелка всегда идёт после сетки, а кирпичный край после неё нужен только в 0°.",
+    "signatureVersion": 2,
+    "signature": "8efa798f1a57d653106a0f547f0aa05a5a6869431218518dda255ee52fc0dbaf",
+    "nodes": 366,
+    "verifiedRecipe": [
+      {
+        "id": "wax",
+        "turn": 0
+      },
+      {
+        "id": "draft",
+        "turn": 0
+      },
+      {
+        "id": "arrow",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "shine",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0314",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Ровный берег на сгибе",
+    "teachingObjective": "Берег и речной изгиб можно поменять местами. Одну общую клетку закроет тёмная полоса глубины. Другую перекроет кирпичная отметка, которую ставят уже после синего масштаба.",
+    "signatureVersion": 2,
+    "signature": "0e98089f2169b69dc473fabf56eb275fafed92c85c4b30161ff835ab4143ae7f",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "coast",
+        "turn": 0
+      },
+      {
+        "id": "bend",
+        "turn": 0
+      },
+      {
+        "id": "depth",
+        "turn": 0
+      },
+      {
+        "id": "scale",
+        "turn": 0
+      },
+      {
+        "id": "check",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0315",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Метка глубины без рамки",
+    "teachingObjective": "Метка в 180° заполнит обе недостающие точки одним оттиском. Два маленьких знака могут заменить её по отдельности. В 0° крупная метка пачкает бумагу.",
+    "signatureVersion": 2,
+    "signature": "fb2fc625d9dd36edcccd5ab880cdd22c207cfabc8272fe34e714cfd0c633848f",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0316",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Прямой и обходной пролив",
+    "teachingObjective": "После поздней стрелки в 0° широкая синяя поправка вернёт три клетки; её лишний след закроет тёмная шкала. В 180° шкала сама накроет две клетки, а третью вернёт синяя точка.",
+    "signatureVersion": 2,
+    "signature": "2d174aac6bf8ef304820bf45ce7ab4f1d064a024cf3de2ecfff32026f77ac237",
+    "nodes": 77,
+    "verifiedRecipe": [
+      {
+        "id": "spot",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "arrow",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0317",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Стертая подпись маяка",
+    "teachingObjective": "Подпись в 0° можно поставить после корпуса. Если она уже под ним или вы выбрали 180°, тёмная крышка вернёт пару клеток. Крышка нужна раньше синего блика, иначе заденет его.",
+    "signatureVersion": 2,
+    "signature": "d140ee2ae666c367ab785ae5181230466cc8f56d5a5fbcbf9daa86130bd15150",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "name",
+        "turn": 0
+      },
+      {
+        "id": "flash",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0318",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Третья линия ветра",
+    "teachingObjective": "Ленту в 0° поставьте до обеих кирпичных отметок. Синюю метку кладите после них. Синяя линия не участвует в этом спорном стыке и может идти отдельно.",
+    "signatureVersion": 2,
+    "signature": "d6997cd75854462964f76d14a0efaf5de7d04d517d6e84182399f52d1b293ad5",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0319",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Маленький компас",
+    "teachingObjective": "Луч в 0° сохраняет северную клетку и не выходит за рисунок. Северную метку можно ставить до луча или после. Южная точка на этом листе не нужна.",
+    "signatureVersion": 2,
+    "signature": "ee172a6f18dfc963a1e978026a6ef3b1ca7ff647b20bacae60da19a05b80eec9",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "needle",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0320",
+    "revision": 1,
+    "family": "cartographers-desk",
+    "seriesId": "cartographers-desk",
+    "series": "Картографический стол",
+    "name": "Карта лесного кордона",
+    "teachingObjective": "Сначала широкая нижняя форма, тропа и ограда. Одна кирпичная метка ложится на ограду, вторая остаётся по другую сторону. Малый синий край возвращает последнюю клетку тропы.",
+    "signatureVersion": 2,
+    "signature": "3f6ed650799cd8981004cf8b75d560e3c8bfda00525b0833f3f278bcc39f4b93",
+    "nodes": 3009,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "route",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0321",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Табличка рядом с витриной",
+    "teachingObjective": "После синего номера держатель возможен в 180°, но боковой штифт тоже поверните на 180°, чтобы заполнить пропуск. При 0° держателя хватит и штифта в 0°, если сверху ещё придёт кирпичный край.",
+    "signatureVersion": 2,
+    "signature": "aaf50ea6a3321c3ed90939d913b2de5ed8b652fb8dc73a6685e0d10c3a4500fb",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "hold",
+        "turn": 0
+      },
+      {
+        "id": "num",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0322",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Четыре окна экспоната",
+    "teachingObjective": "Если синий фон уже есть, поверните синюю точку так же, как тёмную раму: 0° вернёт левую клетку, 180° правую. Кирпичная линия нужна после рамы в любом угле.",
+    "signatureVersion": 2,
+    "signature": "86f108f5e0651c83c8b9058421fc983c89f2333170883ac855e2605cb549a8b3",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0323",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Номер на маленькой бирке",
+    "teachingObjective": "Проще поставить цифру в 0° до тёмного центра. Если цифра уже напечатана после центра в 180°, нужны две разные правки: тёмная вернёт центр с нижней клеткой, синяя верхнюю точку.",
+    "signatureVersion": 2,
+    "signature": "68795a942a141f87741bc696be3c039384612ec04d5c034d4d5ac9ef36d2c1de",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "other",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0324",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Поворотный крепёж",
+    "teachingObjective": "Когда тёмная лапка уже сложена, синий поворот может её закрасить. Держите сгиб под лапкой и кладите кирпичный знак последним из этих двух.",
+    "signatureVersion": 2,
+    "signature": "809e18d0fadf03bab2380885c0a4058f0443badc3d7445a8365e7a3e5dfcd803",
+    "nodes": 121,
+    "verifiedRecipe": [
+      {
+        "id": "last",
+        "turn": 0
+      },
+      {
+        "id": "hinge",
+        "turn": 0
+      },
+      {
+        "id": "bite",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0325",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Бирка без равного края",
+    "teachingObjective": "Сначала кирпичная боковина, потом тонкая синяя часть. Если они поменялись местами, запас в 0° вернёт три синие клетки. Полуоборот запаса не закроет ту же сторону.",
+    "signatureVersion": 2,
+    "signature": "ecbde1b4a6917d9f4b19f3d322bc6b66940987d9409fa7ea523e65e65c7c9700",
+    "nodes": 120,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0326",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Три карточки из соседнего зала",
+    "teachingObjective": "Синяя полоса нужна до тёмной рамки и кирпичной метки. Если рамка уже стояла, тёмный штрих вернёт две клетки, но пропавшую кирпичную метку должен вернуть её собственный ещё доступный оттиск.",
+    "signatureVersion": 2,
+    "signature": "f124b07a2337f227f6fbc2c8e9499e5eff3025b14c8c827ec655511d11079f3b",
+    "nodes": 69,
+    "verifiedRecipe": [
+      {
+        "id": "round",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0327",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Три точки в музейном зале",
+    "teachingObjective": "Оба штриха проще поставить до кирпичной печати. Если запоздал синий, проба вернёт одну верхнюю клетку. Если запоздал тёмный, потерянный центр ею не вернуть.",
+    "signatureVersion": 2,
+    "signature": "dbb50da0cf27edb10683fe33e3be950e78b4ae006390ac4189c68fa85337df3c",
+    "nodes": 39,
+    "verifiedRecipe": [
+      {
+        "id": "trial",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0328",
+    "revision": 1,
+    "family": "museum-labels",
+    "seriesId": "museum-labels",
+    "series": "Музейные этикетки",
+    "name": "Карточка закрытия экспозиции",
+    "teachingObjective": "Синий номер стоит под кирпичной накладкой. Контур нужен раньше неё, а поздняя тёмная полоска закрывает правую клетку нахлёста.",
+    "signatureVersion": 2,
+    "signature": "052d56a63b8bc66cd0d54cbe0a7193b14db6144b13a1d960bd12cf5242164e50",
+    "nodes": 401,
+    "verifiedRecipe": [
+      {
+        "id": "num",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0329",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Карниз на изнанке",
+    "teachingObjective": "В 0° верхний знак должен лечь до синей точки стыка. В 180° он нужен раньше тёмной кромки. Первые три пластины сохраняют свою очередь.",
+    "signatureVersion": 2,
+    "signature": "cba81c41db60a2e3e351b16dca8998aad29a1e32089650c5881f8a6e9d5ddaee",
+    "nodes": 123,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0330",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Два пролёта над улицей",
+    "teachingObjective": "После синей и кирпичной частей поставьте тёмный стык. Если кирпичная линия уже готова, иной поворот синей арки может зайти с другой стороны, но оставит два лишних следа.",
+    "signatureVersion": 2,
+    "signature": "80c66f9e48dd84456f3993e3ba15a7aa30c298ad632f33c14bb2687a9a99570a",
+    "nodes": 273,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0331",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Тень от одного окна",
+    "teachingObjective": "В 180° широкой рамке достаточно левой стойки. В 90° оставьте отдельную правую рейку, а кирпичный огонёк печатайте после рамки. В 0° рамка оставит след вне окна.",
+    "signatureVersion": 2,
+    "signature": "9d538125351a627ce4a566599d09c4205431192896a2d53b3a28d461abdfb2fb",
+    "nodes": 59,
+    "verifiedRecipe": [
+      {
+        "id": "rail",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 1
+      },
+      {
+        "id": "lit",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0332",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Перегиб черепицы",
+    "teachingObjective": "В обоих углах перегиб лежит поверх черепицы. При 0° он нужен до кирпичной отметки, а при 180° может лечь после неё, но до тёмного штриха.",
+    "signatureVersion": 2,
+    "signature": "c5ee22562a8933e5fa9ed1139747675a090c1fc0da849620bad7552bc6f65ed4",
+    "nodes": 152,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0333",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Починка над краем крыши",
+    "teachingObjective": "В 0° выступ уходит под позднюю синюю кромку; кирпичная крышка может быть раньше буквы. В 180° нужна поздняя кирпичная крышка, а синяя кромка всё равно завершает её край.",
+    "signatureVersion": 2,
+    "signature": "2ced926b26946c636ef43f549295fe9e738a94a9459c9017088bb3acc579a9aa",
+    "nodes": 66,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "letter",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0334",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Два ската над фонарём",
+    "teachingObjective": "Синий скат и тёмный край можно поменять местами в 0°. Если тёмный край в 180°, печатайте его раньше синего: тот вернёт верхнюю точку. Кирпичная засечка и синяя печать завершают лист.",
+    "signatureVersion": 2,
+    "signature": "9c602b0bf09cc9c52e5f1ccfb42cdb8750b375e642f86814d8876785d89f19d0",
+    "nodes": 61,
+    "verifiedRecipe": [
+      {
+        "id": "beam",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0335",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Тихая крыша перед концом",
+    "teachingObjective": "В 0° нужен поздний кирпичный край. Если кирпичный край уже был, 90° оставит только одну кирпичную ошибку: запас её закроет, а тёмный край ещё должен быть впереди.",
+    "signatureVersion": 2,
+    "signature": "cdf97adbabd1560ed2c2bc755c8c424bb784096000c4026d49221353f6ccd94d",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0336",
+    "revision": 1,
+    "family": "roof-engravings",
+    "seriesId": "roof-engravings",
+    "series": "Гравюры на крыше",
+    "name": "Большая крыша над городом",
+    "teachingObjective": "Тёмная основа идёт под синий скат, скат под черепицу, черепица под тёмный край и блик. Кирпичную кромку в 0° положите между основой и тёмным краем, в 180° — между основой и бликом.",
+    "signatureVersion": 2,
+    "signature": "f8267bb7175aea97d8eb0518438cb3af1a82d5d111d336f263701ec1b4b8869a",
+    "nodes": 248,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 2
+      },
+      {
+        "id": "shine",
+        "turn": 0
+      }
+    ]
   }
 ]

@@ -193,6 +193,30 @@ try:
                     'IA-0309':[('o', 0), ('end', 0), ('b', 0), ('k', 2)],
                     'IA-0310':[('b', 0), ('o', 0), ('k', 0), ('dot', 0)],
                     'IA-0312':[('a', 0), ('b', 0), ('k', 0), ('o', 0), ('mark', 0), ('end', 0)],
+                    'IA-0313':[('wax', 0), ('draft', 0), ('edge', 0), ('arrow', 0), ('shine', 0)],
+                    'IA-0314':[('coast', 0), ('bend', 0), ('scale', 0), ('depth', 0), ('check', 0)],
+                    'IA-0315':[('a', 0), ('b', 0)],
+                    'IA-0316':[('blue', 0), ('arrow', 0), ('spot', 0), ('dark', 0), ('seal', 0)],
+                    'IA-0317':[('name', 2), ('body', 0), ('flash', 0), ('cap', 0), ('pin', 0)],
+                    'IA-0318':[('k', 0), ('b', 0), ('o', 0), ('end', 0), ('thin', 0)],
+                    'IA-0319':[('needle', 1), ('pin', 0)],
+                    'IA-0320':[('route', 0), ('base', 0), ('k', 0), ('left', 0), ('right', 0), ('cap', 0)],
+                    'IA-0321':[('num', 0), ('hold', 2), ('tag', 0), ('join', 0)],
+                    'IA-0322':[('blue', 0), ('black', 2), ('orange', 0), ('tip', 0)],
+                    'IA-0323':[('k', 0), ('b', 2), ('other', 0)],
+                    'IA-0324':[('hinge', 1), ('bite', 0), ('o', 0), ('last', 0)],
+                    'IA-0325':[('b', 0), ('o', 0), ('fix', 2), ('dark', 0), ('end', 0)],
+                    'IA-0326':[('round', 0), ('red', 0), ('blue', 0), ('fix', 0)],
+                    'IA-0327':[('b', 0), ('o', 0), ('k', 0)],
+                    'IA-0328':[('frame', 0), ('num', 0), ('cover', 0), ('last', 0), ('pin', 0)],
+                    'IA-0329':[('base', 0), ('o', 0), ('k', 0), ('fix', 2), ('blue', 0)],
+                    'IA-0330':[('b', 2), ('o', 0), ('k', 0), ('cap', 0), ('p', 0)],
+                    'IA-0331':[('a', 0), ('wide', 0), ('rail', 0), ('lit', 0)],
+                    'IA-0332':[('k', 0), ('o', 0), ('end', 0), ('b', 2), ('tip', 0)],
+                    'IA-0333':[('base', 0), ('o', 0), ('letter', 2), ('rim', 0)],
+                    'IA-0334':[('blue', 0), ('beam', 2), ('o', 0), ('end', 0)],
+                    'IA-0335':[('o', 0), ('k', 0), ('b', 1), ('spare', 0)],
+                    'IA-0336':[('k', 0), ('b', 0), ('o', 0), ('edge', 0), ('shine', 0), ('last', 2)],
                 }
                 wrong=regression_wrong.get(order['id'])
                 if wrong:
@@ -307,6 +331,30 @@ try:
                         'IA-0309':[('o', 0), ('b', 0), ('k', 2), ('end', 0)],
                         'IA-0310':[('k', 0), ('o', 0), ('dot', 0), ('b', 0)],
                         'IA-0312':[('a', 0), ('end', 0), ('k', 0), ('b', 0), ('o', 0), ('mark', 0)],
+                        'IA-0313':[('wax', 0), ('draft', 0), ('edge', 0), ('arrow', 2), ('shine', 0)],
+                        'IA-0314':[('bend', 0), ('coast', 0), ('depth', 0), ('scale', 0), ('check', 0)],
+                        'IA-0315':[('q', 0), ('a', 0), ('p', 0)],
+                        'IA-0316':[('blue', 0), ('arrow', 2), ('dark', 0), ('spot', 0), ('seal', 0)],
+                        'IA-0317':[('name', 2), ('body', 0), ('cap', 0), ('flash', 0), ('pin', 0)],
+                        'IA-0318':[('b', 0), ('k', 0), ('thin', 0), ('o', 0), ('end', 0)],
+                        'IA-0319':[('pin', 0), ('needle', 0)],
+                        'IA-0320':[('base', 0), ('k', 0), ('route', 0), ('right', 0), ('left', 0), ('cap', 0)],
+                        'IA-0321':[('num', 0), ('hold', 2), ('tag', 0), ('join', 2)],
+                        'IA-0322':[('blue', 0), ('black', 2), ('orange', 0), ('tip', 2)],
+                        'IA-0323':[('k', 0), ('b', 2), ('dot', 0), ('other', 0)],
+                        'IA-0324':[('last', 0), ('hinge', 0), ('bite', 0), ('o', 0)],
+                        'IA-0325':[('b', 0), ('o', 0), ('fix', 0), ('dark', 0), ('end', 0)],
+                        'IA-0326':[('round', 0), ('blue', 0), ('fix', 0), ('red', 0)],
+                        'IA-0327':[('k', 0), ('o', 0), ('b', 0), ('trial', 0)],
+                        'IA-0328':[('num', 0), ('frame', 0), ('cover', 0), ('pin', 0), ('last', 0)],
+                        'IA-0329':[('base', 0), ('o', 0), ('fix', 2), ('k', 0), ('blue', 0)],
+                        'IA-0330':[('b', 0), ('o', 0), ('cap', 0), ('k', 0), ('p', 0)],
+                        'IA-0331':[('a', 0), ('wide', 1), ('rail', 0), ('lit', 0)],
+                        'IA-0332':[('k', 0), ('o', 0), ('b', 2), ('end', 0), ('tip', 0)],
+                        'IA-0333':[('base', 0), ('o', 0), ('letter', 0), ('rim', 0)],
+                        'IA-0334':[('beam', 2), ('blue', 0), ('o', 0), ('end', 0)],
+                        'IA-0335':[('o', 0), ('b', 1), ('k', 0), ('spare', 0)],
+                        'IA-0336':[('k', 0), ('b', 0), ('o', 0), ('edge', 0), ('last', 2), ('shine', 0)],
                     }
                     chosen=alternatives.get(order['id'])
                     if chosen:
@@ -348,8 +396,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()
