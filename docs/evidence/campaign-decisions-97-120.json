@@ -30,13 +30,6 @@
       "total": 2
     },
     {
-      "id": "IA-0116",
-      "possible": [
-        "IA-0028"
-      ],
-      "total": 1
-    },
-    {
       "id": "IA-0118",
       "possible": [
         "IA-0044"
@@ -2126,94 +2119,53 @@
     {
       "id": "IA-0116",
       "status": "complete",
-      "visited": 47,
-      "minimum": 3,
-      "orders": 6,
+      "visited": 20,
+      "minimum": 2,
+      "orders": 2,
       "plans": [
         {
-          "orders": 3,
-          "graph": "0:0,0:1,1:0",
+          "orders": 2,
+          "graph": "0:0,0:0",
           "placements": [
             {
-              "id": "edge",
+              "id": "pair",
               "turns": [
-                0
+                1,
+                3
               ]
             },
             {
-              "id": "fork",
-              "turns": [
-                2
-              ]
-            },
-            {
-              "id": "tail",
+              "id": "serial",
               "turns": [
                 0
               ]
             }
           ],
-          "before": [
-            [
-              "fork",
-              "tail"
-            ]
-          ]
-        },
-        {
-          "orders": 3,
-          "graph": "0:0,0:1,1:0",
-          "placements": [
-            {
-              "id": "edge",
-              "turns": [
-                0
-              ]
-            },
-            {
-              "id": "fork",
-              "turns": [
-                0
-              ]
-            },
-            {
-              "id": "tail",
-              "turns": [
-                0
-              ]
-            }
-          ],
-          "before": [
-            [
-              "fork",
-              "edge"
-            ]
-          ]
+          "before": []
         }
       ],
       "cards": [
         {
-          "id": "edge",
+          "id": "imitation",
           "allowed": [
             0
           ],
-          "inMinimum": [
-            0
-          ]
+          "inMinimum": []
         },
         {
-          "id": "fork",
+          "id": "pair",
           "allowed": [
             0,
-            2
+            1,
+            3
           ],
           "inMinimum": [
-            0,
-            2
+            1,
+            3
           ]
         },
         {
-          "id": "tail",
+          "id": "serial",
           "allowed": [
             0
           ],

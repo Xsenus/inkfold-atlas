@@ -3467,26 +3467,22 @@
   },
   {
     "id": "IA-0116",
-    "revision": 1,
+    "revision": 2,
     "family": "batch-inspection",
     "seriesId": "batch-inspection",
     "series": "Контроль партии",
     "name": "Передышка: метка края",
-    "teachingObjective": "Выбирайте угол по тому, что вы хотите положить позже: кромку или оранжевый ус.",
+    "teachingObjective": "Поверните парный штамп на 90° или 270°: след совпадает. Похожий пробник уже стоит вертикально, но пачкает чистый центр.",
     "signatureVersion": 2,
-    "signature": "41123c5c926ed97e9bc4749fe128d2a30a71fb8c487caa60f41254104a46dbcf",
-    "nodes": 6,
+    "signature": "24221b5aa0d2ae3b36e8474e5ec471d12c7f19f272b9349e7e9aff7ba1e3e2a2",
+    "nodes": 21,
     "verifiedRecipe": [
       {
-        "id": "edge",
-        "turn": 0
+        "id": "pair",
+        "turn": 1
       },
       {
-        "id": "fork",
-        "turn": 2
-      },
-      {
-        "id": "tail",
+        "id": "serial",
         "turn": 0
       }
     ]

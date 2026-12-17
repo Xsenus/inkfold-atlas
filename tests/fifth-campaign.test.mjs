@@ -136,8 +136,8 @@ test('IA-0113 requires both colors at the kink instead of selecting one duplicat
   assert.equal(won(l,seq('body','other','right','cap','letter')),false);
 });
 
-test('IA-0116 two short branches hide the tail with different successors',()=>{
-  const l=find(116), edge=mv('edge'), tail=mv('tail'), f0=mv('fork'), f2=mv('fork',2);
+test('archived IA-0116 v1 had two covering branches (historical regression)',()=>{
+  const l=fixture('revision-116-v1').level, edge=mv('edge'), tail=mv('tail'), f0=mv('fork'), f2=mv('fork',2);
   assert.ok(won(l,[f0,edge,tail]));
   assert.ok(won(l,[edge,f2,tail]));
   assert.equal(won(l,[edge,f0,tail]),false);

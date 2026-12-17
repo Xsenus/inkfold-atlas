@@ -876,33 +876,25 @@
   },
   {
     "id": "IA-0116",
-    "minLayers": 3,
-    "distinctMinimumRecipes": 6,
+    "minLayers": 2,
+    "distinctMinimumRecipes": 2,
     "recipe": [
       {
-        "id": "edge",
-        "turn": 0
+        "id": "pair",
+        "turn": 1
       },
       {
-        "id": "fork",
-        "turn": 2
-      },
-      {
-        "id": "tail",
+        "id": "serial",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "edge",
+        "id": "imitation",
         "turn": 0
       },
       {
-        "id": "fork",
-        "turn": 0
-      },
-      {
-        "id": "tail",
+        "id": "serial",
         "turn": 0
       }
     ]
