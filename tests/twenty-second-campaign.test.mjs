@@ -155,3 +155,13 @@ test('opposite witnesses require opposite repairs, not extra steps of an arbitra
  assert.equal(at(523,code('a b d c:2'),5,3),'B');
  assert.equal(at(523,code('a b d c:2 f'),5,3),'K');
 });
+test('the spokes match their declared colour, and chalk may start before the frame',()=>{
+ const wheel=level(513);
+ assert.ok(wheel.brief.includes('тёмная ступица, кирпичные спицы и синяя дуга'));
+ assert.equal(wheel.plates.find(p=>p.id==='spoke').ink,'O');
+ const l=level(518);
+ assert.ok(l.note.startsWith('Рама идёт раньше выбранной прокладки'));
+ assert.equal(won(l,code('b k alt')),true);
+ assert.equal(won(l,code('b alt k')),false);
+ assert.deepEqual(replay(l,code('b alt k')).flatMap((v,i)=>v===l.target.join('')[i]?[]:[i]),[3,4]);
+});
