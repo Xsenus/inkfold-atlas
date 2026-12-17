@@ -95,6 +95,30 @@ try:
                     assert page.locator('#rotate').is_disabled()
                     assert '», 180°' in page.locator('#inspect').inner_text()
                 regression_wrong={
+                    'IA-0553':[('b', 0), ('c', 0), ('a', 0)],
+                    'IA-0554':[('a', 0), ('e', 0), ('c', 0), ('d', 0), ('f', 0)],
+                    'IA-0555':[('b', 0), ('e', 0), ('c', 0), ('d', 0)],
+                    'IA-0556':[('a', 0), ('c', 0), ('b', 0), ('d', 0), ('e', 0)],
+                    'IA-0557':[('b', 0), ('n', 0), ('a', 0)],
+                    'IA-0558':[('a', 0), ('c', 0), ('b', 0), ('d', 0)],
+                    'IA-0559':[('a', 0), ('c', 0), ('b', 0), ('d', 0), ('e', 0)],
+                    'IA-0560':[('a', 0), ('c', 0), ('b', 0), ('d', 0), ('e', 0), ('f', 0)],
+                    'IA-0561':[('a', 0), ('b', 0), ('c', 0)],
+                    'IA-0562':[('b', 0), ('c', 0), ('e', 0), ('d', 0)],
+                    'IA-0563':[('a', 0), ('c', 0), ('b', 0), ('d', 0)],
+                    'IA-0564':[('b', 0), ('a', 0), ('d', 0), ('c', 0), ('e', 0)],
+                    'IA-0565':[('c', 0), ('a', 0), ('b', 0)],
+                    'IA-0566':[('c', 0), ('b', 0), ('d', 0), ('e', 0)],
+                    'IA-0567':[('a', 0), ('b', 0), ('e', 0), ('c', 0), ('d', 0)],
+                    'IA-0568':[('b', 0), ('c', 0), ('a', 0), ('d', 0), ('e', 0)],
+                    'IA-0569':[('a', 0), ('e', 0), ('c', 0)],
+                    'IA-0570':[('d', 0), ('b', 0), ('c', 0), ('a', 0)],
+                    'IA-0571':[('b', 0), ('c', 0), ('d', 0), ('a', 0)],
+                    'IA-0572':[('a', 0), ('d', 0), ('b', 0), ('c', 0)],
+                    'IA-0573':[('b', 0), ('c', 0), ('d', 0)],
+                    'IA-0574':[('b', 0), ('c', 0), ('e', 0), ('d', 0)],
+                    'IA-0575':[('a', 0), ('c', 0), ('d', 0), ('b', 0), ('e', 0)],
+                    'IA-0576':[('a', 0), ('b', 0), ('c', 0), ('d', 0), ('e', 0)],
                     'IA-0529':[('b', 0), ('can', 0), ('k', 0)],
                     'IA-0530':[('o', 0), ('wide', 0), ('rain', 0), ('cap', 0)],
                     'IA-0531':[('a', 0), ('c', 0), ('b', 0), ('d', 0)],
@@ -449,6 +473,30 @@ try:
                         [('bridge',0),('end-ink',2-original),('binder',0),('stripe',0),('note',0)]]
                 if width>=500:
                     alternatives={
+                        'IA-0553':[('b', 0), ('c', 0), ('a', 0), ('d', 0)],
+                        'IA-0554':[('f', 0), ('a', 0), ('e', 0), ('c', 0), ('d', 0)],
+                        'IA-0555':[('e', 0), ('b', 0), ('c', 0), ('d', 0)],
+                        'IA-0556':[('a', 0), ('c', 0), ('b', 0), ('f', 0), ('d', 0), ('e', 0)],
+                        'IA-0557':[('b', 0), ('g', 0), ('a', 0)],
+                        'IA-0558':[('b', 0), ('c', 0), ('e', 0), ('d', 0)],
+                        'IA-0559':[('a', 0), ('c', 0), ('b', 0), ('f', 0), ('d', 0), ('e', 0)],
+                        'IA-0560':[('b', 0), ('c', 0), ('d', 0), ('a', 0), ('f', 0), ('e', 0)],
+                        'IA-0561':[('b', 0), ('a', 0), ('c', 0)],
+                        'IA-0562':[('b', 0), ('c', 0), ('e', 0), ('d', 0), ('f', 0)],
+                        'IA-0563':[('a', 0), ('c', 0), ('b', 0), ('f', 0), ('d', 0)],
+                        'IA-0564':[('f', 0), ('b', 0), ('a', 0), ('c', 0), ('e', 0), ('d', 0)],
+                        'IA-0565':[('a', 0), ('c', 0), ('b', 0)],
+                        'IA-0566':[('a', 0), ('f', 0), ('c', 0), ('d', 0)],
+                        'IA-0567':[('a', 0), ('b', 0), ('e', 0), ('f', 0), ('d', 0)],
+                        'IA-0568':[('b', 0), ('c', 0), ('a', 0), ('f', 0), ('d', 0), ('e', 0)],
+                        'IA-0569':[('e', 0), ('d', 0), ('c', 0)],
+                        'IA-0570':[('d', 0), ('b', 0), ('e', 0), ('a', 0)],
+                        'IA-0571':[('b', 0), ('c', 0), ('d', 0), ('e', 0)],
+                        'IA-0572':[('a', 0), ('d', 0), ('b', 0), ('c', 0), ('f', 0)],
+                        'IA-0573':[('c', 0), ('d', 2), ('b', 0)],
+                        'IA-0574':[('b', 0), ('c', 0), ('e', 0), ('d', 0), ('f', 0)],
+                        'IA-0575':[('a', 0), ('c', 0), ('d', 0), ('f', 0), ('e', 0)],
+                        'IA-0576':[('b', 0), ('a', 0), ('c', 0), ('e', 0), ('f', 0), ('d', 0)],
                         'IA-0529':[('b', 0), ('can', 0), ('bead', 0), ('k', 0)],
                         'IA-0530':[('o', 0), ('thin', 0), ('rain', 0), ('cap', 0)],
                         'IA-0531':[('a', 0), ('c', 0), ('b', 0), ('alt', 0), ('d', 0)],
@@ -828,8 +876,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384,408,432,456,480,504,528,552):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth',408:'seventeenth',432:'eighteenth',456:'nineteenth',480:'twentieth',504:'twenty-first',528:'twenty-second',552:'twenty-third'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384,408,432,456,480,504,528,552,576):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth',408:'seventeenth',432:'eighteenth',456:'nineteenth',480:'twentieth',504:'twenty-first',528:'twenty-second',552:'twenty-third',576:'twenty-fourth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

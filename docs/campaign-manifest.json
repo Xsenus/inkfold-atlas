@@ -17894,5 +17894,841 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0553",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Край змея",
+    "teachingObjective": "На пути из трёх оттисков общий клин идёт до узла. Короткий клин можно после узла, но до синей кромки. Если общий клин уже закрыл узел, отдельная тёмная заклёпка в 0° возвращает левый верхний угол.",
+    "signatureVersion": 2,
+    "signature": "0ae18128772a5eb684c00f00550bd53e98c8ab3c876b845a63769ac5f3a85bac",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0554",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Змей на катушке",
+    "teachingObjective": "В коротком пути: катушка, широкий корпус, длинный хвост, дальний узел. В варианте из двух половин верхняя нужна после катушки и до хвоста, а нижняя допускается после хвоста, до дальнего узла.",
+    "signatureVersion": 2,
+    "signature": "87ff5af1921f5b9f21cde5cf891d8e7bcc5cfc09a08c010d480140ed3086db8b",
+    "nodes": 419,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0555",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Бант на нитке",
+    "teachingObjective": "Широкую ленту и бант можно печатать в любом порядке до тёмной петли. Если заменяете широкую короткой, для четырёх ходов ставьте короткую до банта. Далёкий синий край нужен после петли.",
+    "signatureVersion": 2,
+    "signature": "947a0f313e545bec5559d62c97a7de42e70b3b9bb8784f0684566ec9dbdcdd45",
+    "nodes": 753,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0556",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Лопнул шнур",
+    "teachingObjective": "Без короткого хвоста широкий идёт после рамы и широкого паруса. Если широкий уже был до обоих, короткий вернёт потерянные клетки после рамы и паруса. Кирпичный край оставьте после обоих хвостов, когда их два.",
+    "signatureVersion": 2,
+    "signature": "4b25ae02f10848968be559f3b3e27df2873edba1f53854f4b9a6c0f842950075",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0557",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Бумажный хвост",
+    "teachingObjective": "Любые две кирпичные части дают нужный контур. Если взяли загнутый конец, отпечатайте его в 0° до синей ленты. Первый конец и средняя складка могут идти и после ленты.",
+    "signatureVersion": 2,
+    "signature": "de4410e5d83ffa59f6decf26e0c20560678c166891653e1006d1762d88896b5b",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "g",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0558",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Запасная рамка",
+    "teachingObjective": "В обычном пути рамка идёт до боковой рейки, короткий синий парус можно отпечатать после неё. Если рамка накрыла раннюю боковую рейку, добавьте малую рейку до кирпичной оправы.",
+    "signatureVersion": 2,
+    "signature": "fa91f5e784a99d6a273458571961da67aaa8f17fa8bb6d8c1b7dbf325e422f0f",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0559",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Два хвоста",
+    "teachingObjective": "В пути из пяти оттисков основа идёт до левой ленты, а левая до правой ленты и перевязки. Если правая была до левой, верните кирпичный след резервной лентой после левой и до краевой.",
+    "signatureVersion": 2,
+    "signature": "11eb8f3872971b6c3998696bd2434e47e2eb7cd41cc8dd4455afee4dff7a70d5",
+    "nodes": 990,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0560",
+    "revision": 1,
+    "family": "wind-kites",
+    "seriesId": "wind-kites",
+    "series": "Воздушные змеи",
+    "name": "Змей в зените",
+    "teachingObjective": "Парус идёт до тёмной ленты, а лента до средней рейки и малой петли. Контур неба должен появиться до малой петли и концевой рейки. Концевая рейка также нужна после паруса.",
+    "signatureVersion": 2,
+    "signature": "bf8e98d7604ce282c3c8cdcb1fe090038e2c35be735ae2aed5a83173070f7a50",
+    "nodes": 870,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0561",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Две отметки",
+    "teachingObjective": "На пути из трёх ходов широкая метка нужна до первого синего оттиска, короткая подходит позже. Кирпичный край после выбранной метки и синей отметки. Если широкая уже накрыла синюю отметку, верните синюю клетку риской до края.",
+    "signatureVersion": 2,
+    "signature": "79c25b711dd36b98a2e94935e85e8a77eab88617b8aeda0a9d21eff2ab265156",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0562",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Начало площадки",
+    "teachingObjective": "При четырёх оттисках выбранная граница нужна до синей линии и отметки счёта. Если короткую отпечатали после боковой линии, короткая синяя запасная линия в конце вернёт затронутые клетки.",
+    "signatureVersion": 2,
+    "signature": "7179da5165fe212b0c9c345e44c5203893b722da9ad901a4f41604cc3828694a",
+    "nodes": 332,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0563",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Точка и круг",
+    "teachingObjective": "В коротком пути точка и внешний круг идут до нижнего сектора. Если большая точка уже накрыла нижний сектор, тёмный короткий сектор вернёт нужную клетку. Пару синих штрихов можно поставить и до этой поправки.",
+    "signatureVersion": 2,
+    "signature": "7e9a7ca8f43005a737138c923a85181291d4b2609d25f00c13658d62d2de33b3",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0564",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Черта под сеткой",
+    "teachingObjective": "Поставьте стойку до синей тесьмы, а тесьму до кирпичного края и стяжки. Длинная кирпичная черта нужна раньше стяжки. На коротком пути тесьму выбирайте широкую.",
+    "signatureVersion": 2,
+    "signature": "7fd06d59ea3fd41a93a51894d32170a645eabdded142f4379bbb7f6972a8b82c",
+    "nodes": 1324,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0565",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Мел у стойки",
+    "teachingObjective": "Для трёх оттисков стойка идёт до обоих цветов. Если синяя отметка уже под стойкой, верните её синей риской в 0°, затем печатайте кирпичную линию. Если рано отпечатали кирпичную линию, нужен кирпичный край в 0°, затем синяя отметка.",
+    "signatureVersion": 2,
+    "signature": "b7098dc9f35d5b2d88bbac455af5d3cfc091fbd27edd77b3934b17d880a0cc38",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0566",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Двойная дуга",
+    "teachingObjective": "Для четырёх оттисков возьмите одну дугу и одни ворота. Планку ставьте после выбранных дуги и ворот. Отметка старта нужна после ворот; её можно ставить до или после планки, если остальные пересечения закрыты.",
+    "signatureVersion": 2,
+    "signature": "21fcf75e7e20c6e2fa2297de8a62ba1748367e1b150908d402dad4a30fa39755",
+    "nodes": 657,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0567",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Мяч за чертой",
+    "teachingObjective": "Если выбираете один контур, ставьте его после внешней черты и тени мяча. Широкий идёт до угла поля и линии ворот. Малый можно отпечатать после линии ворот, но до кирпичного угла.",
+    "signatureVersion": 2,
+    "signature": "6770bfa61f29b40f7f9e46e623aebb108446a7c471b52da7c486efde2b1068f0",
+    "nodes": 893,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0568",
+    "revision": 1,
+    "family": "chalk-gym",
+    "seriesId": "chalk-gym",
+    "series": "Мел в спортзале",
+    "name": "Закрытый угол",
+    "teachingObjective": "В коротком пути тёмная полоса идёт до дальнего углового. Если угловой был раньше, верните потерянный цвет малым угловым после полосы. Конец сектора поставьте после меток и синих слоёв.",
+    "signatureVersion": 2,
+    "signature": "2d446a894db3a1ce949a99ec4e174ffac94130a0fa35008295c7bf0387c64449",
+    "nodes": 137,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0569",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Крюк в окне",
+    "teachingObjective": "Широкий крюк и высокий стопор перекрывают друг другу разные клетки. В три хода эту пару не собрать. С высоким стопором используйте короткий крюк после него, затем печатайте синюю площадку. С низким стопором подходят оба крюка.",
+    "signatureVersion": 2,
+    "signature": "392b41c89ebfeab36493ad19ed8ef2e904b1124a2da985266dd46408c60c0003",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0570",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Стрелка подъёма",
+    "teachingObjective": "На пути из четырёх оттисков шкала идёт раньше выбранной стрелки. Широкую кладите до кирпичной отметки высоты. Короткую можно после отметки, но до направляющей. Если короткая уже накрыла направляющую, отдельная тёмная отметка в 0° чинит след.",
+    "signatureVersion": 2,
+    "signature": "d47ac7508749553683591f1865add13062ccc5db1dcaf0cfc194a924a33c9a91",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0571",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Противовес",
+    "teachingObjective": "Большой груз нужен до троса. Малый груз можно даже после троса и отметки высоты. Кронштейн идёт и до троса, и до отметки.",
+    "signatureVersion": 2,
+    "signature": "5b468cce946d88e0f945f9f5278c6eba5e2c29851b7dac031da92fce0e637c18",
+    "nodes": 119,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0572",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Головка лифта",
+    "teachingObjective": "Широкая головка идёт до синего изгиба и концевой метки. Если широкая уже накрыла метку, кирпичная правка вернёт две клетки метки. После изгиба выбирайте короткую головку: кирпичная правка не вернёт синий цвет.",
+    "signatureVersion": 2,
+    "signature": "86b1c2074221065ee63cffc8d3459779121c908530b3d3d9bd472779ec962656",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0573",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Стоп-метка",
+    "teachingObjective": "Для трёх оттисков возьмите одну опору. Полный упор нужен до синей метки и тёмного края. Короткий в 0° идёт до тёмного края, в 180° до синей метки. Если в 180° уже накрыли синюю метку, малая метка в 0° вернёт цвет.",
+    "signatureVersion": 2,
+    "signature": "fdf894b56f089ee16e58032f323df0430cde55851e380d53a918d38547dd6167",
+    "nodes": 66,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0574",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Кабина внизу",
+    "teachingObjective": "При четырёх оттисках выбранный борт идёт до нижнего края и засечки. Если короткий борт уже накрыл край, малой кирпичной засечкой можно вернуть цвет. Тёмную засечку оставьте после борта.",
+    "signatureVersion": 2,
+    "signature": "979c17127b8101e17a4d8d4cc6542101bba16e58f29aa19642b65b813a600fd4",
+    "nodes": 50,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0575",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Второй паз",
+    "teachingObjective": "Широкая полоска нужна до дверцы и заднего штифта. Короткую можно поставить после них обоих, но до итогового знака. Итоговый знак также идёт после заднего штифта.",
+    "signatureVersion": 2,
+    "signature": "e3b36ab575ec94618be8f967272cf2c24d88f027ddb0b995c8c0ce982045bcfb",
+    "nodes": 421,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0576",
+    "revision": 1,
+    "family": "lift-diagrams",
+    "seriesId": "lift-diagrams",
+    "series": "Чертежи подъёмника",
+    "name": "Финиш подъёма",
+    "teachingObjective": "Верхний знак и внешняя рама идут до бокового упора. Нанесите шкалу и защёлку после упора; между ними порядок можно менять. Итоговый фиксатор в 0° нужен после защёлки, не обязательно после шкалы.",
+    "signatureVersion": 2,
+    "signature": "7c45111d0c40be8afe665fea78d0ed18bc46a5d42b6bfd01df7057f6c0b80bcf",
+    "nodes": 1663,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
