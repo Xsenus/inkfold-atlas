@@ -17050,5 +17050,849 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0529",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Край зонта",
+    "teachingObjective": "Короткий путь: кирпичный край, синий дождевой след, затем тёмная спица. Если дождевой след был раньше края, после края добавьте синюю каплю в 0°; спица всё равно идёт после дождевого следа.",
+    "signatureVersion": 2,
+    "signature": "402c19cfd75dd618818ed1c7ee4850e4e4070390703d468f16336da94eac39f4",
+    "nodes": 37,
+    "verifiedRecipe": [
+      {
+        "id": "bead",
+        "turn": 0
+      },
+      {
+        "id": "can",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0530",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Ребро купола",
+    "teachingObjective": "Широкое ребро идёт до сектора. Узкое не мешает сектору; обе формы нужны до синей дорожки, если печатаете только одно ребро. Крепление купола в 0° положите после дорожки.",
+    "signatureVersion": 2,
+    "signature": "f4f55188898c525b10ac3839462ad93e0eea9d3208a909306ea69883a840746f",
+    "nodes": 309,
+    "verifiedRecipe": [
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "rain",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0531",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Капли под спицей",
+    "teachingObjective": "На коротком пути сначала широкая полоса капель, затем тёмная спица. После неё длинную ленту и группу капель можно менять местами. Если длинная лента уже была до спицы, добавьте короткую после спицы.",
+    "signatureVersion": 2,
+    "signature": "0662b838573cfa0b192e795803e8941532c076d0f6c95669ceac7574a72eb88b",
+    "nodes": 84,
+    "verifiedRecipe": [
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "alt",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0532",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Сборка ручки",
+    "teachingObjective": "Без короткого шнура широкий ставьте после основного крюка и накладки. Если широкий появился до накладки, после неё добавьте короткий. Кирпичный конец рукояти нужен после обоих шнуров, когда их два.",
+    "signatureVersion": 2,
+    "signature": "b685bcdf08aa4b4fd10e5a7df5c51707a62a65a06e91b2f67df0674679114412",
+    "nodes": 789,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0533",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Блик на ткани",
+    "teachingObjective": "Широкий кончик идёт до блика. Кирпичную точку в 0° можно поставить и после каркаса: она не заходит на тёмный оттиск. Блик нужен раньше каркаса.",
+    "signatureVersion": 2,
+    "signature": "6807d1404a1c16d8c063c0a695baf89a40e093a4e8a39d9e2fbb1a9b6d31ed4b",
+    "nodes": 40,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0534",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Петля застёжки",
+    "teachingObjective": "Широкую петлю ставьте до ленты, синих краёв и отдельного кончика. Узкую можно после ленты, но синие края и кончик всё равно нужны позже петли.",
+    "signatureVersion": 2,
+    "signature": "e34dec78d1baa6162e88adb22f1465de20edc6d4e698de7da0e6d14b36904ef9",
+    "nodes": 600,
+    "verifiedRecipe": [
+      {
+        "id": "n",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0535",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Спицы с зазором",
+    "teachingObjective": "Для короткого пути поставьте основу раньше правого упора. Если упор уже был, положите тёмную запасную нашивку в 0° после основы. Поворот на 180° не возвращает эти четыре клетки.",
+    "signatureVersion": 2,
+    "signature": "dae1d0843c27da423d829cd6b0de6bddeacba30d8b9b2b5b0b40ebde6665ab70",
+    "nodes": 253,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0536",
+    "revision": 1,
+    "family": "rain-umbrellas",
+    "seriesId": "rain-umbrellas",
+    "series": "Зонты после ливня",
+    "name": "Зонт на ветру",
+    "teachingObjective": "Широкий край нужен раньше тёмной кромки и малой кирпичной дуги. Узкий можно поставить после кромки, но до малой дуги; пряжка должна лечь поверх малой дуги.",
+    "signatureVersion": 2,
+    "signature": "1ecf66301fcb1652a376f45733f17ffe8adb637ff69484ca29b0837b88855f9d",
+    "nodes": 1293,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0537",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Лист пополам",
+    "teachingObjective": "В 0° тёмная складка идёт до синего изгиба, в 180° до кирпичного. Если нужный изгиб уже на листе, его цвет вернёт одноимённая заплатка, пока второй изгиб ещё не напечатан.",
+    "signatureVersion": 2,
+    "signature": "d49175c810b0b412d8da98e5db610e420186013a63b694873186dacb9d7deccb",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0538",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Лотос из бумаги",
+    "teachingObjective": "Парные лепестки нужны до широкого синего листа и стрелки. Малый лепесток можно отпечатать после широкого листа, но до стрелки. Тёмные тени ставьте до обоих синих оттисков.",
+    "signatureVersion": 2,
+    "signature": "4b6102b7b451d9192bcc4a0c205727270c61a97a074022020cad86e5a15f1042",
+    "nodes": 734,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0539",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Крыло журавля",
+    "teachingObjective": "На коротком пути разворот идёт до крыла, большой сгиб до третьей складки. Если сгиб уже лег поверх ранней третьей складки, запасное перо в 0° вернёт синюю краску. Тёмное крыло оставьте после пера.",
+    "signatureVersion": 2,
+    "signature": "c6219a3e01fa562443238bad180887fc36f1eaff9677232730b335c2ca1347ca",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0540",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Бумажный дракон",
+    "teachingObjective": "В коротком пути широкий изгиб идёт после головы и правой чешуи. После поздней чешуи синий цвет можно вернуть узким изгибом. Чешуя нужна раньше нижнего крыла, а хвост печатается после головы.",
+    "signatureVersion": 2,
+    "signature": "f43faca22d1d39ee0f2fd687243ae8bc462b1e1751ab0e897259c3c0a761cf20",
+    "nodes": 908,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0541",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Клюв фигурки",
+    "teachingObjective": "Быстрый путь: тень, клюв в 0°, синяя складка. Для клюва в 180° добавьте кирпичный отдельный угол в ряду сверху, справа, после тени. Синяя складка закрывает лишний цвет под клювом.",
+    "signatureVersion": 2,
+    "signature": "da3dc44fb7bf5ccea196ff967242a4347fcfa1c9d27a9573f0d2c03257015186",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "n",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0542",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Открытый карман",
+    "teachingObjective": "Обычно сначала тёмная складка и кирпичный карман, потом синяя вкладка в 0° и строка. Если тёмная складка уже накрыла раннюю вкладку, добавьте малую вкладку после складки и до строки.",
+    "signatureVersion": 2,
+    "signature": "f8d4f0ab8c62ac1e1b73adba5bdf1a9b25be6efc263ae47b259d4b0bc6ecaba7",
+    "nodes": 18,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0543",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Фальц конверта",
+    "teachingObjective": "Подложка должна идти до линии и фальца. Боковую правку положите после линии, фальца и широкой складки. Короткую можно положить и после правки. Линию и фальц между собой можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "cf871c7953fb61e6d330d824dd4f9dba7e7cd2fa22f22db88ab1f8341bab054a",
+    "nodes": 746,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0544",
+    "revision": 1,
+    "family": "folded-paper",
+    "seriesId": "folded-paper",
+    "series": "Оригами на столе",
+    "name": "Складка на шкатулке",
+    "teachingObjective": "Если печатаете один кирпичный край, кладите его после закладки крышки. При раннем широком крае короткая форма после закладки вернёт цвет. Защёлка закрывает края и малую петлю.",
+    "signatureVersion": 2,
+    "signature": "e720b0de0456f12a69f5ddcee9f4814e7e32c186b201aaa1f5144d31a8eaa3b2",
+    "nodes": 187,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0545",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Окошко кассы",
+    "teachingObjective": "Широкую раму печатайте раньше створки и ручки. Короткую можно поставить после створки. В пути из трёх ходов выбранная рама должна быть до ручки.",
+    "signatureVersion": 2,
+    "signature": "bda0bf994d34ecef7b785925b7b13895cc809f9b9c09dfa10fc8b369dd136061",
+    "nodes": 126,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0546",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Кассовая лента",
+    "teachingObjective": "На коротком пути широкое окно идёт до витрины. Узкое окно можно отпечатать после витрины; в обоих случаях отметку на чеке положите после окна и витрины.",
+    "signatureVersion": 2,
+    "signature": "7361baea7b2b444121c7ea5c0d619bb5b304744de9eedd251753407083a0029a",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0547",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Тень ценника",
+    "teachingObjective": "В пути из четырёх оттисков начните с кирпичной подложки. Ценник, тень в 0° и выемку после неё можно печатать в любом порядке. Если ставите ещё малое поле, оставьте тёмный ценник и выемку на потом.",
+    "signatureVersion": 2,
+    "signature": "1ef13c29d695f1ce28562131485bc0ab8ea167a42d748ca7e5d248304047e2a4",
+    "nodes": 180,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0548",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Стекло с полосой",
+    "teachingObjective": "Выбранный отсвет и кирпичная перемычка идут до тёмной полосы на пути в четыре оттиска. Нижний отблеск в 0° нужен после полосы.",
+    "signatureVersion": 2,
+    "signature": "a643f608d4e7d0e8cb4839bd2e021b45c7e71617db46c5827cfe5e05fcd73fd1",
+    "nodes": 166,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0549",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Номер павильона",
+    "teachingObjective": "Полная рамка идёт до синей цифры, фигура цифры нужна в 0°. Край рамки можно поставить после цифры; тёмный угол остаётся после цифры и выбранной рамки.",
+    "signatureVersion": 2,
+    "signature": "9474d5034903105cdfd5aaeea8d7df7d555449d19fede1e9cc1659f164d813ee",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0550",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Узкая дверца",
+    "teachingObjective": "Широкая дверца идёт до ручки, короткую можно после ручки. Ручка и фиксатор могут меняться местами; синяя эмаль нужна до обоих.",
+    "signatureVersion": 2,
+    "signature": "8f089a4794adc056ab948556fbde11ceda3752657511ff88a4870ae170578923",
+    "nodes": 52,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0551",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Выдача через окно",
+    "teachingObjective": "Печатайте шторку до створки. Если печатаете один выступ, ставьте его после створки. Широкий выступ нужен до верхней скобы, узкий можно и после. Прилавок оставьте до скобы.",
+    "signatureVersion": 2,
+    "signature": "27c19e5de83b46be6ae65f23cefa7153fd2ec21d02529eb1da2e0906ed4d31ea",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "curtain",
+        "turn": 0
+      },
+      {
+        "id": "ledge",
+        "turn": 0
+      },
+      {
+        "id": "gate",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "counter",
+        "turn": 0
+      },
+      {
+        "id": "tab",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0552",
+    "revision": 1,
+    "family": "kiosk-windows",
+    "seriesId": "kiosk-windows",
+    "series": "Окна киоска",
+    "name": "Последняя смена",
+    "teachingObjective": "Если печатаете один отсвет, кирпичное поле нужно до отсвета и запора. Если нижняя рамка уже есть, широкий отсвет идёт до запора. Если рамка ещё не использована, она исправит поздний широкий отсвет. Короткий подходит после запора в обоих случаях; отметка закрытия идёт после отсвета и рамки.",
+    "signatureVersion": 2,
+    "signature": "ca651891ae1a93e5b2040b379750874d271d6c304583a84a5a0dc53afeae1183",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
