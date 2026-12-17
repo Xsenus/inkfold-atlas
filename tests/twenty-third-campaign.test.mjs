@@ -156,3 +156,25 @@ test('the two paper folds paint different cells and the quill has a true late re
  assert.equal(replay(quill,code('a d b f'))[17],'B');
  assert.equal(replay(quill,code('a d b f c'))[17],'K');
 });
+test('the short-route hints leave the alternate forms, legal fix and free orders available',()=>{
+ for(const [id,recipe] of [
+  [530,'wide o rain cap'],[530,'o thin rain cap'],
+  [545,'b a e:2 c'],
+  [547,'a d c b'],[547,'a b d c'],[547,'e f a d c b'],
+  [550,'b c d e']
+ ]){
+  const moves=code(recipe);
+  assert.equal(moves.findIndex((_,j)=>won(level(id),moves.slice(0,j+1))),moves.length-1,recipe);
+ }
+ for(const [id,recipe] of [
+  [545,'b a c'],[545,'b a e c'],
+  [547,'a b d f c'],[550,'b d c a']
+ ]){
+  const moves=code(recipe);
+  assert.equal(moves.some((_,j)=>won(level(id),moves.slice(0,j+1))),false,recipe);
+ }
+ assert.ok(level(530).note.includes('Любое выбранное ребро'));
+ assert.ok(level(545).note.includes('В пути из трёх ходов'));
+ assert.ok(level(547).note.includes('широкий ценник'));
+ assert.ok(level(550).brief.includes('возьмите короткую дверцу'));
+});
