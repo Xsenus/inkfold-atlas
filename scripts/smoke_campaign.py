@@ -59,6 +59,16 @@ try:
                     assert not page.locator('#next').is_visible(), 'Cover applied too early accepted'
                     for _ in range(3):
                         use('#undo')
+                if order['id']=='IA-0049':
+                    use('#p-slots');use('#rotate')
+                    assert '180°' in page.locator('#inspect').inner_text()
+                    use('#rotate')
+                    assert '», 0°' in page.locator('#inspect').inner_text()
+                if order['id']=='IA-0069':
+                    lay({'id':'outside','turn':0},order['id'])
+                    assert page.locator('#counter').inner_text().startswith('1 /')
+                    assert not page.locator('#next').is_visible()
+                    use('#undo')
                 for move in order['verifiedRecipe']:
                     lay(move,order['id'])
                 assert page.locator('#album-'+order['id']).inner_text().startswith('✓'),order['id']
@@ -92,8 +102,8 @@ try:
             assert end==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48):
-                page.screenshot(path=str(evidence/(f'secondary-{width}.png' if count==48 else f'series-album-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {count} accepted and restored, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

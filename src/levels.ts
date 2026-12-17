@@ -2,6 +2,7 @@ import {validate, type Level} from './core.js';
 import {makeCampaign} from './campaign.js';
 import {controlOrders} from './orders-control.js';
 import {secondaryOrders} from './orders-secondary.js';
+import {tertiaryOrders} from './orders-tertiary.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -10,7 +11,10 @@ export const chapterDefinitions = [
   // The next editorial block follows the same immutable ID sequence.
   {id:'mist-maps',title:'Карты тумана',first:25,last:32},
   {id:'depot-mosaic',title:'Мозаика депо',first:33,last:40},
-  {id:'labels-and-seals',title:'Бирки и штампы',first:41,last:48}
+  {id:'labels-and-seals',title:'Бирки и штампы',first:41,last:48},
+  {id:'workshop-markings',title:'Разметка цеха',first:49,last:56},
+  {id:'type-and-binding',title:'Литеры и переплёт',first:57,last:64},
+  {id:'central-archive',title:'Главный архив',first:65,last:72}
 ] as const;
 
 export const levels: Level[] = [
@@ -22,7 +26,8 @@ export const levels: Level[] = [
   {id:'IA-0005',revision:1,title:'Город после дождя',brief:'Отпечатайте улицу поверх синего водостока. Два фонаря можно зажечь в любой момент.',note:'Не у каждой задачи один порядок. Сверяйте сам лист с заказом.',target:['KBK','OOO','.B.'],plates:[
     {id:'lanterns',title:'Фонари',ink:'K',mask:['#.#','...','...'],turns:[0]}, {id:'street',title:'Улица',ink:'O',mask:['...','###','...'],turns:[0]}, {id:'drain',title:'Водосток',ink:'B',mask:['.#.','.#.','.#.'],turns:[0]}]},
   ...controlOrders,
-  ...secondaryOrders
+  ...secondaryOrders,
+  ...tertiaryOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);

@@ -1,0 +1,77 @@
+"""Open a V2 save from the 48-level catalog and cross into the next series."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import json
+import os
+from playwright.sync_api import sync_playwright
+
+root=Path(__file__).resolve().parents[1]
+assert (root/'dist/index.html').is_file(), 'Run npm run build first'
+manifest=json.loads((root/'docs/campaign-manifest.json').read_text(encoding='utf-8'))
+assert len(manifest)>=72, 'Requires the 49-72 checkpoint'
+earlier,active,following=manifest[:47],manifest[47],manifest[48]
+older_album={entry['id']:{'revision':entry['revision'],'moves':entry['verifiedRecipe']} for entry in earlier}
+recipe=active['verifiedRecipe']
+assert len(recipe)==6 and active['id']=='IA-0048' and following['id']=='IA-0049'
+snapshot={'schema':2,'data':{'levelId':active['id'],'current':{'revision':active['revision'],'moves':recipe[:4]},
+    'album':older_album,'muted':True,'patterns':True,'held':[]}}
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root/'dist')))
+url=f'http://127.0.0.1:{server.server_port}/'
+Thread(target=server.serve_forever,daemon=True).start()
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(channel=os.environ.get('SMOKE_CHANNEL','msedge'),headless=True)
+        for width,height in ((390,844),(1440,900)):
+            page=browser.new_page(viewport={'width':width,'height':height},has_touch=width<500,reduced_motion='reduce')
+            ext,errors=[],[]
+            page.on('request',lambda r:ext.append(r.url) if not r.url.startswith(url) else None)
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            key='inkfold.v1.primary'
+            page.add_init_script("(value=>{const key='inkfold.v1.primary';"
+                "if(location.protocol==='http:'&&!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(value));})("
+                +json.dumps(snapshot)+")")
+            page.goto(url)
+            use=lambda sel:page.locator(sel).tap() if width<500 else page.locator(sel).press('Enter')
+            def lay(move):
+                use('#p-'+move['id'])
+                for _ in range(4):
+                    if f"», {move['turn']*90}°" in page.locator('#inspect').inner_text():
+                        break
+                    use('#rotate')
+                else:
+                    raise AssertionError(('expected turn was missing',move))
+                use('#press')
+            assert page.locator('#title').inner_text()==active['name']
+            assert page.locator('#counter').inner_text().startswith('4 / 6')
+            assert page.locator('#album-series-title').inner_text().endswith('7/8')
+            assert page.locator('#warning').inner_text()==''
+            for move in recipe[4:]: lay(move)
+            assert page.locator('#album-IA-0048').inner_text().startswith('✓')
+            assert page.locator('#album-series-title').inner_text().endswith('8/8')
+            use('#next')
+            assert page.locator('#album-IA-0048').count()==0
+            assert page.locator('#album-IA-0049').get_attribute('aria-current')=='page'
+            assert page.locator('#album-series-title').inner_text().startswith(following['series']+' · ')
+            for move in following['verifiedRecipe']: lay(move)
+            page.reload()
+            assert page.locator('#title').inner_text()==following['name']
+            assert page.locator('#album-IA-0049').inner_text().startswith('✓')
+            assert page.locator('#album-series-title').inner_text().endswith('1/8')
+            saved=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
+            assert saved['schema']==2
+            data=saved['data']
+            assert data['held']==[] and len(data['album'])==49
+            assert {k:data['album'][k] for k in older_album}==older_album
+            assert data['album']['IA-0048']['moves']==recipe
+            assert not ext and not errors,(ext,errors)
+            print(f'{width}x{height}: historical V2 resumes IA-0048 at step 4, preserves 47, crosses 48->49 and restores 49')
+            page.close()
+        browser.close()
+finally:
+    server.shutdown()
+    server.server_close()

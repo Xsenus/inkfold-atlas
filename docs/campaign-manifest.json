@@ -1338,5 +1338,761 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0049",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Клетки у верстака",
+    "teachingObjective": "На боковой кромке нет краски: сравните разрешённые полуобороты, прежде чем закрыть угловые клетки.",
+    "signatureVersion": 2,
+    "signature": "5430f914b81d5d362c1856d45697fbdbed1bdfef178c975551726345098567cc",
+    "nodes": 41,
+    "verifiedRecipe": [
+      {
+        "id": "slots",
+        "turn": 2
+      },
+      {
+        "id": "stripe",
+        "turn": 0
+      },
+      {
+        "id": "arrow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0050",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Линия настила",
+    "teachingObjective": "Если красная планка встаёт на прерывистую линию, проверьте одновременно её угол и соседний незапечатанный край.",
+    "signatureVersion": 2,
+    "signature": "3f9a12ad964f61cedf45984b1c01f3c79855daf1c54811475def92eabc2eda87",
+    "nodes": 52,
+    "verifiedRecipe": [
+      {
+        "id": "steps",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 1
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0051",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Две карандашные метки",
+    "teachingObjective": "Выберите поворот каждого пятна; два их следа в центре могут выглядеть одинаково до нанесения упора.",
+    "signatureVersion": 2,
+    "signature": "7e73bd0cc6981d309d76783c62bc0782b0ce93200a2ff1c1e8a9ee4e60a08e9e",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "datum",
+        "turn": 0
+      },
+      {
+        "id": "mark-b",
+        "turn": 0
+      },
+      {
+        "id": "mark-a",
+        "turn": 0
+      },
+      {
+        "id": "mask",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0052",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Окошко над шкалой",
+    "teachingObjective": "Не путайте белую клетку с тёмной краской. Сверьте просвет до того, как нанесёте поворотную линейку.",
+    "signatureVersion": 2,
+    "signature": "c41d8aca7c22ab5b1fefcaa514b8abd69b18490487979ae4fbde7ab224e11eb2",
+    "nodes": 35,
+    "verifiedRecipe": [
+      {
+        "id": "grid-mark",
+        "turn": 0
+      },
+      {
+        "id": "accent",
+        "turn": 0
+      },
+      {
+        "id": "slide",
+        "turn": 0
+      },
+      {
+        "id": "clip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0053",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Карта пустых вырезов",
+    "teachingObjective": "У углового шаблона только два полуоборота. Шаблон с неверным углом уже не исправить тёмным пятном.",
+    "signatureVersion": 2,
+    "signature": "caf93292f81e6f583a31b98aea9a7770b9e05f05e1154dbb8dea3a0e045543a9",
+    "nodes": 158,
+    "verifiedRecipe": [
+      {
+        "id": "guide",
+        "turn": 0
+      },
+      {
+        "id": "rail",
+        "turn": 0
+      },
+      {
+        "id": "notch",
+        "turn": 2
+      },
+      {
+        "id": "point",
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "IA-0054",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "На обе стороны просвета",
+    "teachingObjective": "Если обе метки правильны по форме, решает порядок по обе стороны дорожки.",
+    "signatureVersion": 2,
+    "signature": "fa51083956cc587fd3a7a2cd28d3bf5fa01ac9d4421196c6d6a4f84c7734afa0",
+    "nodes": 168,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "cap-left",
+        "turn": 0
+      },
+      {
+        "id": "serial",
+        "turn": 0
+      },
+      {
+        "id": "cap-right",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0055",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Переход по ребру",
+    "teachingObjective": "Один инструмент оставляет очень правдоподобный след, но точку за ободом никто больше не закроет.",
+    "signatureVersion": 2,
+    "signature": "3d378b43ea4c4181d7a66c7e36c26b7c9eb413280896ddf80dfa43b05706af14",
+    "nodes": 1214,
+    "verifiedRecipe": [
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "track",
+        "turn": 0
+      },
+      {
+        "id": "bridge",
+        "turn": 0
+      },
+      {
+        "id": "taper",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0056",
+    "revision": 1,
+    "family": "workshop-markings",
+    "seriesId": "workshop-markings",
+    "series": "Разметка цеха",
+    "name": "Знак на воротах цеха",
+    "teachingObjective": "Разберите каждое пересечение отдельно. Совпадение большого фона не подсказывает положение диагонали.",
+    "signatureVersion": 2,
+    "signature": "112b6ff3c6f29c2006bcc4325c3264a35caf0f0775c55dd21d067fa72d0ef128",
+    "nodes": 3257,
+    "verifiedRecipe": [
+      {
+        "id": "gate",
+        "turn": 0
+      },
+      {
+        "id": "seam",
+        "turn": 0
+      },
+      {
+        "id": "detail",
+        "turn": 0
+      },
+      {
+        "id": "slide",
+        "turn": 0
+      },
+      {
+        "id": "border",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0057",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Пара дорожек в кассе",
+    "teachingObjective": "Правильная крышка слева не помогает справа: зависимости двух строк считаются независимо.",
+    "signatureVersion": 2,
+    "signature": "a3b0c93ea12cbb462660df3b4a27fc02f8c1c4a211b61543a466978d8281e3de",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "north",
+        "turn": 0
+      },
+      {
+        "id": "north-cover",
+        "turn": 0
+      },
+      {
+        "id": "south",
+        "turn": 0
+      },
+      {
+        "id": "south-cover",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0058",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Вилочная рамка",
+    "teachingObjective": "Над рамкой лежат две независимые ветви. Они могут меняться местами, но не могут оказаться под рамкой.",
+    "signatureVersion": 2,
+    "signature": "53bf66dca467edab9cee962d33dfb5bfdfa696b0a74b68f6e190ef46d89d4f5b",
+    "nodes": 162,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "fork-b",
+        "turn": 0
+      },
+      {
+        "id": "fork-a",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0059",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Тройная вязь",
+    "teachingObjective": "Общую клетку легко перекрыть дважды. Сверьте и удалённые вертикали, чтобы не перепутать две синие детали.",
+    "signatureVersion": 2,
+    "signature": "a8cfaec91f16b8e5d3c58841c057245e2055913b26e5111dc9002a1ee52d987c",
+    "nodes": 74,
+    "verifiedRecipe": [
+      {
+        "id": "script-left",
+        "turn": 0
+      },
+      {
+        "id": "band",
+        "turn": 0
+      },
+      {
+        "id": "script-right",
+        "turn": 0
+      },
+      {
+        "id": "joint",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0060",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Две рамки под знаком",
+    "teachingObjective": "Проверьте обе пары клеток перед тем, как ставить знак. Верхняя метка в центре не скрывает ошибок по краям.",
+    "signatureVersion": 2,
+    "signature": "aa0e9a950603c378b65cdcb0c4a804fc0ff6067994cdf82cae5ed247c5e95ab1",
+    "nodes": 71,
+    "verifiedRecipe": [
+      {
+        "id": "frame-one",
+        "turn": 0
+      },
+      {
+        "id": "line-one",
+        "turn": 0
+      },
+      {
+        "id": "frame-two",
+        "turn": 0
+      },
+      {
+        "id": "line-two",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0061",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Струны в наборе",
+    "teachingObjective": "Синий инструмент может повернуться, но результат проверяйте и на дальнем крае, не только у переплёта.",
+    "signatureVersion": 2,
+    "signature": "c36093242e917b6e66bc622fc96aa21a3620be9641431e8fb2db1457a14a0139",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "sweep",
+        "turn": 0
+      },
+      {
+        "id": "tone",
+        "turn": 0
+      },
+      {
+        "id": "pair",
+        "turn": 0
+      },
+      {
+        "id": "bow",
+        "turn": 0
+      },
+      {
+        "id": "spine",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0062",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Одна кайма, три направления",
+    "teachingObjective": "Три поворотных инструмента независимы не полностью: цвет на двух границах решает, какой штамп выше.",
+    "signatureVersion": 2,
+    "signature": "5e596b956f018df2ec444ad6b0efde0f2d627d3f72a377b84940a96ca1a4aec1",
+    "nodes": 421,
+    "verifiedRecipe": [
+      {
+        "id": "rim-a",
+        "turn": 1
+      },
+      {
+        "id": "rim-c",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 0
+      },
+      {
+        "id": "rim-b",
+        "turn": 2
+      },
+      {
+        "id": "tick",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0063",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Пять надрезов одной формы",
+    "teachingObjective": "Если вписаны верх и низ, проверьте перемычку: ей нужны и верный штамп, и верный слой.",
+    "signatureVersion": 2,
+    "signature": "e97c9fbe5c503ef96f3c788c725645733eb425d7b9fc9982d12e5a4e46ca6a48",
+    "nodes": 331,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "down",
+        "turn": 0
+      },
+      {
+        "id": "link",
+        "turn": 0
+      },
+      {
+        "id": "crossover",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0064",
+    "revision": 1,
+    "family": "type-and-binding",
+    "seriesId": "type-and-binding",
+    "series": "Литеры и переплёт",
+    "name": "Литеры на общий корешок",
+    "teachingObjective": "Наборы можно начинать с любой стороны. Проверьте оба локальных порядка и два открытых места корешка.",
+    "signatureVersion": 2,
+    "signature": "4e9dc823ee369b212c75a16905d763ff8f8a1fc1ae8f05cd95cbaef6648f86ec",
+    "nodes": 1508,
+    "verifiedRecipe": [
+      {
+        "id": "left-base",
+        "turn": 0
+      },
+      {
+        "id": "left-cut",
+        "turn": 0
+      },
+      {
+        "id": "binder",
+        "turn": 0
+      },
+      {
+        "id": "insignia",
+        "turn": 0
+      },
+      {
+        "id": "right-base",
+        "turn": 0
+      },
+      {
+        "id": "right-cut",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0065",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Две звездчатые бирки",
+    "teachingObjective": "Две пластины закрывают всю цель. Диагональ уже есть в их следе, а пробная пылинка портит открытый край.",
+    "signatureVersion": 2,
+    "signature": "756ea69c891128d867b4c2d545811b92106b7c24829d4f90e90965d1956f8f81",
+    "nodes": 93,
+    "verifiedRecipe": [
+      {
+        "id": "diagonal",
+        "turn": 0
+      },
+      {
+        "id": "neighbor",
+        "turn": 0
+      },
+      {
+        "id": "foreign",
+        "turn": 0
+      },
+      {
+        "id": "badge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0066",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Два паспарту",
+    "teachingObjective": "Не стирайте лишнее белым: тёмная пломба полностью закрывает различающиеся поля двух вариантов.",
+    "signatureVersion": 2,
+    "signature": "d98b68cf9bb93cc300c5bb77056bb215d1bf6afc408b61bdb0673a0fa9c69032",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "large",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0067",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Штамп за закладкой",
+    "teachingObjective": "Дополнительный ход можно оставить за кадром; позже он портит архивную карточку.",
+    "signatureVersion": 2,
+    "signature": "c749b88f1b4c7f4e545438c569f8908f8238394bee84f271c8ca83f0c92b8536",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "trial",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "paper-tag",
+        "turn": 0
+      },
+      {
+        "id": "ribbon",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0068",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Одна лишняя зарубка",
+    "teachingObjective": "Испорченная зарубка находится на открытой бумаге, поэтому её нельзя исправить последующими красками.",
+    "signatureVersion": 2,
+    "signature": "e0ee5d1a77d3f536a049c9bc1455ca1fb1cc26f0b6e46296fe0b84c8efd89572",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "correct",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0069",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Условное окно",
+    "teachingObjective": "Не все дополнительные штампы равны: один влияет только до перекрытия, второй оставляет лишнюю открытую точку.",
+    "signatureVersion": 2,
+    "signature": "8c462d90cec1029671096a5452d7b3af6b113864457a162e5469b7da21b8969d",
+    "nodes": 95,
+    "verifiedRecipe": [
+      {
+        "id": "working",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0070",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Карточка с двумя застёжками",
+    "teachingObjective": "Обе застёжки нужны, но верхней считается та, чей след остаётся на пересечении и у ножки.",
+    "signatureVersion": 2,
+    "signature": "7aef12f7a5c110385b6dafe2f781e16c4751a616316306ce7f832670f4bfb653",
+    "nodes": 315,
+    "verifiedRecipe": [
+      {
+        "id": "note",
+        "turn": 0
+      },
+      {
+        "id": "sleeve",
+        "turn": 0
+      },
+      {
+        "id": "stem",
+        "turn": 0
+      },
+      {
+        "id": "clasp-a",
+        "turn": 0
+      },
+      {
+        "id": "clasp-b",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0071",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Вытесненный след",
+    "teachingObjective": "Смысл пары задаёт рисунок, а не название: сравните, какие клетки закрасит перекрывающая кромка.",
+    "signatureVersion": 2,
+    "signature": "620f63819237332089ed8b8c8013296cc7b587b83398493eacc8b079a4617353",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "bridge",
+        "turn": 0
+      },
+      {
+        "id": "cut",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      },
+      {
+        "id": "first",
+        "turn": 0
+      },
+      {
+        "id": "medium",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0072",
+    "revision": 1,
+    "family": "central-archive",
+    "seriesId": "central-archive",
+    "series": "Главный архив",
+    "name": "Печать главного архива",
+    "teachingObjective": "Каждая из шести деталей видна хотя бы в одной клетке. Разбирайте перекрытия парами, а не цветами.",
+    "signatureVersion": 2,
+    "signature": "bee2dac77d5ce087fa04968c6e0a4896fb8c8f6ac828bac45873524b9bcce626",
+    "nodes": 1170,
+    "verifiedRecipe": [
+      {
+        "id": "negative",
+        "turn": 0
+      },
+      {
+        "id": "handle",
+        "turn": 0
+      },
+      {
+        "id": "profile",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      },
+      {
+        "id": "registry",
+        "turn": 0
+      },
+      {
+        "id": "edition",
+        "turn": 0
+      }
+    ]
   }
 ]
