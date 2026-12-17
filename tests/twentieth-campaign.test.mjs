@@ -140,3 +140,18 @@ test('two independent early choices can exhaust the available repairs',()=>{
  assert.equal(canWin(479,'left','ink','right'),true);
  assert.equal(canWin(479,'left','ink','seal','right'),false);
 });
+test('longer repairs permit routes the short instructions deliberately exclude',()=>{
+ for(const [id,solution,unrepaired] of [
+  [460,'sort breast split wing','sort breast wing'],
+  [460,'breast sort belly wing','breast sort wing'],
+  [462,'p k w ks ps tail','p k w ks tail'],
+  [462,'ks p k w tail','ks p w tail'],
+  [463,'dark wide brace thin fix','dark wide brace fix'],
+  [469,'a clamp s fold b','a clamp s fold']
+ ]){
+  assert.equal(succeeds(id,solution),true,solution);
+  assert.equal(succeeds(id,unrepaired),false,unrepaired);
+ }
+ assert.ok(level(463).note.startsWith('Если печатаете только одну пару крыльев'));
+ assert.ok(level(469).note.startsWith('Если печатаете только одну каплю'));
+});
