@@ -116,32 +116,111 @@ function coversBackup(previous:Session,backup:Session):boolean {
   return backup.held.every(entry=>archived.has(heldKey(entry)));
 }
 
+function encodeSession(catalog:Level[],s:Session):string|null {
+  const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
+  if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return null;
+  const album:Record<string,{revision:number;moves:Move[]}>={};
+  for(const [id,moves] of Object.entries(s.album)){
+    const ll=all.get(id);
+    if(!ll||!recipe(ll,moves)||!won(ll,moves))return null;
+    album[id]={revision:ll.revision,moves};
+  }
+  const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:s.held};
+  const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
+  return raw;
+}
+
+export type SlotSnapshot=readonly [string|null,string|null];
+const capture=(store:Store):SlotSnapshot=>[store.getItem(SLOTS[0]),store.getItem(SLOTS[1])];
+const sameSlots=(a:SlotSnapshot,b:SlotSnapshot)=>a[0]===b[0]&&a[1]===b[1];
+function persist(store:Store,catalog:Level[],raw:string,expected?:SlotSnapshot):'saved'|'stale'{
+  const snapshot=capture(store);
+  if(expected&&!sameSlots(snapshot,expected))return 'stale';
+  const [old,backup]=snapshot.map(stored=>{
+    if(stored===null)return null;
+    try{return {raw:stored,session:read(stored,catalog).session};}
+    catch(err){if(err instanceof ProtectedPersistence)throw err;return null;}
+  });
+  const protectsBackup=old&&backup?coversBackup(old.session,backup.session):true;
+  // Check again before the first write, not after a failed backup rotation.
+  if(expected&&!sameSlots(capture(store),expected))return 'stale';
+  store.setItem(SLOTS[0],raw);
+  if(old&&protectsBackup){
+    try{store.setItem(SLOTS[1],old.raw);}catch{/* Keep the existing backup. */}
+  }
+  return 'saved';
+}
+
 export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
+  try{const raw=encodeSession(catalog,s);return raw!==null&&persist(store,catalog,raw)==='saved';}
+  catch{return false;}
+}
+
+export type DraftChoice={index:number;id:string;moves:Move[]};
+function draftMoves(l:Level|undefined,h:Held):Move[]|null {
+  if(!l||h.kind!=='current'||!object(h.value)||h.value.revision!==l.revision
+    ||Object.keys(h.value).length!==2||!Object.hasOwn(h.value,'moves'))return null;
+  const m=h.value.moves;
+  if(!recipe(l,m)||!m.length||m.some(move=>Object.keys(move).length!==2))return null;
+  // The normal press stops at the first exact match. A later non-winning board is not a draft.
+  if(m.some((_,i)=>won(l,m.slice(0,i+1))))return null;
+  return m.map(({id,turn})=>({id,turn}));
+}
+export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
+  const all=new Map(catalog.map(l=>[l.id,l]));
+  return s.held.flatMap((h,index)=>{
+    const moves=draftMoves(all.get(h.id),h);
+    return moves?[{index,id:h.id,moves}]:[];
+  });
+}
+
+function comparable(s:Session):string {
+  return JSON.stringify([s.levelId,s.moves,Object.keys(s.album).sort().map(id=>[id,s.album[id]]),
+    s.muted,s.patterns,s.held.map(heldKey)]);
+}
+type DraftOpen={status:'ready';slots:SlotSnapshot;initial:string;choices:DraftChoice[]}
+  |{status:'stale'|'blocked'|'empty'};
+export function openHeldDrafts(store:Store,catalog:Level[],s:Session):DraftOpen{
   try{
-    const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
-    if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return false;
-    const album:Record<string,{revision:number;moves:Move[]}>={};
-    for(const [id,moves] of Object.entries(s.album)){
-      const ll=all.get(id);
-      if(!ll||!recipe(ll,moves)||!won(ll,moves))return false;
-      album[id]={revision:ll.revision,moves};
+    const slots=capture(store),snapshot={getItem:(k:string)=>k===SLOTS[0]?slots[0]:slots[1],setItem:()=>{throw Error('read only')}};
+    const loaded=loadSession(snapshot,catalog);
+    if(!loaded.writable)return {status:'blocked'};
+    const initial=comparable(s);
+    if(comparable(loaded.s)!==initial)return {status:'stale'};
+    const choices=listHeldDrafts(catalog,s);
+    return choices.length?{status:'ready',slots,initial,choices}:{status:'empty'};
+  }catch{return {status:'blocked'};}
+}
+
+export type DraftRestore={status:'restored';s:Session}
+  |{status:'stale'|'blocked'|'missing'|'too-large'|'not-written'|'unknown'};
+export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
+  selection:Extract<DraftOpen,{status:'ready'}>,index:number):DraftRestore {
+  let intended:string|null=null,next:Session|undefined;
+  try{
+    if(comparable(s)!==selection.initial||!sameSlots(capture(store),selection.slots))return {status:'stale'};
+    if(!selection.choices.some(c=>c.index===index)||!Object.hasOwn(s.held,index))return {status:'missing'};
+    const selected=s.held[index], l=catalog.find(l=>l.id===selected.id), moves=draftMoves(l,selected);
+    if(!moves)return {status:'missing'};
+    const held=s.held.filter((_,i)=>i!==index);
+    const current=catalog.find(l=>l.id===s.levelId);
+    if(!current||!recipe(current,s.moves))return {status:'blocked'};
+    if(s.moves.length&&!won(current,s.moves)){
+      const fallback={kind:'current' as const,id:current.id,value:{revision:current.revision,moves:s.moves}};
+      if(!draftMoves(current,fallback))return {status:'blocked'};
+      if(s.levelId!==selected.id||JSON.stringify(s.moves)!==JSON.stringify(moves))held.push(fallback);
     }
-    const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:s.held};
-    const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
-    const [old,backup]=SLOTS.map(k=>{
-      const stored=store.getItem(k);
-      if(stored===null)return null;
-      try{return {raw:stored,session:read(stored,catalog).session};}
-      catch(err){if(err instanceof ProtectedPersistence)throw err;return null;}
-    });
-    // A parseable primary can lack a receipt or archive that only the backup holds.
-    const protectsBackup=old&&backup?coversBackup(old.session,backup.session):true;
-    // Commit the current session before touching its independent recovery slot.
-    store.setItem(SLOTS[0],raw);
-    if(old&&protectsBackup){
-      // A failed optional rotation is not a failed primary save.
-      try{store.setItem(SLOTS[1],old.raw);}catch{/* Keep the existing backup. */}
-    }
-    return true;
-  }catch{return false;}
+    next={...s,levelId:selected.id,moves,held:uniqueHeld(held)};
+    try{intended=encodeSession(catalog,next);}
+    catch(err){return {status:err instanceof ProtectedPersistence?'too-large':'blocked'};}
+    if(intended===null)return {status:'blocked'};
+  }catch{return {status:'blocked'};}
+  try{if(persist(store,catalog,intended,selection.slots)==='stale')return {status:'stale'};}
+  catch{/* A failing adapter may not know whether the write took effect. Read it back. */}
+  try{
+    const primary=store.getItem(SLOTS[0]);
+    if(primary===intended)return {status:'restored',s:next!};
+    const backup=store.getItem(SLOTS[1]);
+    return {status:sameSlots([primary,backup],selection.slots)?'not-written':'unknown'};
+  }catch{return {status:'unknown'};}
 }

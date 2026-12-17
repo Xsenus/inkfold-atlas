@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {levels} from '../.test-build/levels.js';
+import {solve} from '../.test-build/solver.js';
+import {won} from '../.test-build/core.js';
+import {confirmHeldDraft,listHeldDrafts,loadSession,openHeldDrafts,saveSession,SLOTS} from '../.test-build/save.js';
+
+const [PRIMARY,BACKUP]=SLOTS, old=levels.slice(0,528), current=levels.slice(0,552);
+const a=current[528],b=current[529], solved=level=>solve(level).solution;
+const earlier=current[0], m=id=>({id,turn:0});
+const long=[m('thin'),m('wide')], short=long.slice(0,1);
+const record=(level,moves)=>({revision:level.revision,moves});
+const draft=(level,moves)=>({kind:'current',id:level.id,value:record(level,moves)});
+const seed=(level,moves,held=[],album={})=>JSON.stringify({schema:2,data:{
+ levelId:level.id,current:record(level,moves),held,album,muted:false,patterns:false
+}});
+function memory(primary,backup){
+ const files=new Map([[PRIMARY,primary],[BACKUP,backup]].filter(([,v])=>v!=null)), writes=[];
+ return {files,writes,getItem:key=>files.get(key)??null,setItem(key,v){writes.push(key);files.set(key,v);}};
+}
+function opening(store){
+ const s=loadSession(store,current).s, panel=openHeldDrafts(store,current,s);
+ assert.equal(panel.status,'ready');
+ return {panel,s};
+}
+const snap=store=>SLOTS.map(key=>store.getItem(key));
+
+test('a true 552→528→552 rollback retains the held draft; explicit restore reopens and can continue',()=>{
+ assert.equal(won(b,long),false);
+ const receipts={[earlier.id]:record(earlier,solved(earlier)),[a.id]:record(a,solved(a))};
+ const storage=memory(seed(b,long,[],receipts));
+ const downgraded=loadSession(storage,old).s;
+ assert.ok(saveSession(storage,old,downgraded));
+ assert.ok(saveSession(storage,old,downgraded));
+ const {panel,s}=opening(storage);
+ assert.notEqual(s.levelId,b.id);
+ assert.deepEqual(panel.choices[0],{index:s.held.findIndex(h=>h.id===b.id),id:b.id,moves:long});
+ const before=structuredClone(s);
+ const restored=confirmHeldDraft(storage,current,s,panel,panel.choices[0].index);
+ assert.equal(restored.status,'restored');
+ assert.deepEqual(s,before);
+ const reopened=loadSession(storage,current).s;
+ assert.equal(reopened.levelId,b.id);assert.deepEqual(reopened.moves,long);
+ assert.deepEqual(reopened.album,before.album);
+ assert.equal(reopened.muted,false);assert.equal(reopened.patterns,false);
+ assert.equal(listHeldDrafts(current,reopened).some(choice=>choice.id===b.id),false);
+ assert.ok(saveSession(storage,current,reopened));
+ assert.deepEqual(loadSession(storage,current).s.moves,long);
+});
+
+test('choose a specific archive record even when two records have the same ID; preserve current draft',()=>{
+ const active=solved(a).slice(0,1);
+ const opaque={kind:'raw',id:b.id,value:{type:'unknown',version:'future'}};
+ const oldRev={...draft(b,short),value:{revision:0,moves:short}};
+ const status=memory(seed(a,active,[draft(b,short),draft(b,long),opaque,oldRev]));
+ const {panel,s}=opening(status),before=snap(status);
+ assert.equal(panel.choices.length,2);
+ assert.deepEqual(panel.choices.map(c=>[c.id,c.moves]),[[b.id,short],[b.id,long]]);
+ assert.equal(confirmHeldDraft(status,current,s,panel,99).status,'missing');
+ assert.deepEqual(snap(status),before);assert.deepEqual(status.writes,[]);
+ const applied=confirmHeldDraft(status,current,s,panel,panel.choices[1].index);
+ assert.equal(applied.status,'restored');
+ assert.deepEqual(applied.s.moves,long);
+ assert.deepEqual(applied.s.held,[draft(b,short),opaque,oldRev,draft(a,active)]);
+ assert.deepEqual(loadSession(status,current).s,applied.s);
+});
+
+test('empty, duplicate, wrong revision, unknown extensions and winning prefix are never choices',()=>{
+ const spareLevel=current.slice(5,30).find(level=>solved(level).length<level.plates.length);
+ assert.ok(spareLevel);
+ const win=solved(spareLevel), unused=spareLevel.plates.find(p=>!win.some(m=>m.id===p.id));
+ assert.ok(unused);
+ const invalid=[draft(b,[]),draft(b,[m('thin'),m('thin')]),draft(b,[{...m('thin'),turn:7}]),
+   draft(spareLevel,win),draft(spareLevel,[...win,{id:unused.id,turn:unused.turns[0]}]),draft(b,[{...m('thin'),extra:true}]),
+   {...draft(b,long),value:{...record(b,long),later:'unknown'}},
+   {...draft(b,long),kind:'album'}, {...draft(b,long),value:{revision:500,moves:long}}];
+ const status=memory(seed(a,[],invalid));
+ const s=loadSession(status,current).s;
+ assert.deepEqual(listHeldDrafts(current,s),[]);
+ assert.equal(openHeldDrafts(status,current,s).status,'empty');
+ assert.deepEqual(status.writes,[]);
+});
+
+test('opening and cancelling do not write; a changed backup or changed live state rejects stale selection',()=>{
+ for(const slot of SLOTS){
+  const status=memory(seed(a,[],[draft(b,long)]));
+  const original=snap(status),{panel,s}=opening(status);
+  assert.deepEqual(snap(status),original);assert.deepEqual(status.writes,[]);
+  status.files.set(slot,seed(a,solved(a).slice(0,1),[draft(b,long)]));
+  const concurrent=snap(status);
+  assert.equal(confirmHeldDraft(status,current,s,panel,panel.choices[0].index).status,'stale');
+  assert.deepEqual(snap(status),concurrent);assert.deepEqual(status.writes,[]);
+ }
+ const status=memory(seed(a,[],[draft(b,long)]));const {panel,s}=opening(status);
+ s.patterns=true;
+ assert.equal(confirmHeldDraft(status,current,s,panel,panel.choices[0].index).status,'stale');
+ assert.deepEqual(status.writes,[]);
+});
+
+test('backup-only source survives primary refusal and remains recoverable until a confirmed write',()=>{
+ const saved=seed(a,[],[draft(b,long)]),status=memory('{',saved),before=snap(status);
+ const {panel,s}=opening(status);
+ const broken={...status,setItem(key){assert.equal(key,PRIMARY);throw Error('quota');}};
+ assert.equal(confirmHeldDraft(broken,current,s,panel,panel.choices[0].index).status,'not-written');
+ assert.deepEqual(snap(status),before);
+ assert.deepEqual(opening(status).panel.choices,panel.choices);
+ const applied=confirmHeldDraft(status,current,s,panel,panel.choices[0].index);
+ assert.equal(applied.status,'restored');assert.deepEqual(status.writes,[PRIMARY]);
+ assert.equal(status.getItem(BACKUP),saved);
+ assert.deepEqual(loadSession(status,current).s.moves,long);
+ assert.equal(listHeldDrafts(current,loadSession(status,current).s).length,0);
+});
+
+test('write exceptions are reconciled by primary read-back, and unreadable outcomes are never retried',()=>{
+ for(const hideAck of [false,true]){
+  const status=memory(seed(a,[],[draft(b,long)]));
+  const {panel,s}=opening(status);let attempted=0;
+  const interrupted={
+   getItem(key){if(hideAck&&attempted)throw Error('unavailable');return status.getItem(key);},
+   setItem(key,value){assert.equal(key,PRIMARY);attempted++;status.setItem(key,value);throw Error('lost response');}
+  };
+  const output=confirmHeldDraft(interrupted,current,s,panel,panel.choices[0].index);
+  assert.equal(output.status,hideAck?'unknown':'restored');assert.equal(attempted,1);
+  assert.deepEqual(loadSession(status,current).s.moves,long);
+  assert.notDeepEqual(s.moves,long);
+ }
+});
+
+test('future envelope and merged receipts over the archive limit block without writes',()=>{
+ const valid=seed(a,[],[draft(b,long)]);
+ const future=memory(valid,'{"schema":404,"data":{"opaque":true}}');
+ const baseline=snap(future);
+ assert.equal(openHeldDrafts(future,current,loadSession(future,current).s).status,'blocked');
+ assert.deepEqual(snap(future),baseline);assert.deepEqual(future.writes,[]);
+ const payload={kind:'raw',id:a.id,value:{blob:''}};
+ const empty=seed(a,[],[draft(b,long),payload]);
+ payload.value.blob='q'.repeat(450000-empty.length);
+ const receipts=Object.fromEntries(current.slice(0,5).map(l=>[l.id,record(l,solved(l))]));
+ const saturated=memory(seed(a,[],[draft(b,long),payload]),seed(a,[],[],receipts));
+ const {panel,s}=opening(saturated);const before=snap(saturated);
+ assert.equal(saturated.getItem(PRIMARY).length,450000);
+ assert.equal(confirmHeldDraft(saturated,current,s,panel,panel.choices[0].index).status,'too-large');
+ assert.deepEqual(snap(saturated),before);assert.deepEqual(saturated.writes,[]);
+});

@@ -3,7 +3,7 @@ import {coverage,inks,replay,won,type Cell,type Ink,type Move,type Turn,type Lev
 import type {Campaign,Order} from './campaign.js';
 import {mountAlbum} from './album.js';
 import {describePreview} from './preview.js';
-import {loadSession,saveSession} from './save.js';
+import {confirmHeldDraft,listHeldDrafts,loadSession,openHeldDrafts,saveSession} from './save.js';
 
 export function startGame(catalog:Campaign){
   const levels=catalog.orders.map(o=>o.level);
@@ -11,12 +11,15 @@ export function startGame(catalog:Campaign){
   const btn=(id:string)=>el<HTMLButtonElement>(id);
   const safeStore={getItem:(k:string)=>localStorage.getItem(k),setItem:(k:string,v:string)=>localStorage.setItem(k,v)};
   const state=loadSession(safeStore,levels), s=state.s;
-  let saveUnavailable=false;
+  let saveUnavailable=false,writesBlocked=false;
+  const draftDialog=el<HTMLDialogElement>('draft-dialog'),draftSelect=el<HTMLSelectElement>('draft-select');
+  let draftView:Extract<ReturnType<typeof openHeldDrafts>,{status:'ready'}>|null=null,draftPage=0;
+  let lastDraftArchive:typeof s.held|undefined,hasDrafts=false;
   let selected:string|null=null, turn:Turn=0, message='',audio:AudioContext|null=null;
   const order=()=>catalog.get(s.levelId)!;
   const level=()=>order().level;
   const setText=(id:string,t:string)=>{el(id).textContent=t};
-  function keep(){if(state.writable)saveUnavailable=!saveSession(safeStore,levels,s);showWarning();}
+  function keep(){if(state.writable&&!writesBlocked)saveUnavailable=!saveSession(safeStore,levels,s);showWarning();}
   function showWarning(){setText('warning',[state.warning,saveUnavailable?'В этой вкладке игра продолжается, но ход не удалось сохранить.':''].filter(Boolean).join(' '));}
   function chooseFirst(){const p=level().plates.find(p=>!s.moves.some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
   function chime(success:boolean){
@@ -35,6 +38,42 @@ export function startGame(catalog:Campaign){
   }
   function previewLabel(p:Level['plates'][number],t:Turn,indices:number[]){return 'Пластина «'+p.title+'», '+t*90+'°. Будущий отпечаток: '+describePreview(indices,p.mask.length)+'.';}
   function makeBtn(label:string,click:()=>void){const b=document.createElement('button');b.textContent=label;b.onclick=click;return b;}
+  const draftPageSize=8;
+  function offerDrafts(){
+    if(lastDraftArchive!==s.held){lastDraftArchive=s.held;hasDrafts=listHeldDrafts(levels,s).length>0;}
+    const offer=btn('draft-open');offer.hidden=!hasDrafts;offer.disabled=!state.writable||writesBlocked;
+  }
+  function draftDetails(){
+    const entry=draftView?.choices.find(c=>String(c.index)===draftSelect.value);
+    const l=entry?catalog.get(entry.id)?.level:undefined;
+    btn('draft-apply').disabled=!entry||!l;
+    setText('draft-detail',entry&&l?entry.moves.map(m=>{
+      const label=l.plates.find(p=>p.id===m.id)!.title;
+      return label+' ('+m.turn*90+'°)';
+    }).join(' → '):'Сначала выберите черновик из списка.');
+  }
+  function draftList(){
+    if(!draftView)return;
+    const choices=draftView.choices,pageCount=Math.ceil(choices.length/draftPageSize);
+    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Выберите черновик';
+    const start=draftPage*draftPageSize;
+    draftSelect.replaceChildren(placeholder,...choices.slice(start,start+draftPageSize).map((c,i)=>{
+      const option=document.createElement('option');
+      option.value=String(c.index);
+      option.textContent=(start+i+1)+'. '+c.id+' · '+catalog.get(c.id)!.level.title+' · '+c.moves.length+' сл.';
+      return option;
+    }));
+    draftSelect.value='';
+    btn('draft-prev').disabled=draftPage===0;
+    btn('draft-next').disabled=draftPage+1>=pageCount;
+    setText('draft-page','Страница '+(draftPage+1)+' из '+pageCount);
+    draftDetails();
+  }
+  const draftMessage=(status:string)=>status==='stale'?'Данные изменились в другой вкладке. Обновите страницу.':
+    status==='unknown'?'Не удалось подтвердить запись. Обновите страницу и проверьте рабочий лист перед повтором.':
+    status==='too-large'?'В архиве не хватает места. Рабочий лист и прежние черновики не изменились.':
+    status==='not-written'?'Записать черновик не удалось. Рабочий лист и архив не изменились.':
+    'Этот черновик сейчас нельзя открыть. Данные не перезаписаны.';
   function render(){
     const focus=(document.activeElement as HTMLElement|null)?.id;const l=level(),n=l.target.length,i=order().index,on=won(l,s.moves);
     const p=l.plates.find(p=>p.id===selected&&!s.moves.some(m=>m.id===p.id));const cells=replay(l,s.moves);
@@ -58,7 +97,7 @@ export function startGame(catalog:Campaign){
     btn('rotate').disabled=on||!p||p.turns.length<2;btn('press').disabled=on||!p;btn('undo').disabled=s.moves.length===0;
     btn('hint').disabled=on;btn('next').hidden=!on||i===levels.length-1;
     btn('sound').setAttribute('aria-pressed',String(!s.muted));btn('pattern').setAttribute('aria-pressed',String(s.patterns));
-    if(el('live').textContent!==message)setText('live',message);showWarning();
+    if(el('live').textContent!==message)setText('live',message);showWarning();offerDrafts();
     if(focus&&document.activeElement===document.body){const prev=document.getElementById(focus) as HTMLButtonElement|null;if(prev&&!prev.disabled&&!prev.hidden)prev.focus({preventScroll:true});}
   }
   function openLevel(entry:Order){if(s.levelId===entry.level.id)return;
@@ -80,7 +119,43 @@ export function startGame(catalog:Campaign){
   btn('next').onclick=()=>{const next=catalog.orders[order().index+1];if(next)openLevel(next)};
   btn('sound').onclick=()=>{s.muted=!s.muted;keep();chime(false);render()};
   btn('pattern').onclick=()=>{s.patterns=!s.patterns;keep();render()};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){void audio?.suspend().catch(()=>{});keep()}});
+  btn('draft-open').onclick=()=>{
+    if(!state.writable||writesBlocked||draftDialog.open)return;
+    const request=openHeldDrafts(safeStore,levels,s);
+    setText('draft-status','');
+    if(request.status!=='ready'){
+      if(request.status==='stale'){writesBlocked=true;offerDrafts();}
+      setText('draft-status',draftMessage(request.status));return;
+    }
+    draftView=request;draftPage=0;setText('draft-error','');draftList();
+    draftDialog.showModal();draftSelect.focus();
+  };
+  draftSelect.onchange=draftDetails;
+  btn('draft-prev').onclick=()=>{if(draftPage>0){draftPage--;draftList();draftSelect.focus();}};
+  btn('draft-next').onclick=()=>{
+    if(draftView&&(draftPage+1)*draftPageSize<draftView.choices.length){draftPage++;draftList();draftSelect.focus();}
+  };
+  btn('draft-cancel').onclick=()=>draftDialog.close();
+  draftDialog.onclose=()=>{if(!draftDialog.open){draftView=null;setText('draft-error','');}};
+  btn('draft-apply').onclick=()=>{
+    if(!draftView||!draftSelect.value||writesBlocked)return;
+    const selectedDraft=Number(draftSelect.value);
+    const result=confirmHeldDraft(safeStore,levels,s,draftView,selectedDraft);
+    if(result.status!=='restored'){
+      if(result.status==='stale'||result.status==='unknown'){
+        writesBlocked=true;offerDrafts();setText('draft-status',draftMessage(result.status));
+        btn('draft-apply').disabled=true;draftSelect.disabled=true;
+      }
+      setText('draft-error',draftMessage(result.status));return;
+    }
+    // Update the workspace only after exact primary read-back. Album receipts are not changed.
+    Object.assign(s,result.s);saveUnavailable=false;
+    const loaded=loadSession(safeStore,levels);state.warning=loaded.warning;state.writable=loaded.writable;
+    album.select(order());chooseFirst();
+    message='Черновик восстановлен. Можно продолжить печать.';
+    draftDialog.close();render();el('title').tabIndex=-1;el('title').focus();
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){void audio?.suspend().catch(()=>{});if(!draftDialog.open)keep()}});
   const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel);
   chooseFirst();render();
 }
