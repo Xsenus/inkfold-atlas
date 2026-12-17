@@ -135,14 +135,14 @@ test('the seven redesigned orders differ in their resolving traces and failure m
   assert.notEqual(projected(current).key,projected(previous).key,`${current} vs ${previous}`);
 });
 
-// Count the entire language, including recipes that continue after a winning prefix.
+// Count all first wins, including optional plates inserted before completion.
 // Equivalent physical poses of a plate are folded before enumeration.
 function languageSizes(l){
  const counts=new Array(l.plates.length).fill(0);
  const target=l.target.join('');
  const tools=l.plates.map(p=>({id:p.id,turns:[...new Map(p.turns.map(t=>[referencePaint(l,[mv(p.id,t)]),t])).values()]}));
  function search(moves,unused){
-  if(moves.length&&referencePaint(l,moves)===target)counts[moves.length-1]++;
+  if(moves.length&&referencePaint(l,moves)===target){counts[moves.length-1]++;return;}
   for(const p of unused)for(const t of p.turns)search([...moves,mv(p.id,t)],unused.filter(q=>q.id!==p.id));
  }
  search([],tools);
