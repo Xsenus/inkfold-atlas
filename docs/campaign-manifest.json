@@ -7282,5 +7282,793 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0241",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Выбор черновой стороны",
+    "teachingObjective": "Верхний стержень кладите до канта, нижний — до ножки. Тёмная метка в обоих случаях должна быть после выбранного стержня.",
+    "signatureVersion": 2,
+    "signature": "1ea7b0699759539ab4d2bfa3548744432b5d268b7b413c6b4ba3d19c22d2420d",
+    "nodes": 72,
+    "verifiedRecipe": [
+      {
+        "id": "south",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0242",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Исправление на двух пересечениях",
+    "teachingObjective": "После моста и поворота верните синий указатель. Если поворот уже был под мостом, синяя лата не исправит цвет самого пересечения: нужна ещё тёмная насечка.",
+    "signatureVersion": 2,
+    "signature": "464bb2e6de2998db7d869bdbfe733789c636f3106a653ac6b97476b2988dc1a7",
+    "nodes": 88,
+    "verifiedRecipe": [
+      {
+        "id": "cut",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "bridge",
+        "turn": 0
+      },
+      {
+        "id": "turn",
+        "turn": 0
+      },
+      {
+        "id": "fine",
+        "turn": 0
+      },
+      {
+        "id": "plane",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0243",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Спокойная насечка",
+    "teachingObjective": "Крупная насечка в 0° оставляет нужную клетку. В 180° её закрывает синяя кромка, но тёмный клин может вернуть одну видимую точку.",
+    "signatureVersion": 2,
+    "signature": "021d1de92d62f40d06e663376b3bd0e0040c6d1aac159f6a79ed5bbbb91485d1",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0244",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Конец под скобой",
+    "teachingObjective": "Сначала выберите рабочий поворот разреза, затем проверьте две скобы: левая идёт позже разреза, правая — раньше.",
+    "signatureVersion": 2,
+    "signature": "0f8652fe15d0907364da71a0d5a778a7c26db40e48c82a949e942d5040e5c833",
+    "nodes": 51,
+    "verifiedRecipe": [
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "slice",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "letter",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0245",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Ремонт с запасом",
+    "teachingObjective": "Обычно проще положить номер после наклейки. Если наклейка пришлась на уже отпечатанный номер, верните обе клетки тёмным углом в 0°.",
+    "signatureVersion": 2,
+    "signature": "039ba0dd765b775b7f6d6cb40a29df4ec371bb4e4daf59d7af1335e5cabcc525",
+    "nodes": 120,
+    "verifiedRecipe": [
+      {
+        "id": "number",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "trim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0246",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Один поворот на две рамки",
+    "teachingObjective": "При 0° синяя середина выходит под кирпичную крышку, при 180° — под тёмный кант. Только крышку затронутой стороны обязательно кладите после синего.",
+    "signatureVersion": 2,
+    "signature": "8d5a548be0c95f3aa7961a9f03b86232337d118e8241f26bc66ce9d325b98de7",
+    "nodes": 46,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "gap",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 2
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "thorn",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0247",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Лишнее пятно перед тиражом",
+    "teachingObjective": "До больших линий проба безвредна. После линий нулевой поворот исправляет кирпичный клин, полуоборот требует синего, а угол в 90° выводит след на чистую бумагу.",
+    "signatureVersion": 2,
+    "signature": "de213029667d59353bcf650f51ea627fc3b6a5b58c97185a740ac7e30a1b516d",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "trace",
+        "turn": 0
+      },
+      {
+        "id": "name",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "field",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0248",
+    "revision": 1,
+    "family": "restorer-choices",
+    "seriesId": "restorer-choices",
+    "series": "Приёмы реставратора",
+    "name": "Короткая адресная рамка",
+    "teachingObjective": "Линейку проще отпечатать до уголков. Если она уже лежит сверху, поверните кирпичную точку к одному испорченному углу: при разных углах линейки это разные клетки.",
+    "signatureVersion": 2,
+    "signature": "8bc03f758867a0e2b19bde3e6b4025c076d2f980acfbc00a748c9b0267a6f997",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "corner",
+        "turn": 0
+      },
+      {
+        "id": "rule",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0249",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Перекидной зажим",
+    "teachingObjective": "Сначала уложите тёмный край и кирпичное основание, затем зажим; насечку оставьте напоследок.",
+    "signatureVersion": 2,
+    "signature": "6abd431ac2b1ef0722de831811ac3c7209a577552e158075497c5955dafb3872",
+    "nodes": 53,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "clamp",
+        "turn": 0
+      },
+      {
+        "id": "notch",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0250",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Цветовые швы",
+    "teachingObjective": "Проверьте три встречи по очереди: основа под синей рейкой, рейка под тёмной скобой, скоба под кирпичной кромкой. Синий знак в конце закроет её нижний след.",
+    "signatureVersion": 2,
+    "signature": "3d9f46d910b0950365cfb837fa8ede843855934057cd5d8b2e941906a4acbe4a",
+    "nodes": 513,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "counter",
+        "turn": 0
+      },
+      {
+        "id": "rail",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0251",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Две черты",
+    "teachingObjective": "Кирпичную пробу в 0° допустимо скрыть обеими чертами. Если одна из черт уже отпечатана, проба оставит её наружную клетку без синей краски; в 180° проба вообще выходит на бумагу.",
+    "signatureVersion": 2,
+    "signature": "1ee75b3cd9c7a85f6a91a0c330ed31ef127918005290cb292423d86f11ac6d0b",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0252",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Обод с пропуском",
+    "teachingObjective": "Кладите обод в 0° под синюю литеру. При полуобороте исчезнут две верхние левые клетки, а справа во второй строке появится кирпичный след на чистой бумаге.",
+    "signatureVersion": 2,
+    "signature": "67e1da9bc54c90306e386b2c218847e7fa543bfb50b6522eccf96c2af789a518",
+    "nodes": 165,
+    "verifiedRecipe": [
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "letter",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0253",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Служебное красное поле",
+    "teachingObjective": "После широкой формы оба зубца закрывает синяя полоса в 0°. Если она уже поставлена, берите две половины. Тёмную опору положите после нижней.",
+    "signatureVersion": 2,
+    "signature": "5db18c85e1087beca6d0e8866c518d797e0a4dfc6f0df5930a37440dd3ee995e",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "stripe",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "rod",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0254",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Тиснение на светлом поле",
+    "teachingObjective": "Сначала исключите углы, которые пачкают бумагу, и только потом выбирайте, под какую накладку пройдут два остальных выступа.",
+    "signatureVersion": 2,
+    "signature": "ab5e158e3b829c1df19dac1445eb1a3026f0ddb0469a5a85dcd595a80407bb96",
+    "nodes": 1180,
+    "verifiedRecipe": [
+      {
+        "id": "gold",
+        "turn": 0
+      },
+      {
+        "id": "spin",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0255",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Парные метки на линейке",
+    "teachingObjective": "Две рабочие насечки должны смотреть на разные стороны. Обе поставьте до кирпичной линейки, которая закрывает ненужные концы.",
+    "signatureVersion": 2,
+    "signature": "ecf296e74911456e6c5b774679849c8680e3f15f6a9e89461931c0f848ade59f",
+    "nodes": 142,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 2
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "id",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0256",
+    "revision": 1,
+    "family": "binding-tables",
+    "seriesId": "binding-tables",
+    "series": "Переплётные столы",
+    "name": "Окно сквозь переплёт",
+    "teachingObjective": "Синий переплёт идёт до кирпичной грани. Синяя подпись и кирпичный верх не зависят от этой пары, но оба должны быть под тёмной ножкой.",
+    "signatureVersion": 2,
+    "signature": "040e314aa76a68fee36f6922792029d598c923bd993942c4be9b17841d161474",
+    "nodes": 273,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      },
+      {
+        "id": "stand",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "rail",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0257",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Переезд на угловой развязке",
+    "teachingObjective": "Кирпичный переезд идёт до синей дороги, тёмный знак после неё, а синяя соединительная линия после знака. Если линию поставили раньше, её две точки вернёт запасной стык.",
+    "signatureVersion": 2,
+    "signature": "d39a0c195e55e22672b44a17ec94c4e0b1d0409bd635b15f5547482841621543",
+    "nodes": 1595,
+    "verifiedRecipe": [
+      {
+        "id": "old",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "cross",
+        "turn": 0
+      },
+      {
+        "id": "road",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0258",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Три маленькие башни",
+    "teachingObjective": "Граница идёт после синей линии и до тёмного ключа. Синий штифт ставится после башни. Башня и граница могут поменяться местами: их общий след закроет штифт.",
+    "signatureVersion": 2,
+    "signature": "3e45bca0ab067b050984271ed41aba71c161e710ac4d10e586507deb87c5a2ea",
+    "nodes": 903,
+    "verifiedRecipe": [
+      {
+        "id": "grid",
+        "turn": 0
+      },
+      {
+        "id": "tower",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "key",
+        "turn": 0
+      },
+      {
+        "id": "peg",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0259",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Два направления реки",
+    "teachingObjective": "Если рамку напечатали после причала, резерв вернёт оба кирпичных конца. Но он заденет и место тёмной печати, поэтому резерв нужен до неё.",
+    "signatureVersion": 2,
+    "signature": "cf8dec16f9c053682f966c22abeb971eaaea66a5e1ca249cd35dd834ac856224",
+    "nodes": 43,
+    "verifiedRecipe": [
+      {
+        "id": "bank",
+        "turn": 0
+      },
+      {
+        "id": "early",
+        "turn": 0
+      },
+      {
+        "id": "long",
+        "turn": 0
+      },
+      {
+        "id": "dock",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0260",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Две широкие не помещаются",
+    "teachingObjective": "Широкую форму положите первой. Узкая форма другой краски перекроет ровно её лишний выступ. У двух широких лишние выступы остаются по разные стороны.",
+    "signatureVersion": 2,
+    "signature": "f5213f8fe79c534a9f32766cbae249f6c077f78658dfdaf4b860cc39d9461ed3",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "b-thin",
+        "turn": 0
+      },
+      {
+        "id": "b-wide",
+        "turn": 0
+      },
+      {
+        "id": "k-thin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0261",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Запоздавший павильон",
+    "teachingObjective": "Оба павильона проще положить до крыши. После ранней крыши козырёк в 0° чинит затёртую синим верхнюю пару, в 180° — затёртую кирпичным нижнюю. Одновременно обе ему не достать.",
+    "signatureVersion": 2,
+    "signature": "0b7c3c3b31c7fec5f8e5ebcad348cff6c2bc0ca9f326127431ad7ef1c1aea8a9",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "roof",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0262",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Очередь из мелких ключей",
+    "teachingObjective": "Длинный ключ нужен до окна. Раму положите поверх окна и после дальней пары, затем поставьте планку. Бирка нужна после обоих тёмных ключей, но может быть до или после рамы.",
+    "signatureVersion": 2,
+    "signature": "57af9786f4544d49b2f638231a1693ac0f827acad4a8fe4da38b6477cbaba9d3",
+    "nodes": 1269,
+    "verifiedRecipe": [
+      {
+        "id": "long",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "mid",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0263",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Конечная на стыке",
+    "teachingObjective": "В 0° порядок такой: синий путь, указатель, тёмный выход. Если тёмный уже положен, поможет тёмная лата. В 180° нужен синий ремонт по двум дальним клеткам.",
+    "signatureVersion": 2,
+    "signature": "9a4fe4a7153178fba1444f625c8c38bed42a0b4fca224f1c9a2a2585b8b8df12",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "r2",
+        "turn": 0
+      },
+      {
+        "id": "check",
+        "turn": 0
+      },
+      {
+        "id": "r1",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0264",
+    "revision": 1,
+    "family": "interchange-prints",
+    "seriesId": "interchange-prints",
+    "series": "Схемы развязок",
+    "name": "Замена цельным клише",
+    "teachingObjective": "Цельное клише нужно между тёмной и кирпичной кромками. Если собираете из половин, тёмная кромка нужна между ними, а кирпичная после первой. Тёмный низ прикрывает вторую половину.",
+    "signatureVersion": 2,
+    "signature": "36b623c724786ef0221faea2e70cd8e6a2956704964c5a5cbd48e863a606a5b5",
+    "nodes": 104,
+    "verifiedRecipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "first",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "second",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ]
   }
 ]
