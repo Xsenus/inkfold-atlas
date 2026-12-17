@@ -8,7 +8,7 @@
   "include": [
     "src/core.ts",
     "src/levels.ts",
-    "src/save.ts",
+    "src/save.ts", "src/preview.ts",
     "src/solver.ts"
   ]
 }

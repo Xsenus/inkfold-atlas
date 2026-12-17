@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import os
+import json
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
@@ -34,6 +35,8 @@ try:
                 small=page.locator('button:visible').evaluate_all('(buttons)=>buttons.filter(b=>b.getBoundingClientRect().height<43.9 || b.getBoundingClientRect().width<43.9).map(b=>b.id)')
                 assert not small, ('small target',small)
             layout()
+            assert page.locator('#sheet [role=img]').get_attribute('aria-describedby')=='inspect'
+            assert 'строка 1, столбец 1' in page.locator('#inspect').inner_text()
             hit('#press'); accepted(1); page.reload(); accepted(1)
             hit('#next'); hit('#p-square'); hit('#press'); hit('#p-tower'); hit('#press')
             assert not page.locator('#next').is_visible(), 'wrong print accepted'
@@ -42,9 +45,14 @@ try:
             hit('#next')
             for i in range(3):
                 hit('#rotate')
+                assert 'строка' in page.locator('#live').inner_text()
+            assert '270°' in page.locator('#live').inner_text()
+            assert 'строка 1, столбцы 1, 2; строка 2, столбец 1' in page.locator('#live').inner_text()
             hit('#press'); accepted(3); hit('#next')
             hit('#p-posts'); hit('#press'); hit('#p-lintels'); hit('#press'); accepted(4)
             hit('#next'); hit('#p-lanterns'); hit('#press'); hit('#p-drain'); hit('#press'); hit('#p-street')
+            assert 'строка 2, столбцы 1, 2, 3' in page.locator('#live').inner_text()
+            assert page.locator('#press').get_attribute('aria-describedby')=='inspect'
             layout()
             if width in (390,1440):
                 page.evaluate('window.scrollTo(0,0)')
@@ -59,6 +67,29 @@ try:
             assert not errors and not external, (errors,external)
             print(f'{width}x{height}: five wins restored; invalid order rejected; target sizes/no overflow/no external requests')
             context.close()
+        # Real browser migration: one unknown historic plate does not erase the album.
+        manifest = json.loads((root/'docs/campaign-manifest.json').read_text(encoding='utf-8'))
+        old_proofs = {order['id']:order['verifiedRecipe'] for order in manifest}
+        old_proofs['IA-0001'] = [{'id':'retired-stamp','turn':0}]
+        legacy = {'schema':1,'data':{'levelId':'IA-0001','moves':old_proofs['IA-0001'],
+            'muted':True,'patterns':True,'album':old_proofs}}
+        page = browser.new_page()
+        page.add_init_script("(legacy=>{const key='inkfold.v1.primary';"
+            "if(location.protocol==='http:'&&!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(legacy));})("
+            + json.dumps(legacy) + ")")
+        page.goto(url)
+        for n in range(2,6):
+            accepted(n)
+        assert not page.locator('#album-IA-0001').inner_text().startswith('✓')
+        assert 'сохранены отдельно' in page.locator('#warning').inner_text()
+        page.locator('#press').press('Enter')
+        page.reload()
+        for n in range(1,6):
+            accepted(n)
+        payload = page.evaluate("JSON.parse(localStorage.getItem('inkfold.v1.primary'))")
+        assert payload['schema']==2
+        assert any(x['id']=='IA-0001' and x['value']['moves'][0]['id']=='retired-stamp' for x in payload['data']['held'])
+        print('legacy browser storage: four matching completions survive unknown recipe; new entry persists')
         browser.close()
 finally:
     server.shutdown()

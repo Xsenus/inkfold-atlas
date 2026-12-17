@@ -1,33 +1,129 @@
 import {replay,won,type Level,type Move} from './core.js';
 
-export interface Session{levelId:string; moves:Move[]; album:Record<string,Move[]>; muted:boolean; patterns:boolean}
-interface Store{getItem(k:string):string|null;setItem(k:string,v:string):void}
+type Held = { kind:'album'|'current'|'raw'; id:string; value:unknown };
+export interface Session {
+  levelId:string; moves:Move[]; album:Record<string,Move[]>;
+  muted:boolean; patterns:boolean; held:Held[];
+}
+interface Store { getItem(k:string):string|null; setItem(k:string,v:string):void }
+type ReadResult={ session:Session; interrupted:boolean };
+const SCHEMA=2, MAX_LENGTH=450000;
 export const SLOTS=['inkfold.v1.primary','inkfold.v1.backup'] as const;
-export function fresh(catalog:Level[]):Session {return {levelId:catalog[0].id,moves:[],album:{},muted:true,patterns:true};}
+// Historic v1 had no per-level revision. Never infer it from the CURRENT catalog.
+const V1_IDS = new Set(['IA-0001','IA-0002','IA-0003','IA-0004','IA-0005']);
+export function fresh(catalog:Level[]):Session {
+  return {levelId:catalog[0].id,moves:[],album:{},muted:true,patterns:true,held:[]};
+}
 const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-function recipe(l:Level,v:unknown):v is Move[]{if(!Array.isArray(v)||v.length>l.plates.length||v.some(m=>!object(m)||typeof m.id!=='string'||!Number.isInteger(m.turn)))return false;try{replay(l,v);return true;}catch{return false;}}
-function read(raw:string,catalog:Level[]):Session{
-  if(raw.length>450000)throw Error('size');
+const validId=(v:unknown):v is string=>typeof v==='string'&&/^IA-\d{4}$/.test(v);
+function recipe(l:Level,v:unknown):v is Move[] {
+  if(!Array.isArray(v)||v.length>l.plates.length||v.some(m=>!object(m)||typeof m.id!=='string'||!Number.isInteger(m.turn)))return false;
+  try{replay(l,v);return true;}catch{return false;}
+}
+function restore(l:Level|undefined,record:unknown,complete:boolean):Move[]|null {
+  if(!l||!object(record))return null;
+  let moves=record.moves;
+  if(record.revision!==l.revision){
+    const map=l.replayMigrations?.find(m=>m.fromRevision===record.revision)?.plateIds;
+    if(!map||!Array.isArray(moves)||moves.some(m=>!object(m)||typeof m.id!=='string'||!Object.hasOwn(map,m.id)))return null;
+    moves=moves.map(m=>({id:map[m.id],turn:m.turn}));
+  }
+  return recipe(l,moves)&&(!complete||won(l,moves))?moves:null;
+}
+const isHeld=(v:unknown):v is Held=>object(v)&&(v.kind==='current'||v.kind==='album'||v.kind==='raw')&&validId(v.id)&&Object.hasOwn(v,'value');
+function uniqueHeld(entries:Held[]):Held[] {
+  return [...new Map(entries.map(h=>[JSON.stringify([h.kind,h.id,h.value]),h])).values()];
+}
+class FutureSchema extends Error {}
+function read(raw:string,catalog:Level[]):ReadResult {
+  if(raw.length>MAX_LENGTH)throw Error('size');
   const obj:unknown=JSON.parse(raw);
-  if(!object(obj)||obj.schema!==1||!object(obj.data))throw Error('schema');const s=obj.data;
-  const l=catalog.find(l=>l.id===s.levelId);
-  if(!l||!recipe(l,s.moves)||typeof s.muted!=='boolean'||typeof s.patterns!=='boolean'||!object(s.album))throw Error('session');
-  const album:Record<string,Move[]>={};for(const [id,m] of Object.entries(s.album)){
-    const ll=catalog.find(x=>x.id===id);if(!ll||!recipe(ll,m)||!won(ll,m))throw Error('album');album[id]=m;
-  }return {levelId:l.id,moves:s.moves,muted:s.muted,patterns:s.patterns,album};
+  if(!object(obj))throw Error('schema');
+  if(typeof obj.schema==='number'&&obj.schema>SCHEMA)throw new FutureSchema('future schema');
+  if(![1,2].includes(obj.schema as number)||!object(obj.data))throw Error('schema');
+  const data=obj.data, legacy=obj.schema===1;
+  if(typeof data.muted!=='boolean'||typeof data.patterns!=='boolean')throw Error('session');
+  const all=new Map(catalog.map(l=>[l.id,l]));
+  const s=fresh(catalog);s.muted=data.muted;s.patterns=data.patterns;
+  const legacyRecord=(id:string,moves:unknown)=>({revision:V1_IDS.has(id)?1:null,moves});
+  const anchor=validId(data.levelId)?data.levelId:s.levelId;
+  const keepRaw=(field:string,value:unknown)=>s.held.push({kind:'raw',id:anchor,value:{field,value:value??null}});
+  if(!object(data.album))keepRaw('album',data.album);
+  for(const [id,value] of Object.entries(object(data.album)?data.album:{})){
+    if(!validId(id)){keepRaw('album entry',{id,value});continue;}
+    const record=legacy?legacyRecord(id,value):value;
+    const moves=restore(all.get(id),record,true);
+    if(moves)s.album[id]=moves;else s.held.push({kind:'album',id,value:record});
+  }
+  if(!legacy){
+    if(!Array.isArray(data.held))keepRaw('held',data.held);
+    for(const h of Array.isArray(data.held)?data.held:[]){
+      if(!isHeld(h)){keepRaw('held entry',h);continue;}
+      // An earlier orphan can return when an explicit migration becomes available.
+      const moves=h.kind==='album'?restore(all.get(h.id),h.value,true):null;
+      if(moves)s.album[h.id]??=moves;else s.held.push(h);
+    }
+  }
+  let interrupted=false;
+  if(validId(data.levelId)){
+    const record=legacy?legacyRecord(data.levelId,data.moves):data.current;
+    const l=all.get(data.levelId), inFlight=restore(l,record,false);
+    if(l)s.levelId=l.id;
+    if(l&&inFlight){s.moves=inFlight;if(won(l,inFlight))s.album[l.id]??=inFlight;}
+    else {
+      s.moves=(s.album[s.levelId]??[]).map(m=>({...m}));
+      s.held.push({kind:'current',id:data.levelId,value:record??null});
+      interrupted=true;
+    }
+  }else interrupted=true;
+  s.held=uniqueHeld(s.held);
+  return {session:s,interrupted};
 }
+
 export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:string;writable:boolean}{
-  let damaged=false;for(const k of SLOTS)try{
-    const v=store.getItem(k);if(v===null)continue;const s=read(v,catalog);
-    return {s,warning:damaged?'Открыта запасная копия.':'',writable:true};
-  }catch{damaged=true;}
-  return {s:fresh(catalog),warning:damaged?'Сохранение недоступно. Играйте в этой вкладке; прежние данные не перезаписываются.':'',writable:!damaged};
+  let damaged=false,future=false,denied=false;
+  const slots=SLOTS.map(k=>{
+    let raw:string|null;
+    try{raw=store.getItem(k);}catch{denied=true;return null;}
+    if(raw===null)return null;
+    try{return read(raw,catalog);}catch(err){damaged=true;future||=err instanceof FutureSchema;return null;}
+  });
+  const [primary,backup]=slots, result=primary??backup;
+  if(!result){
+    const blocked=damaged||denied;
+    return {s:fresh(catalog),warning:blocked?'Сохранение недоступно. Играйте в этой вкладке; прежние данные не перезаписываются.':'',writable:!blocked};
+  }
+  const s=result.session, warnings:string[]=[];
+  if(!primary)warnings.push('Открыта запасная копия.');
+  else if(backup){
+    s.album={...backup.session.album,...s.album};
+    s.held=uniqueHeld([...s.held,...backup.session.held.filter(h=>h.kind==='album')]);
+    if(result.interrupted&&s.moves.length===0&&s.album[s.levelId])s.moves=s.album[s.levelId].map(m=>({...m}));
+  }
+  if(result.interrupted)warnings.push('Незавершённый заказ из старого сохранения не открыт; его данные сохранены отдельно.');
+  if(s.held.length)warnings.push('Есть записи прошлой версии или неподтверждённые оттиски. Они сохранены отдельно; остальные заказы доступны.');
+  if(future||denied)warnings.push('Перезапись отключена, чтобы не потерять данные из другого сохранения.');
+  return {s,warning:warnings.join(' '),writable:!future&&!denied};
 }
+
 export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
-  try {
-    const raw=JSON.stringify({schema:1,data:s});read(raw,catalog);
-    const old=store.getItem(SLOTS[0]);let previousGood=false;
-    if(old!==null)try{read(old,catalog);previousGood=true;}catch{/* preserve valid backup */}
+  try{
+    const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
+    if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return false;
+    const album:Record<string,{revision:number;moves:Move[]}>={};
+    for(const [id,moves] of Object.entries(s.album)){
+      const ll=all.get(id);
+      if(!ll||!recipe(ll,moves)||!won(ll,moves))return false;
+      album[id]={revision:ll.revision,moves};
+    }
+    const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:s.held};
+    const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
+    const old=store.getItem(SLOTS[0]), backup=store.getItem(SLOTS[1]);
+    let previousGood=false;
+    for(const slot of [old,backup]){
+      if(slot===null)continue;
+      try{read(slot,catalog);if(slot===old)previousGood=true;}catch(err){if(err instanceof FutureSchema)return false;}
+    }
     if(previousGood)store.setItem(SLOTS[1],old!);
     store.setItem(SLOTS[0],raw);return true;
   }catch{return false;}

@@ -2,7 +2,8 @@ export type Ink = 'B' | 'O' | 'K';
 export type Cell = Ink | '.';
 export type Turn = 0 | 1 | 2 | 3;
 export type Plate = { id: string; title: string; ink: Ink; mask: string[]; turns: Turn[] };
-export type Level = { id: string; revision: number; title: string; brief: string; note: string; target: string[]; plates: Plate[] };
+export type ReplayMigration = { fromRevision: number; plateIds: Readonly<Record<string,string>> };
+export type Level = { replayMigrations?: readonly ReplayMigration[]; id: string; revision: number; title: string; brief: string; note: string; target: string[]; plates: Plate[] };
 export type Move = { id: string; turn: Turn };
 
 export function validate(level: Level): void {
@@ -17,6 +18,13 @@ export function validate(level: Level): void {
     ids.add(p.id);
     if (p.mask.length !== n || p.mask.some(s => s.length !== n || /[^.#]/.test(s)) || !p.mask.some(s => s.includes('#'))) fail('mask');
     if (!p.turns.length || new Set(p.turns).size !== p.turns.length || p.turns.some(v => ![0,1,2,3].includes(v))) fail('turn');
+  }
+  const from=new Set<number>();
+  for (const m of level.replayMigrations??[]) {
+    if (!Number.isSafeInteger(m.fromRevision)||m.fromRevision<1||m.fromRevision>=level.revision||from.has(m.fromRevision)) fail('migration revision');
+    from.add(m.fromRevision);
+    const pairs=Object.entries(m.plateIds);
+    if (!pairs.length||new Set(pairs.map(([,id])=>id)).size!==pairs.length||pairs.some(([old,id])=>!(/^[a-z][a-z0-9-]*$/).test(old)||!ids.has(id))) fail('migration plates');
   }
 }
 
