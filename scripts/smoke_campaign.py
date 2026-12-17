@@ -14,9 +14,17 @@ assert len(manifest)>=24, 'The regression anchor requires the first 24 orders'
 requested=os.environ.get('CAMPAIGN_SMOKE_COUNT','24')
 count=len(manifest) if requested=='all' else int(requested)
 assert 1<=count<=len(manifest), 'Requested count is outside the fixed manifest'
-sample=manifest[:count]
+first=int(os.environ.get('CAMPAIGN_SMOKE_START','1'))
+assert 1<=first<=count, 'First order is outside the requested prefix'
+sample=manifest[first-1:count]
+previous={o['id']:{'revision':o['revision'],'moves':o['verifiedRecipe']} for o in manifest[:first-1]}
 series_ids=list(dict.fromkeys(order['seriesId'] for order in manifest))
 evidence=root/'docs/evidence'
+viewports=((390,844),(1440,900))
+requested_width=os.environ.get('CAMPAIGN_SMOKE_WIDTH')
+if requested_width:
+    viewports=tuple(v for v in viewports if v[0]==int(requested_width))
+    assert viewports,'Unknown requested viewport'
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -26,11 +34,18 @@ Thread(target=server.serve_forever,daemon=True).start()
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(channel=os.environ.get('SMOKE_CHANNEL','msedge'),headless=True)
-        for width,height in ((390,844),(1440,900)):
+        for width,height in viewports:
             page=browser.new_page(viewport={'width':width,'height':height},has_touch=width<500,reduced_motion='reduce')
             external,errors=[],[]
             page.on('request',lambda req: external.append(req.url) if not req.url.startswith(url) else None)
             page.on('pageerror',lambda err: errors.append(str(err)))
+            if previous:
+                opening=sample[0]
+                seed={'schema':2,'data':{'levelId':opening['id'],'current':{'revision':opening['revision'],'moves':[]},
+                    'album':previous,'muted':True,'patterns':True,'held':[]}}
+                page.add_init_script("(value=>{const key='inkfold.v1.primary';"
+                    "if(location.protocol==='http:'&&!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(value));})("
+                    +json.dumps(seed)+")")
             page.goto(url)
             use=lambda selector: page.locator(selector).tap() if width<500 else page.locator(selector).press('Enter')
             def lay(move,order_id):
@@ -75,12 +90,22 @@ try:
                     assert not page.locator('#next').is_visible(), 'Cover applied before the disputed intersection accepted'
                     for _ in range(4):
                         use('#undo')
+                if order['id']=='IA-0105':
+                    use('#p-south')
+                    assert page.locator('#rotate').is_disabled()
+                    assert '», 180°' in page.locator('#inspect').inner_text()
                 solution=order['verifiedRecipe']
-                if width>=500 and order['id'] in ('IA-0057','IA-0072','IA-0096'):
+                if width>=500 and order['id']=='IA-0101':
+                    original=next(m['turn'] for m in solution if m['id']=='end-ink')
+                    solution=[{'id':part,'turn':turn} for part,turn in
+                        [('bridge',0),('end-ink',2-original),('binder',0),('stripe',0),('note',0)]]
+                if width>=500 and order['id'] in ('IA-0057','IA-0072','IA-0096','IA-0111','IA-0115'):
                     alternatives={
                         'IA-0057':[('reversible',2),('ground',0),('correction',0),('index',0)],
                         'IA-0072':[('bypass',0),('foundation',0),('repair',2),('seal',0)],
                         'IA-0096':[('background',0),('left-cap',0),('arrow',1),('right-cap',0),('ribbon',0),('seal',0)],
+                        'IA-0111':[('pair-a',2),('pair-b',2),('divider',0),('check',0)],
+                        'IA-0115':[('field',0),('cap',0),('half-one',0),('half-two',0),('serial',0)],
                     }
                     solution=[{'id':part,'turn':turn} for part,turn in alternatives[order['id']]]
                 for move in solution:
@@ -96,7 +121,7 @@ try:
             for i,series in enumerate(series_ids):
                 prefix=[o for o in sample if o['seriesId']==series]
                 if not prefix:
-                    break
+                    continue
                 if len(series_ids)>1:
                     page.locator('#album-series-number').fill(str(i+1))
                     page.locator('#album-series-number').press('Enter')
@@ -113,12 +138,16 @@ try:
                         break
                     use('#album-next-page')
                 end+=len(seen)
-            assert end==count
+            assert end==len(sample)
+            if previous:
+                data=page.evaluate("JSON.parse(localStorage.getItem('inkfold.v1.primary')).data")
+                assert {k:data['album'][k] for k in previous}==previous
+                assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
-            print(f'{width}x{height}: {count} accepted and restored, bounded series pages, exact plate poses/cells, local only')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()
 finally:

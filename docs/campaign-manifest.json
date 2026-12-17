@@ -2842,5 +2842,789 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0097",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Две половины клише",
+    "teachingObjective": "Синяя метка связывает обе половины: она должна закрыть связку и тёмные выступы на разных участках.",
+    "signatureVersion": 2,
+    "signature": "b06fb645c06a5bb61ce9ff3ed9a2f6dd174fc66c86113be09ce1856110b2f284",
+    "nodes": 336,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0098",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Гребень под общей лентой",
+    "teachingObjective": "Внутри каждой пары порядок свободен. Переход к финишной паре допустим только после обеих дорожек.",
+    "signatureVersion": 2,
+    "signature": "6b2891fa46e43cb7afa3271c70ff66246a0b6bc1598bd62f3c8f35948f81a4bf",
+    "nodes": 50,
+    "verifiedRecipe": [
+      {
+        "id": "south",
+        "turn": 0
+      },
+      {
+        "id": "north",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "weft",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0099",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Передышка: один дальний край",
+    "teachingObjective": "Смотрите на дальний крючок, а не на центр: два положения дают заметно разные края.",
+    "signatureVersion": 2,
+    "signature": "77a1a8ada090ecd15801c40fb52d5ba095687328978ad537259a627cf91c3d2e",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "hook",
+        "turn": 2
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "note",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0100",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Красный узел на стыке",
+    "teachingObjective": "До тёмного отрезка нужны два кирпичных источника. Один приходит с верхней плашки, второй можно печатать раньше.",
+    "signatureVersion": 2,
+    "signature": "0ae1c3b06289f40139ffadf53e750199239ff14204c916c19dc1888a04b8036c",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "marker",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "wood",
+        "turn": 1
+      },
+      {
+        "id": "base",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0101",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Звено между двумя кромками",
+    "teachingObjective": "Нулевое звено ждёт тёмная накладка, полуоборот ждёт синяя правая кромка. Меняя угол, поменяйте и нужного соседа.",
+    "signatureVersion": 2,
+    "signature": "32d7f53fdc8200922b4ceae9314743d4eb1d2d5bc4ed470211a5c425c0c48f1b",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "binder",
+        "turn": 0
+      },
+      {
+        "id": "end-ink",
+        "turn": 2
+      },
+      {
+        "id": "bridge",
+        "turn": 0
+      },
+      {
+        "id": "note",
+        "turn": 0
+      },
+      {
+        "id": "stripe",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0102",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Треугольник перекрытий",
+    "teachingObjective": "Найдите порядок трёх направляющих. Две поздние метки должны лечь после третьей, но могут меняться местами.",
+    "signatureVersion": 2,
+    "signature": "876b0e1d341665b9f9117a2112fa7f112e69d9eb2ebe4bdc1f5c0cdc1d85237c",
+    "nodes": 250,
+    "verifiedRecipe": [
+      {
+        "id": "slant",
+        "turn": 0
+      },
+      {
+        "id": "track",
+        "turn": 0
+      },
+      {
+        "id": "third",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "margin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0103",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Рамка и её второй конец",
+    "teachingObjective": "Если рамки смотрят верно, тёмная застёжка должна оставаться видна по центру и сбоку.",
+    "signatureVersion": 2,
+    "signature": "b8139a645cbb5cd153ea0ba9273cd5d620d7218292f5762b7f65eaa79c6fb8ef",
+    "nodes": 934,
+    "verifiedRecipe": [
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "fastener",
+        "turn": 0
+      },
+      {
+        "id": "open",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "band",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0104",
+    "revision": 1,
+    "family": "typecase-branches",
+    "seriesId": "typecase-branches",
+    "series": "Развилки наборной кассы",
+    "name": "Маршрут с общим корешком",
+    "teachingObjective": "Две отметки относятся к разным участкам: верхняя требует готового корешка, нижняя удерживает цвет второй линии.",
+    "signatureVersion": 2,
+    "signature": "31a250fddab6b51ee5ccbec25e167950738169fdfe0ea25ab264a6e348ed6d58",
+    "nodes": 72,
+    "verifiedRecipe": [
+      {
+        "id": "base-b",
+        "turn": 0
+      },
+      {
+        "id": "base-a",
+        "turn": 0
+      },
+      {
+        "id": "cross",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "top-tag",
+        "turn": 0
+      },
+      {
+        "id": "second-tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0105",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Узел со смещённым нулём",
+    "teachingObjective": "Скошенный крючок выбирайте по пустому полю. Угол линейки не надо поворачивать: он установлен заранее.",
+    "signatureVersion": 2,
+    "signature": "734091c86e3f589386728252366c86b98dd048f61aa806b647ca8fb661fbd9a9",
+    "nodes": 18,
+    "verifiedRecipe": [
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "north",
+        "turn": 3
+      },
+      {
+        "id": "stem",
+        "turn": 0
+      },
+      {
+        "id": "south",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0106",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Согласование двух плеч",
+    "teachingObjective": "Сначала левое плечо, затем правое: их открытая общая клетка остаётся кирпичной. Упор закрывает только соседнюю.",
+    "signatureVersion": 2,
+    "signature": "56aa9d8aa6173bb3981488a176daf1302645c3c9f615759cdf8957377518af2e",
+    "nodes": 257,
+    "verifiedRecipe": [
+      {
+        "id": "name",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "cross",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0107",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Узор двух шарниров",
+    "teachingObjective": "Поверните оба инструмента независимо и только затем решайте, нужна ли общая планка сверху.",
+    "signatureVersion": 2,
+    "signature": "2318f511932ad14c3d5890757aa30b39740fccf2529b01b01c95fe463e5a95c1",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "stamp",
+        "turn": 0
+      },
+      {
+        "id": "hinge-a",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "hinge-b",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0108",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Передышка: две засечки",
+    "teachingObjective": "Поверните первую засечку. Две короткие метки ложатся на неё разными краями и после этого не зависят друг от друга.",
+    "signatureVersion": 2,
+    "signature": "da66e5ba06368073450637576c4406c1846e89ed4cefc45520511749f69bf48f",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "pin-a",
+        "turn": 3
+      },
+      {
+        "id": "pin-b",
+        "turn": 0
+      },
+      {
+        "id": "letter",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0109",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Защёлка над кольцом",
+    "teachingObjective": "Смотрите на выпуклый край: допустимый поворот защёлки оставляет различимый след по обе стороны.",
+    "signatureVersion": 2,
+    "signature": "eb3e09be81bcca721d1b8b753601b4f9b17d672490ecf4f180669dcf59890e8c",
+    "nodes": 55,
+    "verifiedRecipe": [
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "cut",
+        "turn": 0
+      },
+      {
+        "id": "ring",
+        "turn": 0
+      },
+      {
+        "id": "latch",
+        "turn": 1
+      },
+      {
+        "id": "accent",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0110",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Две ненулевые метки",
+    "teachingObjective": "Неправильная четверть похожа в центре, но создаёт лишние клетки по дальнему краю.",
+    "signatureVersion": 2,
+    "signature": "b5185a43aaa5f7cec0d6bdc4cb62f84d147a51c62e898cede157bad12ef230de",
+    "nodes": 279,
+    "verifiedRecipe": [
+      {
+        "id": "pivot-a",
+        "turn": 1
+      },
+      {
+        "id": "pivot-b",
+        "turn": 3
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "guide",
+        "turn": 0
+      },
+      {
+        "id": "screw",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0111",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Зеркало двух оттисков",
+    "teachingObjective": "Если повернуть только один инструмент, часть углов совпадёт, а другая останется пустой.",
+    "signatureVersion": 2,
+    "signature": "03c4081ef21a200155ae8fb426331793bddf2bc1bc445853cc0059ec0d75f70b",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "divider",
+        "turn": 0
+      },
+      {
+        "id": "pair-a",
+        "turn": 0
+      },
+      {
+        "id": "pair-b",
+        "turn": 0
+      },
+      {
+        "id": "check",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0112",
+    "revision": 1,
+    "family": "scales-and-locks",
+    "seriesId": "scales-and-locks",
+    "series": "Шкалы и блокировки",
+    "name": "Три стопора на оси",
+    "teachingObjective": "Порядок зависит от открытых контактов. Не меняйте третий стопор вместе с первыми двумя, если клетка уже совпала.",
+    "signatureVersion": 2,
+    "signature": "f362fbee01d80b88be2ec94bdac458f0cb577296f027a01c181fd31e996ce473",
+    "nodes": 15433,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "stop-one",
+        "turn": 0
+      },
+      {
+        "id": "stop-two",
+        "turn": 0
+      },
+      {
+        "id": "tag-b",
+        "turn": 0
+      },
+      {
+        "id": "tag-a",
+        "turn": 0
+      },
+      {
+        "id": "stop-three",
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "IA-0113",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Метка с другой краской",
+    "teachingObjective": "Большую площадь скрывает накладка. Сравните открытый кирпичный выступ и синий разрыв у её края.",
+    "signatureVersion": 2,
+    "signature": "5d7dad60adcb102c33dca633ce99b0480577e019c572432f0e0f9817f8588bab",
+    "nodes": 71,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "other",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "letter",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0114",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Контрольный полулист",
+    "teachingObjective": "Кирпичная форма идёт над первой синей, но боковая кромка нужна под финальной стрелкой. Два пересечения читаются отдельно.",
+    "signatureVersion": 2,
+    "signature": "c8c9566de9cb7dee10b04c3476e1800178252b1d54f9344c6d37bc3c7a0508e8",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "elev",
+        "turn": 0
+      },
+      {
+        "id": "alter",
+        "turn": 0
+      },
+      {
+        "id": "ribbon",
+        "turn": 0
+      },
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "arrow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0115",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Наборная строка или две литеры",
+    "teachingObjective": "С цельной строкой идите к синему канту после печати. Две отдельные литеры не касаются канта и дают другой, более длинный маршрут.",
+    "signatureVersion": 2,
+    "signature": "8ee85cf23eb47076de74fce5bc47d9de7aac2e25c2d4ebbe7dfe2ce524de282c",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "half-one",
+        "turn": 0
+      },
+      {
+        "id": "field",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "serial",
+        "turn": 0
+      },
+      {
+        "id": "half-two",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0116",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Передышка: метка края",
+    "teachingObjective": "Выбирайте угол по тому, что вы хотите положить позже: кромку или оранжевый ус.",
+    "signatureVersion": 2,
+    "signature": "41123c5c926ed97e9bc4749fe128d2a30a71fb8c487caa60f41254104a46dbcf",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "fork",
+        "turn": 2
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0117",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Две нити под одним номером",
+    "teachingObjective": "Правильный номер не обязательно последний оттиск: открытые нити показывают порядок с обеих сторон.",
+    "signatureVersion": 2,
+    "signature": "419c89c521cce25c74e928258c7cfe0aad70a16bd7b42c302a82127cdc43e85a",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "track-a",
+        "turn": 0
+      },
+      {
+        "id": "track-b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "numero",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0118",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Проба между двумя полями",
+    "teachingObjective": "Нулевой угол надо скрыть тёмной накладкой, а 180° — синей внешней рамкой. Можно вообще пропустить пробу.",
+    "signatureVersion": 2,
+    "signature": "07e4d87e0e9b4c3c05c318df6728fb73aa67515970fbff9dc38b548556f6ea01",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "touch",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0119",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Стыковочные окна",
+    "teachingObjective": "Широкий борт лежит под двумя разными следами. Затем оба открытых края нужно соединить одной накладкой.",
+    "signatureVersion": 2,
+    "signature": "5d681e22c6383c9cfa465995ad12972894a7bf6647a0a8451ead039dc95c276d",
+    "nodes": 472,
+    "verifiedRecipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "over",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0120",
+    "revision": 1,
+    "family": "batch-inspection",
+    "seriesId": "batch-inspection",
+    "series": "Контроль партии",
+    "name": "Печать на двух сортах бумаги",
+    "teachingObjective": "Три инструмента нельзя повернуть одинаково. Сверьте форму с дальним углом, накладку — со стыком, край — с белым полем.",
+    "signatureVersion": 2,
+    "signature": "9a446f8e5451db54bebb78e436494aea7fabf957e126e345f7d4f3d9acdf9fc6",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "shape",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 1
+      },
+      {
+        "id": "onetip",
+        "turn": 0
+      },
+      {
+        "id": "band",
+        "turn": 2
+      }
+    ]
   }
 ]
