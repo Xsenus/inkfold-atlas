@@ -131,3 +131,18 @@ test('existing strokes change which spare or pose can recover the sheet',()=>{
  assert.notEqual(projected(420).key,projected(398).key);
  assert.notEqual(projected(432).key,projected(408).key);
 });
+
+test('IA-0411, IA-0415 and IA-0427 describe exactly the supported orders',()=>{
+ assert.match(level(411).note,/в 0° ставьте до синей полосы. Боковую ставьте до тёмной заклёпки/);
+ assert.ok(succeeds(411,'anchor tall blue'));
+ assert.ok(succeeds(411,'blue short anchor'));
+ assert.equal(canWin(411,'blue','anchor'),false);
+ assert.match(level(415).note,/шов, причал и замок можно печатать подряд/);
+ assert.ok(succeeds(415,'left right stop line bank lock'));
+ assert.ok(succeeds(415,'stop right left lock bank line'));
+ assert.match(level(427).note,/В 0° без малой точки/);
+ assert.ok(succeeds(427,'trace tag bed'));
+ assert.equal(succeeds(427,'tag bed trace'),false);
+ assert.ok(succeeds(427,'tag bed trace tab'));
+ assert.equal(succeeds(427,'tag bed tab trace'),false);
+});
