@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {chapterOf,levels} from '../.test-build/levels.js';
+import {catalog,levels} from '../.test-build/levels.js';
 import {validate,replay,won} from '../.test-build/core.js';
 import {solve,referencePaint} from '../.test-build/solver.js';
 import {campaignSignatures} from './canonical.mjs';
@@ -9,10 +9,10 @@ levels.forEach(validate);
 const signatures=campaignSignatures(levels);
 const ids=new Set(), manifest=levels.map((level,i)=>{
   if(ids.has(level.id))throw Error('Duplicate ID: '+level.id);ids.add(level.id);
-  const key=signatures[i];
+  const key=signatures[i], chapter=catalog.chapters[catalog.orders[i].chapterIndex].definition;
   const result=solve(level);
   if(!result.solution||result.exhausted||!won(level,result.solution)||referencePaint(level,result.solution)!==replay(level,result.solution).join(''))throw Error('No verified replay: '+level.id);
-  return {id:level.id,revision:level.revision,family:i<5?'intro-printmaking':chapterOf(level).id,series:chapterOf(level).title,name:level.title,teachingObjective:level.note,signatureVersion:2,signature:digest(key),nodes:result.nodes,verifiedRecipe:result.solution};
+  return {id:level.id,revision:level.revision,family:i<5?'intro-printmaking':chapter.id,seriesId:chapter.id,series:chapter.title,name:level.title,teachingObjective:level.note,signatureVersion:2,signature:digest(key),nodes:result.nodes,verifiedRecipe:result.solution};
 });
 const path=new URL('../docs/campaign-manifest.json',import.meta.url), json=JSON.stringify(manifest,null,2)+'\n';
 if(process.argv.includes('--write'))writeFileSync(path,json);

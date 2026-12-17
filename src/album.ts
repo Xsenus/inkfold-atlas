@@ -1,0 +1,108 @@
+import type {Campaign,Order} from './campaign.js';
+
+export const ALBUM_PAGE_SIZE=8;
+
+function element<T extends keyof HTMLElementTagNameMap>(tag:T,text?:string){
+  const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;
+}
+function button(id:string,text:string,click:()=>void){
+  const b=element('button',text);b.id=id;b.type='button';b.addEventListener('click',click);return b;
+}
+
+export function mountAlbum(host:HTMLElement,catalog:Campaign,progress:readonly string[],active:Order,open:(entry:Order)=>void){
+  const completed=new Set<string>(),tallies=Array<number>(catalog.chapters.length).fill(0);
+  for(const id of progress){
+    const order=catalog.get(id);
+    if(order&&!completed.has(id)){completed.add(id);tallies[order.chapterIndex]++;}
+  }
+  let chapter=active.chapterIndex,page=Math.floor(active.indexInChapter/ALBUM_PAGE_SIZE),current=active;
+  const items=element('div'), heading=element('h3'), section=element('section');
+  const navigation=element('div'), chapterControls=element('div'), pages=element('div'), announce=element('p','');
+  const wall=formForChapterJump();
+  const back=button('album-prev-series','← Предыдущая серия',()=>browse(chapter-1,0));
+  const forward=button('album-next-series','Следующая серия →',()=>browse(chapter+1,0));
+  const prevPage=button('album-prev-page','← Предыдущие заказы',()=>browse(chapter,page-1));
+  const nextPage=button('album-next-page','Следующие заказы →',()=>browse(chapter,page+1));
+  const pageStatus=element('p');
+  heading.id='album-series-title';heading.tabIndex=-1;section.setAttribute('aria-labelledby',heading.id);
+  navigation.className='album-navigation';chapterControls.className='album-series-controls';
+  pages.className='album-pages';items.className='chapter-orders';items.id='album-orders';
+  announce.className='album-sr';announce.setAttribute('role','status');announce.setAttribute('aria-live','polite');
+  for(const b of [back,forward,prevPage,nextPage])b.setAttribute('aria-controls',items.id);
+  chapterControls.append(back,forward);
+  navigation.append(chapterControls,wall.form);
+  pages.append(prevPage,pageStatus,nextPage);
+  section.append(heading,items,pages);host.replaceChildren(navigation,section,announce);
+
+  function formForChapterJump(){
+    const form=element('form'),label=element('label','Номер серии'),input=element('input'),submit=element('button','Перейти');
+    form.className='album-jump';input.id='album-series-number';label.htmlFor=input.id;
+    input.type='number';input.inputMode='numeric';input.min='1';input.step='1';input.max=String(catalog.chapters.length);input.required=true;
+    submit.type='submit';submit.setAttribute('aria-controls','album-orders');
+    form.append(label,input,submit);
+    form.addEventListener('submit',e=>{
+      e.preventDefault();const index=input.valueAsNumber-1;
+      if(Number.isInteger(index)&&index>=0&&index<catalog.chapters.length){browse(index,0);heading.focus();}
+    });
+    return {form,input};
+  }
+  const pageCount=()=>Math.ceil(catalog.chapters[chapter].orders.length/ALBUM_PAGE_SIZE);
+  function updateHeading(){
+    const item=catalog.chapters[chapter];
+    const text=item.definition.title+' · '+tallies[chapter]+'/'+item.orders.length;
+    if(heading.textContent!==text)heading.textContent=text;
+  }
+  const visible=new Map<string,HTMLButtonElement>();
+  function mark(b:HTMLButtonElement,order:Order){
+    const label=(completed.has(order.level.id)?'✓ ':'')+String(order.index+1).padStart(2,'0')+' · '+order.level.title;
+    if(b.textContent!==label)b.textContent=label;
+    if(order===current)b.setAttribute('aria-current','page');
+    else if(b.hasAttribute('aria-current'))b.removeAttribute('aria-current');
+  }
+  function drawPage(){
+    updateHeading();
+    const first=page*ALBUM_PAGE_SIZE, group=catalog.chapters[chapter];
+    const nodes=document.createDocumentFragment();
+    visible.clear();
+    for(const order of group.orders.slice(first,first+ALBUM_PAGE_SIZE)){
+      const b=button('album-'+order.level.id,'',()=>open(order));
+      visible.set(order.level.id,b);mark(b,order);nodes.appendChild(b);
+    }
+    // Rebuild only a bounded slice and only when moving between pages or series.
+    items.replaceChildren(nodes);
+    wall.input.value=String(chapter+1);
+    back.disabled=chapter===0;forward.disabled=chapter===catalog.chapters.length-1;
+    prevPage.disabled=page===0;nextPage.disabled=page===pageCount()-1;
+    pages.hidden=pageCount()===1;
+    pageStatus.textContent='Страница '+(page+1)+' из '+pageCount();
+    navigation.hidden=catalog.chapters.length===1;
+  }
+  function browse(c:number,p:number){
+    if(chapter===c&&page===p)return;
+    const focused=document.activeElement;
+    chapter=c;page=p;drawPage();
+    announce.textContent=heading.textContent+'. '+pageStatus.textContent;
+    if(focused instanceof HTMLButtonElement&&focused.disabled)heading.focus();
+  }
+  function select(order:Order){
+    if(order===current)return;
+    const previous=current;current=order;
+    const wanted=Math.floor(order.indexInChapter/ALBUM_PAGE_SIZE);
+    if(chapter!==order.chapterIndex||page!==wanted){
+      chapter=order.chapterIndex;page=wanted;drawPage();return;
+    }
+    for(const entry of [previous,order]){
+      const b=visible.get(entry.level.id);if(b)mark(b,entry);
+    }
+  }
+  function complete(order:Order){
+    if(completed.has(order.level.id))return;
+    completed.add(order.level.id);tallies[order.chapterIndex]++;
+    if(order.chapterIndex===chapter){
+      updateHeading();
+      const b=visible.get(order.level.id);if(b)mark(b,order);
+    }
+  }
+  drawPage();
+  return {select,complete};
+}

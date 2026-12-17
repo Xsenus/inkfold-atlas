@@ -1,18 +1,16 @@
 import {validate, type Level} from './core.js';
+import {makeCampaign} from './campaign.js';
 import {controlOrders} from './orders-control.js';
 
-export const chapters = [
+export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
   {id:'glasshouse',title:'Оранжерея',first:9,last:16},
-  {id:'night',title:'Ночная афиша',first:17,last:24}
+  {id:'night',title:'Ночная афиша',first:17,last:24},
+  // Planned series never create gameplay entries without an authored Level.
+  {id:'mist-maps',title:'Карты тумана',first:25,last:32},
+  {id:'depot-mosaic',title:'Мозаика депо',first:33,last:40},
+  {id:'labels-and-seals',title:'Бирки и штампы',first:41,last:48}
 ] as const;
-
-export function chapterOf(level:Level){
-  const n=Number(level.id.slice(3));
-  const chapter=chapters.find(series=>n>=series.first&&n<=series.last);
-  if(!chapter)throw Error('Missing campaign series: '+level.id);
-  return chapter;
-}
 
 export const levels: Level[] = [
   {id:'IA-0001',revision:1,title:'Марка на угол',brief:'На конверте не хватает одной синей марки. Поставьте её в верхний левый угол.',note:'Первая краска оставляет след только под выступами пластины.',target:['B.','..'],plates:[{id:'stamp',title:'Марка',ink:'B',mask:['#.','..'],turns:[0]}]},
@@ -24,5 +22,5 @@ export const levels: Level[] = [
     {id:'lanterns',title:'Фонари',ink:'K',mask:['#.#','...','...'],turns:[0]}, {id:'street',title:'Улица',ink:'O',mask:['...','###','...'],turns:[0]}, {id:'drain',title:'Водосток',ink:'B',mask:['.#.','.#.','.#.'],turns:[0]}]},
   ...controlOrders
 ];
-levels.forEach(l=>{validate(l);chapterOf(l);});
-if(new Set(levels.map(l=>l.id)).size!==levels.length)throw new Error('duplicate level id');
+levels.forEach(validate);
+export const catalog=makeCampaign(chapterDefinitions,levels);

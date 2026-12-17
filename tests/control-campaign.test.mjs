@@ -1,22 +1,24 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {levels,chapters,chapterOf} from '../.test-build/levels.js';
+import {catalog,levels} from '../.test-build/levels.js';
 import {replay,won} from '../.test-build/core.js';
 import {referencePaint} from '../.test-build/solver.js';
 import {canonical,campaignSignatures} from '../scripts/canonical.mjs';
 
 const proofs=JSON.parse(readFileSync(new URL('./fixtures/control-campaign.json',import.meta.url),'utf8'));
-test('fixed series total 24, same anchors, no mechanical or target-only duplicates',()=>{
-  assert.deepEqual(levels.map(l=>l.id),Array.from({length:24},(_,i)=>'IA-'+String(i+1).padStart(4,'0')));
-  assert.deepEqual(chapters.map(c=>levels.filter(l=>chapterOf(l)===c).length),[8,8,8]);
-  assert.equal(new Set(campaignSignatures(levels)).size,24);
-  // Additional editorial gate for this cohort: don't repeat the same picture
-  // even when the underlying rules differ and the main campaign gate would allow it.
-  assert.equal(new Set(levels.map(l=>canonical({...l,plates:[]}))).size,24);
-  assert.deepEqual(proofs.map(p=>p.id),levels.slice(5).map(l=>l.id));
+const anchor=JSON.parse(readFileSync(new URL('./fixtures/anchor-24.json',import.meta.url),'utf8'));
+test('first 24 stay fixed and distinct, without capping the full catalog at 24',()=>{
+  const cohort=levels.slice(0,anchor.length);
+  assert.equal(anchor.length,24);
+  assert.deepEqual(cohort.map(level=>({id:level.id,sha256:createHash('sha256').update(JSON.stringify(level)).digest('hex')})),anchor);
+  assert.deepEqual(catalog.chapters.slice(0,3).map(c=>[c.definition.id,c.orders.length]),[['street',8],['glasshouse',8],['night',8]]);
+  assert.equal(new Set(campaignSignatures(levels)).size,levels.length);
+  // Editorial gate for this cohort: don't repeat the picture even with different rules.
+  assert.equal(new Set(cohort.map(l=>canonical({...l,plates:[]}))).size,24);
+  assert.deepEqual(proofs.map(p=>p.id),cohort.slice(5).map(l=>l.id));
 });
-
 function minimum(level){
   const goal=level.target.join('');
   const poses=level.plates.map(p=>[...new Set(p.turns.map(turn=>referencePaint(level,[{id:p.id,turn}])))]

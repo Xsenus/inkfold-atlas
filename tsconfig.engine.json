@@ -7,6 +7,7 @@
   },
   "include": [
     "src/core.ts",
+    "src/campaign.ts",
     "src/levels.ts",
     "src/save.ts", "src/preview.ts",
     "src/solver.ts"
