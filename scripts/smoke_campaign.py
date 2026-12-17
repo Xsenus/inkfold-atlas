@@ -94,7 +94,15 @@ try:
                     use('#p-south')
                     assert page.locator('#rotate').is_disabled()
                     assert '», 180°' in page.locator('#inspect').inner_text()
-                sixth_wrong={
+                regression_wrong={
+                    'IA-0145':[('blue',0),('restore',0),('orange',0)],
+                    'IA-0147':[('blue',0),('base',0),('orange',3),('shade',0)],
+                    'IA-0151':[('dot',0),('track',0),('pivot',2),('burn',0)],
+                    'IA-0153':[('dark',0),('whole',0),('blue',0)],
+                    'IA-0157':[('dark',0),('blue',0),('wrong',0)],
+                    'IA-0161':[('form',0),('wide',0),('top',0),('low',0)],
+                    'IA-0162':[('bar',0),('base',0),('shade',0),('extra-k',0)],
+                    'IA-0168':[('piece-a',0),('spine',0),('cap',0),('piece-b',0),('tag',0)],
                     'IA-0124':[('leaf',0),('patch',0),('hinge-l',0),('zip',0),('hinge-r',0)],
                     'IA-0143':[('a',2),('z',0),('cap',0),('extra',1)],
                     'IA-0125':[('wedge',3),('dark',0)],
@@ -104,7 +112,7 @@ try:
                     'IA-0141':[('b-a',0),('b-b',0),('floor',0),('gate',0)],
                     'IA-0144':[('edge',0),('back',0),('joined',0),('tag',0)],
                 }
-                wrong=sixth_wrong.get(order['id'])
+                wrong=regression_wrong.get(order['id'])
                 if wrong:
                     for part,turn in wrong:
                         lay({'id':part,'turn':turn},order['id'])
@@ -117,14 +125,23 @@ try:
                     original=next(m['turn'] for m in solution if m['id']=='end-ink')
                     solution=[{'id':part,'turn':turn} for part,turn in
                         [('bridge',0),('end-ink',2-original),('binder',0),('stripe',0),('note',0)]]
-                if width>=500 and order['id'] in ('IA-0057','IA-0072','IA-0096','IA-0111','IA-0115','IA-0124','IA-0143','IA-0125','IA-0129','IA-0132','IA-0137','IA-0141','IA-0144'):
+                if width>=500 and order['id'] in ('IA-0057','IA-0072','IA-0096','IA-0111','IA-0115','IA-0124','IA-0143','IA-0125','IA-0129','IA-0132','IA-0137','IA-0141','IA-0144','IA-0147','IA-0151','IA-0153','IA-0157',
+                                             'IA-0161','IA-0162','IA-0167','IA-0168'):
                     alternatives={
                         'IA-0057':[('reversible',2),('ground',0),('correction',0),('index',0)],
                         'IA-0072':[('bypass',0),('foundation',0),('repair',2),('seal',0)],
                         'IA-0096':[('background',0),('left-cap',0),('arrow',1),('right-cap',0),('ribbon',0),('seal',0)],
                         'IA-0111':[('pair-a',2),('pair-b',2),('divider',0),('check',0)],
                         'IA-0115':[('field',0),('cap',0),('half-one',0),('half-two',0),('serial',0)],
-                        'IA-0124':[('leaf',0),('hinge-l',0),('zip',0),('hinge-r',0),('patch',0)],
+                        'IA-0145':[('blue',0),('restore',0),('orange',0)],
+                    'IA-0147':[('blue',0),('base',0),('orange',3),('shade',0)],
+                    'IA-0151':[('dot',0),('track',0),('pivot',2),('burn',0)],
+                    'IA-0153':[('dark',0),('whole',0),('blue',0)],
+                    'IA-0157':[('dark',0),('blue',0),('wrong',0)],
+                    'IA-0161':[('form',0),('wide',0),('top',0),('low',0)],
+                    'IA-0162':[('bar',0),('base',0),('shade',0),('extra-k',0)],
+                    'IA-0168':[('piece-a',0),('spine',0),('cap',0),('piece-b',0),('tag',0)],
+                    'IA-0124':[('leaf',0),('hinge-l',0),('zip',0),('hinge-r',0),('patch',0)],
                         'IA-0143':[('a',2),('z',0),('cap',0),('extra',0)],
                         'IA-0125':[('wedge',2),('dark',0)],
                         'IA-0129':[('north',0),('right',0),('tag',3),('left',0)],
@@ -132,6 +149,14 @@ try:
                         'IA-0137':[('trial',0),('lower',0),('upper',0),('connect',0)],
                         'IA-0141':[('b-a',2),('b-b',0),('gate',0),('floor',0)],
                         'IA-0144':[('edge',0),('back',0),('wide',0),('tag',0)],
+                        'IA-0147':[('blue',0),('base',0),('orange',0),('shade',0)],
+                        'IA-0151':[('track',0),('dot',0),('pivot',2),('burn',0)],
+                        'IA-0153':[('blue',0),('dark',0),('thin',0)],
+                        'IA-0157':[('dark',0),('blue',0),('spot',0)],
+                        'IA-0161':[('wide',0),('form',0),('top',0),('low',0)],
+                        'IA-0162':[('bar',0),('base',0),('shade',0),('extra-o',0)],
+                        'IA-0167':[('base',0),('riser',0),('edge',0),('shade',0),('lower',0)],
+                        'IA-0168':[('piece-a',0),('piece-b',0),('spine',0),('cap',0),('tag',0)],
                     }
                     solution=[{'id':part,'turn':turn} for part,turn in alternatives[order['id']]]
                 for move in solution:
@@ -171,8 +196,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()
