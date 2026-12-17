@@ -16234,5 +16234,821 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0505",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Последняя нота",
+    "teachingObjective": "Короткий путь: сначала нотный стан, потом синие ноты. Кирпичный такт от них не зависит. Если ноты уже на листе, после стана добавьте синюю нижнюю ноту в 0°.",
+    "signatureVersion": 2,
+    "signature": "2f89f8f00572373661455e5d939ae4701a7eb755f75d80288f737ec81d051f76",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0506",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Партия для двух рук",
+    "teachingObjective": "Тёмная правая партия нужна до кирпичной левой. Если печатаете только соединённые линии, ставьте их после левой партии. В раздельном варианте короткая линия в 0° идёт после левой партии, а верхнюю можно поставить раньше.",
+    "signatureVersion": 2,
+    "signature": "1b96e7fc840f11c3d0d973c05f9a0730c155ec81614654fb8fbc48ba5356e7b8",
+    "nodes": 235,
+    "verifiedRecipe": [
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "up",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0507",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Сбившийся аккорд",
+    "teachingObjective": "Если выбираете один нижний аккорд, поставьте его после нотного стана и верхнего аккорда. Если широкий уже был до верхнего, после верхнего поможет узкий. Лигатуру оставьте после синего и тёмной дуги.",
+    "signatureVersion": 2,
+    "signature": "b2a7ecffe79214259810f474a18cb9992468afdb903e096e12bb08e4c2b235d0",
+    "nodes": 1910,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "tie",
+        "turn": 0
+      },
+      {
+        "id": "alt",
+        "turn": 0
+      },
+      {
+        "id": "staff",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0508",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Вступление без ключа",
+    "teachingObjective": "Первый тёмный такт идёт до широкой пометки темпа. Вместо него можно поставить тёмный ограничитель в 0° после пометки, но до скрипичного ключа. Ключ и завершающая риска идут после широкой пометки.",
+    "signatureVersion": 2,
+    "signature": "6b4f98c1720ea4ea63aba3d4a63182dd7763e4200c6fa0be2d570f9324d01779",
+    "nodes": 89,
+    "verifiedRecipe": [
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "pace",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "key",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0509",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Тихий такт",
+    "teachingObjective": "Широкая пауза в 0° идёт до кирпичной границы, в 180° перед обеими. Короткая пауза мешает только синей границе: её можно поставить после кирпичной. Это варианты из трёх оттисков.",
+    "signatureVersion": 2,
+    "signature": "def15379ee0cb2b34379cb41160d21441afc60c95211a9844ca703b81158d5a7",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0510",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Отметка дирижёра",
+    "teachingObjective": "Короткую скобку в 0° поставьте после верхней партии, подпись после полевой метки. Широкая скобка не заменяет короткую, а если вы её используете, отпечатайте её до верхней партии.",
+    "signatureVersion": 2,
+    "signature": "77e9613b283d7591a02509001c231b3f06f410169b707c68c9db58329d5a376f",
+    "nodes": 337,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "cut",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0511",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Два смычка",
+    "teachingObjective": "Для верхней колодки, которую уже накрыл левый смычок, поставьте зарубку в 0° после смычка. Для нижней, которую накрыл правый смычок, разворачивайте зарубку на 180°.",
+    "signatureVersion": 2,
+    "signature": "eec0c98a737305771ef29ea6f8f7ba3cec15e1aec987d2f7129670a663efcc85",
+    "nodes": 148,
+    "verifiedRecipe": [
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "u",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      },
+      {
+        "id": "wb",
+        "turn": 0
+      },
+      {
+        "id": "wa",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0512",
+    "revision": 1,
+    "family": "orchestra-parts",
+    "seriesId": "orchestra-parts",
+    "series": "Листы для оркестра",
+    "name": "Замыкающий аккорд",
+    "teachingObjective": "Обычный альт в 0° идёт до скрипки и виолончели. Второй альт в 0° можно поставить после виолончели, но до скрипки. Общая скобка нужна после скрипки.",
+    "signatureVersion": 2,
+    "signature": "6466164b96e86010cc00ceac85594e1fca24cf5c8c3299a51eb73bea32f73765",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "alt",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0513",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Спицы в ободе",
+    "teachingObjective": "Для короткого пути широкая дуга нужна до ступицы, а короткая может идти и после кирпичных спиц. Широкую дугу печатайте до кирпичных спиц. Если эта дуга уже лежит поверх ступицы, запасной винт вернёт тёмную клетку, а спицы можно положить до или после винта.",
+    "signatureVersion": 2,
+    "signature": "d4964aea9f277e4dfc5db30ffa79e2f813e6e61827e87600cf0c5f7c61ba4e11",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "narrow",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "hub",
+        "turn": 0
+      },
+      {
+        "id": "spoke",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0514",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Шина после дождя",
+    "teachingObjective": "Бок рамы ставится поверх лужи и широкого обода. Укороченный обод можно поставить после рамы. Синюю малую кромку кладите после рамы, а если обод укороченный, то после него тоже.",
+    "signatureVersion": 2,
+    "signature": "8c46f00f6b20478c673228846eda70ccee37864f1699d27e42f1cfa7ab62102c",
+    "nodes": 825,
+    "verifiedRecipe": [
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "w",
+        "turn": 0
+      },
+      {
+        "id": "beam",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0515",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Вмятина под седлом",
+    "teachingObjective": "На пути из четырёх оттисков мягкая обивка идёт после седла и трубы. Если седло уже закрывает раннюю обивку, попробуйте положить запасную в 0° поверх седла. Боковой лепесток остаётся после седла.",
+    "signatureVersion": 2,
+    "signature": "64a4f2a4684087613f7b6cc4a7cfcfb29bfd3a20d310c963afd65032b9715664",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "rep",
+        "turn": 0
+      },
+      {
+        "id": "loin",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0516",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Педаль в разрезе",
+    "teachingObjective": "В пути без узкого отражателя широкий ставьте после оси и корпуса. Для исправления после корпуса используйте узкий отражатель, затем торцевую скобу. Пробка ставится после оси.",
+    "signatureVersion": 2,
+    "signature": "14071b50ffed96fcb68655f9b6220606d19171fcf16783647ed950d122264662",
+    "nodes": 183,
+    "verifiedRecipe": [
+      {
+        "id": "reserve",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0517",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Руль с изменённым хватом",
+    "teachingObjective": "Широкую ленту на коротком пути кладите до последнего синего оттиска: защёлки или кончика. Короткая лента годится и после синего оттиска; обе ленты в этих вариантах нужны после кривой руля и нижнего захвата.",
+    "signatureVersion": 2,
+    "signature": "d8e16ef7ac8897b1513001889996133f33bbfee3507cca35b2516e2202996d8b",
+    "nodes": 19,
+    "verifiedRecipe": [
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "curve",
+        "turn": 0
+      },
+      {
+        "id": "ribbon",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0518",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Мел на раме",
+    "teachingObjective": "Если выбираете одну прокладку, сначала отпечатайте раму. Полную прокладку кладите до меловой отметки в 0°; край прокладки не заходит на неё, и мел может появиться первым.",
+    "signatureVersion": 2,
+    "signature": "0f6cd556e418b58ea2ae0bca9f12027391c973b65505936785dd299e0ce53a14",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "alt",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0519",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Задний фонарь",
+    "teachingObjective": "На коротком пути ставьте крепление после бокового света. Если свет уже закрыл след крепления, резервная скоба в 0° исправит его. Красный край остаётся после бокового света и короткой засветки.",
+    "signatureVersion": 2,
+    "signature": "568f876433b8ab75cd2025d40e3a82fe957416b519e70889f13f67dd98a49ccf",
+    "nodes": 71,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0520",
+    "revision": 1,
+    "family": "bicycle-yard",
+    "seriesId": "bicycle-yard",
+    "series": "Велосипедный двор",
+    "name": "Крыло велосипеда",
+    "teachingObjective": "Широкое крыло должно быть раньше стойки. Короткое в 0° можно нанести после стойки, но в обоих вариантах после крыла идут короткий шов и тёмный край зазора на пути из пяти оттисков.",
+    "signatureVersion": 2,
+    "signature": "4f1b90beb0f1e8984833796a81ca011ab7f7660f701385c448eb7fcf6ec9f56c",
+    "nodes": 1945,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0521",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Антенна на чердаке",
+    "teachingObjective": "Длинная мачта идёт до изоленты. Короткая может лечь после изоленты, но нужна до наружной антенны. У короткого пути достаточно одной мачты.",
+    "signatureVersion": 2,
+    "signature": "009b374347c5f52dd334b843b925f2303568e470430682ba5ef5269cb0e2bb8e",
+    "nodes": 66,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0522",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Отражатель во дворе",
+    "teachingObjective": "На коротком пути широкая подставка идёт до тарелки и маленькой синей шайбы. Короткий кронштейн годится после тарелки, но тоже до шайбы.",
+    "signatureVersion": 2,
+    "signature": "9e5cada0795403de768deecc95f3921adc97a1605257f79db855e189a14ac95c",
+    "nodes": 156,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0523",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Наконечник провода",
+    "teachingObjective": "В 0° изоляцию печатайте до кирпичной втулки, в 180° можно после втулки, но до тёмного зажима. Поздний след в 0° закройте кирпичным запасным кольцом вверху. Для позднего следа в 180° нужна тёмная запасная скоба внизу.",
+    "signatureVersion": 2,
+    "signature": "a07ed089d34bbbeb74aab858c75cb6755e41569bb83553ce1873dc69d8556c3d",
+    "nodes": 723,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0524",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Клемма в корпусе",
+    "teachingObjective": "Широкая трубка нужна до синей отметки, узкая может идти после. Кирпичный колпачок всё равно положите после синего корпуса.",
+    "signatureVersion": 2,
+    "signature": "30a760bb5a4c78743b4b5b7653570376e93f29b8054315e1cb9e278dea9fba57",
+    "nodes": 143,
+    "verifiedRecipe": [
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "less",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0525",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Провод через окно",
+    "teachingObjective": "Распорка нужна после тёмной стенки. Если широкий провод отпечатан после распорки, верните её клетку ещё не использованной прищепкой в 180°. Короткий провод подходит и после распорки без поправки.",
+    "signatureVersion": 2,
+    "signature": "7cc584631cf15a66a19df7a8a0a1a78220fc00e92ba5a4ba8299730d24cdd351",
+    "nodes": 53,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0526",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Метка на шкале",
+    "teachingObjective": "Отпечатайте пометку после шкалы, а отметку на краю после циферблата. Эти две пары можно чередовать, пока порядок внутри каждой не меняется на коротком пути.",
+    "signatureVersion": 2,
+    "signature": "0899af66054fc0d373beaf3fb28cfaa4a95e6b742c442ef3f4e0eadb86eafd5b",
+    "nodes": 179,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0527",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Сдвоенный контакт",
+    "teachingObjective": "Сначала площадка, затем двойной контакт и сетка в любом порядке. Перемычка идёт после обоих; малая синяя правка в 0° возвращает цвет в центре после перемычки.",
+    "signatureVersion": 2,
+    "signature": "0545ca5d70d2ccf47387700a067cacbf8a77d10e972c7ecc89e1dd5cbb865c02",
+    "nodes": 1380,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "grid",
+        "turn": 0
+      },
+      {
+        "id": "splice",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0528",
+    "revision": 1,
+    "family": "old-antennas",
+    "seriesId": "old-antennas",
+    "series": "Альбом старых антенн",
+    "name": "Сигнал без повтора",
+    "teachingObjective": "Синий язычок нужен до тёмного кожуха, узкая панель после кожуха. Если хотите использовать широкую панель, кладите её до кожуха; узкую всё равно ставьте после кожуха, до или после итоговой метки.",
+    "signatureVersion": 2,
+    "signature": "1027afc04d931479f947873bcdc77559599312e0bc6d8571c650e5349b6237ba",
+    "nodes": 174,
+    "verifiedRecipe": [
+      {
+        "id": "tail",
+        "turn": 0
+      },
+      {
+        "id": "large",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "wall",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      }
+    ]
   }
 ]
