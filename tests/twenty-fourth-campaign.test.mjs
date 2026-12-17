@@ -173,3 +173,18 @@ test('same-looking mistakes differ by the actual affected cells and permits both
  assert.ok(succeeds(576,'a b c d e f'));
  assert.ok(succeeds(576,'a b c e f d'));
 });
+
+test('IA-0562 and IA-0569 also allow the repaired routes described by the hints',()=>{
+ assert.ok(succeeds(562,'b c e f d'));
+ assert.ok(succeeds(562,'b c e d f'));
+ assert.equal(succeeds(562,'b c e d'),false);
+ assert.equal(replay(level(562),code('b c e d'))[4],'O');
+ assert.equal(level(562).target.join('')[4],'B');
+ assert.ok(succeeds(569,'e d c'));
+ assert.ok(succeeds(569,'e a b c'));
+ assert.ok(succeeds(569,'e a c b'));
+ assert.equal(replay(level(569),code('a e b c'))[3],'O');
+ assert.equal(level(569).target.join('')[3],'K');
+ assert.equal(replay(level(569),code('e a c'))[9],'K');
+ assert.equal(level(569).target.join('')[9],'O');
+});
