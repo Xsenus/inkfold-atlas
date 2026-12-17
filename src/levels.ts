@@ -17,6 +17,7 @@ import {fourteenthOrders} from './orders-fourteenth.js';
 import {fifteenthOrders} from './orders-fifteenth.js';
 import {sixteenthOrders} from './orders-sixteenth.js';
 import {seventeenthOrders} from './orders-seventeenth.js';
+import {eighteenthOrders} from './orders-eighteenth.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -70,7 +71,10 @@ export const chapterDefinitions = [
   {id:'paper-theatre',title:'Бумажный театр',first:377,last:384},
   {id:'clock-workbench',title:'Стол часовщика',first:385,last:392},
   {id:'street-market',title:'Уличный рынок',first:393,last:400},
-  {id:'stained-glass',title:'Стёкла и фаски',first:401,last:408}
+  {id:'stained-glass',title:'Стёкла и фаски',first:401,last:408},
+  {id:'harbour-tides',title:'Пристань и прилив',first:409,last:416},
+  {id:'night-tram',title:'Ночной трамвай',first:417,last:424},
+  {id:'winter-greenhouse',title:'Зимняя теплица',first:425,last:432}
 ] as const;
 
 export const levels: Level[] = [
@@ -97,7 +101,8 @@ export const levels: Level[] = [
   ...fourteenthOrders,
   ...fifteenthOrders,
   ...sixteenthOrders,
-  ...seventeenthOrders
+  ...seventeenthOrders,
+  ...eighteenthOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);

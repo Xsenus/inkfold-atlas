@@ -12902,5 +12902,857 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0409",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Швартовный крюк",
+    "teachingObjective": "Клин 0° можно поставить после кромки и метки, но до крюка. При 90° клин идёт до кромки причала и кирпичной метки, а кромка уже до синей петли троса. Крюк оставьте после петли.",
+    "signatureVersion": 2,
+    "signature": "af30853c20099ad5a8defef8c8abd0efd97fe1e717ba770ad315401030ec86ce",
+    "nodes": 3370,
+    "verifiedRecipe": [
+      {
+        "id": "bank",
+        "turn": 0
+      },
+      {
+        "id": "water",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "loop",
+        "turn": 0
+      },
+      {
+        "id": "side",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0410",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Двойная кормовая линия",
+    "teachingObjective": "Киль идёт перед силуэтом. С длинной волной в 0° короткий путь: силуэт, волна, кант. Если берёте вместо неё вторую волну и кромку камышей, вторую в 0° ставьте после силуэта, а кант может быть раньше неё.",
+    "signatureVersion": 2,
+    "signature": "97f56b3f935bbd843fbb9ff77e4838d5d57802b295ec24d753600af5e9d49191",
+    "nodes": 170,
+    "verifiedRecipe": [
+      {
+        "id": "two",
+        "turn": 0
+      },
+      {
+        "id": "keel",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "one",
+        "turn": 0
+      },
+      {
+        "id": "three",
+        "turn": 0
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0411",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Бирка портового буя",
+    "teachingObjective": "Высокая в 0° ждёт, чтобы синяя полоса закрыла её выступ. Боковая ждёт тёмную заклёпку. Если обе накладки уже готовы, ни одну бирку нельзя допечатать без лишнего следа.",
+    "signatureVersion": 2,
+    "signature": "61b1ff3a569babbf33b629d61f259023775bb23e90c2cf5a17823950a4314e38",
+    "nodes": 26,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "anchor",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0412",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Стекло портового фонаря",
+    "teachingObjective": "Точку 0° можно поставить рано или поздно; рамка и отблеск меняются местами. Точка 90° идёт до ножки и синего стекла, а отблеск перед рамкой. Тёмная скоба в обоих вариантах остаётся после стекла.",
+    "signatureVersion": 2,
+    "signature": "c75cb13e74a002e5f92f19be7006e800f7ad6673a563714d3a4a6185c003ab6b",
+    "nodes": 1822,
+    "verifiedRecipe": [
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "glass",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "shine",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0413",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Переход через понтон",
+    "teachingObjective": "Широкий понтон идёт до синей линии воды. Вместо него короткий понтон можно поставить и после обеих скоб. Каждая кирпичная скоба идёт после линии воды, но им не требуется очередь друг относительно друга.",
+    "signatureVersion": 2,
+    "signature": "e87c8ca4633be7f2112c9d1f60420045f5fb42aa387eaa8ce493f058d1c87355",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "pont",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "route",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0414",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Флажок над настилом",
+    "teachingObjective": "Без крюка настил нужен раньше тени. Если настил уже закрыл часть тени, крюк в 0° вернёт синий след. Широкий флаг при этом всё равно нужен перед тенью и нижней стойкой.",
+    "signatureVersion": 2,
+    "signature": "e2086a948ca558ea30bee6b63653a7fc5751889a2c441eb6bada32a36e6155b7",
+    "nodes": 5578,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "pole",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "deck",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0415",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Метка двух створок",
+    "teachingObjective": "Тёмный шов идёт после левой створки и синего упора. Нижний причал нужен после правой створки и упора. Замок ждёт обе створки и синий упор. Оставьте эти три накладки на потом, а не печатайте их подряд.",
+    "signatureVersion": 2,
+    "signature": "ff4f350b300430a0714df5bcbdc497013128c0ea3dee9c46e0a322fa1e37012d",
+    "nodes": 6487,
+    "verifiedRecipe": [
+      {
+        "id": "stop",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "bank",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0416",
+    "revision": 1,
+    "family": "harbour-tides",
+    "seriesId": "harbour-tides",
+    "series": "Пристань и прилив",
+    "name": "Подъём разводного моста",
+    "teachingObjective": "При 0° тёмная опора идёт до фермы. При 180° их можно печатать в любом порядке, но обе должны быть до верхней балки. Тягло и поручень идут после балки, нижний столб после них.",
+    "signatureVersion": 2,
+    "signature": "229192351b2ededf9cc98750e4cbdb1cb54fc05bda99914e68acdeafde8f7e0d",
+    "nodes": 239,
+    "verifiedRecipe": [
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "span",
+        "turn": 0
+      },
+      {
+        "id": "beam",
+        "turn": 0
+      },
+      {
+        "id": "joint",
+        "turn": 0
+      },
+      {
+        "id": "rail",
+        "turn": 0
+      },
+      {
+        "id": "post",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0417",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Остановка у кольца",
+    "teachingObjective": "Без кольца контрольный край ставьте после плиты и синей полосы. Если берёте кольцо, оно должно идти до полосы и таблички остановки. В 180° кольцо вдобавок нужно раньше плиты.",
+    "signatureVersion": 2,
+    "signature": "871f2e5fa43e31dde31fc9616e3603e4968255d26d564007e893b69b48c8533c",
+    "nodes": 138,
+    "verifiedRecipe": [
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "lane",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0418",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Отблеск в вагоне",
+    "teachingObjective": "Большой отблеск нужен перед рамой и задвижкой. При замене ближний тоже идёт раньше обеих, а дальний в 0° можно отпечатать и позже. Кирпичный уголок всё равно идёт до задвижки.",
+    "signatureVersion": 2,
+    "signature": "706e244a3c05200297ab92a772a0ba89d1f1e06dcad877c8a685f1fd00a46728",
+    "nodes": 120,
+    "verifiedRecipe": [
+      {
+        "id": "glass",
+        "turn": 0
+      },
+      {
+        "id": "corner",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0419",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Контактная стрелка",
+    "teachingObjective": "Тяга 0° нужна до контактной линии. При 180° тяга нужна до кирпичного направления, а контактную линию допускается поставить раньше. Тёмный наконечник ждёт направление и линию, потом его перекрывает кирпичная точка.",
+    "signatureVersion": 2,
+    "signature": "3d08bc17617df0adfbf389e9b2425c6e3177d429f8ace37849a3e6c1bcd28129",
+    "nodes": 968,
+    "verifiedRecipe": [
+      {
+        "id": "wire",
+        "turn": 0
+      },
+      {
+        "id": "rail",
+        "turn": 2
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      },
+      {
+        "id": "switch",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0420",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Держатель билета",
+    "teachingObjective": "Если билет перекрыл синюю отметку, ячейка 0° вернёт её до номера. Если номер уже поставили после билета, поверните ячейку на 90°, а её лишний синий след закройте кирпичной точкой зажима.",
+    "signatureVersion": 2,
+    "signature": "e31bf820eddba56392f56e765ddc4b6db6c3151ea6d392c719972c0d1c4fa971",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "rail",
+        "turn": 0
+      },
+      {
+        "id": "ticket",
+        "turn": 0
+      },
+      {
+        "id": "reading",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0421",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Багажная полка",
+    "teachingObjective": "Торец 0° заменяет чемодан до тёмного зажима. Чемодан 180° тоже допустим, но нужен до полки, а торец должен остаться в работе. Полка идёт до нижней синей полосы и центральной балки.",
+    "signatureVersion": 2,
+    "signature": "12456ddfb5f673ce66436e32001addb2115f36d5a9e73e6b71fe8b54e53e67e9",
+    "nodes": 6694,
+    "verifiedRecipe": [
+      {
+        "id": "box",
+        "turn": 0
+      },
+      {
+        "id": "reserve",
+        "turn": 0
+      },
+      {
+        "id": "rack",
+        "turn": 0
+      },
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "clip",
+        "turn": 0
+      },
+      {
+        "id": "beam",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0422",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Надпись на двери",
+    "teachingObjective": "Сначала кирпичная табличка, потом правая створка. Тёмную ручку и кирпичный хвост надписи ставьте после обеих створок. Тёмная накладка ручки ждёт левую створку, но не правую.",
+    "signatureVersion": 2,
+    "signature": "f8625de5bed4781c3fcd757be1fdbf56302405e2d3760c0d1a4872bdd8d21845",
+    "nodes": 5083,
+    "verifiedRecipe": [
+      {
+        "id": "ink",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "rest",
+        "turn": 0
+      },
+      {
+        "id": "turn",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0423",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Щётка под стеклом",
+    "teachingObjective": "В 0° стекло и щётку можно переставить. Для 180° порядок такой: кирпичное крепление, щётка, стекло, штифт, синяя правка. В обоих углах крепление идёт до щётки и штифта.",
+    "signatureVersion": 2,
+    "signature": "fb42c22954d353fbdc528c6da5448e22b6f668e1122d87af8fa6b472d830082e",
+    "nodes": 359,
+    "verifiedRecipe": [
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "brush",
+        "turn": 0
+      },
+      {
+        "id": "glass",
+        "turn": 0
+      },
+      {
+        "id": "stop",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0424",
+    "revision": 1,
+    "family": "night-tram",
+    "seriesId": "night-tram",
+    "series": "Ночной трамвай",
+    "name": "Последний вагон",
+    "teachingObjective": "Силуэт 0° идёт раньше широкой дуги и сцепки. При 180° силуэт нужен до сцепки, синей накладки и концевого огня; дугу и защёлку можно поставить раньше силуэта. Защёлка всё равно раньше накладки и огня.",
+    "signatureVersion": 2,
+    "signature": "0e8da957731ec90264194cf903d01de18c8120e73ad1e6d52b9669fa39e89e90",
+    "nodes": 4333,
+    "verifiedRecipe": [
+      {
+        "id": "clip",
+        "turn": 0
+      },
+      {
+        "id": "spar",
+        "turn": 0
+      },
+      {
+        "id": "engine",
+        "turn": 2
+      },
+      {
+        "id": "trim",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0425",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Зазор в крыше",
+    "teachingObjective": "Торец 0° ставьте до фермы. Торец 90° можно поставить после фермы, но до синей полосы и капли. Тёмная распорка закрывает и линию, и след капли, поэтому обе синие формы должны быть раньше неё.",
+    "signatureVersion": 2,
+    "signature": "3a08e36c28c705e0ed0a37bba09612c76cbb260ae2554a3c03560c6646dfedfd",
+    "nodes": 50,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "cloud",
+        "turn": 0
+      },
+      {
+        "id": "cond",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0426",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Тонкий корешок",
+    "teachingObjective": "Оба корня печатайте после кирпичного слоя земли в коротком пути. Широкий корень ставьте до края земли; короткий можно поставить и после края. Синее окно всё равно идёт до кирпичного края.",
+    "signatureVersion": 2,
+    "signature": "cabf13dc6ba66e7a90823a20266f898dc641c5a8cf1de2b23ae2dc678e4e4df6",
+    "nodes": 517,
+    "verifiedRecipe": [
+      {
+        "id": "slit",
+        "turn": 0
+      },
+      {
+        "id": "root",
+        "turn": 0
+      },
+      {
+        "id": "seed",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "mold",
+        "turn": 0
+      },
+      {
+        "id": "part",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0427",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Снежная метка на стекле",
+    "teachingObjective": "В 0° порядок такой: синяя полоса, кирпичная метка и тёмный порог. При 90° сначала метка, потом синяя полоса, а потом маленькая кирпичная точка. Тёмный порог в этом варианте можно поставить раньше.",
+    "signatureVersion": 2,
+    "signature": "b08b2b6493387c13dc0484d9082975c92b399cd1c57f0a8771d888ee892e7f21",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "trace",
+        "turn": 0
+      },
+      {
+        "id": "tab",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0428",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Лампа у рассады",
+    "teachingObjective": "Короткий путь: тёмная ножка, грядка, свет, кирпичная проба. Если свет уже лёг перед грядкой, синий край в 0° положите после грядки, но до кирпичной пробы.",
+    "signatureVersion": 2,
+    "signature": "4d24eaf640acff616d2b6566129e7a54ed9325d5d62aaec04c4dce3210c8c78f",
+    "nodes": 582,
+    "verifiedRecipe": [
+      {
+        "id": "plate",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0429",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Боковина стеллажа",
+    "teachingObjective": "В 0° верхняя полка идёт до нижней, а нижняя до кирпичной кромки. При 180° нижнюю полку и кирпичную кромку можно переставить. Все три формы должны быть раньше тёмной стойки; синяя узкая планка нужна уже после неё.",
+    "signatureVersion": 2,
+    "signature": "885f88c69f6b691ecef5824275eb5a961c65e5638f586a5f33bc1598fc4b9821",
+    "nodes": 1475,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "st",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0430",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Ряд капель на коньке",
+    "teachingObjective": "Капли 0° печатайте до кирпичной планки. При 90° планка может быть раньше капель, зато капли нужны до карниза и кронштейна. Нижняя водяная линия ждёт карниз, кронштейн и планку; фиксатор идёт после неё.",
+    "signatureVersion": 2,
+    "signature": "800a84200c16abb03677f3c536e7c224303ffda3c27da956b3b3e168a3254b32",
+    "nodes": 1935,
+    "verifiedRecipe": [
+      {
+        "id": "second",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 1
+      },
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0431",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Два крыла форточки",
+    "teachingObjective": "Левый выступ 0° идёт до кирпичного шва. При 90° порядок со швом и петлёй свободен, но выступ нужен до кирпичной точки. Правый выступ и шов в обоих вариантах идут до тёмной петли.",
+    "signatureVersion": 2,
+    "signature": "433521bfc94ae9ef521c561b546b9a6a62992c3b2a5dbc72446eaf3fcfbeb4f9",
+    "nodes": 601,
+    "verifiedRecipe": [
+      {
+        "id": "ground",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "strip",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0432",
+    "revision": 1,
+    "family": "winter-greenhouse",
+    "seriesId": "winter-greenhouse",
+    "series": "Зимняя теплица",
+    "name": "Первый свет в теплице",
+    "teachingObjective": "Арка 0° идёт до левой распорки и сама вернёт кирпичную клетку во втором ряду, если её перекрыл свет. В 90° арка нужна перед правой распоркой и боковым светом; в 180° — перед левой, боковым светом и синей кромкой. После обоих поворотов перемычка идёт после бокового света.",
+    "signatureVersion": 2,
+    "signature": "d0f22acfa1ca18f20fdf0b2ad828f66bcf6867e87cfd31f825ddc594bbe0aade",
+    "nodes": 95,
+    "verifiedRecipe": [
+      {
+        "id": "arch",
+        "turn": 0
+      },
+      {
+        "id": "light",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      }
+    ]
   }
 ]
