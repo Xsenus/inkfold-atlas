@@ -402,25 +402,33 @@
   },
   {
     "id": "IA-0202",
-    "minLayers": 2,
-    "distinctMinimumRecipes": 2,
+    "minLayers": 3,
+    "distinctMinimumRecipes": 7,
     "recipe": [
       {
-        "id": "rim",
+        "id": "dark",
         "turn": 0
       },
       {
-        "id": "tag",
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "red",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "rim",
-        "turn": 2
+        "id": "dark",
+        "turn": 3
       },
       {
-        "id": "tag",
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "red",
         "turn": 0
       }
     ]
@@ -610,40 +618,40 @@
   {
     "id": "IA-0209",
     "minLayers": 4,
-    "distinctMinimumRecipes": 24,
+    "distinctMinimumRecipes": 2,
     "recipe": [
       {
-        "id": "b",
+        "id": "blue",
         "turn": 0
       },
       {
-        "id": "a",
-        "turn": 2
-      },
-      {
-        "id": "guard",
+        "id": "red",
         "turn": 0
       },
       {
-        "id": "orange",
+        "id": "blue-fix",
+        "turn": 0
+      },
+      {
+        "id": "edge",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "b",
+        "id": "blue",
         "turn": 0
       },
       {
-        "id": "a",
+        "id": "red",
         "turn": 0
       },
       {
-        "id": "guard",
+        "id": "edge",
         "turn": 0
       },
       {
-        "id": "orange",
+        "id": "blue-fix",
         "turn": 0
       }
     ]

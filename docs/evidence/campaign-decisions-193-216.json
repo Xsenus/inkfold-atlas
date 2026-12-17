@@ -28,15 +28,6 @@
       "total": 1
     },
     {
-      "id": "IA-0202",
-      "possible": [
-        "IA-0116",
-        "IA-0149",
-        "IA-0177"
-      ],
-      "total": 3
-    },
-    {
       "id": "IA-0205",
       "possible": [
         "IA-0066"
@@ -95,47 +86,6 @@
           "id": "IA-0080",
           "removed": [
             "lock"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "IA-0202",
-      "removed": [
-        "tag"
-      ],
-      "possible": [
-        {
-          "id": "IA-0006",
-          "removed": [
-            "bridge-lamps"
-          ]
-        },
-        {
-          "id": "IA-0099",
-          "removed": [
-            "note",
-            "pin"
-          ]
-        },
-        {
-          "id": "IA-0116",
-          "removed": [
-            "serial"
-          ]
-        },
-        {
-          "id": "IA-0135",
-          "removed": [
-            "edge-a",
-            "edge-b"
-          ]
-        },
-        {
-          "id": "IA-0169",
-          "removed": [
-            "plain",
-            "stop"
           ]
         }
       ]
@@ -1339,33 +1289,112 @@
     {
       "id": "IA-0202",
       "status": "complete",
-      "visited": 20,
-      "minimum": 2,
-      "orders": 2,
+      "visited": 81,
+      "minimum": 3,
+      "orders": 7,
       "plans": [
         {
-          "orders": 2,
-          "graph": "0:0,0:0",
+          "orders": 3,
+          "graph": "0:0,0:1,1:0",
           "placements": [
             {
-              "id": "tag",
+              "id": "blue",
               "turns": [
                 0
               ]
             },
             {
-              "id": "rim",
+              "id": "dark",
+              "turns": [
+                2
+              ]
+            },
+            {
+              "id": "red",
               "turns": [
                 0
               ]
             }
           ],
-          "before": []
+          "before": [
+            [
+              "dark",
+              "red"
+            ]
+          ]
+        },
+        {
+          "orders": 2,
+          "graph": "0:2,1:0,1:0",
+          "placements": [
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "dark",
+              "blue"
+            ],
+            [
+              "dark",
+              "red"
+            ]
+          ]
+        },
+        {
+          "orders": 2,
+          "graph": "0:2,1:0,1:0",
+          "placements": [
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                1
+              ]
+            },
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "dark",
+              "blue"
+            ],
+            [
+              "dark",
+              "red"
+            ]
+          ]
         }
       ],
       "cards": [
         {
-          "id": "tag",
+          "id": "blue",
           "allowed": [
             0
           ],
@@ -1374,17 +1403,23 @@
           ]
         },
         {
-          "id": "probe",
-          "allowed": [
-            0
-          ],
-          "inMinimum": []
-        },
-        {
-          "id": "rim",
+          "id": "dark",
           "allowed": [
             0,
+            1,
+            2,
+            3
+          ],
+          "inMinimum": [
+            0,
+            1,
             2
+          ]
+        },
+        {
+          "id": "red",
+          "allowed": [
+            0
           ],
           "inMinimum": [
             0
@@ -1890,34 +1925,34 @@
     {
       "id": "IA-0209",
       "status": "complete",
-      "visited": 520,
+      "visited": 324,
       "minimum": 4,
-      "orders": 24,
+      "orders": 2,
       "plans": [
         {
-          "orders": 8,
-          "graph": "0:0,0:2,1:0,1:0",
+          "orders": 1,
+          "graph": "0:1,1:0,1:1,1:1",
           "placements": [
             {
-              "id": "orange",
+              "id": "red",
               "turns": [
                 0
               ]
             },
             {
-              "id": "a",
+              "id": "blue",
               "turns": [
                 0
               ]
             },
             {
-              "id": "spare",
+              "id": "edge",
               "turns": [
                 0
               ]
             },
             {
-              "id": "guard",
+              "id": "red-fix",
               "turns": [
                 0
               ]
@@ -1925,39 +1960,43 @@
           ],
           "before": [
             [
-              "spare",
-              "guard"
+              "blue",
+              "red-fix"
             ],
             [
-              "spare",
-              "orange"
+              "red",
+              "blue"
+            ],
+            [
+              "red-fix",
+              "edge"
             ]
           ]
         },
         {
-          "orders": 8,
-          "graph": "0:0,0:2,1:0,1:0",
+          "orders": 1,
+          "graph": "0:1,1:0,1:1,1:1",
           "placements": [
             {
-              "id": "orange",
+              "id": "red",
               "turns": [
                 0
               ]
             },
             {
-              "id": "a",
-              "turns": [
-                2
-              ]
-            },
-            {
-              "id": "b",
+              "id": "blue",
               "turns": [
                 0
               ]
             },
             {
-              "id": "guard",
+              "id": "blue-fix",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
               "turns": [
                 0
               ]
@@ -1965,59 +2004,23 @@
           ],
           "before": [
             [
-              "a",
-              "guard"
+              "blue",
+              "red"
             ],
             [
-              "a",
-              "orange"
-            ]
-          ]
-        },
-        {
-          "orders": 8,
-          "graph": "0:0,0:2,1:0,1:0",
-          "placements": [
-            {
-              "id": "orange",
-              "turns": [
-                0
-              ]
-            },
-            {
-              "id": "spare",
-              "turns": [
-                0
-              ]
-            },
-            {
-              "id": "b",
-              "turns": [
-                0
-              ]
-            },
-            {
-              "id": "guard",
-              "turns": [
-                0
-              ]
-            }
-          ],
-          "before": [
-            [
-              "spare",
-              "guard"
+              "blue-fix",
+              "edge"
             ],
             [
-              "spare",
-              "orange"
+              "red",
+              "blue-fix"
             ]
           ]
         }
       ],
       "cards": [
         {
-          "id": "orange",
+          "id": "red",
           "allowed": [
             0
           ],
@@ -2026,18 +2029,7 @@
           ]
         },
         {
-          "id": "a",
-          "allowed": [
-            0,
-            2
-          ],
-          "inMinimum": [
-            0,
-            2
-          ]
-        },
-        {
-          "id": "spare",
+          "id": "blue",
           "allowed": [
             0
           ],
@@ -2046,7 +2038,7 @@
           ]
         },
         {
-          "id": "b",
+          "id": "blue-fix",
           "allowed": [
             0
           ],
@@ -2055,7 +2047,16 @@
           ]
         },
         {
-          "id": "guard",
+          "id": "edge",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "red-fix",
           "allowed": [
             0
           ],

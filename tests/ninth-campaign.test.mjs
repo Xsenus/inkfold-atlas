@@ -8,6 +8,7 @@ import {referencePaint,solve} from '../.test-build/solver.js';
 import {fresh,loadSession,saveSession,SLOTS} from '../.test-build/save.js';
 import {canonical,campaignSignatures} from '../scripts/canonical.mjs';
 import {profile} from '../scripts/decision-profile.mjs';
+import {decisiveProfile} from '../scripts/decisive-profile.mjs';
 import {minimum} from './campaign-proof.mjs';
 
 const fixture=name=>JSON.parse(readFileSync(new URL('./fixtures/'+name+'.json',import.meta.url),'utf8'));
@@ -17,20 +18,9 @@ const mv=(id,turn=0)=>({id,turn});
 const path=(...a)=>a.map(m=>typeof m==='string'?mv(m):m);
 const win=(i,...a)=>won(level(i),path(...a));
 const row=i=>profile(level(i),40_000,{sequences:true});
+const projected=i=>decisiveProfile(level(i),row(i));
 const marked=(i,...a)=>replay(level(i),path(...a));
 const mismatch=(i,...a)=>marked(i,...a).reduce((n,c,j)=>n+Number(c!==level(i).target.join('')[j]),0);
-
-// Count terminal continuations, stopping at the first win exactly as the UI does.
-function continuations(i,...prefix){
-  const l=level(i);
-  function scan(moves){
-    if(won(l,moves))return 1;
-    const used=new Set(moves.map(m=>m.id));
-    return l.plates.filter(p=>!used.has(p.id)).reduce((n,p)=>n+
-      p.turns.reduce((m,turn)=>m+scan([...moves,mv(p.id,turn)]),0),0);
-  }
-  return scan(path(...prefix));
-}
 
 test('192 raw anchors and three bounded series precede 216 canonical orders and targets',()=>{
   const prefix=levels.slice(0,216);
@@ -80,9 +70,9 @@ test('IA-0195 every successful path contains two deliberate temporary regression
 test('the middle workshop sustains a shorter and compact eight-order plateau',()=>{
   const min=(start,end)=>proof.filter(p=>Number(p.id.slice(3))>=start&&Number(p.id.slice(3))<=end).map(p=>p.minLayers);
   const total=(a,b)=>min(a,b).reduce((n,i)=>n+i,0);
-  assert.deepEqual(min(201,208),[2,2,3,3,3,2,2,3]);
+  assert.deepEqual(min(201,208),[2,3,3,3,3,2,2,3]);
   assert.ok(levels.slice(200,208).every(l=>l.target.length<=4));
-  assert.equal(total(201,208)/8,2.5);
+  assert.equal(total(201,208)/8,2.625);
   assert.equal(total(193,200)/8,4.75);
   assert.equal(total(209,216)/8,4.75);
 });
@@ -113,15 +103,19 @@ test('IA-0207 repairs the reversed essential pair at one angle and permanently s
   assert.equal(win(207,'b','a',mv('trial',0)),false);
 });
 
-test('IA-0209 equal first state has 8 versus 14 usable completions',()=>{
-  assert.deepEqual(marked(209,'a'),marked(209,'b'));
-  assert.equal(continuations(209,'a'),8);
-  assert.equal(continuations(209,'b'),14);
-  assert.ok(win(209,'b',mv('a',2),'guard','orange'));
-  assert.ok(win(209,'a','spare','orange','guard'));
-  assert.equal(win(209,'a','guard','spare','orange'),false);
+test('IA-0209 two conflicting cells require opposite repair colors for opposite orders',()=>{
+  assert.equal(win(209,'blue','red','edge'),false);
+  assert.equal(win(209,'red','blue','edge'),false);
+  assert.ok(win(209,'blue','red','blue-fix','edge'));
+  assert.ok(win(209,'red','blue','red-fix','edge'));
+  assert.equal(win(209,'blue','red','red-fix','edge'),false);
+  assert.equal(win(209,'red','blue','blue-fix','edge'),false);
+  assert.equal(win(209,'blue','red','edge','blue-fix'),false);
+  assert.equal(win(209,'red','blue','edge','red-fix'),false);
+  const recipes=row(209).plans.flatMap(p=>p.sequences.map(xs=>xs.join('/'))).sort();
+  assert.deepEqual(recipes,['blue/red/blue-fix/edge','red/blue/red-fix/edge']);
+  assert.notEqual(projected(209).key,projected(171).key);
 });
-
 test('IA-0212 replacement can follow the dark plate; IA-0214 replacement waits for another cover',()=>{
   assert.ok(win(212,'floor','z','pair','finish','edge'));
   assert.ok(win(212,'z','reserve','pair','finish','edge'));
@@ -158,4 +152,16 @@ test('downgrade to 192 stores a new receipt and active prefix losslessly in both
     assert.deepEqual(resumed.album,s.album);
     assert.ok(resumed.held.some(h=>h.id==='IA-0194'));
   }
+});
+
+test('IA-0202 early blue does not run out of options: a half-turn changes the required cover set',()=>{
+  assert.equal(row(202).minimum,3);
+  assert.equal(row(202).plans.length,3);
+  assert.ok(win(202,'dark','blue','red'));
+  assert.ok(win(202,mv('dark',1),'red','blue'));
+  assert.ok(win(202,'blue',mv('dark',2),'red'));
+  assert.equal(win(202,'blue',mv('dark',0),'red'),false);
+  assert.equal(win(202,'blue',mv('dark',1),'red'),false);
+  assert.equal(win(202,mv('dark',3),'blue','red'),false);
+  assert.notEqual(projected(202).key,projected(116).key);
 });
