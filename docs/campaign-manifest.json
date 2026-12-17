@@ -5770,5 +5770,745 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0193",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Два добрых начала, две разные цены",
+    "teachingObjective": "Узкая форма подходит и после трёх накладок. Широкая требует поздней кирпичной кромки и хотя бы одного тёмного перекрытия.",
+    "signatureVersion": 2,
+    "signature": "3c92baa752f44f27701d8a08da84beeeaad68365acf89d5fef24a51a46c3bb01",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "fine",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0194",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Рама ждёт нужную сторону обложки",
+    "teachingObjective": "Верхний хвост прячет черта, нижний — замок. Общая надпись завершает детали после трёх опор.",
+    "signatureVersion": 2,
+    "signature": "6b46d46e160b28d156966a013597cc3fbfa5adfd0ec72fc0673ebdcc0be69f4a",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "upper",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0195",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Два отката цвета на одном листе",
+    "teachingObjective": "Сначала синяя основа, затем кирпичная проба и синяя поправка верха. Только после них тёмный слой и синее восстановление низа.",
+    "signatureVersion": 2,
+    "signature": "c8905308d107ee7b1d85f951afbe237d8bff2bc1efa6b263460acc08cd2ff88d",
+    "nodes": 56,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0196",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Общее поле без врага в центре",
+    "teachingObjective": "Левый угол подготавливает синюю стяжку. Для тёмной отметки должны быть сделаны и стяжка, и правый оттиск.",
+    "signatureVersion": 2,
+    "signature": "7eb51fd3609b1d7ed0aa7d943c6cb31256db6523d41e80c731c9226e5f9171bf",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "joint",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0197",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Раньше общего узла",
+    "teachingObjective": "Синяя дорожка под тёмной перевязью, перевязь под кирпичной меткой. Синий финиш ждёт и кирпичную метку, и правую дорожку.",
+    "signatureVersion": 2,
+    "signature": "4d6a1e406abe6257fbe0efde83b267d1cbd499445bd895ecb0f9bb664dfaaab5",
+    "nodes": 178,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "tie",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0198",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Полоса у двух створок",
+    "teachingObjective": "Кирпичная створка подготавливает обе накладки. Тёмная и синяя затем прячут выступы, кирпичная кромка ложится поверх них, номер ждёт кромку.",
+    "signatureVersion": 2,
+    "signature": "427c285c52e9700e6ad875319e9f28fe0f2b682be0c04be7b1701cacbc1c2459",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "name",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0199",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Раскладка с двумя зависимыми углами",
+    "teachingObjective": "Сверьте две разные шкалы поворота. Если разделитель положить поверх синего, цвет общего контакта станет неверным.",
+    "signatureVersion": 2,
+    "signature": "aa0d49aa7eceafed80d08f53fb33c13b16a6d878a1a0577338f6b0f616ef8454",
+    "nodes": 116,
+    "verifiedRecipe": [
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "divider",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 3
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0200",
+    "revision": 1,
+    "family": "proof-choices",
+    "seriesId": "proof-choices",
+    "series": "Выбор пробного листа",
+    "name": "Три места для синей строки",
+    "teachingObjective": "Верхнюю форму скрывает тёмная кромка. Нижняя требует сразу двух кромок, а узкую можно поставить после них, но только в рабочем угле.",
+    "signatureVersion": 2,
+    "signature": "2695248997405e64244538477c11f209468d6012baf6f477a58c0848eebec114",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "narrow",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0201",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Круглая метка",
+    "teachingObjective": "Синий штамп допускает 0° и 180°. У кирпичной полосы правильное положение одно, и её ставят после синей.",
+    "signatureVersion": 2,
+    "signature": "e4f7405d533d005e1af82f97268f0f0ba6e75813d86a3dbdc97addde4b435f0a",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0202",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Дырочка в конверте",
+    "teachingObjective": "Широкая проба оставит необратимое пятно внизу слева. Для короткой рамки важен поворот, а тёмная точка от него не зависит.",
+    "signatureVersion": 2,
+    "signature": "c836d6c793b09ae62b0433b342d3d22dde32d5c8b6b4e39f2c8b816a68b7d4dd",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0203",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Поворот нижней литеры",
+    "teachingObjective": "Если нижняя литера на 180°, держите верхний угол на самый конец. При нулевой позе достаточно любой одной поздней кирпичной печати.",
+    "signatureVersion": 2,
+    "signature": "e3716735472a36c2c6f7ccc0f625461ff6282239e6b7ae6f46e237b6396d1e63",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "o-b",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "o-a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0204",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Рамки для общего знака",
+    "teachingObjective": "Верхняя форма остаётся на 0°, нижняя переворачивается. Тёмный знак ставьте после двух синих оттисков, чтобы вернуть цвет в двух местах.",
+    "signatureVersion": 2,
+    "signature": "be4bec9cdc12f849c506ba91f87e4466a79800d46cb4b03d9a68f1f19ea45f2a",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0205",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Два соседних стыка",
+    "teachingObjective": "При полуобороте синий штамп можно спасти, пока обе кирпичные детали ещё не нанесены: накройте лишние следы, затем запасная вернёт синюю часть.",
+    "signatureVersion": 2,
+    "signature": "24d215744de62a93e0b4c1fb70a6c757b10a5f88bafbd5373fa44f51a23ed8b3",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "redo",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0206",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Метки вокруг белого центра",
+    "teachingObjective": "У синего и кирпичного штампов разные шкалы. Найдите обе позиции у белых углов, после этого последовательность свободна.",
+    "signatureVersion": 2,
+    "signature": "ecde739060dae9da62e341d1917e69b388e702fc09559e11ce5a83b77d8b1ecd",
+    "nodes": 4,
+    "verifiedRecipe": [
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0207",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Стык можно вернуть после ошибки",
+    "teachingObjective": "При 0° проба должна идти перед синей гранью. Если кирпичный шов уже накрыли синей, поверните пробу на 90° и верните кирпичную клетку.",
+    "signatureVersion": 2,
+    "signature": "b0cdd2305844084c5e3ca5916df1ca786b099a0956e63c77168f421b45dd3e99",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "trial",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0208",
+    "revision": 1,
+    "family": "little-workshop",
+    "seriesId": "little-workshop",
+    "series": "Малая мастерская",
+    "name": "Три пластины для буквы",
+    "teachingObjective": "Если накладка уже стоит, ищите короткую форму. Она не дотрагивается до её цветной стороны.",
+    "signatureVersion": 2,
+    "signature": "4dd8d3662c7f5fc726036239b2782f45020da9e76d3e1f6ff66b08cf3a3ef054",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "note",
+        "turn": 0
+      },
+      {
+        "id": "n",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0209",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Тот же лист, но осталось меньше решений",
+    "teachingObjective": "Неподвижная форма оставляет выбор: повернуть основную либо использовать запасную. После хода подвижной в 0° остаётся только запасная, и две накладки должны быть ещё доступны.",
+    "signatureVersion": 2,
+    "signature": "a22b8e2e5cb6c503d5619f4267ca382d75374a9f74d0530e1189f29243aa204d",
+    "nodes": 136,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "guard",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0210",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Два края синей линии",
+    "teachingObjective": "Сначала полотно. Затем синяя полоса, надпись и тёмная накладка. Синюю отметку угла можно добавить в любом месте после полотна.",
+    "signatureVersion": 2,
+    "signature": "63c95c4cc6429a694d6bbaade8ac906717d3d3c46ffb81ac0f382c1721d474bb",
+    "nodes": 332,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0211",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "После первого мостика не все дорожки доступны",
+    "teachingObjective": "После основы финишную черту можно отложить. Основная цепочка идёт через синий мост, тёмный мост и кирпичный знак.",
+    "signatureVersion": 2,
+    "signature": "a7e8d0bae1c95e40b14edaff95d39bb1fd3c241900357efaae4336e71613f34c",
+    "nodes": 824,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "finish",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0212",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Двойная сверка без подсказки",
+    "teachingObjective": "Широкая основа закрывается тёмной. Узкую можно печатать уже после тёмной, но не после кирпичного стыка.",
+    "signatureVersion": 2,
+    "signature": "d5a85862a294861802ba328984e31ec3da0908ff51642c71ace6ad9c4d32263c",
+    "nodes": 1410,
+    "verifiedRecipe": [
+      {
+        "id": "reserve",
+        "turn": 0
+      },
+      {
+        "id": "z",
+        "turn": 0
+      },
+      {
+        "id": "pair",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "finish",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0213",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Синяя метка переждёт свою пару",
+    "teachingObjective": "Печатайте рамку раньше только если понятен её угол. Две последующие формы ждут её, но их дальние части закрывают разные места.",
+    "signatureVersion": 2,
+    "signature": "3aa3577346033cfc3ae7dca42b5c14d6175686249d4938822b2fc2ab32c7e885",
+    "nodes": 65,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "finish",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0214",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Разный порядок при одном силуэте",
+    "teachingObjective": "Обе синие формы печатаются после левой. Повернутой нужна тёмная крышка. Для неподвижной следите, чтобы ещё не была поставлена кирпичная отметка.",
+    "signatureVersion": 2,
+    "signature": "94d6d9352f9fe8afac21d5d990c933a0817a63d97354b00c516fc15ceea92ddd",
+    "nodes": 639,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "backfill",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0215",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Финиш после выбора двух запасов",
+    "teachingObjective": "Сверьте тёмное поле по оставшемуся белому краю. Синий торец и кирпичная поправка могут меняться местами после готового поля.",
+    "signatureVersion": 2,
+    "signature": "e4da451fab1aa9cea06c2d77a6e6ba8927d304d93cd18f058ae9a891796a23ba",
+    "nodes": 381,
+    "verifiedRecipe": [
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "corr",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0216",
+    "revision": 1,
+    "family": "second-edition",
+    "seriesId": "second-edition",
+    "series": "Второй тираж",
+    "name": "Тираж с двойным восстановлением",
+    "teachingObjective": "Если тёмная линия нанесена раньше, разделите оттиск на две части. Сначала всё равно нужна кирпичная опора под тёмную линию.",
+    "signatureVersion": 2,
+    "signature": "e132d18f2ab79592734c91fe939f48b12f5a735d5c2e9962d76500ab7db94bc7",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "small-a",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "small-b",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "mask",
+        "turn": 0
+      }
+    ]
   }
 ]

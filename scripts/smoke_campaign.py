@@ -120,6 +120,17 @@ try:
                     'IA-0137':[('upper',0),('trial',0),('lower',0),('connect',0)],
                     'IA-0141':[('b-a',0),('b-b',0),('floor',0),('gate',0)],
                     'IA-0144':[('edge',0),('back',0),('joined',0),('tag',0)],
+                    'IA-0193':[('dark', 0), ('bar', 0), ('wide', 0), ('orange', 0)],
+                    'IA-0194':[('line', 0), ('paper', 0), ('lock', 0), ('edge', 0), ('upper', 0)],
+                    'IA-0195':[('a', 0), ('c', 0), ('b', 0), ('d', 0), ('e', 0)],
+                    'IA-0200':[('dark', 0), ('fold', 0), ('tile', 0), ('end', 0)],
+                    'IA-0203':[('o-a', 0), ('blue', 0), ('o-b', 2)],
+                    'IA-0205':[('a', 0), ('b', 2), ('redo', 0), ('patch', 0)],
+                    'IA-0207':[('a', 0), ('trial', 0), ('b', 0)],
+                    'IA-0209':[('a', 0), ('guard', 0), ('spare', 0), ('orange', 0)],
+                    'IA-0212':[('z', 0), ('pair', 0), ('reserve', 0), ('finish', 0), ('edge', 0)],
+                    'IA-0214':[('left', 0), ('dark', 0), ('mark', 0), ('backfill', 0), ('end', 0)],
+                    'IA-0216':[('base', 0), ('mask', 0), ('whole', 0), ('cap', 0)],
                 }
                 wrong=regression_wrong.get(order['id'])
                 if wrong:
@@ -166,6 +177,16 @@ try:
                         'IA-0182':[('stop', 0), ('body', 0), ('regulator', 2), ('refine', 0)],
                         'IA-0188':[('l', 0), ('r', 0), ('trial', 2), ('edge', 0)],
                         'IA-0192':[('sheet', 0), ('small-a', 0), ('small-b', 0), ('o', 0), ('end', 0)],
+                        'IA-0193':[('dark', 0), ('wide', 0), ('bar', 0), ('orange', 0)],
+                        'IA-0194':[('line', 0), ('paper', 2), ('lock', 0), ('edge', 0), ('upper', 0)],
+                        'IA-0200':[('fold', 0), ('dark', 0), ('tile', 0), ('end', 0)],
+                        'IA-0203':[('o-b', 2), ('blue', 0), ('o-a', 0)],
+                        'IA-0205':[('b', 2), ('a', 0), ('redo', 0), ('patch', 0)],
+                        'IA-0207':[('b', 0), ('a', 0), ('trial', 1)],
+                        'IA-0209':[('a', 0), ('spare', 0), ('orange', 0), ('guard', 0)],
+                        'IA-0212':[('z', 0), ('reserve', 0), ('pair', 0), ('edge', 0), ('finish', 0)],
+                        'IA-0214':[('left', 0), ('dark', 0), ('backfill', 0), ('mark', 0), ('end', 0)],
+                        'IA-0216':[('base', 0), ('mask', 0), ('small-a', 0), ('small-b', 0), ('cap', 0)],
                     }
                     chosen=alternatives.get(order['id'])
                     if chosen:
@@ -207,8 +228,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()
