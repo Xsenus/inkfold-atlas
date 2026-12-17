@@ -1,0 +1,17 @@
+{
+  "name": "inkfold-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsc -p tsconfig.engine.json && node --test tests/*.test.mjs",
+    "check:release": "npm test && node scripts/release.mjs --release",
+    "check:manifest": "npm test && node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

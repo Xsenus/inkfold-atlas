@@ -1,0 +1,93 @@
+[
+  {
+    "id": "IA-0001",
+    "revision": 1,
+    "family": "intro-printmaking",
+    "name": "Марка на угол",
+    "teachingObjective": "Первая краска оставляет след только под выступами пластины.",
+    "signature": "2a2824a39ac9e845cd9e308759e86592be6ea466c229fa6c04f0272e6299e259",
+    "nodes": 2,
+    "verifiedRecipe": [
+      {
+        "id": "stamp",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0002",
+    "revision": 1,
+    "family": "intro-printmaking",
+    "name": "Башня на площади",
+    "teachingObjective": "Поверх старой краски ложится новая. Порядок имеет значение.",
+    "signature": "8e48ede8e74e1ca208ca0e919cb48986ceeb0fb93d0f900f108f45a322d28389",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "tower",
+        "turn": 0
+      },
+      {
+        "id": "square",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0003",
+    "revision": 1,
+    "family": "intro-printmaking",
+    "name": "Ступень типографа",
+    "teachingObjective": "Крутите рамку, а не маленький отпечаток внутри неё.",
+    "signature": "b5929635c79a8db0d613d6e00401112cad595205553b560bcf82aadcbb7e8485",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "step",
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "IA-0004",
+    "revision": 1,
+    "family": "intro-printmaking",
+    "name": "Окно во дворе",
+    "teachingObjective": "Совпадающие по цвету края не мешают друг другу.",
+    "signature": "c6f8d7ea0b1ad3b1d7f4419327087e998ddffdb3664008614ac851569510345b",
+    "nodes": 3,
+    "verifiedRecipe": [
+      {
+        "id": "lintels",
+        "turn": 0
+      },
+      {
+        "id": "posts",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0005",
+    "revision": 1,
+    "family": "intro-printmaking",
+    "name": "Город после дождя",
+    "teachingObjective": "Не у каждой задачи один порядок. Сверяйте сам лист с заказом.",
+    "signature": "f45910cb4d47bc5d6a9481635c3ec0598b7bbe81e90d931794a810bce193ee8e",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "lanterns",
+        "turn": 0
+      },
+      {
+        "id": "drain",
+        "turn": 0
+      },
+      {
+        "id": "street",
+        "turn": 0
+      }
+    ]
+  }
+]
