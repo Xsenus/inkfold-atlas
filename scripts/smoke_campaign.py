@@ -173,6 +173,25 @@ try:
                     'IA-0285':[('start', 0), ('path', 0), ('finish', 0), ('dark', 0), ('seal', 0)],
                     'IA-0286':[('blue',0),('a',0),('b',2)],
                     'IA-0288':[('base', 0), ('blue', 0), ('lower', 0), ('bracket', 0), ('end', 0), ('tag', 0)],
+                    'IA-0289':[('seal', 0), ('flap', 0), ('mark', 0), ('pin', 0), ('edge', 0)],
+                    'IA-0290':[('top', 0), ('low', 0), ('post', 2), ('footer', 0)],
+                    'IA-0291':[('line', 0), ('wrong', 0), ('cover', 0)],
+                    'IA-0292':[('track', 1), ('line', 0), ('dot', 0), ('corner', 0), ('earth', 0)],
+                    'IA-0293':[('cap', 0), ('b', 0), ('o', 0), ('restore', 2), ('side', 0)],
+                    'IA-0294':[('blue', 0), ('dark', 0), ('o', 0), ('fix', 0), ('seal', 0)],
+                    'IA-0295':[('bottom', 0), ('handle', 2), ('rim', 0), ('tag', 0), ('foot', 0)],
+                    'IA-0296':[('k', 0), ('b', 0), ('end', 0), ('row', 0), ('stamp', 0), ('code', 2)],
+                    'IA-0297':[('k', 0), ('o', 0), ('b', 0), ('end', 0)],
+                    'IA-0298':[('seal', 0), ('flap', 0), ('dark', 0), ('patch', 0)],
+                    'IA-0300':[('under', 0), ('blue', 0), ('dot', 0), ('o', 0)],
+                    'IA-0301':[('o', 0), ('turn', 2), ('fix', 0), ('b', 0)],
+                    'IA-0302':[('base', 0), ('flag', 0), ('o', 0), ('line', 2)],
+                    'IA-0303':[('k', 0), ('trial', 0), ('spot', 0)],
+                    'IA-0305':[('b', 0), ('stand', 0), ('fix', 0), ('o', 0)],
+                    'IA-0307':[('o', 0), ('b', 2), ('t', 0)],
+                    'IA-0309':[('o', 0), ('end', 0), ('b', 0), ('k', 2)],
+                    'IA-0310':[('b', 0), ('o', 0), ('k', 0), ('dot', 0)],
+                    'IA-0312':[('a', 0), ('b', 0), ('k', 0), ('o', 0), ('mark', 0), ('end', 0)],
                 }
                 wrong=regression_wrong.get(order['id'])
                 if wrong:
@@ -269,6 +288,23 @@ try:
                         'IA-0285':[('start', 0), ('path', 0), ('finish', 0), ('dark', 0), ('repair', 0), ('seal', 0)],
                         'IA-0286':[('b',0),('blue',0),('a',2)],
                         'IA-0288':[('base', 0), ('blue', 0), ('bracket', 0), ('tag', 0), ('lower', 0), ('end', 0)],
+                        'IA-0289':[('seal', 0), ('flap', 0), ('pin', 0), ('mark', 0), ('edge', 0)],
+                        'IA-0290':[('top', 0), ('post', 2), ('low', 0), ('footer', 0)],
+                        'IA-0291':[('wrong', 0), ('line', 0), ('right', 0)],
+                        'IA-0293':[('cap', 0), ('o', 0), ('b', 0), ('restore', 0), ('side', 0)],
+                        'IA-0294':[('blue', 0), ('dark', 0), ('fix', 0), ('o', 0), ('seal', 0)],
+                        'IA-0295':[('handle', 2), ('rim', 0), ('bottom', 0), ('tag', 0), ('foot', 0)],
+                        'IA-0297':[('k', 0), ('o', 2), ('b', 0), ('end', 0)],
+                        'IA-0298':[('seal', 0), ('flap', 0), ('dark', 2), ('patch', 0)],
+                        'IA-0301':[('o', 0), ('fix', 0), ('turn', 0), ('b', 0)],
+                        'IA-0302':[('flag', 2), ('o', 0), ('base', 0), ('line', 2)],
+                        'IA-0303':[('trial', 0), ('k', 0), ('spot', 0)],
+                        'IA-0305':[('b', 0), ('o', 0), ('fix', 0), ('stand', 0)],
+                        'IA-0307':[('b', 2), ('o', 0), ('t', 0)],
+                        'IA-0296':[('k', 0), ('b', 0), ('row', 0), ('end', 0), ('stamp', 0), ('code', 2)],
+                        'IA-0309':[('o', 0), ('b', 0), ('k', 2), ('end', 0)],
+                        'IA-0310':[('k', 0), ('o', 0), ('dot', 0), ('b', 0)],
+                        'IA-0312':[('a', 0), ('end', 0), ('k', 0), ('b', 0), ('o', 0), ('mark', 0)],
                     }
                     chosen=alternatives.get(order['id'])
                     if chosen:
@@ -310,8 +346,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

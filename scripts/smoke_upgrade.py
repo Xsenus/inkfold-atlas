@@ -11,7 +11,7 @@ root=Path(__file__).resolve().parents[1]
 assert (root/'dist/index.html').is_file(), 'Run npm run build first'
 manifest=json.loads((root/'docs/campaign-manifest.json').read_text(encoding='utf-8'))
 checkpoint=int(os.environ.get('CAMPAIGN_UPGRADE_FROM','48'))
-assert checkpoint in (48,72,96,120,144,168,192,216,240,264) and len(manifest)>checkpoint, 'Requires the next checkpoint'
+assert checkpoint in (48,72,96,120,144,168,192,216,240,264,288) and len(manifest)>checkpoint, 'Requires the next checkpoint'
 earlier,active,following=manifest[:checkpoint-1],manifest[checkpoint-1],manifest[checkpoint]
 older_album={entry['id']:{'revision':entry['revision'],'moves':entry['verifiedRecipe']} for entry in earlier}
 recipe=active['verifiedRecipe']

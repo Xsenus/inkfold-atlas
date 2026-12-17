@@ -8850,5 +8850,753 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0289",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Створки конверта",
+    "teachingObjective": "Если синюю печать поставили до клапана, пригодится запасная синяя кромка. Она заденет тёмный угол, поэтому тёмную накладку нужно оставить на потом.",
+    "signatureVersion": 2,
+    "signature": "90db82ab12211a9ba7554219ed14627277a518262dcc4b56cefd2d1bf2f27908",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "flap",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0290",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Квитанция с двумя сгибами",
+    "teachingObjective": "Сначала кирпичная крышка. При 0° верхнюю клетку вернёт поздняя кирпичная отметка; при 180° след нужно спрятать под тёмным краем ещё до отметки.",
+    "signatureVersion": 2,
+    "signature": "648ab33aa5923dcf571b047d901ba8d971a4c0ee3df088f83f5badc3ccc2a7fb",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "post",
+        "turn": 0
+      },
+      {
+        "id": "footer",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0291",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Одно окно на почтовом ярлыке",
+    "teachingObjective": "Синяя форма закроет старую тёмную пробу. Если тёмную поставили после неё, короткая синяя кромка не вернёт дальнюю точку окна.",
+    "signatureVersion": 2,
+    "signature": "332c13efde68a3633ae7c05f692a12727f1c0fbb8af685c8203053a59bb13a25",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "wrong",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0292",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Два предельных поля",
+    "teachingObjective": "Проверяйте поворот полосы по внешнему краю. Тёмное деление стоит после неё, а маленькая кирпичная марка закрывает лишний тёмный зубец.",
+    "signatureVersion": 2,
+    "signature": "eedded00385ac01884590f1b3c00b5db93072aeb373e4cfa611c73e6c1928f16",
+    "nodes": 667,
+    "verifiedRecipe": [
+      {
+        "id": "corner",
+        "turn": 0
+      },
+      {
+        "id": "earth",
+        "turn": 0
+      },
+      {
+        "id": "track",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0293",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Штемпель до закрытия",
+    "teachingObjective": "Если скоба уже под обеими наклейками, одна поздняя лата вернёт обе общие тёмные точки. Боковой кирпичный адрес всё равно нужен отдельно.",
+    "signatureVersion": 2,
+    "signature": "d95a5f74665454e8f7b7a6f39a1973f12dcd448dbf8b98dcaabd07092b2e8e7b",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "restore",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0294",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Пакет с перевязью",
+    "teachingObjective": "Если синяя перевязь легла слишком рано, две её точки вернёт синий резерв. Но ему нужно быть до кирпичного узла, который прикрывает одну из этих точек.",
+    "signatureVersion": 2,
+    "signature": "8133a55f5cb741a7e8287a26b457c538f6369f6d6850357835fcb197db20349f",
+    "nodes": 285,
+    "verifiedRecipe": [
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0295",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Почтовая тележка",
+    "teachingObjective": "В 0° ручка должна уйти под кирпичную рейку. В 180° понадобится ещё и поздняя тёмная накладка; кирпичную рейку оставьте после ручки в обоих случаях.",
+    "signatureVersion": 2,
+    "signature": "db7e29508c91d2848cf094ecc38b3b0cd60b29c9cd2f8fde15c4d6c686df5f18",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "handle",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0296",
+    "revision": 1,
+    "family": "letterpress-post",
+    "seriesId": "letterpress-post",
+    "series": "Литографическая почта",
+    "name": "Опись на дне ящика",
+    "teachingObjective": "Если строку отпечатали после синей печати, отметка в 0° вернёт клетку у строки. Если поздним был штемпель, нужна отметка в 180°. Обе потери сразу она не закроет.",
+    "signatureVersion": 2,
+    "signature": "753a7a465b9873ad821052764a13f47b0225833f0bdd2e6fe02ffc504f7209f4",
+    "nodes": 332,
+    "verifiedRecipe": [
+      {
+        "id": "code",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "row",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0297",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Коробка с чёрной скобой",
+    "teachingObjective": "В 0° бирку положите до скобы и синей подложки. В 180° скоба уже может быть на листе. Синяя запятая всегда идёт после скобы.",
+    "signatureVersion": 2,
+    "signature": "3550fea91e0f6c71814c91720633ed5ae284af3cd1c7ea22293a7cd5c9f7fd16",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0298",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Распечатанный пакет",
+    "teachingObjective": "При 0° тёмная полоска должна быть до клапана, при 180° её можно отпечатать после. Синяя заплатка поверх всего возвращает разные клетки в зависимости от угла.",
+    "signatureVersion": 2,
+    "signature": "8fed58093e7d391b271b46260fca19f1a6f863aa2eae325e1febc89172d0f9b4",
+    "nodes": 59,
+    "verifiedRecipe": [
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "flap",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0299",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Бирка у витрины",
+    "teachingObjective": "Тёмному краю нужен верный угол: его печатают поверх синей части, а не под ней. Маленькая тёмная точка не заменяет всю черту.",
+    "signatureVersion": 2,
+    "signature": "78442de157681d5ae31af909ff4c7e64262d07998c011bf52323494caa1b6d4f",
+    "nodes": 95,
+    "verifiedRecipe": [
+      {
+        "id": "price",
+        "turn": 0
+      },
+      {
+        "id": "ink",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0300",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Складская отметка №300",
+    "teachingObjective": "Тёмную линию накройте синей, синюю — кирпичной. Синяя точка ставится после кирпичной метки и возвращает нижний цвет на пересечении.",
+    "signatureVersion": 2,
+    "signature": "844458bd689c107c698935620729ffc8eae195bc76fa06b3cd6a36e22e72021f",
+    "nodes": 19,
+    "verifiedRecipe": [
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0301",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Лист в раскрытой коробке",
+    "teachingObjective": "В 0° изгиб нужен до синей линии. В 180° он идёт ещё и до кирпичной бирки; затем отдельная тёмная отметка ложится на бирку и остаётся под синей линией.",
+    "signatureVersion": 2,
+    "signature": "94526f9e02d7dc6c50c04488a978a0a0807931decdcf8c753a4d943711533578",
+    "nodes": 43,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "turn",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0302",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Контроль под лампой",
+    "teachingObjective": "В 0° тёмная опора должна быть до центрального флажка; в 180° она нужна до бокового. Кирпичный маркер всегда закрывает выступ центрального флажка.",
+    "signatureVersion": 2,
+    "signature": "fabe78af8abe88f3cb8731c9195f3f44e705867847b23eebd1a3c84f6b05e7bc",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "flag",
+        "turn": 2
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0303",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Короткая возвратная этикетка",
+    "teachingObjective": "Если взяли пробу, тёмную печать ставьте после неё, а пропущенную синюю клетку верните точкой. Когда тёмная печать уже была, лучше взять точную форму.",
+    "signatureVersion": 2,
+    "signature": "dbdc15f6c792b05aac6bcf22a5bf3cc5d52a4e311e64f0f09c9fd2a56f19383f",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      },
+      {
+        "id": "n",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0304",
+    "revision": 1,
+    "family": "four-part-boxes",
+    "seriesId": "four-part-boxes",
+    "series": "Стол коробейника",
+    "name": "Герб торгового ряда",
+    "teachingObjective": "Сначала тёмное основание, затем кирпичный треугольник и синий хвост. Верхняя печать ложится после хвоста и закрывает его правую клетку в третьей строке.",
+    "signatureVersion": 2,
+    "signature": "4feb528ae14fb34bed0097da044703da34b78e583ffaf77a17149b6ffb95b14b",
+    "nodes": 137,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0305",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Буквы над мастерской",
+    "teachingObjective": "Широкую рейку положите до кирпичной кромки, узкую можно после неё, но до синего кронштейна. Обе рейки печатайте после синей полосы.",
+    "signatureVersion": 2,
+    "signature": "5c35c0505d7e298a851018e4c2bfe67d4d624b9af3255ea3e76a966f0c6a06f0",
+    "nodes": 58,
+    "verifiedRecipe": [
+      {
+        "id": "stand",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0306",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Петля над лавкой",
+    "teachingObjective": "Синюю основу печатайте до скобы. Кирпичный шов поставьте после скобы, если его конец попадает в ту же клетку.",
+    "signatureVersion": 2,
+    "signature": "ed297d8725dadaa7951a626b5ee2e2469e94c2dae94865f2c80b9a5be7a4ae01",
+    "nodes": 267,
+    "verifiedRecipe": [
+      {
+        "id": "brace",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0307",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Синий фонарь",
+    "teachingObjective": "В 0° синий огонь даёт обе нужные клетки. В 180° кирпичная табличка закроет два лишних следа, а синяя точка в 0° вернёт верхний свет. Табличка нужна после огня.",
+    "signatureVersion": 2,
+    "signature": "12d2ca47e1b0b70b9e7fb463033630e1d987e4a1b4990bc9e089a7ba049feaad",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0308",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Ставни без тени",
+    "teachingObjective": "Кирпичные ставни нужны до синей границы и верхней тёмной отметки. Нижний знак идёт после синей границы. У тёмной перемычки важен угол, а не её очередь.",
+    "signatureVersion": 2,
+    "signature": "1023f7c735443ce331fb229df02f1588181299243ce5b4579f1dd2a552ebe89a",
+    "nodes": 38,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "head",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0309",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Три номера в витрине",
+    "teachingObjective": "Начните с кирпичного низа. При 0° тёмная накладка нужна до синей линии, при 180° — до кирпичной подписи. Другой из двух финишей можно поставить раньше.",
+    "signatureVersion": 2,
+    "signature": "2e3046c7b50e3cbbba75ecfbddb7897909e51f224960c36798a0ad014cb0b15d",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0310",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Последний штрих заказа",
+    "teachingObjective": "До обоих оттисков пробу можно накрыть целиком. Если тёмный уже готов, его точку вернёт резерв. Если синий готов, своей поправки для него уже нет.",
+    "signatureVersion": 2,
+    "signature": "3782dc27b1aa1556547a5adb60ce2e9a6101359f6db8c376b3fcecc8d68dfd02",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0311",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Вывеска в два ряда",
+    "teachingObjective": "Синюю и кирпичную строки можно поменять местами. После обеих поставьте тёмный бок, затем верхнюю накладку и отдельную синюю точку.",
+    "signatureVersion": 2,
+    "signature": "c1de05fda89ed0342d426121462395589deaec304d8ba3390309c3208b9182b0",
+    "nodes": 160,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0312",
+    "revision": 1,
+    "family": "shopfront-signs",
+    "seriesId": "shopfront-signs",
+    "series": "Мастерская вывесок",
+    "name": "Витрина после уборки",
+    "teachingObjective": "Кирпичные углы идут под тёмную планку, тёмная планка под верхнюю синюю форму. Тёмную нумерацию ставьте после обеих цветных форм. Финальная печать касается только синей формы, на стыке цвет совпадает.",
+    "signatureVersion": 2,
+    "signature": "70337e55577751abe94102e14767ab13747aa4dc1a2dcfcb62c39f54d1380fd4",
+    "nodes": 881,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
   }
 ]
