@@ -4,7 +4,7 @@ import {levels} from '../.test-build/levels.js';
 import {validate} from '../.test-build/core.js';
 import {solve} from '../.test-build/solver.js';
 import {fresh,loadSession,saveSession,SLOTS} from '../.test-build/save.js';
-const oldProofs=Object.fromEntries(levels.map(l=>[l.id,solve(l).solution]));
+const oldProofs=Object.fromEntries(levels.slice(0,5).map(l=>[l.id,solve(l).solution]));
 const current=levels[0].id;
 const fixture=(ids=Object.keys(oldProofs),active=current)=>JSON.stringify({
   schema:1,data:{levelId:active,moves:oldProofs[active],muted:false,patterns:false,

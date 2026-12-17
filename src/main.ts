@@ -1,6 +1,6 @@
 import './style.css';
 import {coverage,inks,replay,won,type Cell,type Ink,type Move,type Turn,type Level} from './core.js';
-import {levels} from './levels.js';
+import {chapterOf,chapters,levels} from './levels.js';
 import {describePreview} from './preview.js';
 import {loadSession,saveSession} from './save.js';
 
@@ -35,6 +35,9 @@ function render(){
   const focus=(document.activeElement as HTMLElement|null)?.id;const l=level(),n=l.target.length,i=levels.indexOf(l),on=won(l,s.moves);
   const p=l.plates.find(p=>p.id===selected&&!s.moves.some(m=>m.id===p.id));const cells=replay(l,s.moves);
   document.body.classList.toggle('soft-pattern',!s.patterns);document.title=l.title+' · Атлас оттисков';
+  const chapter=chapterOf(l);
+  setText('series','МАСТЕРСКАЯ / СЕРИЯ '+String(chapters.indexOf(chapter)+1).padStart(2,'0'));
+  setText('series-footer','Серия «'+chapter.title+'»');
   setText('issue','ЗАКАЗ '+String(i+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0'));setText('title',l.title);setText('brief',l.brief);
   setText('counter',s.moves.length+' / '+l.plates.length+' сл.');grid('target',l.target.join('').split('') as Cell[],n);
   const overlay=p&&!on?coverage(p.mask,turn):[];grid('sheet',cells,n,overlay);
@@ -52,8 +55,19 @@ function render(){
   btn('hint').disabled=on;btn('next').hidden=!on||i===levels.length-1;
   btn('sound').setAttribute('aria-pressed',String(!s.muted));btn('pattern').setAttribute('aria-pressed',String(s.patterns));
   if(el('live').textContent!==message)setText('live',message);showWarning();
-  const album=el('album');album.replaceChildren();levels.forEach((a,j)=>{const complete=Object.hasOwn(s.album,a.id);
-    const b=makeBtn((complete?'✓ ':'')+String(j+1).padStart(2,'0')+' · '+a.title,()=>openLevel(j));b.id='album-'+a.id;if(a.id===l.id)b.setAttribute('aria-current','page');album.append(b);});
+  const album=el('album');album.replaceChildren();
+  for(const series of chapters){
+    const section=document.createElement('section'), heading=document.createElement('h3'), items=document.createElement('div');
+    const orders=levels.filter(a=>chapterOf(a)===series);
+    heading.id='series-'+series.id;heading.textContent=series.title+' · '+orders.filter(a=>Object.hasOwn(s.album,a.id)).length+'/'+orders.length;
+    section.setAttribute('aria-labelledby',heading.id);items.className='chapter-orders';
+    for(const a of orders){
+      const j=levels.indexOf(a), complete=Object.hasOwn(s.album,a.id);
+      const b=makeBtn((complete?'✓ ':'')+String(j+1).padStart(2,'0')+' · '+a.title,()=>openLevel(j));
+      b.id='album-'+a.id;if(a.id===l.id)b.setAttribute('aria-current','page');items.append(b);
+    }
+    section.append(heading,items);album.append(section);
+  }
   if(focus&&document.activeElement===document.body){const prev=document.getElementById(focus) as HTMLButtonElement|null;if(prev&&!prev.disabled&&!prev.hidden)prev.focus({preventScroll:true});}
 }
 function openLevel(i:number){if(level().id===levels[i].id)return;

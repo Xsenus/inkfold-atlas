@@ -54,13 +54,13 @@ try:
             assert 'строка 2, столбцы 1, 2, 3' in page.locator('#live').inner_text()
             assert page.locator('#press').get_attribute('aria-describedby')=='inspect'
             layout()
-            if width in (390,1440):
+            if width in (390,1440) and os.environ.get("SMOKE_EVIDENCE","1")!="0":
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=str(evidence/f'inkfold-{width}.png'),full_page=True,animations='disabled')
                 if width == 1440:
                     page.add_style_tag(content='html{filter:grayscale(1)}')
                     page.screenshot(path=str(evidence/'inkfold-monochrome.png'),full_page=True,animations='disabled')
-            hit('#press'); accepted(5); assert page.locator('#next').is_hidden()
+            hit('#press'); accepted(5); assert page.locator('#next').is_visible()
             page.reload()
             for n in range(1,6):
                 accepted(n)
@@ -69,7 +69,7 @@ try:
             context.close()
         # Real browser migration: one unknown historic plate does not erase the album.
         manifest = json.loads((root/'docs/campaign-manifest.json').read_text(encoding='utf-8'))
-        old_proofs = {order['id']:order['verifiedRecipe'] for order in manifest}
+        old_proofs = {order['id']:order['verifiedRecipe'] for order in manifest[:5]}
         old_proofs['IA-0001'] = [{'id':'retired-stamp','turn':0}]
         legacy = {'schema':1,'data':{'levelId':'IA-0001','moves':old_proofs['IA-0001'],
             'muted':True,'patterns':True,'album':old_proofs}}

@@ -3,6 +3,7 @@
     "id": "IA-0001",
     "revision": 1,
     "family": "intro-printmaking",
+    "series": "Улица",
     "name": "Марка на угол",
     "teachingObjective": "Первая краска оставляет след только под выступами пластины.",
     "signatureVersion": 2,
@@ -19,6 +20,7 @@
     "id": "IA-0002",
     "revision": 1,
     "family": "intro-printmaking",
+    "series": "Улица",
     "name": "Башня на площади",
     "teachingObjective": "Поверх старой краски ложится новая. Порядок имеет значение.",
     "signatureVersion": 2,
@@ -39,6 +41,7 @@
     "id": "IA-0003",
     "revision": 1,
     "family": "intro-printmaking",
+    "series": "Улица",
     "name": "Ступень типографа",
     "teachingObjective": "Крутите рамку, а не маленький отпечаток внутри неё.",
     "signatureVersion": 2,
@@ -55,6 +58,7 @@
     "id": "IA-0004",
     "revision": 1,
     "family": "intro-printmaking",
+    "series": "Улица",
     "name": "Окно во дворе",
     "teachingObjective": "Совпадающие по цвету края не мешают друг другу.",
     "signatureVersion": 2,
@@ -75,6 +79,7 @@
     "id": "IA-0005",
     "revision": 1,
     "family": "intro-printmaking",
+    "series": "Улица",
     "name": "Город после дождя",
     "teachingObjective": "Не у каждой задачи один порядок. Сверяйте сам лист с заказом.",
     "signatureVersion": 2,
@@ -91,6 +96,493 @@
       },
       {
         "id": "street",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0006",
+    "revision": 1,
+    "family": "street",
+    "series": "Улица",
+    "name": "Фонари над мостом",
+    "teachingObjective": "Поверните опоры вместе: одиночный столб не должен попасть на бумажный просвет.",
+    "signatureVersion": 2,
+    "signature": "49b7e704555c0f69711389b14d93aa395006190a3b85d0c1462a424dae808bd2",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "arch-pillars",
+        "turn": 1
+      },
+      {
+        "id": "bridge-lamps",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0007",
+    "revision": 1,
+    "family": "street",
+    "series": "Улица",
+    "name": "Трамвайная петля",
+    "teachingObjective": "Сначала найдите изгиб рельса, затем проверьте краску на пересечении.",
+    "signatureVersion": 2,
+    "signature": "e423ccfe60104652a038d17ff72fb042a2514e6def48b9bc05a328586b7b1784",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "rails",
+        "turn": 3
+      },
+      {
+        "id": "stop",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0008",
+    "revision": 1,
+    "family": "street",
+    "series": "Улица",
+    "name": "Площадь на рассвете",
+    "teachingObjective": "Синий слой уступает площади, но чёрные часы должны завершить именно площадь.",
+    "signatureVersion": 2,
+    "signature": "5f754eb80a82edc2c62bf03ebdcaa9a3722b5b50de9d0bbf359a4ee923de2885",
+    "nodes": 4,
+    "verifiedRecipe": [
+      {
+        "id": "streets",
+        "turn": 0
+      },
+      {
+        "id": "plaza",
+        "turn": 0
+      },
+      {
+        "id": "clock",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0009",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Рама оранжереи",
+    "teachingObjective": "Просветы важны не меньше линий. Сначала найдите положение коротких угловиков.",
+    "signatureVersion": 2,
+    "signature": "f5e6c589397bbe404923e4fa1010b1a8872bcf4d3c3463aa484bdae7757b1bff",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "corners",
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "IA-0010",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Пыльца на стекле",
+    "teachingObjective": "У двух пятен одна краска. Сверяйте не очерёдность этих пятен, а их место относительно листа.",
+    "signatureVersion": 2,
+    "signature": "335672e75dac6189c818d268c136c0806b3fd67505f83d5154e51f2fcd84cd9d",
+    "nodes": 4,
+    "verifiedRecipe": [
+      {
+        "id": "dust",
+        "turn": 0
+      },
+      {
+        "id": "leaf",
+        "turn": 0
+      },
+      {
+        "id": "seed",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0011",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Запасной отпечаток",
+    "teachingObjective": "Не каждую пластину нужно использовать: верхнее поле нельзя очистить печатью.",
+    "signatureVersion": 2,
+    "signature": "1b7b187ccbf075d178ab124b39fc2741466c4114572752b4f8ae878553531f77",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0012",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Росток на проволоке",
+    "teachingObjective": "За поворот отвечает форма ростка, а очередность определяет клетка крепления.",
+    "signatureVersion": 2,
+    "signature": "ec725bff5c6c82dbaa639fae2ad0655499733c9b2d111ddcc2180cd907dc7f8b",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "wire",
+        "turn": 0
+      },
+      {
+        "id": "sprout",
+        "turn": 1
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0013",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Пятно анютиных глазок",
+    "teachingObjective": "Синий лепесток перекрывает кирпичный только с одной стороны. Затем добавьте центр.",
+    "signatureVersion": 2,
+    "signature": "135f8ad6ef28b42559cc1eb904443b1201a88a45084504d135c820816a49e2e3",
+    "nodes": 4,
+    "verifiedRecipe": [
+      {
+        "id": "petal-orange",
+        "turn": 0
+      },
+      {
+        "id": "petal-blue",
+        "turn": 0
+      },
+      {
+        "id": "heart",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0014",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Углы на зимнем стекле",
+    "teachingObjective": "У скоб по два допускаемых положения. Вращайте каждую по её собственной подсказке.",
+    "signatureVersion": 2,
+    "signature": "10b79213d3002d3d8d9a5d86b932c90d44c2b67cff93209c01196c0b9cc97109",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "left-corner",
+        "turn": 3
+      },
+      {
+        "id": "right-corner",
+        "turn": 2
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0015",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Гербарий с прожилками",
+    "teachingObjective": "Стебель уходит под лист. На готовом листе сверху остаётся только подпись.",
+    "signatureVersion": 2,
+    "signature": "81b0356eadc51ed2a10adc789570937aa9fb8149b0a7b5cd2e5ad1f3c49e65a6",
+    "nodes": 4,
+    "verifiedRecipe": [
+      {
+        "id": "branch",
+        "turn": 0
+      },
+      {
+        "id": "leaf",
+        "turn": 0
+      },
+      {
+        "id": "caption",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0016",
+    "revision": 1,
+    "family": "glasshouse",
+    "series": "Оранжерея",
+    "name": "Свод оранжереи",
+    "teachingObjective": "У номера, переплёта и стекла разные места. Разберите три пересечения по очереди.",
+    "signatureVersion": 2,
+    "signature": "975d02cb7f6d2bf28721a959fc5d00de62aa065c2faa58aadc2ff68c57cd4a29",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "roof",
+        "turn": 0
+      },
+      {
+        "id": "glass",
+        "turn": 0
+      },
+      {
+        "id": "mullions",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0017",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Канал ночью",
+    "teachingObjective": "Сравните изгиб двух больших синих пятен; ошибочный поворот лодки перекроет излом.",
+    "signatureVersion": 2,
+    "signature": "1fa760afc62eeb1a7df25b9c403f8dad3c844553e7a3f5b93f2d499dd500a531",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "water",
+        "turn": 0
+      },
+      {
+        "id": "pier",
+        "turn": 0
+      },
+      {
+        "id": "boat",
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "IA-0018",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Круг света",
+    "teachingObjective": "Краска света не действует как прозрачность. Поверните фонарь и положите его последним.",
+    "signatureVersion": 2,
+    "signature": "3956a2caedf84970de47fb7f18cbc9fea4c6be99c6c1df815f47ff531f1fbae3",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "wall",
+        "turn": 0
+      },
+      {
+        "id": "cone",
+        "turn": 0
+      },
+      {
+        "id": "lamp",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0019",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Четыре вывески",
+    "teachingObjective": "Ищите пары соседей: тёмная метка поверх синей, кирпичная поверх метки, синяя рамка поверх кирпичной.",
+    "signatureVersion": 2,
+    "signature": "245f6dae484f770a7421a850e4d9eb1ef61b21fb68b719f0b731d30893a9114d",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "poster",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "notice",
+        "turn": 0
+      },
+      {
+        "id": "binding",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0020",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Сигнал за кулисой",
+    "teachingObjective": "Найдите поворот по непокрашенным окнам. Сверху можно исправить цвет, но не вернуть бумагу.",
+    "signatureVersion": 2,
+    "signature": "4e333c3a72d57bf734bccfbd8b5f84760ca2e7833950b18c204e25e8f61f7611",
+    "nodes": 33,
+    "verifiedRecipe": [
+      {
+        "id": "curtain",
+        "turn": 2
+      },
+      {
+        "id": "light",
+        "turn": 1
+      },
+      {
+        "id": "rail",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0021",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Две рампы",
+    "teachingObjective": "Порядок тёмных балок свободен; когда меняются цветные перекрытия, меняется плакат.",
+    "signatureVersion": 2,
+    "signature": "5443405599abfd7b6693cccefe4da8efb829747adf5db311b66048bc7c534687",
+    "nodes": 5,
+    "verifiedRecipe": [
+      {
+        "id": "vertical",
+        "turn": 0
+      },
+      {
+        "id": "horizontal",
+        "turn": 0
+      },
+      {
+        "id": "gel",
+        "turn": 0
+      },
+      {
+        "id": "reflector",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0022",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Арка афиш",
+    "teachingObjective": "Сначала найдите незакрашенный проход, затем проверьте два пересечения кромок.",
+    "signatureVersion": 2,
+    "signature": "24fa0e75e8c19e21b111d00f1c75bcb2af6b79a5884ab4b9d211ca6ea099a9fa",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "header",
+        "turn": 0
+      },
+      {
+        "id": "ledger",
+        "turn": 0
+      },
+      {
+        "id": "ties",
+        "turn": 0
+      },
+      {
+        "id": "ribbon",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0023",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Пробный факел",
+    "teachingObjective": "В одном углу нужна исходная бумага. Лишняя пластина уменьшает, а не улучшает результат.",
+    "signatureVersion": 2,
+    "signature": "7303642b9d5ef32def6841944b01b9bcd22abd55791d8f6d99679ac8bc6c662f",
+    "nodes": 262,
+    "verifiedRecipe": [
+      {
+        "id": "frieze",
+        "turn": 0
+      },
+      {
+        "id": "alley",
+        "turn": 0
+      },
+      {
+        "id": "torches",
+        "turn": 0
+      },
+      {
+        "id": "braces",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0024",
+    "revision": 1,
+    "family": "night",
+    "series": "Ночная афиша",
+    "name": "Ночная афиша",
+    "teachingObjective": "Работайте от больших пятен к малым. Значок должен закрыть блик, а блик — край занавеса.",
+    "signatureVersion": 2,
+    "signature": "3dc3177482faf717e86ad510350eaf2c91858901088b6174e00a16d886ec4958",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "house",
+        "turn": 0
+      },
+      {
+        "id": "window",
+        "turn": 0
+      },
+      {
+        "id": "drape",
+        "turn": 0
+      },
+      {
+        "id": "glint",
+        "turn": 0
+      },
+      {
+        "id": "badge",
         "turn": 0
       }
     ]
