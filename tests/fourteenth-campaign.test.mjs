@@ -81,32 +81,32 @@ const proves=(i,positives,negatives)=>{
 
 test('shorter rests are interleaved with full portraits without capping every order at one rhythm',()=>{
  assert.deepEqual([315,319,323].map(i=>proof[i-313].minLayers),[2,2,2]);
- assert.ok([314,318,324].every(i=>proof[i-313].minLayers>=4));
+ assert.ok([314,318,320,328].every(i=>proof[i-313].minLayers>=4));
  assert.equal(proof[336-313].minLayers,6);
 });
 for(const [i,lesson,passes,misses] of [
   [313,"the orange edge deadline changes, but the original grid precedes either arrow angle",["wax draft arrow edge shine","wax draft edge arrow:2 shine"],["wax draft edge arrow shine","wax draft edge shine arrow:2"]],
-  [314,"the two base shapes can exchange, but the scale is after depth and before the orange marker",["coast bend depth scale check","bend coast depth scale check"],["coast bend scale depth check","coast bend depth:2 scale check","coast bend depth check scale"]],
+  [314,"the matching scale and verification directions determine which broad plate can cover the two neighboring cells",["coast bend check:2 depth scale:2", "scale depth bend coast check", "bend coast depth scale:2 check"],["scale depth bend coast check:2", "coast bend depth check:2 scale:2", "coast bend scale:2 depth check"]],
   [315,"a rotated contour or two separate points fill the same missing spots",["a b:2","b:2 a","q a p"],["a b","a p","a q"]],
   [316,"the two angles of an already late arrow demand different rescue footprints",["arrow blue dark seal","arrow:2 blue dark seal","blue arrow patch dark seal","blue arrow:2 spot dark seal","blue arrow:2 dark spot seal"],["blue arrow spot dark seal","blue arrow dark patch seal","blue dark arrow:2 spot seal"]],
   [317,"turning the label requires a different path besides simply moving it later",["body name flash pin","name body cap flash pin","name:2 body cap flash pin"],["body name:2 cap flash pin","name:2 body flash cap pin"]],
-  [318,"the wind marks can exchange but must precede the end",["k o b thin end","b k thin o end"],["k b o end thin","k:2 o b thin end"]],
+  [318,"one rotating repair breaks a four-plate precedence cycle in opposite legal orders",["k b thin o end", "thin o k b end:2"],["k b thin o end:2", "thin o k b end", "k o b thin end", "thin o k b"]],
   [319,"the compass pin need not follow the valid needle",["needle pin","pin needle"],["needle:1 pin","needle:2 pin","needle pin tip"]],
   [320,"two mid-order legs exchange after one common prerequisite",["base route k left right cap","base k route right left cap"],["route base k left right cap","base k left route right cap"]],
   [321,"late holder needs the paired mount pose to replace its missing cell",["hold num join tag","num hold:2 tag join:2","hold num tag join:2"],["num hold tag join:2","num hold:2 tag join","num tag hold:2 join:2"]],
   [322,"a late black frame really needs the matching blue point orientation",["blue black orange tip","blue black:2 orange tip:2","black:2 blue orange tip"],["blue black orange tip:2","blue black:2 orange tip","blue orange black tip"]],
   [323,"one rotated digit can need both a dark fix and a separate blue mark",["b k","b:2 k other","k b:2 dot other","k b dot"],["k b:2 other","b:2 k"]],
-  [324,"both pivots are constrained although the last blue mark can move",["hinge bite o last","last hinge bite o"],["hinge:1 bite o last","hinge bite:2 o last","bite hinge o last"]],
+  [324,"after the late label two corners can replace a broad rotated frame, but not its unrotated pose",["wide orange blue", "orange wide:2 blue", "orange hook foot blue", "hook orange foot blue"],["orange wide blue", "blue orange hook foot", "orange hook blue foot"]],
   [325,"the blue reserve restores the true overlap only in the intended angle",["o b dark end","b o fix dark end"],["b o fix:2 dark end","b o dark end"]],
   [326,"a lost dark mark can be rescued, a second different color cannot",["blue round red","blue red round","round blue fix red","round blue red fix:2"],["round red blue fix"]],
   [327,"the small orange trial can repair late blue but not late black",["b k o","k b o","trial b k o","k o b trial"],["b o k","o b k","b k trial","b o k trial","k o b trial:2"]],
-  [328,"the closing dark and blue marks can be exchanged but cannot precede the cover",["num frame cover last pin","num frame cover pin last"],["frame num cover last pin","num frame last cover pin"]],
+  [328,"one shared lost cell can be recovered by either of two required clips still in inventory",["a b marker seal c", "b marker c seal a", "b marker seal c a"],["b c marker seal a", "b marker c a seal", "b a marker c seal"]],
   [329,"the upper sign can wait until after the dark edge only in its first pose",["base o k fix blue","base o fix:2 k blue"],["base o k fix:2 blue","base o k blue fix","base k o fix blue"]],
-  [330,"the scale correction at the end cannot be substituted for the final order",["b o k cap p","b o cap k p"],["b:2 o k cap p","o b k cap p","b o cap p k"]],
+  [330,"one mixed wide-edge pose needs both narrow strips in independent later windows",["btrim otrim b o cap", "btrim otrim o:2 b:2 cap", "btrim otrim b:2 o cap", "b o:2 btrim otrim cap"],["btrim otrim o b cap", "btrim o:2 b cap otrim", "otrim o btrim b:2 cap", "btrim otrim b o:2 cap"]],
   [331,"the extra rail completes a partially rotated window, but cannot erase the spill of the default pose",["a wide:2 lit","a wide:1 rail lit","rail wide:1 a lit"],["a wide:1 lit","a wide rail lit","a lit wide:2"]],
   [332,"the rotated blue hinge may follow the orange mark but must precede the dark repair",["k b o end tip","k o b:2 end tip", "k b:2 o end tip"],["k o b end tip","k b o tip end","k o end b:2 tip"]],
-  [333,"the same early blue anchor survives while changing which late cover is compulsory",["base letter:2 o rim","base o letter rim","base letter o rim"],["base o letter:2 rim","base letter:2 rim o"]],
-  [334,"the second valid dark angle moves the blue deadline past the beam",["blue beam o end","beam blue o end","beam:2 blue o end"],["blue:2 beam o end","blue beam:2 o end","blue beam end o"]],
+  [333,"each letter is an alternative with its own rim angle, not a second rotation for one letter",["base rail letter rim", "base rail fold rim:2", "base letter rail fold rim:2"],["base rail letter rim:2", "base rail letter fold rim", "base rail fold rim"]],
+  [334,"two supports must use paired angles, each of which changes the late cover that may follow them",["left blue right orange", "right:2 blue left:2 orange", "right left blue orange"],["left right:2 blue orange", "right:2 left blue orange", "left:2 orange right:2 blue", "right:2 blue orange left:2"]],
   [335,"one eave allows the right edge first, the other can recover after orange by spending a spare",["b o k","k b o","b:1 o k","o b:1 k spare"],["o b:1 k","k b:1 o","o b k spare","o k b:1 spare"]],
   [336,"the last hinge can fit between the dark edge and blue shine only at 180 degrees",["k b o last edge shine","k b o edge last:2 shine"],["k b o edge last shine","k b o edge shine last:2","last k b o edge shine"]]
 ])test('IA-'+String(i).padStart(4,'0')+' '+lesson,()=>proves(i,passes,misses));
@@ -118,4 +118,49 @@ test('the alternate repairs require their remaining color rather than merely sta
  assert.equal(canWin(331,'wide'),false);
  assert.notEqual(projected(331).key,projected(101).key);
  assert.notEqual(projected(316).key,projected(294).key);
+});
+
+test('the seven redesigned orders differ in their resolving traces and failure modes',()=>{
+ assert.deepEqual(row(314).plans.map(p=>p.sequences.length).sort((a,b)=>a-b),[3,6,28]);
+ assert.equal(canWin(314,mv('check',2),'depth','coast','bend','scale'),false);
+ assert.deepEqual(row(318).plans.map(p=>p.sequences.length),[1,1]);
+ assert.equal(canWin(318,'k','o'),false);
+ assert.equal(canWin(324,'orange','wide'),false);
+ assert.equal(canWin(324,'orange','hook','foot'),true);
+ assert.equal(row(328).plans[0].sequences.length,6);
+ assert.deepEqual(row(330).plans.map(p=>p.sequences.length).sort((a,b)=>a-b),[8,13,17,20]);
+ assert.equal(canWin(333,'base','rail','letter','fold'),false);
+ assert.equal(canWin(334,'left',mv('right',2)),false);
+ for(const [current,previous] of [[314,244],[318,38],[324,76],[328,133],[330,238],[333,298],[334,304]])
+  assert.notEqual(projected(current).key,projected(previous).key,`${current} vs ${previous}`);
+});
+
+// Count the entire language, including recipes that continue after a winning prefix.
+// Equivalent physical poses of a plate are folded before enumeration.
+function languageSizes(l){
+ const counts=new Array(l.plates.length).fill(0);
+ const target=l.target.join('');
+ const tools=l.plates.map(p=>({id:p.id,turns:[...new Map(p.turns.map(t=>[referencePaint(l,[mv(p.id,t)]),t])).values()]}));
+ function search(moves,unused){
+  if(moves.length&&referencePaint(l,moves)===target)counts[moves.length-1]++;
+  for(const p of unused)for(const t of p.turns)search([...moves,mv(p.id,t)],unused.filter(q=>q.id!==p.id));
+ }
+ search([],tools);
+ return counts;
+}
+
+test('redesigned complete languages differ from earlier near orders, even past their minima',()=>{
+ for(const [current,previous,actual,earlier] of [
+   [314,244,[0,0,0,0,37],[0,0,0,0,2]],
+   [318,38,[0,0,0,0,2],[0,0,0,0,10]],
+   [324,76,[0,0,3,24,36],[0,0,0,4]],
+   [324,127,[0,0,3,24,36],[0,0,3]],
+   [328,133,[0,0,0,0,6],[0,0,0,0,2]],
+   [330,238,[0,0,0,0,58],[0,0,0,0,4]],
+   [333,298,[0,0,0,2,4],[0,0,0,3]],
+   [334,304,[0,0,0,6],[0,0,0,3]],
+ ]){
+  assert.deepEqual(languageSizes(level(current)),actual);
+  assert.deepEqual(languageSizes(level(previous)),earlier);
+ }
 });

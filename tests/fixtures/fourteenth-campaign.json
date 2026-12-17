@@ -51,7 +51,7 @@
   {
     "id": "IA-0314",
     "minLayers": 5,
-    "distinctMinimumRecipes": 2,
+    "distinctMinimumRecipes": 37,
     "recipe": [
       {
         "id": "coast",
@@ -62,16 +62,16 @@
         "turn": 0
       },
       {
+        "id": "check",
+        "turn": 2
+      },
+      {
         "id": "depth",
         "turn": 0
       },
       {
         "id": "scale",
-        "turn": 0
-      },
-      {
-        "id": "check",
-        "turn": 0
+        "turn": 2
       }
     ],
     "nearMiss": [
@@ -84,15 +84,15 @@
         "turn": 0
       },
       {
-        "id": "depth",
+        "id": "check",
         "turn": 2
       },
       {
-        "id": "scale",
+        "id": "depth",
         "turn": 0
       },
       {
-        "id": "check",
+        "id": "scale",
         "turn": 0
       }
     ]
@@ -207,14 +207,10 @@
   {
     "id": "IA-0318",
     "minLayers": 5,
-    "distinctMinimumRecipes": 10,
+    "distinctMinimumRecipes": 2,
     "recipe": [
       {
         "id": "k",
-        "turn": 0
-      },
-      {
-        "id": "o",
         "turn": 0
       },
       {
@@ -223,6 +219,10 @@
       },
       {
         "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "o",
         "turn": 0
       },
       {
@@ -233,10 +233,6 @@
     "nearMiss": [
       {
         "id": "k",
-        "turn": 2
-      },
-      {
-        "id": "o",
         "turn": 0
       },
       {
@@ -248,8 +244,12 @@
         "turn": 0
       },
       {
-        "id": "end",
+        "id": "o",
         "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 2
       }
     ]
   },
@@ -444,41 +444,33 @@
   },
   {
     "id": "IA-0324",
-    "minLayers": 4,
-    "distinctMinimumRecipes": 4,
+    "minLayers": 3,
+    "distinctMinimumRecipes": 3,
     "recipe": [
       {
-        "id": "hinge",
+        "id": "wide",
         "turn": 0
       },
       {
-        "id": "bite",
+        "id": "orange",
         "turn": 0
       },
       {
-        "id": "o",
-        "turn": 0
-      },
-      {
-        "id": "last",
+        "id": "blue",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "hinge",
-        "turn": 1
-      },
-      {
-        "id": "bite",
+        "id": "wide",
         "turn": 0
       },
       {
-        "id": "o",
+        "id": "blue",
         "turn": 0
       },
       {
-        "id": "last",
+        "id": "orange",
         "turn": 0
       }
     ]
@@ -593,48 +585,48 @@
   {
     "id": "IA-0328",
     "minLayers": 5,
-    "distinctMinimumRecipes": 2,
+    "distinctMinimumRecipes": 6,
     "recipe": [
       {
-        "id": "num",
+        "id": "a",
         "turn": 0
       },
       {
-        "id": "frame",
+        "id": "b",
         "turn": 0
       },
       {
-        "id": "cover",
+        "id": "marker",
         "turn": 0
       },
       {
-        "id": "last",
+        "id": "seal",
         "turn": 0
       },
       {
-        "id": "pin",
+        "id": "c",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "num",
-        "turn": 2
-      },
-      {
-        "id": "frame",
+        "id": "a",
         "turn": 0
       },
       {
-        "id": "cover",
+        "id": "b",
         "turn": 0
       },
       {
-        "id": "last",
+        "id": "marker",
         "turn": 0
       },
       {
-        "id": "pin",
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "seal",
         "turn": 0
       }
     ]
@@ -691,8 +683,16 @@
   {
     "id": "IA-0330",
     "minLayers": 5,
-    "distinctMinimumRecipes": 4,
+    "distinctMinimumRecipes": 58,
     "recipe": [
+      {
+        "id": "btrim",
+        "turn": 0
+      },
+      {
+        "id": "otrim",
+        "turn": 0
+      },
       {
         "id": "b",
         "turn": 0
@@ -702,37 +702,29 @@
         "turn": 0
       },
       {
-        "id": "k",
-        "turn": 0
-      },
-      {
         "id": "cap",
-        "turn": 0
-      },
-      {
-        "id": "p",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
+        "id": "btrim",
+        "turn": 0
+      },
+      {
+        "id": "otrim",
+        "turn": 0
+      },
+      {
         "id": "b",
-        "turn": 2
+        "turn": 0
       },
       {
         "id": "o",
-        "turn": 0
-      },
-      {
-        "id": "k",
-        "turn": 0
+        "turn": 2
       },
       {
         "id": "cap",
-        "turn": 0
-      },
-      {
-        "id": "p",
         "turn": 0
       }
     ]
@@ -822,18 +814,18 @@
   {
     "id": "IA-0333",
     "minLayers": 4,
-    "distinctMinimumRecipes": 3,
+    "distinctMinimumRecipes": 2,
     "recipe": [
       {
         "id": "base",
         "turn": 0
       },
       {
-        "id": "letter",
-        "turn": 2
+        "id": "rail",
+        "turn": 0
       },
       {
-        "id": "o",
+        "id": "letter",
         "turn": 0
       },
       {
@@ -847,56 +839,56 @@
         "turn": 0
       },
       {
+        "id": "rail",
+        "turn": 0
+      },
+      {
         "id": "letter",
-        "turn": 2
+        "turn": 0
       },
       {
         "id": "rim",
-        "turn": 0
-      },
-      {
-        "id": "o",
-        "turn": 0
+        "turn": 2
       }
     ]
   },
   {
     "id": "IA-0334",
     "minLayers": 4,
-    "distinctMinimumRecipes": 3,
+    "distinctMinimumRecipes": 6,
     "recipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
       {
         "id": "blue",
         "turn": 0
       },
       {
-        "id": "beam",
+        "id": "right",
         "turn": 0
       },
       {
-        "id": "o",
-        "turn": 0
-      },
-      {
-        "id": "end",
+        "id": "orange",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "blue",
+        "id": "left",
         "turn": 2
       },
       {
-        "id": "beam",
+        "id": "blue",
         "turn": 0
       },
       {
-        "id": "o",
+        "id": "right",
         "turn": 0
       },
       {
-        "id": "end",
+        "id": "orange",
         "turn": 0
       }
     ]
