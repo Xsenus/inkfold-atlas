@@ -160,3 +160,24 @@ test('the 168-order version retains originals and rejects false credit for an un
     assert.ok(reverted.held.some(h=>h.id==='IA-0170'));
   }
 });
+
+test('IA-0173 has a short correct turn and a genuinely repairable alternative turn',()=>{
+  const bad=[mv('a',3),mv('b',2)];
+  assert.equal(row(173).minimum,2);
+  assert.ok(win(173,mv('a',1),mv('b',2)));
+  assert.equal(win(173,mv('b',2),mv('a',1)),false);
+  assert.notEqual(canonical(level(173)),canonical(level(165)));
+  assert.equal(mismatch(173,...bad),1);
+  assert.ok(win(173,...bad,mv('repair',0)));
+  assert.equal(win(173,...bad,mv('repair',2)),false);
+  assert.ok(anyContinuation(173,mv('a',3)));
+});
+
+test('IA-0178 two visible probe coordinates and their correct covering positions',()=>{
+  const l=level(178);
+  assert.equal(marked(178,'blue').findIndex(c=>c==='B'),7);
+  assert.equal(marked(178,'dark').findIndex(c=>c==='K'),17);
+  assert.equal(marked(178,'underline')[7],'O');
+  assert.equal(marked(178,mv('correct',2))[17],'O');
+  assert.equal(marked(178,mv('correct',0))[17],'.');
+});
