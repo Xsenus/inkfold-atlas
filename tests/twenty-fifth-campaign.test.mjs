@@ -72,3 +72,16 @@ test('first-winning alternatives and rejected prefixes match the printed clues',
  assert.equal(order('IA-0600').target.join('')[19],'.');
  assert.equal(sheet(600,'f:2')[19],'K');
 });
+
+test('the five reviewed hints describe the alternative orders without excluding valid finishes',()=>{
+ const check=(id,yes,no)=>{
+  const level=order(idFor(id));
+  for(const p of yes)assert.ok(won(level,decode(p)),id+' '+p);
+  for(const p of no)assert.ok(!won(level,decode(p)),id+' '+p);
+ };
+ check(586,['a b f c d','a:2 b f c d','a:2 e f c d'],['a:2 b c d']);
+ check(587,['b f a c d e','b a c d e'],['b a c d']);
+ check(594,['b a c e d'],['b a c d']);
+ check(598,['b a c e d','b a f c d'],['b a c d']);
+ check(600,['a d b c f e','a b c f d e'],['a b c f e d']);
+});
