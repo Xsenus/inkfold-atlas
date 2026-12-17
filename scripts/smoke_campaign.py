@@ -60,6 +60,9 @@ try:
             for i,order in enumerate(sample):
                 assert page.locator('#title').inner_text()==order['name'], order['id']
                 assert page.locator('#album-'+order['id']).get_attribute('aria-current')=='page', order['id']
+                if first>=577:
+                    use('#hint')
+                    assert page.locator('#live').inner_text().endswith(order['teachingObjective']), order['id']
                 if not i or sample[i-1]['seriesId']!=order['seriesId']:
                     assert page.locator('#album-series-title').inner_text().startswith(order['series']+' · ')
                     assert page.locator('#album-orders button').count()<=8
@@ -876,8 +879,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384,408,432,456,480,504,528,552,576):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth',408:'seventeenth',432:'eighteenth',456:'nineteenth',480:'twentieth',504:'twenty-first',528:'twenty-second',552:'twenty-third',576:'twenty-fourth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384,408,432,456,480,504,528,552,576,600):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth',408:'seventeenth',432:'eighteenth',456:'nineteenth',480:'twentieth',504:'twenty-first',528:'twenty-second',552:'twenty-third',576:'twenty-fourth',600:'twenty-fifth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

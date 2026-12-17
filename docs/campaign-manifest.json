@@ -18730,5 +18730,809 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0577",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "След на снегу",
+    "teachingObjective": "Полная форма нужна до тропы и ограждения; между тропой и ограждением порядок свободный. Если оба края уже готовы, две короткие части заполнят тёмные места, не затронув их.",
+    "signatureVersion": 2,
+    "signature": "5b5c0150297c14f4a1e9cbd90b831c15a679b24a2d3b2a344a71a17e75eb38aa",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0578",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Снег у крыльца",
+    "teachingObjective": "Используйте одну ступень. Сначала боковая рейка, потом выбранная ступень. С целой ступенью синяя тень позже, с короткой тень можно раньше. Нижнюю сцепку ставьте после синей тени и, если выбрали короткую ступень, после неё.",
+    "signatureVersion": 2,
+    "signature": "f6ab60983e09e296be76818d63cf99345a19ed3247d53db2b6244040ff3548d4",
+    "nodes": 129,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0579",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Крыло вороны",
+    "teachingObjective": "Короткий путь с большим крылом проходит в 0°. Его кладите после кирпичной ветки и до синей тени. Если уже поставили крыло в 180°, восстановите тёмные клетки запасным пером, а его край закройте дальней кирпичной веткой. Синюю тень оставьте после повёрнутого крыла.",
+    "signatureVersion": 2,
+    "signature": "c05505b8ebfd677e7dbe99acc274920ccd09ea212789c623a6e64f178d013328",
+    "nodes": 742,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0580",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Мостик в снегу",
+    "teachingObjective": "Кирпичные доски нужны до верхней балки. Верхнюю балку ставьте до синей тени. Для короткого пути и нижняя балка в 0°, и кирпичные колышки идут после тени; друг с другом у них свободный порядок.",
+    "signatureVersion": 2,
+    "signature": "9735d6b19666569222ba3394b8af41ae0082b2a23abe46b084ed15265316e11f",
+    "nodes": 2364,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0581",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Льдинка у тени",
+    "teachingObjective": "Длинная льдинка идёт до кирпичного края и даёт путь из трёх ходов. С двумя короткими льдинками кирпичный край можно раньше, но тёмная трещина нужна после правой льдинки.",
+    "signatureVersion": 2,
+    "signature": "ac65aa5ab9f398b898aeece2ac511164d722eb9965b4e8c73641107ba8a42b1e",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0582",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Садовая калитка",
+    "teachingObjective": "Боковая бирка идёт до перекладины и блика. Её можно отпечатать после тени. Ранняя бирка заходит на тень, поэтому нужна до неё. Сама тень идёт до перекладины.",
+    "signatureVersion": 2,
+    "signature": "15cacc4c14f4bfb760a0109877ed0f7f7f0de2a2c251d4b08e1b88d0ba2a6d5a",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0583",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Полоз на льду",
+    "teachingObjective": "Нижний край до полоза; линия льда после него, верхняя отметка после линии. В коротком пути оконечность идёт после линии. Если её уже накрыли полоз или линия льда, обе кирпичные клетки вернёт малая поправка в 0°.",
+    "signatureVersion": 2,
+    "signature": "4f9d01f6d4bcea45d417ed575fe70b6b5a1d71c91a534a1ddb280d061a6e96f9",
+    "nodes": 593,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0584",
+    "revision": 1,
+    "family": "snow-prints",
+    "seriesId": "snow-prints",
+    "series": "Тени на снегу",
+    "name": "Выше сугроба",
+    "teachingObjective": "Край снега идёт до стойки. Тень нужна после стойки, а кирпичная метка после стойки и синего следа. Тёмную линию ставьте после тени и метки; первые два оттиска можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "a861edb5910d758bec47200a19677ddfd75956d869d50bf75f0846fb6d61bf2a",
+    "nodes": 290,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0585",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Щель в экране",
+    "teachingObjective": "Широкий луч кладите до кирпичной метки. Узкий нужен раньше и метки, и экрана. Если уже поставили экран, выбирайте широкий луч; он тёмный след не перекроет.",
+    "signatureVersion": 2,
+    "signature": "6cd9f27c31079602eac60b217afcdb70a7bde9dda9066010bee696d3157fb78b",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0586",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Две линзы",
+    "teachingObjective": "С длинным лучом ставьте диафрагму в 0° после луча. Если она уже в 180°, малая диафрагма вернёт левую клетку, а короткий луч накроет лишнюю правую. Кирпичная отметка идёт после малой диафрагмы.",
+    "signatureVersion": 2,
+    "signature": "a91797b14cd6a34bb65af6e75641ad41652608fe438e35172162e82738d8068c",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0587",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Белая рамка",
+    "teachingObjective": "Полная щель идёт после образца и перед рамой. С пробной щелью в 0° сначала поставьте крайнюю риску, чтобы кирпичный образец скрыл её угол. Саму пробную щель можно после рамы. Поворот на 90° пачкает чистую клетку.",
+    "signatureVersion": 2,
+    "signature": "bb25b665383b77a39bca377dcfd8105b4e3a1d77feb018a948a41d2edcf29b0c",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0588",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Шкала после блика",
+    "teachingObjective": "Выбранная засечка ложится после корпуса. Широкая идёт до синего блика; короткую можно после блика, пока ещё не поставлена шкала. Нижняя метка идёт после шкалы.",
+    "signatureVersion": 2,
+    "signature": "3546709a470098ef527d1c5417ae768faee503a748e6a498a3922aebd97d7b4a",
+    "nodes": 861,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0589",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Короткая призма",
+    "teachingObjective": "В коротком пути синяя грань идёт до широкой призмы, а кирпичный верх можно печатать отдельно. Пробная призма не заменяет широкую: у неё нет нужного тёмного края. Её угол 180° можно скрыть синей гранью и кирпичным верхом до конца работы.",
+    "signatureVersion": 2,
+    "signature": "4e568d9fbf89a885b8a01943d3ca2abfee3add81d0e08dc9fb3bd021d4b02188",
+    "nodes": 177,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0590",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Лампа за шторой",
+    "teachingObjective": "Широкая штора идёт до стрелки и дуги. Узкую можно после стрелки, но до дуги и кирпичного сектора. Стрелка в обоих вариантах должна появиться раньше кирпичного сектора.",
+    "signatureVersion": 2,
+    "signature": "1fbc6e8843843e94c9de3fee222b22e7dddd1f8f57efca5bf7a901677ffb68bb",
+    "nodes": 110,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0591",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "След от двух ламп",
+    "teachingObjective": "Для пяти оттисков первый луч идёт до метки; от метки очередь к тёмной линии и углу. Если первый луч уже закрыл кирпичную метку, добавьте малый штрих после луча, но до тёмного угла. Второй луч также нужен до угла.",
+    "signatureVersion": 2,
+    "signature": "71e3c299fb244cede2220de6319cb229cb378d0d68a798b93dcd41f30bc0ba92",
+    "nodes": 505,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0592",
+    "revision": 1,
+    "family": "light-laboratory",
+    "seriesId": "light-laboratory",
+    "series": "Лаборатория света",
+    "name": "Схема рассеивателя",
+    "teachingObjective": "Тёмный центр должен идти до синего отклика. В 0° он идёт и до дальней кирпичной полосы. В 180° можно после полосы, но до синей нижней черты. Черту ставьте после полосы; внешний край закрывает оба синих оттиска.",
+    "signatureVersion": 2,
+    "signature": "e95b5395c4797ced7da58ee44cecd47d7815abe697b4628c7e422c35879667e3",
+    "nodes": 1810,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0593",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Лист клена",
+    "teachingObjective": "Полный лист идёт до жилки и тёмной рамки. Короткий срез можно после рамки, но перед жилкой. Если короткий срез уже накрыл жилку, её запасной зубец вернёт синюю клетку. Тёмную рамку в этом случае оставьте после зубца.",
+    "signatureVersion": 2,
+    "signature": "c46f1e14c56321aa090dc0c5c45b9bba9b9748f58fb67590aa78eddf577ab25a",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0594",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Зубцы папоротника",
+    "teachingObjective": "Широкую ветвь ставьте после тёмной нитки и до жилки. Узкая может идти после жилки; бирка закрывает её выступ. Если широкая уже накрыла жилку, синяя малая жилка возвращает три клетки до тёмной бирки.",
+    "signatureVersion": 2,
+    "signature": "2713017d4f9cceefc43e6f7d0073f1cd71d16412969465f968143bc9a521aa42",
+    "nodes": 72,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0595",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Прожилка и бирка",
+    "teachingObjective": "Для четырёх ходов основа нужна до бирки, жилка после неё. Кирпичный запасной угол в 0° можно закрыть жилкой. Если печатаете синий запасной угол в 180°, он нужен до бирки, иначе останется лишний синий след.",
+    "signatureVersion": 2,
+    "signature": "5c684083afc76947560bb3684e420ccb00ce931cc6fa3727c98b3be37b994e86",
+    "nodes": 151,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0596",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Стекло с пыльцой",
+    "teachingObjective": "Кирпичная пыльца нужна после синей основы и до тёмной надписи. Основная синяя полоса и надпись идут до кирпичной метки. Пробный синий штрих в 0° должен быть до надписи, а в 180° до кирпичной пыльцы.",
+    "signatureVersion": 2,
+    "signature": "d2b281d06cd94ed87a75470b00133bfe33176aca685e4d8af07aa71696b9ac86",
+    "nodes": 882,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0597",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Две этикетки",
+    "teachingObjective": "Большая бирка до жилки и тёмного края. Маленькая до края; с ней жилку можно поставить раньше. Тёмный пробник не обязан участвовать.",
+    "signatureVersion": 2,
+    "signature": "2d0ec3bc9aa53ab7d780844d2e0e8feb138a4a2e735f362cddfd76f8f703ca72",
+    "nodes": 57,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0598",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Переплёт гербария",
+    "teachingObjective": "Большая шина идёт после скобы и до черенка и крайней полоски. Малая может идти после черенка. Если малая уже ушла под скобу, верните тёмную клетку пробной шиной в 0° до синего черенка.",
+    "signatureVersion": 2,
+    "signature": "67d7e268f873d111f36e826338e18e3714da781bc73b013f9fae36a037d386c8",
+    "nodes": 637,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0599",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Срез стебля",
+    "teachingObjective": "Синий срез раньше плёнки, отметки возраста и тёмной нижней метки. Верхний край — после плёнки и отметки возраста; с нижней меткой у него свободный порядок.",
+    "signatureVersion": 2,
+    "signature": "68f636a4d1013b6b21fed958d55ee4ae988e67a0daaba3656dbca42b06716b48",
+    "nodes": 356,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0600",
+    "revision": 1,
+    "family": "herbarium-sheets",
+    "seriesId": "herbarium-sheets",
+    "series": "Листы гербария",
+    "name": "Лист в разрезе",
+    "teachingObjective": "Кирпичная кромка идёт до синей боковины и после прожилки. Нижняя жилка — после прожилки и до подписи. Рамка нужна после боковины, но до подписи; в 180° рамка заденет чистую бумагу.",
+    "signatureVersion": 2,
+    "signature": "39eb4a68a0eb6ad070f71ba05234759c056de6aa7eaa7a14a2a02ec81950102a",
+    "nodes": 2788,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
   }
 ]
