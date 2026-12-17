@@ -6514,5 +6514,773 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0217",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Две кляксы на одной стороне",
+    "teachingObjective": "После основы сравните места проб: две слева или две справа исправляются одной позой. Одна с каждой стороны требует отмены.",
+    "signatureVersion": 2,
+    "signature": "d81ee3ef6688d394497ebe601966c52e2dc0b1a6761ba84a9b0a77cfc140028b",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0218",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Две краски для одной тёмной строки",
+    "teachingObjective": "В 0° строку исправят синяя поправка и кирпичный замок. После полуоборота вместо замка нужен ещё не отпечатанный кирпичный край.",
+    "signatureVersion": 2,
+    "signature": "0e7c6f8066efed36d620b1fc6339a3e875adad50fcaf71b0b88c5afba702e74f",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0219",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Три исхода одной кирпичной пробы",
+    "teachingObjective": "Выбирайте посильную пробу по доступным пластинам. Если синий кант уже есть, из двух хороших положений остаётся ноль.",
+    "signatureVersion": 2,
+    "signature": "21600079902a0203ad19d97c8fc66de4b8cdf1a6a59b1da33a666af6062a2cd9",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "late",
+        "turn": 0
+      },
+      {
+        "id": "proof",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0220",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Широкий знак после уже закрытого бока",
+    "teachingObjective": "Узкий путь короче. После широкой формы тёмная кромка закрывает один лишний зубец, кирпичная поправка другой. Эти два финиша можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "ef992394a7f21c094c5664102d9e698755f856b165d1e5d1d7da9988bafdcbd4",
+    "nodes": 105,
+    "verifiedRecipe": [
+      {
+        "id": "large",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0221",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Возврат рисунка с двумя исправлениями",
+    "teachingObjective": "Короткий путь не требует поправки: основа идёт до перемычки. После ранней перемычки спасает синяя поправка в 0°, но лишь пока кирпичный низ впереди.",
+    "signatureVersion": 2,
+    "signature": "44810f185d6120f1e0b3c59644e16c47a05ef51fef45e16ede1393de6d990840",
+    "nodes": 539,
+    "verifiedRecipe": [
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "low",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0222",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Одна поздняя накладка, две разные роли",
+    "teachingObjective": "Запасной оттиск возвращает тёмный цвет в двух контактах. У него есть третий зубец: край должен закрыть его после поправки.",
+    "signatureVersion": 2,
+    "signature": "7cc02372e612067e41165e50ac6136d2497af1e5626a3b4aacbf0f40b5d3031b",
+    "nodes": 282,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0223",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Какой цвет писать первым",
+    "teachingObjective": "Левая форма раньше синей полосы. После полосы ставится кирпичная отметка; тёмная черта должна идти после синей полосы и правой формы.",
+    "signatureVersion": 2,
+    "signature": "8f96ebde8fd29bdcfaadd53d5201542a96d33f5c0094eecb13d4090e80be37af",
+    "nodes": 152,
+    "verifiedRecipe": [
+      {
+        "id": "side-b",
+        "turn": 0
+      },
+      {
+        "id": "side-a",
+        "turn": 0
+      },
+      {
+        "id": "rib",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "sign",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0224",
+    "revision": 1,
+    "family": "marked-proof",
+    "seriesId": "marked-proof",
+    "series": "Оттиск с изъяном",
+    "name": "Поправка, которую нельзя тратить в начале",
+    "teachingObjective": "Положите синюю раму, потом кирпичную форму и лишь затем узкую поправку. Тёмная полоса и кирпичная кромка образуют отдельную пару.",
+    "signatureVersion": 2,
+    "signature": "df5187610b39b59655b312a73cffcbbab6bfcda0bb373b4d1deec5649fb32de0",
+    "nodes": 269,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "face",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "late",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0225",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Два бока маленькой арки",
+    "teachingObjective": "Выбирайте позицию по тому, какая накладка ещё не отпечатана. При полуобороте хвост спрячется под тёмным основанием, при нуле под кирпичным верхом.",
+    "signatureVersion": 2,
+    "signature": "a7a49cc30c7a68b7c8fbd0cce6ca05201adac296e65d4efd834d2973b2fb37aa",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "upper",
+        "turn": 2
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0226",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Карман у фонаря",
+    "teachingObjective": "После ошибочного полуоборота запасная рамка возвращает синие клетки; лишние следы закрывают кирпичная стойка и тёмный край.",
+    "signatureVersion": 2,
+    "signature": "16a2fa97e18e5db596074364d85dd764d2aeda97d934b7d339cf8464cc9bf171",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "trial",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "pole",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0227",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Две вкладки для косого щита",
+    "teachingObjective": "В 0° номер печатается до тёмной метки, она закроет его хвост. В 270° номер больше не мешает тёмной, поэтому их можно поменять местами.",
+    "signatureVersion": 2,
+    "signature": "84efaf3300577768d69e71d99fb22431a0e253057b8d509a0f98b7817b9aaf16",
+    "nodes": 59,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0228",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Знак на сломанной вывеске",
+    "teachingObjective": "Обычно сначала синяя вывеска. Если лунка уже нанесена, латка при 0° вернёт её цвет после вывески; другая сторона требует тёмную полоску.",
+    "signatureVersion": 2,
+    "signature": "dad17b9c07159e818fbe15ef1d630b8df77bdc39d98134c3366e7b3438d95274",
+    "nodes": 34,
+    "verifiedRecipe": [
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0229",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Нижняя строка на двух крючках",
+    "teachingObjective": "Если выбрать неверный поворот одного крючка, придётся отменить его: проход между штампами потом не очистить.",
+    "signatureVersion": 2,
+    "signature": "1f242a2dd19ff21d13b3b31fec8d87335b240ddf7569cc6ef973e13fc2e514fa",
+    "nodes": 108,
+    "verifiedRecipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "over",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0230",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Половина мозаики и свободная подпись",
+    "teachingObjective": "Проверьте повороты синей грани и кирпичной полосы. Тёмный индекс нужен после полосы, иначе она закрасит верхнюю метку.",
+    "signatureVersion": 2,
+    "signature": "83f6ee7f8524247ce2711fd2984066fa913eb7f5e9629ff87fb73e752ffc0724",
+    "nodes": 42,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 0
+      },
+      {
+        "id": "index",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0231",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Чистая клетка окна",
+    "teachingObjective": "Сравните нижнюю рамку с открытым полем. Синяя и кирпичная накладки не возвращают цвет бумаге.",
+    "signatureVersion": 2,
+    "signature": "6e4a37eb7921aeb59fc6cf25c96a7a5986c6c1c16ce907ca64d2d2c57d7b310b",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0232",
+    "revision": 1,
+    "family": "print-window",
+    "seriesId": "print-window",
+    "series": "Окно печатника",
+    "name": "Второй маршрут для одной литеры",
+    "teachingObjective": "Узкая форма не трогает правую тёмную кромку. После её оттиска ещё должен оставаться синий выступ.",
+    "signatureVersion": 2,
+    "signature": "4fa8a5d33a769ca4468e1816aafa65578af2f7291e08ff66ec382af10ac6dffd",
+    "nodes": 87,
+    "verifiedRecipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0233",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Вывеска с двумя ранними координатами",
+    "teachingObjective": "Общий корешок закрывает выступы. Подпись и боковой штамп не заменят верный угол раннего поля.",
+    "signatureVersion": 2,
+    "signature": "e1c2331931ccea62b754120853e1e5a45268f0ad7a6efa455ff5b4db15ce26b4",
+    "nodes": 641,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "index",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0234",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Стрелка между тремя краями",
+    "teachingObjective": "Широкую часть кладите раньше всех трёх покрытий. Узкая может подождать тёмную и кирпичную накладки, но не кирпичную рамку.",
+    "signatureVersion": 2,
+    "signature": "f713ffc631d91fdc92e52b528b0e2b4be21b3d6545d433e8c7d3b619d471b40e",
+    "nodes": 416,
+    "verifiedRecipe": [
+      {
+        "id": "large",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "book",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0235",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Возвратная печать после перегиба",
+    "teachingObjective": "Не ставьте возвратную печать до тёмной нижней плашки и синего торца. Они спрячут её участки, если поменять порядок.",
+    "signatureVersion": 2,
+    "signature": "1a3b49ee6bb19fb93e2883884613d069fcfb40ed0c3cf2c6bb5851ab6f9cf47c",
+    "nodes": 38,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "narrow",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0236",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Перекрёсток из трёх углов",
+    "teachingObjective": "Совместите оба поворота и проверьте два внешних края. Поздняя метка удерживает один участок, другой остаётся под её соседней печатью.",
+    "signatureVersion": 2,
+    "signature": "3d311509304c76d039e987c93001a41992ff62d77f7a8a483d39c339eab1c2de",
+    "nodes": 221,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0237",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Правый узел вернуть позднее",
+    "teachingObjective": "В обычном заказе резерв не нужен. Если синий забрал кирпичный выступ, восстановите эту точку в 0°. Тёмная подпись нужна после нижней детали.",
+    "signatureVersion": 2,
+    "signature": "6865e607bc937721bd28208b8fed110e2ebcedc53fd57aaef290bc92bf7732e1",
+    "nodes": 480,
+    "verifiedRecipe": [
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0238",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Четыре края одного клейма",
+    "teachingObjective": "Найдите угол синего клина по чистому краю. Синий верхний знак кладите после тёмного клейма и правой формы.",
+    "signatureVersion": 2,
+    "signature": "bc17f5fa04d7f285ea94968501c9f6450ec6a8e061e325937910b7b11042a28b",
+    "nodes": 382,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0239",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Две промежуточные черты",
+    "teachingObjective": "Сначала синяя основа и кирпичная грань. Тёмная полоса должна перекрыть их, но сама остаётся под синей поправкой.",
+    "signatureVersion": 2,
+    "signature": "402e3a50ae64f502b7b670387eb5e5705375a27bfef4ccfef7594e3108b3bcda",
+    "nodes": 411,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "finish",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0240",
+    "revision": 1,
+    "family": "city-prints",
+    "seriesId": "city-prints",
+    "series": "Городские оттиски",
+    "name": "Контроль перед тиражом: два отпечатка в одном",
+    "teachingObjective": "У цельной формы оба финиша должны быть позднее. При раздельной сборке только верхняя часть ждёт тёмного покрытия, другую можно печатать в самом конце.",
+    "signatureVersion": 2,
+    "signature": "d7bdb8fcdb00ba61f6237200ccf7f09da156c989ba8779875e30e18b08bbdaab",
+    "nodes": 18,
+    "verifiedRecipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
   }
 ]

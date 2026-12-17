@@ -132,6 +132,19 @@ try:
                     'IA-0212':[('z', 0), ('pair', 0), ('reserve', 0), ('finish', 0), ('edge', 0)],
                     'IA-0214':[('left', 0), ('dark', 0), ('mark', 0), ('backfill', 0), ('end', 0)],
                     'IA-0216':[('base', 0), ('mask', 0), ('whole', 0), ('cap', 0)],
+                    'IA-0217':[('base', 0), ('a', 0), ('d', 0), ('patch', 0)],
+                    'IA-0218':[('base', 0), ('edge', 0), ('dark', 0), ('trial', 2), ('pin', 0), ('cover', 0)],
+                    'IA-0219':[('frame', 0), ('proof', 3), ('orange', 0), ('late', 0)],
+                    'IA-0220':[('tile', 0), ('large', 0), ('dark', 0)],
+                    'IA-0221':[('blue', 0), ('under', 0), ('k', 0), ('fix', 2), ('low', 0)],
+                    'IA-0222':[('red', 0), ('dark', 0), ('blue', 0), ('edge', 0), ('repair', 0)],
+                    'IA-0225':[('red', 0), ('upper', 0), ('dark', 0)],
+                    'IA-0226':[('pole', 0), ('lamp', 2), ('trial', 0), ('shade', 0)],
+                    'IA-0227':[('base', 0), ('blue', 0), ('dark', 0), ('tag', 0)],
+                    'IA-0228':[('line', 0), ('wide', 0), ('dot', 0), ('spare', 0)],
+                    'IA-0232':[('k', 0), ('wide', 0), ('b', 0)],
+                    'IA-0237':[('body', 0), ('b', 0), ('a', 0), ('end', 0), ('fix', 2)],
+                    'IA-0240':[('dark', 0), ('blue', 0), ('wide', 0), ('cap', 0)],
                 }
                 wrong=regression_wrong.get(order['id'])
                 if wrong:
@@ -189,6 +202,19 @@ try:
                         'IA-0212':[('z', 0), ('reserve', 0), ('pair', 0), ('edge', 0), ('finish', 0)],
                         'IA-0214':[('left', 0), ('dark', 0), ('backfill', 0), ('mark', 0), ('end', 0)],
                         'IA-0216':[('base', 0), ('mask', 0), ('small-a', 0), ('small-b', 0), ('cap', 0)],
+                        'IA-0217':[('base', 0), ('c', 0), ('d', 0), ('patch', 2)],
+                        'IA-0218':[('base', 0), ('trial', 2), ('edge', 0), ('dark', 0), ('pin', 0), ('cover', 0)],
+                        'IA-0219':[('proof', 3), ('frame', 0), ('orange', 0), ('late', 0)],
+                        'IA-0220':[('tile', 0), ('large', 0), ('dark', 0), ('repair', 0)],
+                        'IA-0221':[('blue', 0), ('under', 0), ('k', 0), ('fix', 0), ('low', 0)],
+                        'IA-0222':[('red', 0), ('dark', 0), ('blue', 0), ('repair', 0), ('edge', 0)],
+                        'IA-0225':[('red', 0), ('upper', 2), ('dark', 0)],
+                        'IA-0226':[('lamp', 2), ('trial', 0), ('shade', 0), ('pole', 0)],
+                        'IA-0227':[('base', 0), ('blue', 0), ('dark', 0), ('tag', 3)],
+                        'IA-0228':[('dot', 0), ('wide', 0), ('line', 0), ('spare', 0)],
+                        'IA-0232':[('k', 0), ('fine', 0), ('b', 0)],
+                        'IA-0237':[('body', 0), ('b', 0), ('a', 0), ('end', 0), ('fix', 0)],
+                        'IA-0240':[('a', 0), ('dark', 0), ('blue', 0), ('b', 0), ('cap', 0)],
                     }
                     chosen=alternatives.get(order['id'])
                     if chosen:
@@ -230,8 +256,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

@@ -9,6 +9,7 @@ import {sixthOrders} from './orders-sixth.js';
 import {seventhOrders} from './orders-seventh.js';
 import {eighthOrders} from './orders-eighth.js';
 import {ninthOrders} from './orders-ninth.js';
+import {tenthOrders} from './orders-tenth.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -38,7 +39,10 @@ export const chapterDefinitions = [
   {id:'edition-proofs',title:'Три эталона',first:185,last:192},
   {id:'proof-choices',title:'Выбор пробного листа',first:193,last:200},
   {id:'little-workshop',title:'Малая мастерская',first:201,last:208},
-  {id:'second-edition',title:'Второй тираж',first:209,last:216}
+  {id:'second-edition',title:'Второй тираж',first:209,last:216},
+  {id:'marked-proof',title:'Оттиск с изъяном',first:217,last:224},
+  {id:'print-window',title:'Окно печатника',first:225,last:232},
+  {id:'city-prints',title:'Городские оттиски',first:233,last:240}
 ] as const;
 
 export const levels: Level[] = [
@@ -57,7 +61,8 @@ export const levels: Level[] = [
   ...sixthOrders,
   ...seventhOrders,
   ...eighthOrders,
-  ...ninthOrders
+  ...ninthOrders,
+  ...tenthOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);
