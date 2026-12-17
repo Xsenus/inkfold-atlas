@@ -95,6 +95,30 @@ try:
                     assert page.locator('#rotate').is_disabled()
                     assert '», 180°' in page.locator('#inspect').inner_text()
                 regression_wrong={
+                    'IA-0361':[('base', 0), ('blue', 0), ('orange', 0), ('knife', 0), ('trim', 0)],
+                    'IA-0362':[('label', 0), ('clay', 2), ('blue', 0), ('join', 0), ('left', 0)],
+                    'IA-0363':[('glaze', 0), ('basin', 0)],
+                    'IA-0364':[('b', 0), ('blur', 0), ('o', 0), ('op', 0), ('bp', 0), ('k', 0)],
+                    'IA-0365':[('o', 2), ('base', 0), ('b', 0), ('s', 0), ('f', 0)],
+                    'IA-0366':[('centre', 0), ('edge', 0), ('spot', 2), ('rest', 0), ('back', 0)],
+                    'IA-0367':[('a', 0), ('c', 0), ('b', 0), ('d', 0), ('f', 0)],
+                    'IA-0368':[('tag', 0), ('rack', 0), ('sample', 0), ('edge', 0), ('scratch', 0), ('seal', 0)],
+                    'IA-0369':[('w', 0), ('slip', 2), ('mark', 0), ('top', 0), ('pin', 0)],
+                    'IA-0370':[('grain', 0), ('wheel', 0)],
+                    'IA-0371':[('screen', 2), ('grain', 0), ('drift', 0), ('patch', 0), ('rim', 0)],
+                    'IA-0372':[('base', 0), ('head', 0), ('body', 0), ('fill', 0), ('repair', 0)],
+                    'IA-0373':[('bend', 0), ('fill', 0), ('top', 0), ('paper', 0), ('ink', 0)],
+                    'IA-0374':[('shade', 0), ('wave', 1), ('gauge', 0), ('wing', 0), ('spot', 0), ('fix', 0)],
+                    'IA-0375':[('base', 0), ('valve', 1), ('upper', 0), ('lower', 0), ('dark', 0)],
+                    'IA-0376':[('w1', 0), ('fluid', 0), ('w2', 0), ('cover', 0), ('p', 0), ('q', 0)],
+                    'IA-0377':[('blue', 0), ('o', 0), ('side', 0), ('restore', 1), ('end', 0)],
+                    'IA-0378':[('left', 0), ('mask', 1), ('right', 0), ('hook', 0), ('clip', 0)],
+                    'IA-0379':[('stamp', 0), ('paper', 0)],
+                    'IA-0380':[('k', 0), ('b', 0), ('bfix', 0), ('o', 0), ('last', 0), ('ofix', 0)],
+                    'IA-0381':[('down', 0), ('fill', 0), ('lamp', 1), ('light', 0), ('tip', 0)],
+                    'IA-0382':[('rope', 0), ('side', 0), ('hinge', 1), ('lower', 0), ('catch', 0), ('label', 0)],
+                    'IA-0383':[('arch', 0), ('other', 2), ('pin', 0), ('kick', 0), ('point', 0)],
+                    'IA-0384':[('arch', 0), ('red', 0), ('blue', 0), ('mark', 0), ('door', 0), ('lock', 0)],
                     'IA-0337':[('bank', 0), ('rim', 0), ('water', 0), ('toe', 0), ('name', 0), ('repair', 2)],
                     'IA-0338':[('shadow', 0), ('arrow', 0), ('lowtip', 0), ('label', 0)],
                     'IA-0339':[('tip', 0), ('tail', 2), ('edge', 0)],
@@ -257,6 +281,30 @@ try:
                         [('bridge',0),('end-ink',2-original),('binder',0),('stripe',0),('note',0)]]
                 if width>=500:
                     alternatives={
+                        'IA-0361':[('knife', 0), ('trim', 0), ('orange', 0), ('base', 0), ('blue', 0)],
+                        'IA-0362':[('label', 0), ('clay', 0), ('blue', 0), ('join', 0), ('left', 0)],
+                        'IA-0363':[('rim', 0), ('basin', 0), ('spot', 0)],
+                        'IA-0364':[('blur', 0), ('o', 0), ('b', 0), ('op', 0), ('k', 0)],
+                        'IA-0365':[('fix', 0), ('base', 0), ('b', 0), ('s', 0), ('f', 0)],
+                        'IA-0366':[('centre', 0), ('spot', 0), ('edge', 0), ('rest', 0), ('back', 0)],
+                        'IA-0367':[('a', 0), ('c', 0), ('d', 0), ('e', 0), ('f', 0)],
+                        'IA-0368':[('sample', 0), ('rack', 0), ('tag', 0), ('edge', 0), ('seal', 0), ('scratch', 0)],
+                        'IA-0369':[('mark', 0), ('top', 0), ('w', 0), ('slip', 0), ('pin', 0)],
+                        'IA-0370':[('grain', 0), ('p', 0)],
+                        'IA-0371':[('screen', 0), ('patch', 0), ('grain', 0), ('drift', 0), ('rim', 0)],
+                        'IA-0372':[('base', 0), ('body', 0), ('head', 0), ('fill', 0), ('repair', 0)],
+                        'IA-0373':[('bend', 0), ('paper', 0), ('top', 0), ('fill', 0), ('ink', 0)],
+                        'IA-0374':[('wave', 1), ('shade', 0), ('gauge', 0), ('wing', 0), ('spot', 0), ('fix', 0)],
+                        'IA-0375':[('lower', 0), ('upper', 0), ('dark', 0), ('valve', 0), ('base', 0)],
+                        'IA-0376':[('q', 0), ('w2', 0), ('w1', 0), ('p', 0), ('cover', 0), ('fluid', 0)],
+                        'IA-0377':[('side', 0), ('o', 0), ('blue', 0), ('end', 0)],
+                        'IA-0378':[('clip', 0), ('right', 0), ('left', 0), ('mask', 0), ('hook', 0)],
+                        'IA-0379':[('stamp', 0), ('paper', 0), ('pin', 0)],
+                        'IA-0380':[('ofix', 0), ('o', 0), ('k', 0), ('bfix', 0), ('b', 0), ('last', 0)],
+                        'IA-0381':[('lamp', 1), ('down', 0), ('light', 0), ('tip', 0), ('fill', 0)],
+                        'IA-0382':[('rope', 0), ('side', 0), ('hinge', 0), ('lower', 0), ('catch', 0), ('label', 0)],
+                        'IA-0383':[('arch', 0), ('pin', 0), ('kick', 0), ('point', 0), ('spare', 0)],
+                        'IA-0384':[('arch', 0), ('mark', 0), ('door', 0), ('blue', 0), ('lock', 0), ('red', 0)],
                         'IA-0337':[('bank', 0), ('rim', 0), ('water', 0), ('toe', 0), ('name', 0), ('repair', 0)],
                         'IA-0338':[('shadow', 0), ('arrow', 0), ('uptip', 0), ('label', 0)],
                         'IA-0339':[('tip', 0), ('tail', 2), ('edge', 0), ('foot', 0)],
@@ -444,8 +492,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

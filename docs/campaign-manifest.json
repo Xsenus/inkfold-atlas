@@ -11198,5 +11198,869 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0361",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Глазурь на сколе",
+    "teachingObjective": "Синяя глазурь идёт после тёмной плитки и кирпичной глазури. Синяя кромка идёт после канта. Эти две пары можно совмещать в разном порядке: одной широкой глазури для края канта не хватит.",
+    "signatureVersion": 2,
+    "signature": "d1f2d624a1b64ed67edf766e96a9ead2dd24fa8ca72092027fa9b637b4ff4921",
+    "nodes": 2587,
+    "verifiedRecipe": [
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "knife",
+        "turn": 0
+      },
+      {
+        "id": "trim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0362",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Три подписи мастера",
+    "teachingObjective": "В 0° проще ставить глину после синей росписи. Если глина уже была, одну тёмную точку можно положить позже и вернуть центр. При 180° после росписи нужна хотя бы одна из точек для центра, а для двух краёв нужны обе.",
+    "signatureVersion": 2,
+    "signature": "525b66322355c04025066bde8b1c6cfe9f72594d273ab3a650c8f2f7ebfc6769",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "clay",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0363",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Малая чаша",
+    "teachingObjective": "Цельную глазурь ставьте после чаши. При раздельной печати полоска может быть первой, но точка для дна всё равно нужна после чаши: она закрывает два тёмных выступа.",
+    "signatureVersion": 2,
+    "signature": "514a25282a5726b08c87e73c2b6d52a9a6fc3ea71d7ab9e351194ca411cb2051",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "glaze",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "basin",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0364",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Два цвета затирки",
+    "teachingObjective": "В коротком пути синий налёт идёт перед кирпичной серединой, затем синий край. Если край оказался перед серединой, синяя затирка 180° вернёт нужную клетку; тёмная полоска после неё скроет второй след. Кирпичная затирка закрывает другую клетку.",
+    "signatureVersion": 2,
+    "signature": "852dc59b20afa03e5d6f427905f2a2ced98379c3271a4627d41a8b1534fc8ae2",
+    "nodes": 42,
+    "verifiedRecipe": [
+      {
+        "id": "bp",
+        "turn": 0
+      },
+      {
+        "id": "blur",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "op",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0365",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Ваза с насечкой",
+    "teachingObjective": "Малая насечка 0° заменяет широкий надрез, если она до силуэта и синего пояса. Если широкий надрез поставили в 180°, малая насечка 0° возвращает две кирпичные клетки; пояс, тёмный силуэт и крышка скрывают лишнее.",
+    "signatureVersion": 2,
+    "signature": "8bfe17675566f5c6ec58ed3ef2bcfb679f9a5faab45cd7de81a32eebbdf86983",
+    "nodes": 546,
+    "verifiedRecipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "s",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0366",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Тарелка с белым краем",
+    "teachingObjective": "Стык 180° пропускает две синие клетки: добавьте их малой парой. Он также оставляет два выступа у правого края. Верхний закрывает кирпичная метка, нижний тёмное дно.",
+    "signatureVersion": 2,
+    "signature": "8ad6bd3e2ddb1bf4f0ed8d432786abb6c6fd45593de779473a642bbd7a222f25",
+    "nodes": 235,
+    "verifiedRecipe": [
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "centre",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "rest",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      },
+      {
+        "id": "back",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0367",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Клеймо для печи",
+    "teachingObjective": "Широкий контур 0° нужен после тёмной надписи, но до синей перемычки, тёмного росчерка и внешней синей точки. Малая кирпичная точка 0° заменяет контур: ей с синей перемычкой не нужно ждать друг друга.",
+    "signatureVersion": 2,
+    "signature": "063961257e307505e93030d6d83401584c8fa172c834dd0c68960883746e6026",
+    "nodes": 190,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0368",
+    "revision": 1,
+    "family": "ceramic-workshop",
+    "seriesId": "ceramic-workshop",
+    "series": "Керамический цех",
+    "name": "Полка обжига",
+    "teachingObjective": "Тёмная полка нужна раньше бирки. Замок — после полки, пробника и бирки. Синяя черта и кирпичный штемпель идут после замка, но между ними порядок свободен.",
+    "signatureVersion": 2,
+    "signature": "ac7ebdb68e91324e9d19cd099725d08942a3220f70c52a8858081e86b74ba608",
+    "nodes": 1468,
+    "verifiedRecipe": [
+      {
+        "id": "rack",
+        "turn": 0
+      },
+      {
+        "id": "sample",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "scratch",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0369",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Схема водяного колеса",
+    "teachingObjective": "При 180° дополнительный обод закроет правую клетку у центра и левую в нижнем углу. Сверху синюю полосу даёт верхний поток, а кирпичную шайбу ставьте после повёрнутой лопасти, чтобы скрыть её боковой выступ.",
+    "signatureVersion": 2,
+    "signature": "d6bb0d49c775712272acfe79a237b83f342c3c4f8ffa8c0e94838e91eb54f17c",
+    "nodes": 1314,
+    "verifiedRecipe": [
+      {
+        "id": "w",
+        "turn": 0
+      },
+      {
+        "id": "snow",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "slip",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0370",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Поворот жернова",
+    "teachingObjective": "Широкий жернов в 0° проще печатать до зерна. Если он лёг вторым, малая кирпичная точка вернёт клетку. Можно вместо широкого взять тонкий жернов 0°: с зерном у него порядок свободный.",
+    "signatureVersion": 2,
+    "signature": "c5f19da43baa4520408268fc916c9108f97bfe8cd57637b968706d6539f53c0e",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "grain",
+        "turn": 0
+      },
+      {
+        "id": "q",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0371",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Сито под потоком",
+    "teachingObjective": "У сита 180° резерв возвращает две пропущенные ячейки. Кирпичный лоток и синяя струя должны закрыть два новых правых выступа. При 0° резерв не нужен, но кирпичный клин всё равно позже сита.",
+    "signatureVersion": 2,
+    "signature": "ca82109b0741afc92d385ee923e53c3964313b0ffd02ccaf329d202ded00b606",
+    "nodes": 1181,
+    "verifiedRecipe": [
+      {
+        "id": "screen",
+        "turn": 0
+      },
+      {
+        "id": "grain",
+        "turn": 0
+      },
+      {
+        "id": "drift",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0372",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Два ковша воды",
+    "teachingObjective": "После кирпичного ковша клетку стыка вернёт либо синий упор 0°, либо сам верхний ковш. Короткая поправка не достаёт до стыка, поэтому с ней без длинного упора верхний ковш нужно печатать после нижнего.",
+    "signatureVersion": 2,
+    "signature": "389e31d97c497f9c8d30184dbc73789623dbb8f668f06060e6503ab7e20add7d",
+    "nodes": 39,
+    "verifiedRecipe": [
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "late",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "head",
+        "turn": 0
+      },
+      {
+        "id": "fill",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0373",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Черта на мешке",
+    "teachingObjective": "Верхнюю клетку этикетки закрывает синяя черта, нижнюю синий хвост. Тёмный сгиб можно поставить независимо от этих правок, но раньше отдельного кирпичного штампа: он скроет часть сгиба.",
+    "signatureVersion": 2,
+    "signature": "0a1b688052bc3e0c04c78779717b79fd7ef26289b30bbc46ea28457ad9402ad5",
+    "nodes": 288,
+    "verifiedRecipe": [
+      {
+        "id": "bend",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "fill",
+        "turn": 0
+      },
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "ink",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0374",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Поток без брызг",
+    "teachingObjective": "При 90° и 180° узкая струя возвращает две синие клетки. Оба поворота попадают на тёмный берег и требуют, чтобы он был позже. При 0° можно начинать с берега, а запасная струя не обязательна.",
+    "signatureVersion": 2,
+    "signature": "8962189bee5beb318318374f8e5ddc826de4e951d7b5ff5bbfc89d3ddc934b4b",
+    "nodes": 67,
+    "verifiedRecipe": [
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "wave",
+        "turn": 0
+      },
+      {
+        "id": "gauge",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0375",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Клапан для крупы",
+    "teachingObjective": "При 90° отдельно добавьте два кирпичных края. Тёмный доводчик после клапана скрывает лишние клетки; ему также нужно быть после синей кромки и нижней метки. В 0° края печатаются широким клапаном.",
+    "signatureVersion": 2,
+    "signature": "bd11a71fa635ab659c6a529e4c8e1e1120d5388bfaabd9e783ae8def885a3407",
+    "nodes": 52,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "token",
+        "turn": 0
+      },
+      {
+        "id": "valve",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "upper",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0376",
+    "revision": 1,
+    "family": "mill-diagrams",
+    "seriesId": "mill-diagrams",
+    "series": "Мельничные схемы",
+    "name": "Затвор мельницы",
+    "teachingObjective": "Обе планки нужны до синего потока и кирпичного клапана. Узкая синяя поправка после ближней планки возвращает свою клетку, поэтому ей не нужно ждать обеих планок.",
+    "signatureVersion": 2,
+    "signature": "c260ee68ed99f9379c63696d15758c3374a12768684648dff3b652e5e123e4cd",
+    "nodes": 1759,
+    "verifiedRecipe": [
+      {
+        "id": "q",
+        "turn": 0
+      },
+      {
+        "id": "w1",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "w2",
+        "turn": 0
+      },
+      {
+        "id": "fluid",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0377",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Угол кулисы",
+    "teachingObjective": "В коротком пути кулиса раньше окна, а порог после окна. При поздней кулисе синяя метка в 0° возвращает потерянную клетку слева. В 90° она оставляет след в другом месте и не заменяет эту поправку.",
+    "signatureVersion": 2,
+    "signature": "dd03c459933d1a0ba088be962c8340932710de0e30b294f1d9c2ce10bad337c9",
+    "nodes": 326,
+    "verifiedRecipe": [
+      {
+        "id": "restore",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "side",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0378",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Три маски актёра",
+    "teachingObjective": "При 90° обе кирпичные детали печатают после маски, иначе на одной из щёк останется тёмный след. Синяя щека в этом варианте раньше тёмной булавки. В 0° у левой щеки срок свободнее.",
+    "signatureVersion": 2,
+    "signature": "2574ad483e22082964aced7111e987f5424a3571eef43ff4d3f4bd60518213d0",
+    "nodes": 169,
+    "verifiedRecipe": [
+      {
+        "id": "mask",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "clip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0379",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Маленький билет",
+    "teachingObjective": "Сначала билет, затем штемпель — короткий путь. Если билет лёг поверх штемпеля, верхний или нижний штрих в 0° вернёт общую тёмную клетку. Второй штрих после этого уже не нужен.",
+    "signatureVersion": 2,
+    "signature": "92ed34832ea8351f009aeeaae82f234f7cbd694171470daa98a02d7f7577f92d",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "ticket",
+        "turn": 0
+      },
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0380",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Ширма после звонка",
+    "teachingObjective": "Синюю поправку в 0° ставьте после тёмной ширмы и кирпичной подкладки. Тёмный узел закрывает другой след синей складки. Его можно напечатать до поправки: они не отнимают друг у друга клетки.",
+    "signatureVersion": 2,
+    "signature": "116def6d3fee19728c332035e39dbd96a6637fa2d6407ef90de713fa90fbf7e5",
+    "nodes": 1713,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "ofix",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "bfix",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0381",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Отражение софита",
+    "teachingObjective": "В 0° нужен поздний кирпичный блик. При 90° после линзы нужна ещё кирпичная проба. В 180° линзу ставьте и до тёмной ножки: она закрывает синий след, которого в других углах там нет.",
+    "signatureVersion": 2,
+    "signature": "92e30ca2ea5552bbe8f478850694b034e0b265dee4c445619cfcd7404447c626",
+    "nodes": 353,
+    "verifiedRecipe": [
+      {
+        "id": "lamp",
+        "turn": 0
+      },
+      {
+        "id": "light",
+        "turn": 0
+      },
+      {
+        "id": "down",
+        "turn": 0
+      },
+      {
+        "id": "fill",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0382",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Шарнир декорации",
+    "teachingObjective": "В 0° верёвка может быть раньше шарнира; в 90° ей нужно скрыть новый синий след. Тёмная подпорка в любом случае печатается после шарнира и верёвки. Кирпичный номер в конце перекрывает края обоих.",
+    "signatureVersion": 2,
+    "signature": "e81fabe93112de932747eb9be4c08312c85bcf6aa8608cf502c65786fb891e18",
+    "nodes": 153,
+    "verifiedRecipe": [
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "catch",
+        "turn": 0
+      },
+      {
+        "id": "hinge",
+        "turn": 0
+      },
+      {
+        "id": "rope",
+        "turn": 0
+      },
+      {
+        "id": "lower",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0383",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Окно в зрительный зал",
+    "teachingObjective": "Стекло 0° или запасная линейка дополняются синей точкой 0°. При стекле 180° запасная линейка вернёт боковые клетки, а тёмная подпорка и кирпичный знак должны закрыть новые выступы стекла.",
+    "signatureVersion": 2,
+    "signature": "cece4d47815ddfe2a7064bd623f909eaf8f998641342c9dd2cd4eee5e457c6c2",
+    "nodes": 295,
+    "verifiedRecipe": [
+      {
+        "id": "arch",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "kick",
+        "turn": 0
+      },
+      {
+        "id": "other",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "point",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0384",
+    "revision": 1,
+    "family": "paper-theatre",
+    "seriesId": "paper-theatre",
+    "series": "Бумажный театр",
+    "name": "Третий выход на сцену",
+    "teachingObjective": "После свода можно рано поставить номер и сразу за ним тёмную створку. Ковёр и защёлка всё равно после лепнины, но друг друга не ждут. Створка закрывает след номера, а не заменяет лепнину.",
+    "signatureVersion": 2,
+    "signature": "8350080f9ee6fa9edb7b953e576cfe5c74f1de5729eb882d245f83e70cf93836",
+    "nodes": 3425,
+    "verifiedRecipe": [
+      {
+        "id": "arch",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "door",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ]
   }
 ]
