@@ -31,8 +31,9 @@ function restore(l:Level|undefined,record:unknown,complete:boolean):Move[]|null 
   return recipe(l,moves)&&(!complete||won(l,moves))?moves:null;
 }
 const isHeld=(v:unknown):v is Held=>object(v)&&(v.kind==='current'||v.kind==='album'||v.kind==='raw')&&validId(v.id)&&Object.hasOwn(v,'value');
+const heldKey=(h:Held):string=>JSON.stringify([h.kind,h.id,h.value]);
 function uniqueHeld(entries:Held[]):Held[] {
-  return [...new Map(entries.map(h=>[JSON.stringify([h.kind,h.id,h.value]),h])).values()];
+  return [...new Map(entries.map(h=>[heldKey(h),h])).values()];
 }
 // Never overwrite an envelope that might belong to a newer version or is too large to inspect.
 class ProtectedPersistence extends Error {}
@@ -109,6 +110,12 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
   return {s,warning:warnings.join(' '),writable:!protectedSlot&&!denied};
 }
 
+function coversBackup(previous:Session,backup:Session):boolean {
+  if(Object.keys(backup.album).some(id=>!Object.hasOwn(previous.album,id)))return false;
+  const archived=new Set(previous.held.map(heldKey));
+  return backup.held.every(entry=>archived.has(heldKey(entry)));
+}
+
 export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
   try{
     const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
@@ -121,13 +128,20 @@ export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
     }
     const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:s.held};
     const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
-    const old=store.getItem(SLOTS[0]), backup=store.getItem(SLOTS[1]);
-    let previousGood=false;
-    for(const slot of [old,backup]){
-      if(slot===null)continue;
-      try{read(slot,catalog);if(slot===old)previousGood=true;}catch(err){if(err instanceof ProtectedPersistence)return false;}
+    const [old,backup]=SLOTS.map(k=>{
+      const stored=store.getItem(k);
+      if(stored===null)return null;
+      try{return {raw:stored,session:read(stored,catalog).session};}
+      catch(err){if(err instanceof ProtectedPersistence)throw err;return null;}
+    });
+    // A parseable primary can lack a receipt or archive that only the backup holds.
+    const protectsBackup=old&&backup?coversBackup(old.session,backup.session):true;
+    // Commit the current session before touching its independent recovery slot.
+    store.setItem(SLOTS[0],raw);
+    if(old&&protectsBackup){
+      // A failed optional rotation is not a failed primary save.
+      try{store.setItem(SLOTS[1],old.raw);}catch{/* Keep the existing backup. */}
     }
-    if(previousGood)store.setItem(SLOTS[1],old!);
-    store.setItem(SLOTS[0],raw);return true;
+    return true;
   }catch{return false;}
 }
