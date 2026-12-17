@@ -75,7 +75,7 @@ test('a downgrade to 240 preserves verified receipts and pending strokes through
 test('contrasting short pauses follow longer orders rather than increase tray size',()=>{
   for(const [before,rest] of [[242,243],[247,248],[250,251],[259,260]]){
     assert.ok(proof[before-241].minLayers>=3,before);
-    assert.equal(proof[rest-241].minLayers,2,rest);
+    assert.equal(proof[rest-241].minLayers,rest===248?1:2,rest);
   }
   assert.equal(proof[260-241].distinctMinimumRecipes,4);
 });
@@ -98,11 +98,12 @@ test('IA-0242 a reversed crossing needs a second color and wide repair must be b
     ['plane turn bridge fine','plane turn bridge cut wide']);
 });
 
-test('IA-0243 and IA-0248 two kinds of short recovery: replacement point vs direction-matched patch',()=>{
+test('IA-0243 recovery differs from IA-0248 assembling a header or stamping it in one pass',()=>{
   proves(243,['notch line','notch:2 line tip','tip line'],['notch:2 line']);
-  proves(248,['rule corner','rule:2 corner','corner rule lock','corner rule:2 lock:2'],
-    ['corner rule lock:2','corner rule:2 lock']);
-  assert.notEqual(projected(243).key,projected(248).key);
+  proves(248,['whole:2','part-a part-b:1','part-b:1 part-a'],['whole','part-a','part-b:1','part-a part-b']);
+  assert.equal(canWin(248,'whole'),false);
+  assert.equal(canWin(248,'part-b'),false);
+  assert.notEqual(projected(248).key,projected(181).key);
 });
 
 test('IA-0245, IA-0257 and IA-0259 actually restore earlier faults, but only before a conflicting later layer',()=>{
@@ -119,8 +120,10 @@ test('IA-0247 and IA-0251 a hidden proof on time is distinct from an unfixable o
   assert.equal(canWin(251,mv('mark',2)),false);
 });
 
-test('IA-0253 a split window remains viable after the stripe; IA-0264 the halves straddle a dark edge',()=>{
-  proves(253,['wide stripe rod','stripe top low rod','stripe low rod top'],['stripe wide rod','stripe rod low top']);
+test('IA-0253 the cross changes which side of the support it needs; IA-0264 halves straddle a dark edge',()=>{
+  proves(253,['rod cross rim','rim cross:1 rod pin','cross:1 rim rod pin'],
+    ['rim rod cross','rod cross:1 rim pin','rim cross:1 rod','rim cross:1 rod pin:2','rim cross:1 pin rod']);
+  assert.notEqual(projected(253).key,projected(240).key);
   proves(264,['dark wide red edge','first dark red second edge','first red dark second edge','first dark second edge red'],
     ['first red dark wide edge','dark first red second edge','first second dark red edge']);
 });
@@ -134,9 +137,11 @@ test('IA-0254 two printable angles and two irreparable paper marks, with real fo
     ['black long orange:3 blue mid tag','black long blue orange mid tag']);
 });
 
-test('IA-0260 both wide prints cannot coexist even though either is valid with the opposite narrow print',()=>{
-  proves(260,['b-wide k-thin','k-wide b-thin','b-thin k-thin','k-thin b-thin'],
-    ['b-wide k-wide','k-wide b-wide','k-thin b-wide','b-thin k-wide']);
+test('IA-0260 wrong wide-wide order is salvageable only by trimming in the first color',()=>{
+  proves(260,['b-wide k-thin','k-wide b-thin','b-thin k-thin','k-thin b-thin',
+    'b-wide k-wide b-thin','k-wide b-wide k-thin'],
+    ['b-wide k-wide','k-wide b-wide','b-wide k-wide k-thin','k-wide b-wide b-thin',
+     'k-thin b-wide','b-thin k-wide']);
   assert.notEqual(projected(260).key,projected(208).key);
 });
 

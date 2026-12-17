@@ -280,25 +280,17 @@
   },
   {
     "id": "IA-0248",
-    "minLayers": 2,
-    "distinctMinimumRecipes": 2,
+    "minLayers": 1,
+    "distinctMinimumRecipes": 1,
     "recipe": [
       {
-        "id": "rule",
-        "turn": 0
-      },
-      {
-        "id": "corner",
-        "turn": 0
+        "id": "whole",
+        "turn": 2
       }
     ],
     "nearMiss": [
       {
-        "id": "corner",
-        "turn": 0
-      },
-      {
-        "id": "rule",
+        "id": "whole",
         "turn": 0
       }
     ]
@@ -474,32 +466,32 @@
   {
     "id": "IA-0253",
     "minLayers": 3,
-    "distinctMinimumRecipes": 2,
+    "distinctMinimumRecipes": 1,
     "recipe": [
       {
-        "id": "wide",
-        "turn": 0
-      },
-      {
-        "id": "stripe",
-        "turn": 0
-      },
-      {
         "id": "rod",
+        "turn": 0
+      },
+      {
+        "id": "cross",
+        "turn": 0
+      },
+      {
+        "id": "rim",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "wide",
+        "id": "rod",
         "turn": 0
       },
       {
-        "id": "stripe",
-        "turn": 2
+        "id": "cross",
+        "turn": 1
       },
       {
-        "id": "rod",
+        "id": "rim",
         "turn": 0
       }
     ]
