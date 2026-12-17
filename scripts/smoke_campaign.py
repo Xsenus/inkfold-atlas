@@ -95,6 +95,30 @@ try:
                     assert page.locator('#rotate').is_disabled()
                     assert '», 180°' in page.locator('#inspect').inner_text()
                 regression_wrong={
+                    'IA-0433':[('tray', 0), ('b', 0), ('a', 0), ('c', 0)],
+                    'IA-0434':[('bread', 0), ('shadow', 0), ('cut', 0), ('spot', 0)],
+                    'IA-0435':[('seal', 0), ('long', 0), ('c', 0)],
+                    'IA-0436':[('table', 0), ('dough', 0), ('scrape', 1), ('sieve', 0), ('end', 0), ('r', 0)],
+                    'IA-0437':[('shadow', 0), ('bag', 0), ('stamp', 0), ('lip', 0)],
+                    'IA-0438':[('wood', 0), ('knife', 0), ('bread', 0), ('heal', 0), ('seal', 0)],
+                    'IA-0439':[('flour', 0), ('rack', 0), ('handle', 0), ('clasp', 0), ('pin', 0)],
+                    'IA-0440':[('case', 0), ('shelf', 2), ('a', 0), ('b', 0), ('shade', 0), ('glow', 0)],
+                    'IA-0441':[('ridge', 0), ('a', 0), ('b', 0), ('trail', 0), ('blue', 0)],
+                    'IA-0442':[('flag', 0), ('a', 0), ('rock', 0), ('b', 0), ('pin', 0)],
+                    'IA-0443':[('flag', 0), ('pillar', 0), ('down', 0)],
+                    'IA-0444':[('dark', 0), ('orange', 0), ('tip', 0), ('a', 0), ('cloud', 0), ('mark', 0)],
+                    'IA-0445':[('tag', 0), ('c', 0), ('a', 0), ('b', 0), ('base', 0), ('d', 0)],
+                    'IA-0446':[('window', 2), ('rock', 0), ('flag', 0), ('l', 0), ('pin', 0)],
+                    'IA-0447':[('b', 0), ('a', 0), ('c', 0), ('e', 0), ('f', 0)],
+                    'IA-0448':[('ridge', 0), ('left', 1), ('right', 0), ('line', 0), ('pole', 0), ('tip', 0)],
+                    'IA-0449':[('edge', 0), ('name', 0), ('glaze', 0)],
+                    'IA-0450':[('b', 0), ('v', 0), ('h', 0), ('a', 0), ('r', 0), ('t', 0)],
+                    'IA-0451':[('back', 0), ('s', 0), ('broad', 0)],
+                    'IA-0452':[('b', 0), ('c', 0), ('a', 0), ('tag', 0)],
+                    'IA-0453':[('r', 0), ('l', 0), ('c', 0), ('front', 0)],
+                    'IA-0454':[('c', 0), ('a', 0), ('mark', 0), ('tag', 0), ('b', 0), ('seal', 0)],
+                    'IA-0455':[('dark', 0), ('orange', 0), ('end', 0), ('k', 0), ('blue', 0)],
+                    'IA-0456':[('patch', 0), ('body', 0), ('b', 0), ('a', 0), ('hook', 0), ('tail', 0)],
                     'IA-0409':[('bank', 0), ('water', 1), ('mark', 0), ('loop', 0), ('side', 0)],
                     'IA-0410':[('body', 0), ('keel', 0), ('one', 0), ('tail', 0)],
                     'IA-0411':[('tall', 2), ('anchor', 0), ('blue', 0)],
@@ -329,6 +353,30 @@ try:
                         [('bridge',0),('end-ink',2-original),('binder',0),('stripe',0),('note',0)]]
                 if width>=500:
                     alternatives={
+                        'IA-0433':[('tray', 0), ('c', 0), ('tip', 0), ('b', 0)],
+                        'IA-0434':[('bread', 0), ('shadow', 0), ('scar', 0), ('spot', 0)],
+                        'IA-0435':[('seal', 0), ('b', 0), ('a', 0)],
+                        'IA-0436':[('dough', 0), ('scrape', 0), ('sieve', 0), ('table', 0), ('end', 0), ('r', 0)],
+                        'IA-0437':[('shadow', 0), ('lab', 0), ('stamp', 0), ('lip', 0)],
+                        'IA-0438':[('wood', 0), ('knife', 0), ('bread', 0), ('short', 0), ('heal', 0), ('seal', 0)],
+                        'IA-0439':[('flour', 0), ('rack', 0), ('handle', 0), ('clasp', 0), ('rise', 0), ('pin', 0)],
+                        'IA-0440':[('shelf', 0), ('case', 0), ('b', 0), ('a', 0), ('shade', 0), ('glow', 0)],
+                        'IA-0441':[('ridge', 0), ('a', 0), ('b', 0), ('spare', 0), ('blue', 0)],
+                        'IA-0442':[('flag', 0), ('c', 0), ('rock', 0), ('b', 0), ('pin', 0)],
+                        'IA-0443':[('flag', 0), ('up', 0), ('pillar', 0)],
+                        'IA-0444':[('dark', 0), ('orange', 0), ('tip', 0), ('a', 0), ('cloud', 3), ('mark', 0)],
+                        'IA-0445':[('c', 0), ('b', 0), ('a', 0), ('tag', 0), ('base', 0), ('d', 0)],
+                        'IA-0446':[('small', 0), ('rock', 0), ('flag', 0), ('l', 0), ('pin', 0)],
+                        'IA-0447':[('a', 0), ('c', 0), ('b', 0), ('e', 0), ('f', 0)],
+                        'IA-0448':[('left', 0), ('ridge', 0), ('right', 0), ('pole', 0), ('tip', 0), ('line', 0)],
+                        'IA-0449':[('edge', 0), ('alt', 0), ('glaze', 0)],
+                        'IA-0450':[('b', 0), ('h', 0), ('r', 0), ('a', 0), ('t', 0)],
+                        'IA-0451':[('small', 0), ('broad', 0), ('lig', 0)],
+                        'IA-0452':[('b', 0), ('a', 0), ('c', 0), ('tag', 0)],
+                        'IA-0453':[('r', 0), ('c', 0), ('front', 0), ('l2', 0)],
+                        'IA-0454':[('a', 0), ('b', 0), ('tag', 0), ('c', 0), ('seal', 0)],
+                        'IA-0455':[('dark', 0), ('orange', 0), ('k', 0), ('tiny', 0), ('end', 0)],
+                        'IA-0456':[('patch', 0), ('body', 0), ('b', 3), ('a', 0), ('hook', 0), ('tail', 0)],
                         'IA-0409':[('loop', 0), ('mark', 0), ('bank', 0), ('water', 0), ('side', 0)],
                         'IA-0410':[('three', 0), ('keel', 0), ('body', 0), ('tail', 0), ('two', 0)],
                         'IA-0411':[('anchor', 0), ('tall', 0), ('blue', 0)],
@@ -588,8 +636,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384,408,432):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth',408:'seventeenth',432:'eighteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288,312,336,360,384,408,432,456):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth',312:'thirteenth',336:'fourteenth',360:'fifteenth',384:'sixteenth',408:'seventeenth',432:'eighteenth',456:'nineteenth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

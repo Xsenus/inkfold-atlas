@@ -13754,5 +13754,849 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0433",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "След на противне",
+    "teachingObjective": "Корочка 0° нужна перед лопаткой и тёмным углом. Обрезок заменяет корочку: он всё равно нужен до лопатки, но тёмный угол можно поставить раньше. Если широкую корочку повернули на 180°, нужен обрезок; саму корочку тогда печатайте до противня.",
+    "signatureVersion": 2,
+    "signature": "1d9263606e196f845c8e30a14f971bdede9bad62721ed7ae9e77513fc56c5745",
+    "nodes": 1407,
+    "verifiedRecipe": [
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "tray",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0434",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Насечка на тесте",
+    "teachingObjective": "Длинная насечка идёт до тени и крошки. Короткая не заходит на синюю тень. Её можно отпечатать после тени, но кирпичную крошку всё равно ставьте позже.",
+    "signatureVersion": 2,
+    "signature": "cd6f15a7b186110d825921dffa29a4b2a6b5882af3ad8162cef1f8a576c2bc69",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "bread",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "scar",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0435",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Две половины корочки",
+    "teachingObjective": "Верхняя корочка плюс торец закрывают весь разлом. Другой вариант — нижняя корочка плюс верхняя крошка. Если вместо торца берёте нижнюю крошку, она заденет место тёмного надреза: печатайте её раньше него.",
+    "signatureVersion": 2,
+    "signature": "a8f2bce29851d08f6e0dad1a202010f118a27206c80021f5c4427a5f5eafe2d5",
+    "nodes": 58,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "long",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0436",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Мука на столе",
+    "teachingObjective": "Щётка 0° нужна после мешка и до сита. Щётку 90° можно отпечатать даже после сита, но перед столом. Синяя щетинка нужна после сита и кирпичной складки; складка печатается после стола.",
+    "signatureVersion": 2,
+    "signature": "889ff5985e2c83117ef857611184e2658af1560caa24ce5b8eee81428ffe2af5",
+    "nodes": 1096,
+    "verifiedRecipe": [
+      {
+        "id": "table",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "dough",
+        "turn": 0
+      },
+      {
+        "id": "scrape",
+        "turn": 0
+      },
+      {
+        "id": "sieve",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0437",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Пакет для буханки",
+    "teachingObjective": "Широкая этикетка идёт до синей кромки. Узкая не заходит на синюю кромку, зато оставляет кирпичный след под овальной печатью. Сначала синяя кромка, затем овальная печать, потом кирпичная складка.",
+    "signatureVersion": 2,
+    "signature": "29702057e361f0a397b9fc32f7464efec88fb56ccc861b23edcc856db4e31867",
+    "nodes": 295,
+    "verifiedRecipe": [
+      {
+        "id": "lab",
+        "turn": 0
+      },
+      {
+        "id": "bag",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      },
+      {
+        "id": "lip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0438",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Разрез на столе",
+    "teachingObjective": "Без кончика ломоть идёт до широкого ножа. Если широкая форма уже есть, можно поставить ломоть, а потом вернуть синий кончиком. Широкий нож всё равно нужен после доски; тёмная скоба идёт после ножа и после кончика, если его брали.",
+    "signatureVersion": 2,
+    "signature": "e02e5db3a47bbac4d96eddb7abc63004b3d05d18bb102c53f063e08c61177fee",
+    "nodes": 4485,
+    "verifiedRecipe": [
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "wood",
+        "turn": 0
+      },
+      {
+        "id": "bread",
+        "turn": 0
+      },
+      {
+        "id": "knife",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "heal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0439",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Полка у печи",
+    "teachingObjective": "Короткий путь: полка до хлебного края, затем синяя точка после края. Если полку поставили позже края, положите малый край до синей точки. Ручка идёт после полки, а зажим после хлебного края и ручки.",
+    "signatureVersion": 2,
+    "signature": "50cf51dfab9d830ef10dd77017454ba3fda4cdb4b98e434be06bc7c692d37ed5",
+    "nodes": 2127,
+    "verifiedRecipe": [
+      {
+        "id": "rack",
+        "turn": 0
+      },
+      {
+        "id": "handle",
+        "turn": 0
+      },
+      {
+        "id": "rise",
+        "turn": 0
+      },
+      {
+        "id": "flour",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "clasp",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0440",
+    "revision": 1,
+    "family": "bakery-at-dawn",
+    "seriesId": "bakery-at-dawn",
+    "series": "Тихая пекарня",
+    "name": "Витрина перед открытием",
+    "teachingObjective": "Полку 0° можно поставить до или после тёмной рамы. При 180° полка идёт первой: рама и обе кассеты закрывают её следы. Тёмный стык ставьте после обеих кассет и только потом синий край стекла.",
+    "signatureVersion": 2,
+    "signature": "e81a95ffaad8e2c94272187f01cbd1acb42151eadf01806d5cde314d099bc646",
+    "nodes": 827,
+    "verifiedRecipe": [
+      {
+        "id": "case",
+        "turn": 0
+      },
+      {
+        "id": "shelf",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "glow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0441",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Тропа под карнизом",
+    "teachingObjective": "Широкая тропа в 0° нужна до нижней опоры. Узкую можно поставить позже опоры и кирпичного знака, но до синей тени карниза. Знак и тёмный карниз тоже должны быть раньше синей тени.",
+    "signatureVersion": 2,
+    "signature": "fd4a189045f044547c141b7ebc0bcf044b938172112d0c8e9e0de114a6f165bf",
+    "nodes": 1305,
+    "verifiedRecipe": [
+      {
+        "id": "ridge",
+        "turn": 0
+      },
+      {
+        "id": "trail",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0442",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Два проблеска в долине",
+    "teachingObjective": "Ближний проблеск идёт до стенки и флага. Короткая полоса заменяет его и может идти после флага, но не после стенки. Затем поставьте дальний проблеск и тёмную угловую скобу.",
+    "signatureVersion": 2,
+    "signature": "6c6cf97d4dbddf70e08150e20e145d9d46adcb0c4fb86dabf4e763d4859f4e71",
+    "nodes": 502,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "flag",
+        "turn": 0
+      },
+      {
+        "id": "rock",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0443",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Знак на перевале",
+    "teachingObjective": "След вниз печатайте до кирпичного номера, след вверх до тёмной стойки. Если и номер, и стойка уже отпечатаны, ни один широкий след не подходит. Верхний и нижний синие штрихи вместе дадут тот же рисунок, не трогая знак.",
+    "signatureVersion": 2,
+    "signature": "e70c8a4d07c2f1503edd5ee56834ca9b1691f16b192e09ed6c8a83ced521f729",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "pillar",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "down",
+        "turn": 0
+      },
+      {
+        "id": "heel",
+        "turn": 0
+      },
+      {
+        "id": "flag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0444",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Низкое облако",
+    "teachingObjective": "В 0° облако идёт после верхнего камня и до тёплого отсвета. Прямая очередь дальше: отсвет, дальняя синяя часть, тёмная накладка, отметка. Облако 270° можно поставить и после накладки, но раньше отметки.",
+    "signatureVersion": 2,
+    "signature": "3415742a0c2f9d04561213369d9a8268d24473bf3e5f31bf737bd61dec5bbd31",
+    "nodes": 2162,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "cloud",
+        "turn": 3
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0445",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Растяжки маяка",
+    "teachingObjective": "Левая растяжка 0° нужна до таблички. В 90° табличку можно поставить раньше левой, но правая растяжка должна идти после левой. Основание печатайте после правой растяжки, таблички и среднего троса; узкий трос идёт после основания.",
+    "signatureVersion": 2,
+    "signature": "3b0282ca7491a327d9cf5e1c24e8fe3ea6d11b2d22f923cc72d7fc7d30da367f",
+    "nodes": 458,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0446",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Окно над ущельем",
+    "teachingObjective": "И широкая вставка 0°, и узкое окно могут дать нужное стекло. Широкая вставка 180° должна быть до тёмной стены и всё равно требует узкое окно. Стекло печатайте до нижней тени и кирпичного знака стены; малая отметка идёт после тени.",
+    "signatureVersion": 2,
+    "signature": "0578994bb2fd1b164ce42b0dd804d27739e970aa6aad5a69dc179fbbda2491e3",
+    "nodes": 3906,
+    "verifiedRecipe": [
+      {
+        "id": "rock",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "flag",
+        "turn": 0
+      },
+      {
+        "id": "l",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0447",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Опора под флагом",
+    "teachingObjective": "Правый кирпичный флаг в 0° или 180° ставьте до стойки и синей поперечной тени. Нижний флаг ждёт стойку. Малая скоба идёт после нижнего флага и синей тени, порядок между ними свободный.",
+    "signatureVersion": 2,
+    "signature": "d176fb0835dc0bf565916f2637ced79f6514cdc193c63f526c2b773ca5ebe486",
+    "nodes": 1612,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0448",
+    "revision": 1,
+    "family": "alpine-beacons",
+    "seriesId": "alpine-beacons",
+    "series": "Горные маяки",
+    "name": "Парные горные огни",
+    "teachingObjective": "Левый огонь 0° идёт до линии неба и опоры. При 90° он нужен до хребта, правый огонь — после хребта. Правый огонь печатайте до линии и опоры, а последний блик — после опоры.",
+    "signatureVersion": 2,
+    "signature": "c4607e56ca80f1cb9ea5e29ce2971115402c249d231ba2d3200fdcbe3c3816de",
+    "nodes": 3073,
+    "verifiedRecipe": [
+      {
+        "id": "ridge",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "pole",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0449",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Номер под гравюрой",
+    "teachingObjective": "Длинный номер в 0° идёт до тёмной полки и синей вставки. Короткий заменяет его и может встать после полки, но синяя вставка всё равно нужна позже номера. Поворот длинного номера сам по себе не заменяет короткий.",
+    "signatureVersion": 2,
+    "signature": "f03be416a0d7800853e5ac7f3c4601465a4ac4cd5a8175e07bcd73894c60b54a",
+    "nodes": 515,
+    "verifiedRecipe": [
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "alt",
+        "turn": 0
+      },
+      {
+        "id": "glaze",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0450",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Две полосы паспарту",
+    "teachingObjective": "Горизонтальная полоса нужна до боковой рамки и кирпичной скобы. Вертикальная в 0° или 180° не обязательна, но её ставьте до боковой и задней рамок. Скоба идёт после задней рамки, тонкая кисть после боковой.",
+    "signatureVersion": 2,
+    "signature": "50809d84be27583c363927ee33c44f781f5778e8851e78430cd0c5f81ba3018e",
+    "nodes": 7234,
+    "verifiedRecipe": [
+      {
+        "id": "h",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0451",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Подпись и скоба",
+    "teachingObjective": "Широкую подпись ставьте с узкой скобой, широкую скобу — с узкой подписью. Если обе широкие уже есть, узкая форма цвета, который пострадал, исправит лист. В коротком пути широкая подложка идёт до синей подписи, узкая — до тёмной скобы.",
+    "signatureVersion": 2,
+    "signature": "0bcbe121dc982e94064c5430fa20592c69bbf15c977e17947f76e61155077e21",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "broad",
+        "turn": 0
+      },
+      {
+        "id": "lig",
+        "turn": 0
+      },
+      {
+        "id": "back",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "br",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0452",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Тон листа за стеклом",
+    "teachingObjective": "Без короткой линии силуэт идёт до широкой. Если порядок перепутан, короткую линию оставьте после силуэта. Тёмный номер на стенде печатайте после кирпичной тени и всех использованных синих оттисков.",
+    "signatureVersion": 2,
+    "signature": "c50bbd57ec4fa076aca2cffdeae88ec70282c6eeefef314ba88ac804066489d6",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0453",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Стык двух рамок",
+    "teachingObjective": "Широкая левая рамка в 0° идёт перед синей правой. Узкая заменяет широкую, не меняя синие и тёмные клетки. Тёмную середину и нижнюю рамку в обоих вариантах печатайте после правой синей.",
+    "signatureVersion": 2,
+    "signature": "998bab859ffa782310d8d2df27c25175f9fd0420b58c78e39d6e28439ebc23ac",
+    "nodes": 1092,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "front",
+        "turn": 0
+      },
+      {
+        "id": "l2",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0454",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Три цвета на картоне",
+    "teachingObjective": "Длинную пометку ставьте перед тёмной скрепой. Скрепа идёт до короткой кирпичной пометки и синей боковой тени. Самая поздняя тёмная затирка ждёт обе эти детали и широкую синюю линию.",
+    "signatureVersion": 2,
+    "signature": "04e67d0d429eade87df017e28824c00d479a68e525bfa7648e90dee1658fdece",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0455",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Кромка печатной формы",
+    "teachingObjective": "Широкая кромка идёт до указателя и позднего держателя. Малую 0° можно поставить после позднего держателя, если указатель ещё впереди. Если уже отпечатали указатель, оставьте на потом кирпичную риску.",
+    "signatureVersion": 2,
+    "signature": "11f430e06ad3f116d70d3ed7ae4070a13fb9929458c2d4d034bf17a0d1c92a05",
+    "nodes": 2409,
+    "verifiedRecipe": [
+      {
+        "id": "tiny",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "orange",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0456",
+    "revision": 1,
+    "family": "exhibition-prints",
+    "seriesId": "exhibition-prints",
+    "series": "Выставочные гравюры",
+    "name": "Пустое место на стене",
+    "teachingObjective": "Подпись 0° идёт после музейной рамы, но до короткой синей печати. В 270° подпись и короткая синяя печать могут меняться местами; рама всё равно раньше подписи. Тёмная скоба нужна после обеих синих форм, а также после подписи 270°. Кирпичная точка идёт после скобы.",
+    "signatureVersion": 2,
+    "signature": "a943f36fb259b871281bff4449dfff225242bc0f425f9054ca22cd4430646c8d",
+    "nodes": 3682,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ]
   }
 ]
