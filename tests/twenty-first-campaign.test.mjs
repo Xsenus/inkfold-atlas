@@ -141,3 +141,17 @@ test('early contact sometimes changes the required inventory, not the sequence a
  assert.equal(canWin(498,mv('fix',2),'k','o'),true);
  assert.equal(canWin(498,'k',mv('fix',2),'o'),false);
 });
+test('conditional advice preserves an early knot, the second glint and two alternate spare uses',()=>{
+ for(const [id,recipe,wrong,phrase] of [
+  [489,'loom tap a b sh c','loom tap a b sh','только широкий уток'],
+  [495,'c d t b e','c d b t e','синего поперечного узла и тёмной продольной нити'],
+  [497,'side b spark plate light','side b spark light plate','«Кирпичный второй отблеск» может появиться раньше'],
+  [498,'o fix:2 k shadow res','o fix:2 k shadow','«Кирпичную запасную искру» в 0°'],
+  [498,'o fix:2 k shadow res','o k fix:2 shadow res','тёмную скрепку после неё'],
+ ]){
+  assert.equal(succeeds(id,recipe),true,recipe);
+  const moves=code(wrong);
+  assert.equal(moves.some((_,j)=>won(level(id),moves.slice(0,j+1))),false,wrong);
+  assert.ok(level(id).note.includes(phrase),phrase);
+ }
+});
