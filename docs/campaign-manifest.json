@@ -15414,5 +15414,825 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0481",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Причальный камень",
+    "teachingObjective": "Надломленный камень оставляет пробел в нижней части: добавьте тёмный кусочек скола в 0°. Отмель должна перекрыть его верхний выступ. С цельным камнем кусочек не нужен.",
+    "signatureVersion": 2,
+    "signature": "3e1be55d794cf033ecbfb50662b4949a0b6e69a075e70781e82b08cd0785cb3b",
+    "nodes": 1215,
+    "verifiedRecipe": [
+      {
+        "id": "crack",
+        "turn": 0
+      },
+      {
+        "id": "reed",
+        "turn": 0
+      },
+      {
+        "id": "ring",
+        "turn": 0
+      },
+      {
+        "id": "plug",
+        "turn": 0
+      },
+      {
+        "id": "sand",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0482",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Пятно над лункой",
+    "teachingObjective": "Для короткого пути: широкий берег, лунка, знак глубины. Если лунка уже на листе до тёмного берега, оставьте пару бликов на потом, а знак глубины поставьте последним из этих форм.",
+    "signatureVersion": 2,
+    "signature": "9b9b8926ba5da47672a3de78b3859df77d7cfabb62f66e9c6d8bd057c3b87f4b",
+    "nodes": 38,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0483",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Брод после паводка",
+    "teachingObjective": "Длинный брод нужен до широкой струи. После неё остаются два тёмных оттиска: ближние камни и последний камень. Их можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "475150f9a35f916e482e2a2963f78ec94e28d3bf7e3b58d1696f5741a28d5502",
+    "nodes": 148,
+    "verifiedRecipe": [
+      {
+        "id": "pool",
+        "turn": 0
+      },
+      {
+        "id": "step",
+        "turn": 0
+      },
+      {
+        "id": "sand",
+        "turn": 0
+      },
+      {
+        "id": "water",
+        "turn": 0
+      },
+      {
+        "id": "stone",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0484",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Карта сухих троп",
+    "teachingObjective": "Широкая заводь идёт раньше узкой кирпичной перемычки. Малую заводь можно поставить и после перемычки, но тёмный частокол в обоих случаях нужен после выбранной воды.",
+    "signatureVersion": 2,
+    "signature": "1f6f2540b22262773587e3fbd2b1e7e51a6f7b28f93a5fcfaad132cd89d505cf",
+    "nodes": 432,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "gate",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "lake",
+        "turn": 0
+      },
+      {
+        "id": "stake",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0485",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Мостик в отлив",
+    "teachingObjective": "Отпечатайте настил раньше поплавка и отмели. Широкая вода нужна до поплавка; узкую можно нанести позже. Короткая подкладка возвращает синюю клетку после поплавка.",
+    "signatureVersion": 2,
+    "signature": "6d86432f44de7a960180161ca064f11c0ce2c0452cf75fdb2ff1c3e54347fdaa",
+    "nodes": 1314,
+    "verifiedRecipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "walk",
+        "turn": 0
+      },
+      {
+        "id": "sand",
+        "turn": 0
+      },
+      {
+        "id": "float",
+        "turn": 0
+      },
+      {
+        "id": "shim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0486",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Три камня",
+    "teachingObjective": "Тёмный выступ ставьте до скола и лужи на коротком пути. Если скол уже напечатан, плоскую форму можно поставить после него: её край не заходит на скол. Лужа идёт после плоской формы.",
+    "signatureVersion": 2,
+    "signature": "296c8223a18c8a805d4ef8a8df078e8cceb56be928604bfa34427f274ca74220",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "flat",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0487",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Береговая стрелка",
+    "teachingObjective": "Поставьте воду раньше выбранной стрелки и тёмного наконечника. Широкая стрелка идёт до берега, а короткую можно и после. Кирпичный след на карте ставится после берега.",
+    "signatureVersion": 2,
+    "signature": "2d8adeee15c3383c26815d128b49b38870b6131c5ee04642286b4f0b4af8198e",
+    "nodes": 735,
+    "verifiedRecipe": [
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "w",
+        "turn": 0
+      },
+      {
+        "id": "x",
+        "turn": 0
+      },
+      {
+        "id": "bank",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0488",
+    "revision": 1,
+    "family": "river-crossing",
+    "seriesId": "river-crossing",
+    "series": "Камни у переправы",
+    "name": "Кромка переправы",
+    "teachingObjective": "Широкая вода должна идти до козырька. Узкая не закрывает его и подходит позже. После воды нужна отсыпка, затем завитая кромка; отметка остаётся поверх кромки и козырька.",
+    "signatureVersion": 2,
+    "signature": "60cb96fba7365b16ea07370ecba4fd9419cfc39d08f5fbecbf19de241e2e84d1",
+    "nodes": 523,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "ch",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0489",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Уток и основа",
+    "teachingObjective": "Короткий путь: основа, синие нити, челнок, узкий уток в 0°. Широкий уток идёт между основой и нитями, а для двух закрытых мест нужен концевой узел после челнока.",
+    "signatureVersion": 2,
+    "signature": "16c4b453222747ea1893c1206e70b13531319cfa55702d90ab91fc1a4d3f8aa1",
+    "nodes": 1066,
+    "verifiedRecipe": [
+      {
+        "id": "loom",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "sh",
+        "turn": 0
+      },
+      {
+        "id": "tap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0490",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Вторая петля",
+    "teachingObjective": "Оставьте запасную петельку после кирпичной петли в 0° и тёмной булавки. Синее начало ленты можно отпечатать и позже: оно не портит уже готовую петельку.",
+    "signatureVersion": 2,
+    "signature": "81ec6aadaa6ad83c8381cd96de711ae4a72ec197253041590a8bf28d5a5024e3",
+    "nodes": 40,
+    "verifiedRecipe": [
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "start",
+        "turn": 0
+      },
+      {
+        "id": "loop",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0491",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Два разных узла",
+    "teachingObjective": "Широкий узел нужен до синего крючка. Узкий в 0° можно поставить после крючка. Выбранный узел кладите раньше кирпичной открытой нити; малую петлю оставьте после нити и крючка.",
+    "signatureVersion": 2,
+    "signature": "05392674e713ba87624cb2e03593b8a0c89144afa5f3ca201de1365999416788",
+    "nodes": 183,
+    "verifiedRecipe": [
+      {
+        "id": "broad",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      },
+      {
+        "id": "spare",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0492",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Пара игл в полотне",
+    "teachingObjective": "Для короткого пути: полотно, игла в 0°, подкладка, зажим. Если игла уже отпечатана раньше полотна, поставьте запасную иглу после полотна и до подкладки.",
+    "signatureVersion": 2,
+    "signature": "9ef98c88a9f9bf0f2daf4d80ae9576de5ce051bcaf1be958af8a898176600334",
+    "nodes": 836,
+    "verifiedRecipe": [
+      {
+        "id": "weft",
+        "turn": 0
+      },
+      {
+        "id": "needle",
+        "turn": 0
+      },
+      {
+        "id": "back",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0493",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Ремонт старой каймы",
+    "teachingObjective": "Кирпичные шов и крест положите до широковатого синего листа, уголок в 0° после него. Если начали с листа без выступа, печатайте его до кирпичного шва: он не заменяет широкий лист.",
+    "signatureVersion": 2,
+    "signature": "e7c3136296916f8da64be682063445a1e7af82cd1b075da134461423189f6a7d",
+    "nodes": 1594,
+    "verifiedRecipe": [
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "lo",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0494",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Ровный край полотна",
+    "teachingObjective": "Кирпичный край идёт до синей вязи. Если он уже напечатан, используйте короткую гребёнку. Длинная должна лечь раньше кирпичного края на пути из трёх оттисков.",
+    "signatureVersion": 2,
+    "signature": "0f76eeb5ffa16e86572879a0dd49da2f850a3ce747f009ade7b7b13264e567da",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "fin",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "narrow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0495",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Продольная бахрома",
+    "teachingObjective": "Длинную бахрому положите до крупных синего узла и тёмной нити. Короткую можно поставить после нити и мелкого узла, но раньше поперечного узла. Пряжка прикрывает оба синих узла.",
+    "signatureVersion": 2,
+    "signature": "1ddc95a3def03ee3a770e6316ecc7bf67e71ce273432b9e37ecee0d921c71433",
+    "nodes": 38,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0496",
+    "revision": 1,
+    "family": "weavers-patterns",
+    "seriesId": "weavers-patterns",
+    "series": "Чертежи ткача",
+    "name": "Узор перед разрезом",
+    "teachingObjective": "Широкая прорезь заходит на синюю концевицу: напечатайте её раньше концевицы. Короткую можно поставить и позже. Стрелку в 0° отпечатайте после концевицы; место разреза оставьте после тёмных нитей.",
+    "signatureVersion": 2,
+    "signature": "f6a281ddeaacfe1559de9823e9a858ee9bc3237be159048dfe7e4d5aa96b901e",
+    "nodes": 121,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "rip",
+        "turn": 0
+      },
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0497",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Снимок у окна",
+    "teachingObjective": "Раму в 0° поставьте до первого кирпичного отблеска. Синяя тень нужна до обоих отблесков. Боковой светомер можно оставить на начало.",
+    "signatureVersion": 2,
+    "signature": "15a294bb582d1c3865177a9fd15e63e0a02c7cdc2382a312561575c5efa2c273",
+    "nodes": 853,
+    "verifiedRecipe": [
+      {
+        "id": "side",
+        "turn": 0
+      },
+      {
+        "id": "trim",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "light",
+        "turn": 0
+      },
+      {
+        "id": "spark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0498",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Блик как скрепка",
+    "teachingObjective": "Одиночная искра и пара бликов в 0° могут дать нижний акцент. Если повернули пару в 180°, тёмная скрепка прикроет верхний след лишь пока она ещё не отпечатана; внизу всё равно нужна одиночная искра.",
+    "signatureVersion": 2,
+    "signature": "ab3d545aa9d3bc54e489212095f774478b8bc7d1adb0e9911ef36c70016f8762",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "res",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0499",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Свет от ступеней",
+    "teachingObjective": "В коротком маршруте тёмная тень первой ступени идёт до длинной засветки и последнего просвета; верхний штрих после длинной засветки. Если отпечатать короткую засветку в 180° после тени, она перекроет нужную тёмную клетку.",
+    "signatureVersion": 2,
+    "signature": "e823083d179c0f823b4baf1838390aabd1aedfd7ee5defe56dbdb5a95708a39a",
+    "nodes": 818,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "stair",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "cut",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0500",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "След воды на негативе",
+    "teachingObjective": "Короткая промывка может идти после зажима. Широкую ставьте раньше него на пути с одной промывкой. Сухой кирпичный край нужен после зажима; сетка перед зажимом закрывает часть края плёнки.",
+    "signatureVersion": 2,
+    "signature": "b9aec19baaa2b98ae3cf862a3027b4e661e245a3b16afa9424cbf1570ce9de28",
+    "nodes": 73,
+    "verifiedRecipe": [
+      {
+        "id": "strip",
+        "turn": 0
+      },
+      {
+        "id": "web",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "glint",
+        "turn": 0
+      },
+      {
+        "id": "wet",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0501",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Номер на снимке",
+    "teachingObjective": "Для короткого пути выберите одну кирпичную цифру и поставьте до тени и длинной царапины. Короткую царапину в 180° можно исправить, если выбранная цифра ещё не напечатана. Тёмная точка идёт после длинной царапины.",
+    "signatureVersion": 2,
+    "signature": "4960f5b4f662e16bfd1344f65ae310addefabf9bd5630ef5e3968b3195a37368",
+    "nodes": 24,
+    "verifiedRecipe": [
+      {
+        "id": "glaze",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "scratch",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0502",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Проявление по краю",
+    "teachingObjective": "Кромка нужна раньше синей пары. Тень для пары можно поставить до или после неё. Если вместо пары берёте тройку, ставьте её после кромки и раньше тени.",
+    "signatureVersion": 2,
+    "signature": "9fc2776c9632fbe8475f1027a737e5cf8e16c42b6af27a4a7093dae9432d05a6",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "n",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0503",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Отметка на конверте",
+    "teachingObjective": "Для короткого пути выберите эмаль в 0°. Дальше синяя правка нужна после эмали и завёрнутой бирки, штамп хранения после правки. Поворот узкой эмали в 180° годится только раньше основы и вместе с широкой эмалью.",
+    "signatureVersion": 2,
+    "signature": "1ea124efd6e2f6111e92cfc871672c3628adcfac9e342090ae1006ed98a9e373",
+    "nodes": 1571,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "slip",
+        "turn": 0
+      },
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "res",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0504",
+    "revision": 1,
+    "family": "photographers-negatives",
+    "seriesId": "photographers-negatives",
+    "series": "Негативы фотографа",
+    "name": "Полосы перед печатью",
+    "teachingObjective": "Сначала подготовьте обе тонировки, затем ставьте синий негатив и тёмную итоговую кромку в любом порядке. Правая тонировка должна лечь после нижнего тона.",
+    "signatureVersion": 2,
+    "signature": "18bfb4c64e4ba7c6cc6f9c77b548bdfeb2337ef5eef6c1e9bb2e130904a8a2e5",
+    "nodes": 207,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "film",
+        "turn": 0
+      }
+    ]
   }
 ]
