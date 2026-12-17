@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "IA-0457",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 26,
+    "recipe": [
+      {
+        "id": "seed",
+        "turn": 0
+      },
+      {
+        "id": "bird",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "beak",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "seed",
+        "turn": 0
+      },
+      {
+        "id": "bird",
+        "turn": 2
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "beak",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0458",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 20,
+    "recipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "belly",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "belly",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0459",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 9,
+    "recipe": [
+      {
+        "id": "an",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "an",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 2
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0460",
+    "minLayers": 3,
+    "distinctMinimumRecipes": 4,
+    "recipe": [
+      {
+        "id": "sort",
+        "turn": 0
+      },
+      {
+        "id": "belly",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "sort",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "belly",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0461",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 24,
+    "recipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "bead",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "bead",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0462",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 11,
+    "recipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "ps",
+        "turn": 0
+      },
+      {
+        "id": "w",
+        "turn": 0
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "ps",
+        "turn": 0
+      },
+      {
+        "id": "w",
+        "turn": 1
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0463",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 6,
+    "recipe": [
+      {
+        "id": "brace",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "brace",
+        "turn": 1
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0464",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 1,
+    "recipe": [
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "gable",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 0
+      },
+      {
+        "id": "chim",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "gable",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 2
+      },
+      {
+        "id": "chim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0465",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 2,
+    "recipe": [
+      {
+        "id": "saucer",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "glaze",
+        "turn": 0
+      },
+      {
+        "id": "steam",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "saucer",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "steam",
+        "turn": 0
+      },
+      {
+        "id": "glaze",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0466",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 10,
+    "recipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "spoon",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "bow",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "spoon",
+        "turn": 0
+      },
+      {
+        "id": "bow",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0467",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 30,
+    "recipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0468",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 36,
+    "recipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "mid",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "dish",
+        "turn": 0
+      },
+      {
+        "id": "peel",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "mid",
+        "turn": 0
+      },
+      {
+        "id": "dish",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "peel",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0469",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 8,
+    "recipe": [
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "clamp",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "fold",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "clamp",
+        "turn": 0
+      },
+      {
+        "id": "fold",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0470",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 20,
+    "recipe": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "light",
+        "turn": 0
+      },
+      {
+        "id": "fog",
+        "turn": 0
+      },
+      {
+        "id": "pot",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "light",
+        "turn": 0
+      },
+      {
+        "id": "fog",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "pot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0471",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 20,
+    "recipe": [
+      {
+        "id": "milk",
+        "turn": 0
+      },
+      {
+        "id": "pot",
+        "turn": 0
+      },
+      {
+        "id": "sugar",
+        "turn": 0
+      },
+      {
+        "id": "cube",
+        "turn": 0
+      },
+      {
+        "id": "lid",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "milk",
+        "turn": 0
+      },
+      {
+        "id": "pot",
+        "turn": 0
+      },
+      {
+        "id": "sugar",
+        "turn": 0
+      },
+      {
+        "id": "cube",
+        "turn": 0
+      },
+      {
+        "id": "lid",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0472",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 7,
+    "recipe": [
+      {
+        "id": "table",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "spoon",
+        "turn": 0
+      },
+      {
+        "id": "dish",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "table",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "spoon",
+        "turn": 0
+      },
+      {
+        "id": "dish",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0473",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 3,
+    "recipe": [
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "nose",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "nose",
+        "turn": 2
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0474",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 18,
+    "recipe": [
+      {
+        "id": "guard",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "guard",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "v",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0475",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 112,
+    "recipe": [
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0476",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 4,
+    "recipe": [
+      {
+        "id": "ear",
+        "turn": 0
+      },
+      {
+        "id": "belt",
+        "turn": 0
+      },
+      {
+        "id": "clasp",
+        "turn": 0
+      },
+      {
+        "id": "an",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "ear",
+        "turn": 0
+      },
+      {
+        "id": "belt",
+        "turn": 2
+      },
+      {
+        "id": "clasp",
+        "turn": 0
+      },
+      {
+        "id": "an",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0477",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 40,
+    "recipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0478",
+    "minLayers": 3,
+    "distinctMinimumRecipes": 9,
+    "recipe": [
+      {
+        "id": "old",
+        "turn": 0
+      },
+      {
+        "id": "trace",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "old",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "trace",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0479",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 6,
+    "recipe": [
+      {
+        "id": "full",
+        "turn": 0
+      },
+      {
+        "id": "ink",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "ink",
+        "turn": 0
+      },
+      {
+        "id": "full",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0480",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 11,
+    "recipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "big",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "strap",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "big",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "strap",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 1
+      }
+    ]
+  }
+]

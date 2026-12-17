@@ -14598,5 +14598,821 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0457",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Сойка у кормушки",
+    "teachingObjective": "Широкий бок 0° нужен до клюва и крыла. Короткий можно поставить после клюва, но до крыла. Широкий 180° не заменяет короткий: понадобятся обе детали, а повёрнутую нужно ставить до бортика и клюва.",
+    "signatureVersion": 2,
+    "signature": "256c3cf00fced2dce3fb08c3fca0e56fd1210ec06c0594954fa2c7a6c8fb1363",
+    "nodes": 138,
+    "verifiedRecipe": [
+      {
+        "id": "seed",
+        "turn": 0
+      },
+      {
+        "id": "bird",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "beak",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0458",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Перьевой клин",
+    "teachingObjective": "Верхняя тройка и раздвоенная форма заходят на клетки тёмного глаза: печатайте их раньше глаза. Нижняя тройка заходит на грудку. Если грудка уже готова, возьмите верхнюю тройку и раздвоенную форму.",
+    "signatureVersion": 2,
+    "signature": "8936cee1e4aac40bb6d731a3bf62478fc531de738f8e561d4db819d72ffc0450",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "belly",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0459",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Две птицы в траве",
+    "teachingObjective": "Ближняя птица нужна до лап и перевязи перьев. Дальнюю можно поставить после лап, но до перевязи. Кирпичный край хвоста печатайте после лап; тёмное гнездо не требуется для короткого пути.",
+    "signatureVersion": 2,
+    "signature": "db23e8b146b4ce289bab07238ab2d9578b0587e56f63aa5557dbf67a36b76121",
+    "nodes": 2527,
+    "verifiedRecipe": [
+      {
+        "id": "an",
+        "turn": 0
+      },
+      {
+        "id": "foot",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0460",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Крыло клеста",
+    "teachingObjective": "Выбрали широкую ветку — после неё ставьте малую грудку, затем маховую. Выбрали большую грудку — ставьте её до тонкой ветки и потом печатайте маховую. Две широкие детали не подходят для короткого пути в любом порядке.",
+    "signatureVersion": 2,
+    "signature": "c6e1753a709b3ffa617a70e3a4d0a731429382f8bb0ca546fa6a975e1973d3cc",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "sort",
+        "turn": 0
+      },
+      {
+        "id": "split",
+        "turn": 0
+      },
+      {
+        "id": "belly",
+        "turn": 0
+      },
+      {
+        "id": "wing",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0461",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Гнездо из трёх веток",
+    "teachingObjective": "Развилка нужна до тени гнезда. Продольную и поперечную ветки можно поставить после тени; поперечная должна быть до тёмного сучка. Синяя метка идёт после тени, сучок — после метки.",
+    "signatureVersion": 2,
+    "signature": "c96ce045a585a859fe21f7d70dac103bfc3f626a13d65dc8150ce73413807207",
+    "nodes": 1207,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "bead",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0462",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Дятел у ствола",
+    "teachingObjective": "Широкая кора нужна до синего плеча; широкая шапочка идёт до такой коры. Узкую кору допустимо поставить после плеча. Тогда узкая шапочка должна лечь поверх коры, поскольку с широкой шапочкой их два следа перекроют друг друга.",
+    "signatureVersion": 2,
+    "signature": "56d7f3c0b2a6d5c4bf18e32018adcab887b699c0078cc692f6a8cb844e94e1d3",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "ps",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "w",
+        "turn": 0
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0463",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Стриж на ладони",
+    "teachingObjective": "Обе пары крыльев идут после тёмных изгиба и головки. Широкая пара заходит на отдельный палец, поэтому палец нужен после неё. Тонкая пара годится и после пальца.",
+    "signatureVersion": 2,
+    "signature": "910038c4d628f76f1e638e7f23f521ad6d450049b371c015bb7b9939ee130c66",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "brace",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "thin",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0464",
+    "revision": 1,
+    "family": "birds-in-print",
+    "seriesId": "birds-in-print",
+    "series": "Птицы на оттиске",
+    "name": "Стая над крышей",
+    "teachingObjective": "Длинную стаю печатайте до кирпичного конька. Вместо неё нужны правая птица до конька и средняя до черепицы. Черепица идёт после конька, труба после черепицы.",
+    "signatureVersion": 2,
+    "signature": "cbb9233b7971d3eb8a1f498826a75152387d1423d7c32ee619193f3e84be7350",
+    "nodes": 4574,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "gable",
+        "turn": 0
+      },
+      {
+        "id": "tile",
+        "turn": 0
+      },
+      {
+        "id": "chim",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0465",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Чашки на двоих",
+    "teachingObjective": "Целые чашки и блюдца нужны до глазури. При двух отдельных оттисках правая чашка тоже идёт до глазури, а левая может появиться позже. Закройте её лишний след тёмным краем; он идёт после глазури.",
+    "signatureVersion": 2,
+    "signature": "a6f0ab60f538c2128df51a10bed537662bd482c9b2a857dc2f06760a6ae131ca",
+    "nodes": 397,
+    "verifiedRecipe": [
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "saucer",
+        "turn": 0
+      },
+      {
+        "id": "glaze",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "steam",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0466",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Ложка на блюдце",
+    "teachingObjective": "Широкое блюдце ставьте до ложки. Узкое не задевает её; его можно поставить даже после чашки и салфетки. Ложку печатайте до кирпичного бока чашки и складки салфетки.",
+    "signatureVersion": 2,
+    "signature": "84607da6de2e1b485cbef192b343229f01d62b28bd07e41caffd1032ea19fa9e",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "repair",
+        "turn": 0
+      },
+      {
+        "id": "narrow",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "spoon",
+        "turn": 0
+      },
+      {
+        "id": "bow",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0467",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Три листка мяты",
+    "teachingObjective": "Широкая пара должна быть до тёмной ложки, верхушка — до кирпичной чашки. Короткая пара не задевает ни одну из них. Если чашку и ложку отпечатали раньше всех листков, короткой пары одной не хватит.",
+    "signatureVersion": 2,
+    "signature": "5ac533562e1a1f9ec4f73d8afc7b967a136a76321aa0fca2a520b0ce7c1bd91c",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "cup",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0468",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Три ломтика лимона",
+    "teachingObjective": "Средний ломтик идёт до блюдца. Обычный нижний тоже пересекает блюдце, а тонкая долька может идти после него. Верхний и выбранный нижний оставьте под синей ложкой: оба печатаются до неё.",
+    "signatureVersion": 2,
+    "signature": "5adb9b6d5a6b728c32229f4081addcc7b2be8fd5e7b0f5272e7e5d3321c6c57b",
+    "nodes": 497,
+    "verifiedRecipe": [
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "alt",
+        "turn": 0
+      },
+      {
+        "id": "mid",
+        "turn": 0
+      },
+      {
+        "id": "dish",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "peel",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0469",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Капля на салфетке",
+    "teachingObjective": "Салфетка идёт до обеих капель. Короткую можно поставить после угла и закончить без точки. При широкой капле сначала капля, затем угол, потом кирпичная точка; точка возвращает цвет в месте, куда зашёл угол.",
+    "signatureVersion": 2,
+    "signature": "26a9e4698b9f4e0e731f63f9060f98e74047738360f83189cafe05effa4cfc54",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "dot",
+        "turn": 0
+      },
+      {
+        "id": "clamp",
+        "turn": 0
+      },
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "fold",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0470",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Пар над крышкой",
+    "teachingObjective": "Широкая крышка нужна до левой дорожки пара и кирпичного края чайника. Тёмная ручка заменяет крышку и тоже идёт до левой дорожки, но может появиться после края. Правая дорожка нужна в обоих вариантах.",
+    "signatureVersion": 2,
+    "signature": "992bb0c08e21f47eceb8c31e8fcffa874e48ff87394a9a050a5db23b7082ae7e",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "light",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "small",
+        "turn": 0
+      },
+      {
+        "id": "fog",
+        "turn": 0
+      },
+      {
+        "id": "pot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0471",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Молочник и сахарница",
+    "teachingObjective": "Широкая полоска нужна до бокового кубика. Малая может быть позже кубика, но должна быть до тёмной крышки. Сахарница идёт до кубика, молочник и кубик — до крышки.",
+    "signatureVersion": 2,
+    "signature": "fb507827ae5f0d709480bab03535781e02e49320dbca4e6afe06e7d7ad8a6ad4",
+    "nodes": 48,
+    "verifiedRecipe": [
+      {
+        "id": "pot",
+        "turn": 0
+      },
+      {
+        "id": "sugar",
+        "turn": 0
+      },
+      {
+        "id": "cube",
+        "turn": 0
+      },
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "lid",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0472",
+    "revision": 1,
+    "family": "tea-table",
+    "seriesId": "tea-table",
+    "series": "Чайный стол",
+    "name": "Поднос на троих",
+    "teachingObjective": "Широкая кружка идёт до тени. Узкая заменяет широкую и не требует этого порядка. Тёмный поднос нужен до тени, ложка после тени и до отдельного блюдца.",
+    "signatureVersion": 2,
+    "signature": "2326a5ac668be13460483ebcfe20f5116b57751055b585124e8665867f1b9eb9",
+    "nodes": 896,
+    "verifiedRecipe": [
+      {
+        "id": "cup",
+        "turn": 0
+      },
+      {
+        "id": "table",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      },
+      {
+        "id": "spoon",
+        "turn": 0
+      },
+      {
+        "id": "dish",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0473",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Два зрачка маски",
+    "teachingObjective": "Общая пара идёт после основы и до кирпичной отметки. При раздельной печати левый зрачок допустим до основы, правый после неё. Оба зрачка нужны раньше кирпичной отметки; синяя складка идёт после основы.",
+    "signatureVersion": 2,
+    "signature": "bb70ad840133d705ecbcd1b20c390f095fd72cc9a29006711b0232a22055e6c0",
+    "nodes": 310,
+    "verifiedRecipe": [
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "one",
+        "turn": 0
+      },
+      {
+        "id": "bed",
+        "turn": 0
+      },
+      {
+        "id": "nose",
+        "turn": 0
+      },
+      {
+        "id": "two",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0474",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Чистый подбородок",
+    "teachingObjective": "Широкая щека 0° нужна до тёмной скобки. Узкая может встать после скобки. Если широкую щеку всё-таки повернули на 180°, нужна ещё и узкая, а повёрнутую печатайте до пробоя и скобки.",
+    "signatureVersion": 2,
+    "signature": "fa632bae6cb06288fe1f9f2f03400124ae208f9ac8781becd91812132cfe4f4b",
+    "nodes": 217,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "guard",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0475",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Бумажные брови",
+    "teachingObjective": "У короткой дуги порядок с бровями свободный. Длинная заходит в кирпичную клетку: до неё нельзя тратить обе формы, которые могут закрыть эту клетку. Для этого подходят левая бровь и отдельная кирпичная точка.",
+    "signatureVersion": 2,
+    "signature": "e2c646daf13b29e52268efac9795c94da03157feb4559bed7a66cc7fab28b2c8",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "split",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "short",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0476",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Ремешок за ухом",
+    "teachingObjective": "Оба ремешка нужно ставить после стороны маски. Широкий идёт до пряжки; короткий может быть после неё. Кромка уха идёт после пряжки и короткого ремешка, если его брали; тёмный шов — после кромки.",
+    "signatureVersion": 2,
+    "signature": "642e8e5f13727f512d2529f65fcd98f22a5fe4414e938fe05bdbb0dd5bfe9b77",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "belt",
+        "turn": 0
+      },
+      {
+        "id": "ear",
+        "turn": 0
+      },
+      {
+        "id": "clasp",
+        "turn": 0
+      },
+      {
+        "id": "tail",
+        "turn": 0
+      },
+      {
+        "id": "an",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0477",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Пара щёк",
+    "teachingObjective": "Левая щека нужна до синей метки, правая до тёмного контура. Широкая переносица идёт до контура, узкая до метки. Если контур и метка уже отпечатаны, обе формы переносицы оставят лишний след.",
+    "signatureVersion": 2,
+    "signature": "73b7024408a626f52006d3c63b77cecc325f7b99bce361131affb001ff2cdc2d",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "v",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0478",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Старая роспись маски",
+    "teachingObjective": "Полная синяя дорожка нужна до тёмного глаза. Короткую можно поставить после глаза, но до росписи. Широкая кирпичная роспись сама нужна до глаза, короткая не заходит на него.",
+    "signatureVersion": 2,
+    "signature": "83f0b2edbeda1781eb39719509bc8a54126720142d77f56a7913fc07495890f0",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "touch",
+        "turn": 0
+      },
+      {
+        "id": "glaze",
+        "turn": 0
+      },
+      {
+        "id": "new",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0479",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Две стороны маски",
+    "teachingObjective": "Общая складка идёт до кирпичной росписи, синей метки и кирпичной точки. При раздельной печати левая складка всё ещё нужна до всех трёх деталей. Правую можно поставить после одной кирпичной детали, если вторая ещё может вернуть общий кирпичный след. Синяя метка нужна после правой складки.",
+    "signatureVersion": 2,
+    "signature": "d8fcb06cef699345cd9fb66f365d21714deb99ac8819eb87d4b8508686905816",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "full",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      },
+      {
+        "id": "ink",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0480",
+    "revision": 1,
+    "family": "paper-masks",
+    "seriesId": "paper-masks",
+    "series": "Бумажные маски",
+    "name": "Карнавал перед выходом",
+    "teachingObjective": "Широкая роспись нужна до синей краски у глаза и до ремешка. Узкую можно поставить после синей краски, пока свободен ремешок. Синяя краска идёт после основы; высокую кирпичную метку печатайте после глазной краски и ремешка.",
+    "signatureVersion": 2,
+    "signature": "2de0184e83681c1b8b90dee33038522de559252e314c6eeb00f9a363bfefce82",
+    "nodes": 1918,
+    "verifiedRecipe": [
+      {
+        "id": "narrow",
+        "turn": 0
+      },
+      {
+        "id": "strap",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "eye",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
   }
 ]

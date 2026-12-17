@@ -11,7 +11,7 @@ root=Path(__file__).resolve().parents[1]
 assert (root/'dist/index.html').is_file(), 'Run npm run build first'
 manifest=json.loads((root/'docs/campaign-manifest.json').read_text(encoding='utf-8'))
 checkpoint=int(os.environ.get('CAMPAIGN_UPGRADE_FROM','48'))
-assert checkpoint in (48,72,96,120,144,168,192,216,240,264,288,312,336,360,384,408,432) and len(manifest)>checkpoint, 'Requires the next checkpoint'
+assert checkpoint in (48,72,96,120,144,168,192,216,240,264,288,312,336,360,384,408,432,456) and len(manifest)>checkpoint, 'Requires the next checkpoint'
 earlier,active,following=manifest[:checkpoint-1],manifest[checkpoint-1],manifest[checkpoint]
 older_album={entry['id']:{'revision':entry['revision'],'moves':entry['verifiedRecipe']} for entry in earlier}
 recipe=active['verifiedRecipe']
@@ -60,7 +60,7 @@ try:
             assert page.locator('#album-'+following['id']).get_attribute('aria-current')=='page'
             assert page.locator('#album-series-title').inner_text().startswith(following['series']+' · ')
             for move in following['verifiedRecipe']: lay(move)
-            if checkpoint in (408,432):
+            if checkpoint in (408,432,456):
                 assert page.locator('#sound').get_attribute('aria-pressed')=='false'
                 assert page.locator('#pattern').get_attribute('aria-pressed')=='true'
                 use('#sound')
@@ -74,7 +74,7 @@ try:
             assert saved['schema']==2
             data=saved['data']
             assert data['held']==[] and len(data['album'])==checkpoint+1
-            if checkpoint in (408,432):
+            if checkpoint in (408,432,456):
                 assert (data['muted'],data['patterns'])==(False,False)
                 assert page.locator('#sound').get_attribute('aria-pressed')=='true'
                 assert page.locator('#pattern').get_attribute('aria-pressed')=='false'
