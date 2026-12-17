@@ -20346,5 +20346,801 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0625",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Звон из формы",
+    "teachingObjective": "В три хода: кирпичная оболочка, тёмная цельная стенка, синий язычок. С двумя половинками оставьте язычок после нижней, а верхнюю поставьте после оболочки.",
+    "signatureVersion": 2,
+    "signature": "c693a277783174ae040825ecad1e2413441d35b7a802a08bdfd617f0a5440464",
+    "nodes": 99,
+    "verifiedRecipe": [
+      {
+        "id": "h",
+        "turn": 0
+      },
+      {
+        "id": "l",
+        "turn": 0
+      },
+      {
+        "id": "j",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0626",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Две губы формы",
+    "teachingObjective": "Без малой перемычки: верхняя губа, пояс, нижняя губа. Если пояс уже отпечатан первым, между губами напечатайте малую перемычку: она вернёт кирпичный край.",
+    "signatureVersion": 2,
+    "signature": "4be5258a89c39f59efe786726eb14a8c3edff94562d10b24bf8afa225bb2f50d",
+    "nodes": 91,
+    "verifiedRecipe": [
+      {
+        "id": "g",
+        "turn": 0
+      },
+      {
+        "id": "u",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "l",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0627",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Рама со скобой",
+    "teachingObjective": "К скобе в 0° нужна правая вставка до тёмной рамы. К скобе в 180° нужна левая вставка до кирпичного номера. Отметьте на эталоне лишние синие точки обеих вставок.",
+    "signatureVersion": 2,
+    "signature": "90b0870e6172a087a1fd918c1e8fb331c6776852cd5f18feb420571f34947088",
+    "nodes": 35,
+    "verifiedRecipe": [
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "s",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0628",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Отсечка на шве",
+    "teachingObjective": "В 0° арку закройте кирпичным швом. В 180° выступ закроет синяя отсечка. Если она уже отпечатана, синяя запасная точка вернёт нижний цвет после повёрнутой арки.",
+    "signatureVersion": 2,
+    "signature": "4ba00cf890db9c5f6ada9fe24c97ef104b30c1445af6143569ac76231920bd25",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "r",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0629",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Зазор под плечом",
+    "teachingObjective": "Без малой синей кромки тёмное плечо раньше кирпичного ската, синяя шкала после ската. С малой кромкой ранний синий след можно вернуть: напечатайте её после ската, затем тёмный зажим.",
+    "signatureVersion": 2,
+    "signature": "97b09fae1fc14b1968c8e5e20c5384d7516a2ea31da6e6174acc93c729cb76d2",
+    "nodes": 416,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "q",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0630",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Две линии на штифте",
+    "teachingObjective": "Цельная кирпичная линия перекрывает синюю клетку, поэтому её кладут раньше синей. Кирпичный верхний участок можно после синей: нужную клетку он не задевает. Нижний участок, если берёте его, ставьте раньше синей.",
+    "signatureVersion": 2,
+    "signature": "dc8a63a3bb92fb15a79c8440899f99b86aac98d54d67b2f6be8f82168015491d",
+    "nodes": 357,
+    "verifiedRecipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "s",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "g",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0631",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Крайняя риска",
+    "teachingObjective": "В 0° длинную риску поставьте до синего пробника. Для 180° понадобится короткая риска, чтобы вернуть левый след; тёмная рама закроет лишний нижний след длинной.",
+    "signatureVersion": 2,
+    "signature": "a8fff2284c71d9586dc5a1e7e321fc83eeb252c89f7b080dbd9e1a34eb204128",
+    "nodes": 212,
+    "verifiedRecipe": [
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "t",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0632",
+    "revision": 1,
+    "family": "bell-casting",
+    "seriesId": "bell-casting",
+    "series": "Литьё колоколов",
+    "name": "Пара отливок",
+    "teachingObjective": "Широкую стенку кладите раньше синей риски, за ней тёмный кронштейн и клеймёный край. Если берёте половинки, правую можно после синей риски, но до кронштейна.",
+    "signatureVersion": 2,
+    "signature": "aa3977089a7c1c4cef3362d2157445049986323465c07d3111d8b935f3572b78",
+    "nodes": 564,
+    "verifiedRecipe": [
+      {
+        "id": "q",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0633",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Бухта на палубе",
+    "teachingObjective": "Цельную бухту положите до тёмной доски. С двумя частями короткую бухту закроет кирпичная метка; отдельный конец нужен до метки и тёмной доски.",
+    "signatureVersion": 2,
+    "signature": "10e08d96fe8db08fc95c8d77965364c7e993e4c557d04227f6e3d3d70906aeb5",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0634",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Ушко на двух концах",
+    "teachingObjective": "С двумя вставками левую печатайте до тёмной доски, правую до кирпичной отметки. Если берёте поворотное ушко, в 0° оно заменяет левую вставку, в 90° правую.",
+    "signatureVersion": 2,
+    "signature": "fd62aae2c26c51ea19996fba0bfa3f682394f9a7a0b496a349a508fd8ded13e2",
+    "nodes": 390,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0635",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Два конца стопора",
+    "teachingObjective": "Цельный стопор ставьте после синей черты, тёмную развязку после стопора. С малыми концами левый ставьте после синей черты, правый можно поставить раньше: он её не пересекает.",
+    "signatureVersion": 2,
+    "signature": "d6254e5d41ca7871661b97098123d3e4e39426467d643305140ef65eb08eb57b",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0636",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Окна вокруг узла",
+    "teachingObjective": "В пути из четырёх оттисков берите нижнюю скобу и одну боковую. Нижняя идёт после метки и рейки; левая боковая раньше рейки, правая раньше метки. Две боковые без нижней не подходят.",
+    "signatureVersion": 2,
+    "signature": "d8ca47d61e59e0dd1c481eb2b3f171e5e3899a68158739217fc42dff0a94046d",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0637",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Два шлага",
+    "teachingObjective": "Виток в 0° кладите до кирпичной полосы и добавьте правый обрезок до крепёжной черты. В 180° возьмите левый обрезок, а сам виток оставьте до крепёжной черты.",
+    "signatureVersion": 2,
+    "signature": "e24abfffd4725dd700811a2c2f60a39e7c595b2deeb9f4888eae0c8178c0dc65",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0638",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Встречная петля",
+    "teachingObjective": "Широкий обход до тёмной обводки. Если берёте только малый обход, обводка может идти раньше. Встречная версия обводки добавляет тёмную клетку: печатайте её до синей петли.",
+    "signatureVersion": 2,
+    "signature": "53b1d6cfdb41c8f079c4b86999e13baf004ee049e59f060f4a56e566453bf387",
+    "nodes": 373,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0639",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Двойная петля на планке",
+    "teachingObjective": "Цельную петлю и правую половинку, если выбрали её, ставьте до кирпичной обводки. С двумя половинками левую спрячьте под тёмной планкой, правую поставьте после планки и до кирпичной отметки.",
+    "signatureVersion": 2,
+    "signature": "c44f0b2356e4e73ce849eb4f4b2dbf30d2683bdfd395c295c98b4383c4096996",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "g",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0640",
+    "revision": 1,
+    "family": "rope-craft",
+    "seriesId": "rope-craft",
+    "series": "Морские узлы",
+    "name": "Перехват под кормой",
+    "teachingObjective": "В 0° перемычку можно после синей вставки, но до центральной кромки. В 180° оставьте её раньше обеих синих деталей, чтобы они вернули цвет на двух выступах.",
+    "signatureVersion": 2,
+    "signature": "49fec4713a8776da2fdd0e87b61d2f43d0bb10c0f9b236e4ec6bc306b07ba364",
+    "nodes": 158,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "g",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0641",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Осколок в квадрате",
+    "teachingObjective": "В 0° напечатайте центр до тёмного осколка. В 180° оставьте его до синей отметки, либо верните синий низ малой отметкой до тёмного осколка.",
+    "signatureVersion": 2,
+    "signature": "57b10e787ec4ec30403b08f8c6381ba982a7a5f4e5837681181360326a86867b",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "p",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0642",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Бирка от находки",
+    "teachingObjective": "В 0° добавьте правую обводку до кирпичной черты. В 180° добавьте короткую левую обводку, а под чертой оставьте сам повёрнутый угол.",
+    "signatureVersion": 2,
+    "signature": "ed729019f556cde0f4761a32cb4b710ed109db64de70de517d5765e5383e5102",
+    "nodes": 208,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0643",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Отпечаток в журнале",
+    "teachingObjective": "Четыре слоя без поправок: номер, цельная рамка, тёмное окно и нижний штрих. С узкой рамкой напечатайте номер раньше отдельной точки: она вернёт один синий элемент, а нижний штрих всё ещё идёт после окна.",
+    "signatureVersion": 2,
+    "signature": "2bd42027519abe21d4c6a2ea1bbc763185a041101d61069176466c155c96c78f",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0644",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Три метки глубины",
+    "teachingObjective": "Высокая скоба идёт до синей метки. С двумя малыми левую ставьте до синей, правую можно двигать относительно синей и кирпичной. Кирпичная отметка закрывает общий синий выступ.",
+    "signatureVersion": 2,
+    "signature": "ce8a895ce7d0edf79c9473a47a363db5aae486b59e1bd4f60b33bd63910bb203",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0645",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Срез с заклёпкой",
+    "teachingObjective": "Широкий край должен прийти до заклёпки и синей полосы. Малый не трогает заклёпку и может идти после неё, но его выступы перекроют синяя полоса и отдельный синий угол.",
+    "signatureVersion": 2,
+    "signature": "f793a71281967a74366be58e714375848c63efb66c1512115233797342543db1",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0646",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Два старых рисунка",
+    "teachingObjective": "Кирпичный выступ кладите до цельной рамы и тёмной подписи. С узкой рамой поставьте её до малого кирпичного края; отдельный синий запасной край после выступа и до подписи.",
+    "signatureVersion": 2,
+    "signature": "3b62755280d53322cf8eccf12901dd16bef1c071d40076a8422288d8a386cf19",
+    "nodes": 138,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0647",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Печать на сколе",
+    "teachingObjective": "В 0° печать должна быть раньше выбранной кирпичной насечки. В 180° печать ставьте до синей вставки. Правую насечку, если выбрали её, спрячьте под синей вставкой и тёмной нижней полоской.",
+    "signatureVersion": 2,
+    "signature": "ae55b36b6bf028fc9b66d8aef56c58306c8754c86115ee51a17eff91ef33f76c",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "g",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0648",
+    "revision": 1,
+    "family": "dig-catalogue",
+    "seriesId": "dig-catalogue",
+    "series": "Каталог раскопа",
+    "name": "Финишный лист раскопа",
+    "teachingObjective": "В 0° оставьте решётку до тёмного каркаса и левой кирпичной отметки. В 180° их можно раньше решётки: саму решётку поставьте до правой границы и контрольного штриха.",
+    "signatureVersion": 2,
+    "signature": "d790ff5e042b59a5fe56eda2ddd3f658559e368a53da418800706c8ca4973f93",
+    "nodes": 783,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "g",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "h",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
   }
 ]
