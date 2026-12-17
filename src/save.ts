@@ -34,13 +34,13 @@ const isHeld=(v:unknown):v is Held=>object(v)&&(v.kind==='current'||v.kind==='al
 function uniqueHeld(entries:Held[]):Held[] {
   return [...new Map(entries.map(h=>[JSON.stringify([h.kind,h.id,h.value]),h])).values()];
 }
-class FutureSchema extends Error {}
+// Never overwrite an envelope that might belong to a newer version or is too large to inspect.
+class ProtectedPersistence extends Error {}
 function read(raw:string,catalog:Level[]):ReadResult {
-  if(raw.length>MAX_LENGTH)throw Error('size');
+  if(raw.length>MAX_LENGTH)throw new ProtectedPersistence('size');
   const obj:unknown=JSON.parse(raw);
-  if(!object(obj))throw Error('schema');
-  if(typeof obj.schema==='number'&&obj.schema>SCHEMA)throw new FutureSchema('future schema');
-  if(![1,2].includes(obj.schema as number)||!object(obj.data))throw Error('schema');
+  if(!object(obj)||(obj.schema!==1&&obj.schema!==SCHEMA))throw new ProtectedPersistence('unknown schema');
+  if(!object(obj.data))throw Error('session envelope');
   const data=obj.data, legacy=obj.schema===1;
   if(typeof data.muted!=='boolean'||typeof data.patterns!=='boolean')throw Error('session');
   const all=new Map(catalog.map(l=>[l.id,l]));
@@ -75,18 +75,21 @@ function read(raw:string,catalog:Level[]):ReadResult {
       s.held.push({kind:'current',id:data.levelId,value:record??null});
       interrupted=true;
     }
-  }else interrupted=true;
+  }else{
+    keepRaw('current',{levelId:data.levelId??null,record:(legacy?data.moves:data.current)??null});
+    interrupted=true;
+  }
   s.held=uniqueHeld(s.held);
   return {session:s,interrupted};
 }
 
 export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:string;writable:boolean}{
-  let damaged=false,future=false,denied=false;
+  let damaged=false,protectedSlot=false,denied=false;
   const slots=SLOTS.map(k=>{
     let raw:string|null;
     try{raw=store.getItem(k);}catch{denied=true;return null;}
     if(raw===null)return null;
-    try{return read(raw,catalog);}catch(err){damaged=true;future||=err instanceof FutureSchema;return null;}
+    try{return read(raw,catalog);}catch(err){damaged=true;protectedSlot||=err instanceof ProtectedPersistence;return null;}
   });
   const [primary,backup]=slots, result=primary??backup;
   if(!result){
@@ -102,8 +105,8 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
   }
   if(result.interrupted)warnings.push('Незавершённый заказ из старого сохранения не открыт; его данные сохранены отдельно.');
   if(s.held.length)warnings.push('Есть записи прошлой версии или неподтверждённые оттиски. Они сохранены отдельно; остальные заказы доступны.');
-  if(future||denied)warnings.push('Перезапись отключена, чтобы не потерять данные из другого сохранения.');
-  return {s,warning:warnings.join(' '),writable:!future&&!denied};
+  if(protectedSlot||denied)warnings.push('Перезапись отключена, чтобы не потерять данные из другого сохранения.');
+  return {s,warning:warnings.join(' '),writable:!protectedSlot&&!denied};
 }
 
 export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
@@ -122,7 +125,7 @@ export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
     let previousGood=false;
     for(const slot of [old,backup]){
       if(slot===null)continue;
-      try{read(slot,catalog);if(slot===old)previousGood=true;}catch(err){if(err instanceof FutureSchema)return false;}
+      try{read(slot,catalog);if(slot===old)previousGood=true;}catch(err){if(err instanceof ProtectedPersistence)return false;}
     }
     if(previousGood)store.setItem(SLOTS[1],old!);
     store.setItem(SLOTS[0],raw);return true;

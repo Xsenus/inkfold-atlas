@@ -90,6 +90,34 @@ try:
         assert payload['schema']==2
         assert any(x['id']=='IA-0001' and x['value']['moves'][0]['id']=='retired-stamp' for x in payload['data']['held'])
         print('legacy browser storage: four matching completions survive unknown recipe; new entry persists')
+        def seed_slots(test_page, primary, backup):
+            test_page.add_init_script("((values)=>{if(location.protocol!=='http:'||sessionStorage.seeded)return;"
+                "for(let i=0;i<2;i++)localStorage.setItem('inkfold.v1.'+['primary','backup'][i],values[i]);"
+                "sessionStorage.seeded='yes';})(" + json.dumps([primary,backup]) + ")")
+        unrecognized = browser.new_page()
+        legacy['data']['levelId']='IA-000X'
+        original=json.dumps(legacy)
+        seed_slots(unrecognized, original, original)
+        unrecognized.goto(url)
+        warning=unrecognized.locator('#warning').inner_text()
+        assert 'сохранены отдельно' in warning
+        for button in ('#pattern','#sound'):
+            unrecognized.locator(button).press('Enter')
+        unrecognized.reload()
+        assert unrecognized.evaluate("['primary','backup'].every(k=>JSON.parse(localStorage.getItem('inkfold.v1.'+k)).data.held.some(h=>h.kind==='raw'&&h.value.value.levelId==='IA-000X'))")
+        unrecognized.close()
+
+        oversized=browser.new_page()
+        unknown=json.dumps({'schema':3,'data':{'archive':'q'*450010}})
+        seed_slots(oversized,original,unknown)
+        oversized.goto(url)
+        assert 'Перезапись отключена' in oversized.locator('#warning').inner_text()
+        for button in ('#pattern','#sound'):
+            oversized.locator(button).press('Enter')
+        oversized.reload()
+        assert oversized.evaluate("(values)=>['primary','backup'].every((key,i)=>localStorage.getItem('inkfold.v1.'+key)===values[i])",[original,unknown])
+        oversized.close()
+        print('browser persistence: two writes retain malformed active ID; oversized future backup stays byte-identical')
         browser.close()
 finally:
     server.shutdown()

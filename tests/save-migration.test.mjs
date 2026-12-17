@@ -93,3 +93,37 @@ test('corrupt archival entry and recognizable good proofs coexist without losing
   ]);
   assert.ok(saveSession(st,levels,rec.s));assert.deepEqual(loadSession(st,levels).s,rec.s);
 });
+test('unrecognized active IDs in both schema versions survive two writes, reload, and backup rotation',()=>{
+  for(const schema of [1,2]){
+    const invalid='IA-000X', oldMoves=oldProofs[current];
+    const st=memory(fixture());
+    if(schema===2){const s=loadSession(st,levels).s;assert.ok(saveSession(st,levels,s));}
+    const envelope=JSON.parse(st.getItem(SLOTS[0]));
+    envelope.data.levelId=invalid;
+    st.setItem(SLOTS[0],JSON.stringify(envelope));
+    const rec=loadSession(st,levels);
+    const held={kind:'raw',id:current,value:{field:'current',value:{levelId:invalid,
+      record:schema===1?oldMoves:{revision:1,moves:oldMoves}}}};
+    assert.ok(rec.writable);assert.match(rec.warning,/сохранены отдельно/);
+    assert.deepEqual(rec.s.held,[held]);assert.deepEqual(rec.s.album,oldProofs);
+    assert.ok(saveSession(st,levels,rec.s));assert.ok(saveSession(st,levels,rec.s));
+    assert.deepEqual(loadSession(st,levels).s.held,[held]);
+    for(const slot of SLOTS)assert.deepEqual(JSON.parse(st.getItem(slot)).data.held,[held]);
+  }
+});
+test('oversized or unrecognized storage is never overwritten by old code, in either slot',()=>{
+  const oversized=JSON.stringify({schema:3,data:{archive:'x'.repeat(450_010)}});
+  // The stable version must not parse oversized or attempt to replace them during rotation.
+  const payloads=[oversized,'!'.repeat(450_001),JSON.stringify({schema:'future',data:{}})];
+  for(const future of payloads)for(const index of [0,1]){
+    const initial=[fixture(),fixture()];initial[index]=future;
+    const st=memory(...initial), oldest=loadSession(st,levels);
+    assert.equal(oldest.writable,false);assert.deepEqual(oldest.s.album,oldProofs);
+    assert.equal(saveSession(st,levels,oldest.s),false);
+    assert.deepEqual(SLOTS.map(k=>st.getItem(k)),initial);
+    if(future===oversized){
+      // Simulate reading again in the newer app; the complete archive survives the downgrade.
+      assert.equal(JSON.parse(st.getItem(SLOTS[index])).data.archive.length,450_010);
+    }
+  }
+});
