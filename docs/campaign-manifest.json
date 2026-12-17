@@ -2086,5 +2086,761 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0073",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Линия под тушью",
+    "teachingObjective": "Тёмная линия скрывает середину, но не заменяет видимые края нижней краски.",
+    "signatureVersion": 2,
+    "signature": "b0ea6acb2cefbca7ac7b994b53d06e2a80dae383c77a3b57d1734aa90cf38712",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "first-line",
+        "turn": 0
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      },
+      {
+        "id": "border",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0074",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Последний след ластика",
+    "teachingObjective": "Смотрите на клетки вокруг тёмного шва: они выдают, какая синяя деталь была под первой линией, а какая над второй.",
+    "signatureVersion": 2,
+    "signature": "ad4ccc0aa446e7f5acf971814611e76345ee14412ff11ac4c36ab2f4e5f07c0d",
+    "nodes": 306,
+    "verifiedRecipe": [
+      {
+        "id": "wash",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "notch",
+        "turn": 0
+      },
+      {
+        "id": "seam",
+        "turn": 0
+      },
+      {
+        "id": "cut",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0075",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Передышка: цвет у края",
+    "teachingObjective": "Поверните одну короткую линию. Перекрытие не требуется угадывать.",
+    "signatureVersion": 2,
+    "signature": "7e856c0be8ab5dc633d697440ecd4e55788d0ed1941c5c72288bdcdbc1859402",
+    "nodes": 25,
+    "verifiedRecipe": [
+      {
+        "id": "nap",
+        "turn": 3
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "dot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0076",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Маска двойной ошибки",
+    "teachingObjective": "Положение нижней рамки определяет не плашка, а оставшийся край. Плашка лишь убирает различия в середине.",
+    "signatureVersion": 2,
+    "signature": "a96b9cb13085742f59f5a4bf77c54b81d89a9724d5327cba7ef8124789e46984",
+    "nodes": 112,
+    "verifiedRecipe": [
+      {
+        "id": "mark",
+        "turn": 0
+      },
+      {
+        "id": "under",
+        "turn": 0
+      },
+      {
+        "id": "cover",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0077",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Непрозрачный центр",
+    "teachingObjective": "Широкая вставка должна уйти под лицевую плашку, согнутая — под открытый контур. У вариантов разный порядок.",
+    "signatureVersion": 2,
+    "signature": "be75a92bce5f120ddf1b6cd0266d8db56f669e84b45dbcaf3ded7a9778bb0647",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "face",
+        "turn": 0
+      },
+      {
+        "id": "inkdot",
+        "turn": 0
+      },
+      {
+        "id": "bent",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0078",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Граница пятна",
+    "teachingObjective": "Когда два рисунка почти одинаковы, отметьте первую внешнюю клетку, а не центр.",
+    "signatureVersion": 2,
+    "signature": "811863e731dc7fbf9dfc8d3e683562138ee2aeb35c10192e98cbf6c587f9e68c",
+    "nodes": 620,
+    "verifiedRecipe": [
+      {
+        "id": "broad",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0079",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Знак между краями",
+    "teachingObjective": "Один финальный штамп закрывает только ближний узел. Цвет у дальнего узла задаёт самостоятельный порядок.",
+    "signatureVersion": 2,
+    "signature": "5a8e9dda15841ef4228dda0b5b8373eb4a68be5a3d10e6824d86c7706ce0664d",
+    "nodes": 735,
+    "verifiedRecipe": [
+      {
+        "id": "dark-edge",
+        "turn": 0
+      },
+      {
+        "id": "blue-edge",
+        "turn": 0
+      },
+      {
+        "id": "blue-tag",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "dark-tag",
+        "turn": 0
+      },
+      {
+        "id": "identifier",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0080",
+    "revision": 1,
+    "family": "ghost-ink",
+    "seriesId": "ghost-ink",
+    "series": "Призрачная краска",
+    "name": "Афиша под багетом",
+    "teachingObjective": "Держите в уме открытую кромку и тёмный шов: ошибку по краю позже закрыть нельзя.",
+    "signatureVersion": 2,
+    "signature": "07446b8239f298db7b9f382e1ad2a053ab37998a3b190e13f29878de0f8c1f3d",
+    "nodes": 828,
+    "verifiedRecipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "seam",
+        "turn": 0
+      },
+      {
+        "id": "trim",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0081",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Восьмой упор",
+    "teachingObjective": "Доступные положения: четверть или три четверти, без промежуточного полуоборота.",
+    "signatureVersion": 2,
+    "signature": "5ff9a389bb616aea0748270fee1199bf3bf02557436afdb57927035757945bac",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "brace",
+        "turn": 3
+      },
+      {
+        "id": "latch",
+        "turn": 0
+      },
+      {
+        "id": "serial",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0082",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Два разных фиксатора",
+    "teachingObjective": "Обе группы положений нельзя заменить свободным вращением: разрешены конкретные углы каждой пластины.",
+    "signatureVersion": 2,
+    "signature": "2650af9eaab26c277611cbd16ac5cb1659ee705b24262453dc46ff24e7714982",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "serial",
+        "turn": 0
+      },
+      {
+        "id": "arm-b",
+        "turn": 3
+      },
+      {
+        "id": "arm-a",
+        "turn": 2
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0083",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Передышка: две четверти",
+    "teachingObjective": "Две движущиеся детали не накладываются цветом. Можно начинать с любой.",
+    "signatureVersion": 2,
+    "signature": "59a67ccf4876822152455a8fb492600042bae2db106d302c930820a3a6f22fe3",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "seat",
+        "turn": 0
+      },
+      {
+        "id": "hand",
+        "turn": 1
+      },
+      {
+        "id": "number",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0084",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Смещённый указатель",
+    "teachingObjective": "При повороте вращается вся квадратная рамка. Сверьте дальний силуэт, а затем верхний цвет в узле.",
+    "signatureVersion": 2,
+    "signature": "6c009c1fe629f741062bac75f03b3e7328b2a7ba6cc26bf916b3f55a4d78118f",
+    "nodes": 24,
+    "verifiedRecipe": [
+      {
+        "id": "arc",
+        "turn": 0
+      },
+      {
+        "id": "lock",
+        "turn": 0
+      },
+      {
+        "id": "hinge",
+        "turn": 3
+      },
+      {
+        "id": "tip",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0085",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Шаг на противоположный край",
+    "teachingObjective": "Поворачивайте по собственному набору положения. Совпадение в середине не делает допустимым другой угол.",
+    "signatureVersion": 2,
+    "signature": "b4d23eb080c0bb216ef3ed98e39ce75e620f2f40705d004fa7f5cb5fd55f55a5",
+    "nodes": 194,
+    "verifiedRecipe": [
+      {
+        "id": "angle-two",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      },
+      {
+        "id": "angle-one",
+        "turn": 0
+      },
+      {
+        "id": "patch",
+        "turn": 0
+      },
+      {
+        "id": "clip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0086",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Карусель с двумя защёлками",
+    "teachingObjective": "Есть независимые куски изображения, но общий замок требует верных последнего следа и поворота.",
+    "signatureVersion": 2,
+    "signature": "fd04033854487940bb6547e375da1d49e4c4e76372ca62145dbcbe4cd3a1df21",
+    "nodes": 2072,
+    "verifiedRecipe": [
+      {
+        "id": "arm-one",
+        "turn": 0
+      },
+      {
+        "id": "hook-two",
+        "turn": 0
+      },
+      {
+        "id": "arm-two",
+        "turn": 0
+      },
+      {
+        "id": "hook-one",
+        "turn": 1
+      },
+      {
+        "id": "bar",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0087",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Колесо ненулевой установки",
+    "teachingObjective": "Две пластины стартуют уже повёрнутыми. Нельзя проверить эту задачу мысленным обходом только в нулевых углах.",
+    "signatureVersion": 2,
+    "signature": "e408836be1960344a02f68b16567602175c991cab635eddd6b8a85508bbafdec",
+    "nodes": 243,
+    "verifiedRecipe": [
+      {
+        "id": "path",
+        "turn": 0
+      },
+      {
+        "id": "name",
+        "turn": 0
+      },
+      {
+        "id": "pawl",
+        "turn": 1
+      },
+      {
+        "id": "wheel",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "IA-0088",
+    "revision": 1,
+    "family": "stencil-carousel",
+    "seriesId": "stencil-carousel",
+    "series": "Карусель трафаретов",
+    "name": "Круговой спор красок",
+    "teachingObjective": "Без клапана требования на открытых пересечениях не дают одного общего порядка. Клапан перекрывает спорную клетку.",
+    "signatureVersion": 2,
+    "signature": "85c952dc1a06cbd14e6a7c44181174e98a686248336b78a3f81be0c9d0ac00a3",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "ink-blue",
+        "turn": 0
+      },
+      {
+        "id": "ink-orange",
+        "turn": 0
+      },
+      {
+        "id": "ink-dark",
+        "turn": 0
+      },
+      {
+        "id": "flap",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0089",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Обязательный пробник",
+    "teachingObjective": "Без пробника не хватает видимой детали. Пятно он оставляет только до чёрной метки; если печатать позже, образец не совпадёт.",
+    "signatureVersion": 2,
+    "signature": "f76e4a85d03ee35a2f5ccacbbc7cb96bd342d416c668b3286145b48526e4aa00",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "ink",
+        "turn": 0
+      },
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "trial",
+        "turn": 0
+      },
+      {
+        "id": "tag",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0090",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Две пары наклеек",
+    "teachingObjective": "В одной паре собираются две строки, в другой два столбца. Смешав половины, вы оставите пустой угол.",
+    "signatureVersion": 2,
+    "signature": "fcbe0d9124e45755932edd0290ce081351abed2b159d81de5b2ddaf380a2b34b",
+    "nodes": 70,
+    "verifiedRecipe": [
+      {
+        "id": "a2",
+        "turn": 0
+      },
+      {
+        "id": "b2",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "border",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0091",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Передышка: контрольный знак",
+    "teachingObjective": "Есть смысл остановиться сразу после совпадения. Пробный штрих подходит по краске, но выходит за контур.",
+    "signatureVersion": 2,
+    "signature": "67adf332f4192f439d398b7e3f0f0a077b1c1478037f91bad76b9c0f3af3da28",
+    "nodes": 6,
+    "verifiedRecipe": [
+      {
+        "id": "paper-tag",
+        "turn": 0
+      },
+      {
+        "id": "stamp",
+        "turn": 0
+      },
+      {
+        "id": "ink-sign",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0092",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Пробник на полуобороте",
+    "teachingObjective": "При нулевом угле он целиком скрывается. При полуобороте тот же инструмент оставляет точку в открытом окне.",
+    "signatureVersion": 2,
+    "signature": "711b1977e91d33c8356ec6c4b6df8758906820340d7aaca0ddbd3788be12d169",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "frame",
+        "turn": 0
+      },
+      {
+        "id": "body",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0093",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Недопечатанный угол",
+    "teachingObjective": "Обе детали требуются. Смешивать очередь допустимо до нанесения общей верхней плашки.",
+    "signatureVersion": 2,
+    "signature": "8c275c086d8a8d8d81ab5e87a7c8820cc36f88edc7a92a72c4ec3de75d5c5c9f",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "note",
+        "turn": 0
+      },
+      {
+        "id": "form-a",
+        "turn": 0
+      },
+      {
+        "id": "form-b",
+        "turn": 0
+      },
+      {
+        "id": "cap",
+        "turn": 0
+      },
+      {
+        "id": "tab",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0094",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Обрезанная этикетка",
+    "teachingObjective": "Пробник перекрывают сразу две будущие пластины. Если использовать его между ними, открытая область уже испорчена.",
+    "signatureVersion": 2,
+    "signature": "68581881810ce8dfa5b18e27205c7a6f6f55e612597d92a008f25ce2336b8258",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "tag",
+        "turn": 0
+      },
+      {
+        "id": "test",
+        "turn": 0
+      },
+      {
+        "id": "paper",
+        "turn": 0
+      },
+      {
+        "id": "margin",
+        "turn": 0
+      },
+      {
+        "id": "shade",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0095",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Раскрытая рамка журнала",
+    "teachingObjective": "Пять следов подготавливают край раскрытой рамки. Ни одна накладка не возвращает незакрашенную бумагу.",
+    "signatureVersion": 2,
+    "signature": "f08559504fc6ec53230f4b2ca74bc0ca972a5dd97710700a7c2bba5c0bc856ca",
+    "nodes": 120,
+    "verifiedRecipe": [
+      {
+        "id": "stitch",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "number",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0096",
+    "revision": 1,
+    "family": "last-proof",
+    "seriesId": "last-proof",
+    "series": "Последняя правка",
+    "name": "Лист окончательной проверки",
+    "teachingObjective": "В нуле стрелка идёт до левой заслонки, при 90° — до правой. Левая и правая ветви не требуют одного общего порядка.",
+    "signatureVersion": 2,
+    "signature": "4f182761444d0828b0c70a6477986d9afcf56f456850d364c4b8819a7b54b266",
+    "nodes": 2606,
+    "verifiedRecipe": [
+      {
+        "id": "background",
+        "turn": 0
+      },
+      {
+        "id": "left-cap",
+        "turn": 0
+      },
+      {
+        "id": "ribbon",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      },
+      {
+        "id": "arrow",
+        "turn": 1
+      },
+      {
+        "id": "right-cap",
+        "turn": 0
+      }
+    ]
   }
 ]

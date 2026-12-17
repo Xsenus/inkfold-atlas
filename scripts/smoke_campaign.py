@@ -69,11 +69,18 @@ try:
                     assert page.locator('#counter').inner_text().startswith('1 /')
                     assert not page.locator('#next').is_visible()
                     use('#undo')
+                if order['id']=='IA-0088':
+                    for id in ('flap','ink-blue','ink-orange','ink-dark'):
+                        lay({'id':id,'turn':0},order['id'])
+                    assert not page.locator('#next').is_visible(), 'Cover applied before the disputed intersection accepted'
+                    for _ in range(4):
+                        use('#undo')
                 solution=order['verifiedRecipe']
-                if width>=500 and order['id'] in ('IA-0057','IA-0072'):
+                if width>=500 and order['id'] in ('IA-0057','IA-0072','IA-0096'):
                     alternatives={
                         'IA-0057':[('reversible',2),('ground',0),('correction',0),('index',0)],
                         'IA-0072':[('bypass',0),('foundation',0),('repair',2),('seal',0)],
+                        'IA-0096':[('background',0),('left-cap',0),('arrow',1),('right-cap',0),('ribbon',0),('seal',0)],
                     }
                     solution=[{'id':part,'turn':turn} for part,turn in alternatives[order['id']]]
                 for move in solution:
@@ -109,8 +116,8 @@ try:
             assert end==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {count} accepted and restored, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()

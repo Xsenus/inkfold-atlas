@@ -3,6 +3,7 @@ import {makeCampaign} from './campaign.js';
 import {controlOrders} from './orders-control.js';
 import {secondaryOrders} from './orders-secondary.js';
 import {tertiaryOrders} from './orders-tertiary.js';
+import {quaternaryOrders} from './orders-quaternary.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -14,7 +15,10 @@ export const chapterDefinitions = [
   {id:'labels-and-seals',title:'Бирки и штампы',first:41,last:48},
   {id:'workshop-markings',title:'Разметка цеха',first:49,last:56},
   {id:'type-and-binding',title:'Литеры и переплёт',first:57,last:64},
-  {id:'central-archive',title:'Главный архив',first:65,last:72}
+  {id:'central-archive',title:'Главный архив',first:65,last:72},
+  {id:'ghost-ink',title:'Призрачная краска',first:73,last:80},
+  {id:'stencil-carousel',title:'Карусель трафаретов',first:81,last:88},
+  {id:'last-proof',title:'Последняя правка',first:89,last:96}
 ] as const;
 
 export const levels: Level[] = [
@@ -27,7 +31,8 @@ export const levels: Level[] = [
     {id:'lanterns',title:'Фонари',ink:'K',mask:['#.#','...','...'],turns:[0]}, {id:'street',title:'Улица',ink:'O',mask:['...','###','...'],turns:[0]}, {id:'drain',title:'Водосток',ink:'B',mask:['.#.','.#.','.#.'],turns:[0]}]},
   ...controlOrders,
   ...secondaryOrders,
-  ...tertiaryOrders
+  ...tertiaryOrders,
+  ...quaternaryOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);
