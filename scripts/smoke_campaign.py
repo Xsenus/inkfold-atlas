@@ -158,6 +158,21 @@ try:
                     'IA-0261':[('right', 0), ('roof', 0), ('left', 0), ('cap', 2), ('end', 0)],
                     'IA-0263':[('blue', 0), ('dark', 0), ('p', 2), ('r2', 0), ('check', 0)],
                     'IA-0264':[('dark', 0), ('first', 0), ('red', 0), ('second', 0), ('edge', 0)],
+                    'IA-0265':[('body', 0), ('marks', 0), ('water', 0), ('bridge', 0), ('repair', 0)],
+                    'IA-0266':[('pilings', 0), ('deck', 0), ('beam', 0), ('stop', 0), ('marker', 2)],
+                    'IA-0267':[('lamp-a', 0), ('lamp-b', 0)],
+                    'IA-0270':[('b', 0), ('o', 0), ('k', 0), ('r', 0)],
+                    'IA-0271':[('a', 0), ('k', 0), ('b', 0)],
+                    'IA-0274':[('case', 0), ('hand', 1), ('tick', 0), ('base', 0)],
+                    'IA-0275':[('o', 0), ('dark', 0), ('b', 0), ('patch', 0), ('edge', 0)],
+                    'IA-0276':[('blue', 0), ('red', 1)],
+                    'IA-0277':[('dark', 0), ('arc', 0), ('red', 0), ('fix', 0), ('num', 0), ('reserve', 2)],
+                    'IA-0278':[('o', 0), ('needle', 0), ('k', 0), ('stem', 0), ('tail', 0)],
+                    'IA-0281':[('rail', 0), ('track', 0), ('end', 0), ('fat', 0)],
+                    'IA-0283':[('window', 0), ('warm', 2), ('spare', 0), ('k', 0)],
+                    'IA-0285':[('start', 0), ('path', 0), ('finish', 0), ('dark', 0), ('seal', 0)],
+                    'IA-0286':[('blue',0),('a',0),('b',2)],
+                    'IA-0288':[('base', 0), ('blue', 0), ('lower', 0), ('bracket', 0), ('end', 0), ('tag', 0)],
                 }
                 wrong=regression_wrong.get(order['id'])
                 if wrong:
@@ -241,6 +256,19 @@ try:
                         'IA-0261':[('right', 0), ('roof', 0), ('left', 0), ('cap', 0), ('end', 0)],
                         'IA-0263':[('blue', 0), ('dark', 0), ('p', 2), ('r1', 0), ('check', 0)],
                         'IA-0264':[('first', 0), ('red', 0), ('dark', 0), ('second', 0), ('edge', 0)],
+                        'IA-0265':[('body', 0), ('marks', 0), ('water', 0), ('bridge', 0), ('repair', 2)],
+                        'IA-0266':[('pilings', 0), ('deck', 0), ('stop', 0), ('beam', 0), ('marker', 0)],
+                        'IA-0267':[('lamp-a', 2), ('lamp-b', 3)],
+                        'IA-0270':[('b', 0), ('o', 0), ('k', 0), ('r', 0), ('rs', 0)],
+                        'IA-0271':[('a', 0), ('k', 0), ('b', 0), ('pin', 0)],
+                        'IA-0275':[('o', 0), ('dark', 0), ('b', 0), ('edge', 0), ('patch', 0)],
+                        'IA-0277':[('dark', 0), ('arc', 0), ('red', 0), ('fix', 0), ('num', 0), ('reserve', 0)],
+                        'IA-0278':[('o', 0), ('needle', 2), ('k', 0), ('stem', 0), ('tail', 0)],
+                        'IA-0281':[('rail', 0), ('end', 0), ('fat', 0), ('track', 0)],
+                        'IA-0283':[('warm', 2), ('window', 0), ('k', 0), ('spare', 0)],
+                        'IA-0285':[('start', 0), ('path', 0), ('finish', 0), ('dark', 0), ('repair', 0), ('seal', 0)],
+                        'IA-0286':[('b',0),('blue',0),('a',2)],
+                        'IA-0288':[('base', 0), ('blue', 0), ('bracket', 0), ('tag', 0), ('lower', 0), ('end', 0)],
                     }
                     chosen=alternatives.get(order['id'])
                     if chosen:
@@ -282,8 +310,8 @@ try:
                 assert len(data['album'])==count
             assert page.locator('#title').inner_text()==sample[-1]['name']  # album browsing must not switch the game
             assert not external and not errors, (external,errors)
-            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264):
-                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
+            if os.environ.get('SMOKE_EVIDENCE','1')!='0' and count in (24,48,72,96,120,144,168,192,208,216,232,240,264,288):
+                page.screenshot(path=str(evidence/({24:'series-album',48:'secondary',72:'tertiary',96:'quaternary',120:'fifth',144:'sixth',168:'seventh',192:'eighth',208:'ninth-workshop',216:'ninth',232:'tenth-window',240:'tenth',264:'eleventh',288:'twelfth'}[count]+f'-{width}.png')),full_page=True,animations='disabled')
             print(f'{width}x{height}: {len(sample)} accepted and restored, {len(previous)} earlier recipes preserved, bounded series pages, exact plate poses/cells, local only')
             page.close()
         browser.close()
