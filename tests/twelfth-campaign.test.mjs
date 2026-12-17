@@ -86,8 +86,13 @@ test('the port and weather desk have two-move pauses and a short lighted frame i
 });
 
 test('IA-0265 depending on angle, the spare repairs early marks before or after the orange bridge',()=>{
-  proves(265,['body water marks bridge','body marks water repair bridge','body marks water bridge repair:2'],
+  proves(265,['body water marks bridge','body marks water repair bridge','body marks water bridge repair:2','marks body water repair:2 bridge'],
     ['body marks water bridge repair','marks body water repair bridge']);
+});
+
+test('IA-0268 lower rail and blue shutter commute under the orange stop',()=>{
+  proves(268,['upper blue lower prop red','lower upper blue prop red'],
+    ['upper prop blue lower red','upper blue red lower prop']);
 });
 
 test('IA-0267 two equal blue frames can be laid in any order but cannot leave the same hole',()=>{
