@@ -198,41 +198,33 @@
   },
   {
     "id": "IA-0294",
-    "minLayers": 4,
-    "distinctMinimumRecipes": 4,
+    "minLayers": 3,
+    "distinctMinimumRecipes": 18,
     "recipe": [
       {
-        "id": "dark",
+        "id": "b-wide",
         "turn": 0
       },
       {
-        "id": "blue",
+        "id": "o-wide",
         "turn": 0
       },
       {
-        "id": "o",
-        "turn": 0
-      },
-      {
-        "id": "seal",
+        "id": "k-thin",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "dark",
-        "turn": 2
-      },
-      {
-        "id": "blue",
+        "id": "b-wide",
         "turn": 0
       },
       {
-        "id": "o",
+        "id": "k-thin",
         "turn": 0
       },
       {
-        "id": "seal",
+        "id": "o-wide",
         "turn": 0
       }
     ]
@@ -605,7 +597,7 @@
   {
     "id": "IA-0304",
     "minLayers": 4,
-    "distinctMinimumRecipes": 1,
+    "distinctMinimumRecipes": 3,
     "recipe": [
       {
         "id": "base",
@@ -736,24 +728,24 @@
   {
     "id": "IA-0307",
     "minLayers": 2,
-    "distinctMinimumRecipes": 1,
+    "distinctMinimumRecipes": 6,
     "recipe": [
       {
-        "id": "b",
-        "turn": 0
+        "id": "leg",
+        "turn": 1
       },
       {
-        "id": "o",
+        "id": "row",
         "turn": 0
       }
     ],
     "nearMiss": [
       {
-        "id": "b",
-        "turn": 1
+        "id": "leg",
+        "turn": 0
       },
       {
-        "id": "o",
+        "id": "row",
         "turn": 0
       }
     ]

@@ -88,9 +88,9 @@ for(const [i,lesson,passes,misses] of [
   [289,"an early blue seal needs a late reserve before the border",["flap seal mark edge","seal flap pin mark edge"],["seal flap mark pin edge","seal flap pin:2 mark edge","seal flap mark edge"]],
   [290,"the standing plate moves the deadline from an orange print to a dark edge",["top post low footer","low top post footer","top post:2 low footer"],["top low post:2 footer","top post:2 footer low"]],
   [291,"a small spare cannot replace the full correct ink after a late mistake",["line right","wrong line right","line wrong right"],["line wrong cover","line right wrong cover"]],
-  [292,"a wrong turn reaches bare paper",["track line dot corner earth"],["track:1 line dot corner earth","track line dot:2 corner earth","dot track line corner earth"]],
+  [292,"a wrong turn leaves a color error no available tool can repair",["track line dot corner earth"],["track:1 line dot corner earth","track line dot:2 corner earth","dot track line corner earth"]],
   [293,"the same repair restores both faults under either color order",["b o cap side","o b cap side","cap b o restore side","cap o b restore side"],["cap b o restore:2 side","cap b o side"]],
-  [294,"a good repair waits for dark but precedes the orange knot",["dark blue o seal","blue dark fix o seal"],["blue dark o fix seal","blue dark fix:2 o seal"]],
+  [294,"wide inks form a cycle resolved by choosing a narrow print or repairing a lost color",["b-wide o-wide k-thin","o-wide k-wide b-thin","k-wide b-wide o-thin","b-wide o-wide k-wide b-thin"],["b-wide o-wide k-wide","b-wide o-wide k-wide k-thin"]],
   [295,"the second valid turn needs one more late cover",["handle rim bottom tag foot","bottom handle rim tag foot","handle:2 rim bottom tag foot"],["bottom handle:2 rim tag foot","rim handle:2 bottom tag foot"]],
   [296,"the last angle can restore a late row or stamp but not both",["k b row stamp end code","k b stamp end row code","k b row end stamp code:2"],["b k row stamp end code","k b stamp end row code:2","k b row end stamp code","k b end row stamp code:2"]],
   [298,"the dark turn changes whether the flap can remain already laid",["seal dark flap patch","seal flap dark:2 patch","seal dark:2 flap patch"],["seal flap dark patch","seal flap patch dark:2","dark seal flap patch"]],
@@ -98,7 +98,7 @@ for(const [i,lesson,passes,misses] of [
   [302,"the paired angles match but change which blue pen needs a dark predecessor",["base flag o line","flag:2 o base line:2","base line:2 flag:2 o"],["base flag o line:2","base flag:2 o line","line:2 base flag:2 o","flag base o line"]],
   [303,"repairing the incomplete trial needs both later actions",["n k","k n","trial k spot","trial spot k"],["k trial spot","trial k spot:2"]],
   [305,"standard and narrow rails choose different final deadlines",["b dark o stand","b o fix stand","b stand dark o"],["b stand fix o","b o dark stand","b fix o"]],
-  [307,"the inverted lantern needs a late cover and an independent new point",["b o","b:2 o t"],["b:1 o","o b","b:2 o","b:2 o t:2","o b:2 t"]],
+  [307,"the four lights admit three distinct two-piece covers, but an exterior print cannot be erased",["leg:1 row","key other","key row"],["leg row","key:2 row","leg:1 other"]],
   [310,"late optional proof needs the blue paint unspent",["b k","k b","o b k","k o dot b","k o b dot"],["b o k dot","k b o dot","k o b dot:2"]],
   [312,"the final blue trace is free but both earlier color prerequisites remain",["a k b o mark end","a k o b end mark","a end k b o mark"],["a b k o mark end","a k b mark o end"]]
 ])test('IA-'+String(i).padStart(4,'0')+' '+lesson,()=>proves(i,passes,misses));
@@ -128,4 +128,34 @@ test('IA-0297 the 180-degree label can follow the clip but still needs two fresh
 test('IA-0309 the extra dark mark selects differently between the available covers',()=>{
   proves(309,['o k b end','o end k b','o b k:2 end'],
     ['o b k end','o end b k:2','k:2 o b end']);
+});
+
+test('IA-0294 two versus one missing colors after all three wide overlaps',()=>{
+  const spent=['b-wide','o-wide','k-wide'];
+  const l=level(294), want=l.target.join('');
+  const repairs={B:'b-thin',O:'o-thin',K:'k-thin'};
+  const counts=[];
+  for(const a of spent)for(const b of spent.filter(id=>id!==a)){
+    const c=spent.find(id=>id!==a&&id!==b);
+    const early=code([a,b,c].join(' '));
+    assert.equal(won(l,early),false);
+    const missing=[...new Set(replay(l,early).flatMap((paint,i)=>paint!==want[i]?[want[i]]:[]))];
+    counts.push(missing.length);
+    assert.ok(won(l,[...early,...missing.map(ink=>mv(repairs[ink]))]));
+    for(const ink of missing)assert.equal(won(l,[...early,...missing.filter(x=>x!==ink).map(x=>mv(repairs[x]))]),false);
+  }
+  assert.deepEqual(counts.sort(),[1,1,1,2,2,2]);
+});
+
+test('IA-0304 the 180 degree arc must precede the base, unlike 0 degrees',()=>{
+  proves(304,['base red blue end','red base blue end','red:2 base blue end'],
+    ['base red:2 blue end','red:2 blue base end','base red end blue']);
+  assert.notEqual(projected(304).key,projected(19).key);
+});
+
+test('IA-0307 an exterior tile has no available repair; the six solutions are three sets and two orders',()=>{
+  assert.equal(proof[307-289].distinctMinimumRecipes,6);
+  assert.equal(canWin(307,'leg'),false);
+  assert.equal(canWin(307,mv('key',2)),false);
+  assert.notEqual(projected(307).key,projected(173).key);
 });
