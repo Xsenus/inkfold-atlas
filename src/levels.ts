@@ -28,6 +28,7 @@ import {twentyFifthOrders} from './orders-twenty-fifth.js';
 import {twentySixthOrders} from './orders-twenty-sixth.js';
 import {twentySeventhOrders} from './orders-twenty-seventh.js';
 import {twentyEighthOrders} from './orders-twenty-eighth.js';
+import {twentyNinthOrders} from './orders-twenty-ninth.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -114,7 +115,10 @@ export const chapterDefinitions = [
   {id:'dig-catalogue',title:'Каталог раскопа',first:641,last:648},
   {id:'lamplighter',title:'Дом фонарщика',first:649,last:656},
   {id:'courtyard-games',title:'Дворовые игры',first:657,last:664},
-  {id:'toy-repair',title:'Починка игрушек',first:665,last:672}
+  {id:'toy-repair',title:'Починка игрушек',first:665,last:672},
+  {id:'mineral-catalogue',title:'Картотека минералов',first:673,last:680},
+  {id:'paper-pavilions',title:'Макеты павильонов',first:681,last:688},
+  {id:'printing-codes',title:'Печатные шифры',first:689,last:696}
 ] as const;
 
 export const levels: Level[] = [
@@ -152,7 +156,8 @@ export const levels: Level[] = [
   ...twentyFifthOrders,
   ...twentySixthOrders,
   ...twentySeventhOrders,
-  ...twentyEighthOrders
+  ...twentyEighthOrders,
+  ...twentyNinthOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);

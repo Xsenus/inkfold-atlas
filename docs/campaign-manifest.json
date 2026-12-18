@@ -21938,5 +21938,817 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0673",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Кристалл у среза",
+    "teachingObjective": "При 0° кирпичная риска прячет верхний выступ. При 180° риска тоже нужна после кристалла, но добавляются тёмный пробник после него и малая синяя грань на место пропавшей клетки.",
+    "signatureVersion": 2,
+    "signature": "2f5a531d00d05eeac8d07e5837dc1d197eb11a79dc876e3bfb3eaee6e26a7540",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0674",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Осадок на карточке",
+    "teachingObjective": "Без поправок: контур, осадок, синяя линия. Если осадок раньше контура, малая кирпичная поправка вернёт две клетки. Если синяя линия раньше осадка, после осадка верните синий край, а потом исправьте лишний след синей поправки кирпичной.",
+    "signatureVersion": 2,
+    "signature": "2ecc4cf8bc28e69738dfdfbc055f805c2b8d9002ee06540085c082176f3b0e6c",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0675",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Два слоя сланца",
+    "teachingObjective": "Широкий слой кладите до синей метки и кирпичной полоски. Тонкий не задевает синюю метку; его лишний край закроет только кирпичная полоска.",
+    "signatureVersion": 2,
+    "signature": "743445dd8d461d062f522a4a54fad554b4c7a817795eb250a946edb0575c7ddd",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0676",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Лишняя грань кварца",
+    "teachingObjective": "Без левой добавочной грани при 0° кладите большую после тёмной основы. При 180° основу оставьте после грани, а левую синюю деталь добавьте после основы. Четверть оборота пачкает чистую нижнюю клетку.",
+    "signatureVersion": 2,
+    "signature": "e1ccab14e15de0b6c76351d0935cffb78c7c3a357d10378a2e9208cb8d3f9eb4",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0677",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Подпись на агате",
+    "teachingObjective": "Цельное пятно идёт раньше подписи и синей перемычки. Если перемычка появилась до подписи, поставьте нижнюю поправку после подписи: она вернёт синий след на их общем углу.",
+    "signatureVersion": 2,
+    "signature": "fbcbe4157fc5e9cf9a4a3c9dc404d826035acd76477b2b05b96610927b764a04",
+    "nodes": 353,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0678",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Трещина на образце",
+    "teachingObjective": "Без правки напечатайте трещину после основного тёмного оттиска. Если трещина легла раньше, малый штрих вернёт цвет. Затем кирпичный знак закроет лишний синий след.",
+    "signatureVersion": 2,
+    "signature": "e0f708134114ecab60a1c0221af38f58a5f283822d250983c083a60d7595116e",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0679",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Ответвления на лотке",
+    "teachingObjective": "Длинный ответвитель нужен до синей грани. Малый можно напечатать после синей грани, но до кирпичного указателя. Оба кирпичных оттиска всё равно нужны после синей грани.",
+    "signatureVersion": 2,
+    "signature": "6b61e7e555a0cd1460f34c01ae7bc15afc0e37207369437c1188b60a3aa91f1c",
+    "nodes": 413,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0680",
+    "revision": 1,
+    "family": "mineral-catalogue",
+    "seriesId": "mineral-catalogue",
+    "series": "Картотека минералов",
+    "name": "Углы витрины с минералом",
+    "teachingObjective": "Правую синюю отметку оставляйте после поворотного среза. В 180° срез идёт ещё и под тёмную левую стойку, а в 0° стойку можно отпечатать раньше.",
+    "signatureVersion": 2,
+    "signature": "d5813455b76f5c36da7a5aa32990b42c70ed000e16348c28db863016bbc08cf2",
+    "nodes": 747,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0681",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Афиша под козырьком",
+    "teachingObjective": "Широкая афиша нужна до козырька и тумбы. Малая — только до тумбы. Синяя нижняя заметка всё равно должна быть раньше козырька: в её верхней части лишняя клетка.",
+    "signatureVersion": 2,
+    "signature": "984498321ce69a706460eeb56eb87da83d51872055c53655257bdef8b7fb1351",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0682",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Бумажная стенка павильона",
+    "teachingObjective": "С одной перегородкой: длинная идёт под витриной и дверцей, короткая не задевает витрину. Отдельную наклейку положите раньше выбранной перегородки: одна её клетка под кирпичным слоем.",
+    "signatureVersion": 2,
+    "signature": "785970b3cdd49c4682fd6c2eba388de5f2131ef62608bac7c497f5935f97f262",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0683",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Скамья при входе",
+    "teachingObjective": "Скамью кладите раньше кирпичной бирки. Если тёмная ступень уже отпечатана, после скамьи поставьте крайнюю тёмную точку, затем бирку: бирка спрячет лишний след точки.",
+    "signatureVersion": 2,
+    "signature": "d23c9046e74dfa00831a5e12118c812509db445587b3be59d19e4eb5a499fca1",
+    "nodes": 31,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0684",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Перехлёст тканевой крыши",
+    "teachingObjective": "В обоих положениях крыша идёт до синей полосы. В 0° правый край после тёмной стойки. Если правый край уже под стойкой, для 180° отпечатайте крышу после стойки: полуоборот вернёт кирпичную клетку. Добавьте запасную отметку слева.",
+    "signatureVersion": 2,
+    "signature": "72bfbfa8148b1f7927fcbab45e656f0c541adbbed78ad0a418d9af20c4730530",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0685",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Скрытый задний угол",
+    "teachingObjective": "Высокая стенка до тёмной стойки и кирпичного канта. Короткая может после стойки; добавьте синюю отметку у основания и оставьте кирпичный кант после неё.",
+    "signatureVersion": 2,
+    "signature": "87b7ce4e7e22d45acca8d1b38cceedad05bb711f2b1c73c2a700c6333898b081",
+    "nodes": 415,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0686",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Поворотная дверь",
+    "teachingObjective": "В обоих положениях оставьте дверь до основания и кирпичной планки. При 180° добавьте верхнюю накладку до планки. Нижняя накладка нужна после основания и планки.",
+    "signatureVersion": 2,
+    "signature": "eea99d520f8df6a988ac1a036de7bfbb9aa45e6c02baca52603078af1408dcf0",
+    "nodes": 848,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0687",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Щит от ветра",
+    "teachingObjective": "Большой щит нужен до синей полосы и тёмной рамы. Малый не задевает синюю полосу, но всё ещё должен идти до тёмной рамы. Левая поправка поверх синей полосы нужна обоим.",
+    "signatureVersion": 2,
+    "signature": "e7ff597a3d2e8f903dedce0ad7df6603de7884538b482b130460b25128068a2e",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0688",
+    "revision": 1,
+    "family": "paper-pavilions",
+    "seriesId": "paper-pavilions",
+    "series": "Макеты павильонов",
+    "name": "Павильон с двумя крышами",
+    "teachingObjective": "В кратчайшем решении пропустите крышу. В 0° отпечатайте её до малой синей точки, в 180° ещё и до навеса с главным каркасом. Синяя точка раньше тёмной нижней строки во всех вариантах.",
+    "signatureVersion": 2,
+    "signature": "99be1de7140a670e2763eece77d9fcf11f8acd748cf117317a8f595d501ffb6f",
+    "nodes": 144,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0689",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Знак на общем листе",
+    "teachingObjective": "В 0° знак раньше тёмного штампа, в 180° раньше кирпичной строки. Если строка уже отпечатана, при 180° её край вернёт средняя кирпичная поправка, но тёмный штамп оставьте после неё.",
+    "signatureVersion": 2,
+    "signature": "3d318568f25377902f87e2e8c5c1e5046b6615e03dc43612806e4b1152696532",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0690",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Код в просвете",
+    "teachingObjective": "Белый нижний угол не восстановить. Возьмите левый и правый фрагменты; лишний след левого закроет тёмная сетка, правого кирпичная строка. Средняя петля не заменяет ни одного края.",
+    "signatureVersion": 2,
+    "signature": "102392ea8c902b58a913e21617f9b906646d4036800c409aaa0531d035a7f20f",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0691",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Печать между знаками",
+    "teachingObjective": "Без правки сначала тёмная печать, затем разметка и синяя отметка. Если синяя отметка уже была до разметки, малую синюю правку оставьте после разметки.",
+    "signatureVersion": 2,
+    "signature": "65745a48aed3d9414e65c244bf5cd96533637d807ddf7d3ada1401558c883883",
+    "nodes": 88,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0692",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Короткий номер",
+    "teachingObjective": "В 0° поставьте номер под кирпичную черту. Запасной номер можно взять вместо поворотного, оставив его под тёмной границей. Если уже отпечатали 90°, оставьте поверх него оба края и добавьте запасной номер.",
+    "signatureVersion": 2,
+    "signature": "90b42ea2078dd417048c0e000612243dc574b505f9513a711c0aa29fa016d7ae",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0693",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Верхняя контрольная метка",
+    "teachingObjective": "В 0° метку кладите под внешний кирпичный край, добавьте нижнюю поправку после тёмного угла. Для короткого пути в 180° положите тёмный угол раньше метки, верхнюю поправку раньше внешнего кирпичного края.",
+    "signatureVersion": 2,
+    "signature": "bdd2bdd6a52bb07432d7d5ef86aeb17fcb37b18ba4edd311937b1b31dd633fe8",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0694",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Последняя строка кода",
+    "teachingObjective": "Без вставки кирпичный хвост раньше полосы и раньше тёмного знака. С ранней полосой восстановите её малой вставкой после хвоста, а знак положите после вставки.",
+    "signatureVersion": 2,
+    "signature": "380bcbfce33ab29e6fd7fe367670d8ee1c4044d5f3074b41ca007959fab314f0",
+    "nodes": 413,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0695",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Штамп с контрольным полем",
+    "teachingObjective": "Широкая тёмная плитка до синей шкалы. Узкая может после шкалы, но до кирпичной контрольной черты. Черта, в свою очередь, закрывает один выступ синей шкалы.",
+    "signatureVersion": 2,
+    "signature": "1bed415cc487e5bd103b6c6cda9e8ff35c3506b37c465fb351a037cb8ccf8332",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0696",
+    "revision": 1,
+    "family": "printing-codes",
+    "seriesId": "printing-codes",
+    "series": "Печатные шифры",
+    "name": "Запечатанная раскладка",
+    "teachingObjective": "Кирпичный знак печатайте после синей малой строки, но раньше синего знака. Оба знака в 90° нужно закрывать верхней рамой, оба в 270° нижней. При разных углах потребуется оставить в запасе обе рамы.",
+    "signatureVersion": 2,
+    "signature": "d514adf66dcfdbd2f936938c947c3553f155259aceacbea8574f141b5aca29d6",
+    "nodes": 2627,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
