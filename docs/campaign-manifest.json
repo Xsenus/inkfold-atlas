@@ -32774,5 +32774,585 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0985",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Круг у пресса",
+    "teachingObjective": "Широкий круг кладите перед тёмной опорой и кирпичной кромкой. Узкий в 0° трогает только тёмную клетку, в 180° только кирпичную. После поздней широкой кромки тёмную клетку можно вернуть малой правкой.",
+    "signatureVersion": 2,
+    "signature": "2e7b1eece3111ea1a6e89a469cc8ab6cfba54945ec80ef10bd19a0209b2be359",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0986",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Карман листа",
+    "teachingObjective": "Если тёмный край уже был под синим листом, малая тёмная правка возвращает угол. Она касается кирпичного поля: после неё оставьте короткое поле, а синий край уже после короткого поля.",
+    "signatureVersion": 2,
+    "signature": "dc26931d1f1c128f5f44e135828c6a7a97668945f28ba592b68857369e3a9da8",
+    "nodes": 116,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0987",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Сухой угол",
+    "teachingObjective": "В 90° оставьте после метки синюю полоску или запасной синий край и полную кирпичную букву. У прямой метки буква уже на месте, поэтому короткая кирпичная тоже подойдёт. После запасного синего края верните тёмный угол.",
+    "signatureVersion": 2,
+    "signature": "58e586b44a0b93a311cc3d19e463c2dfb47c205a2ae14fb85537b811dd87c416",
+    "nodes": 67,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0988",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Лист у пресса",
+    "teachingObjective": "Широкое поле кладите до тёмной рамки, короткое можно после неё. Закрытый кирпичом синий угол возвращает синяя черта. Синий лист кладите после тёмной основы и до тёмной рамки.",
+    "signatureVersion": 2,
+    "signature": "c16de3b7f32845a1f3f13cea5d61a12ea6e0f9ff324bd5bb15c2eadc62d5a391",
+    "nodes": 500,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0989",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Клапан конверта",
+    "teachingObjective": "В 0° метка трогает только синюю пару, в 180° только тёмную. Оставьте задетую пару на потом или верните её запасом того же цвета. Чужой запас лишний след не закроет.",
+    "signatureVersion": 2,
+    "signature": "42772c06364ad24c26342a245a73ef56bee9b5aa8a05eeb5666b4c2510500776",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0990",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Левая рамка",
+    "teachingObjective": "У прямой рамки кромка может быть ранней. Повёрнутую кладите до кромки или восстановите правый штрих синей точкой. Если уже лежит кирпичная метка, её малый запас должен быть после рамки, но до широкой синей кромки.",
+    "signatureVersion": 2,
+    "signature": "7384d22fc1f8c3ec2e694e7a85188c6616d70c1658e2c5ee2b38907c8008fdf6",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0991",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Починка рейки",
+    "teachingObjective": "Рейка после тёмного упора. Малый тёмный зубец исправляет рейку, а синяя панель закрывает след зубца. Если панель уже была на листе, обе синие клетки вернёт короткая линейка. Прямую метку в этом случае ставьте до панели, повёрнутую можно позднее, до тёмного зубца.",
+    "signatureVersion": 2,
+    "signature": "46ce8a0e6d793951bac59093893a4bdf9a22296d0a2c255dde4a5dfae275f1a7",
+    "nodes": 1511,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0992",
+    "revision": 1,
+    "family": "before-print",
+    "seriesId": "before-print",
+    "series": "Перед тиражом",
+    "name": "Складка у поля",
+    "teachingObjective": "На коротком пути широкую кирпичную рамку кладите до выбранной полоски. Узкая рамка не задевает синюю клетку и может лечь позже. Длинную полоску прикройте тёмной скобой, короткая скобу не трогает.",
+    "signatureVersion": 2,
+    "signature": "dabfc96065c13743a3bc2f187de07f1430c38c154152b2ef604ae42d1a1cdcd6",
+    "nodes": 204,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0993",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Окошко цеха",
+    "teachingObjective": "Прямое окно и тёмную раму можно поменять местами, если кирпичный откос положить после обеих. После повёрнутого окна и запасного синего оттиска оставьте и тёмную раму, и кирпичный откос.",
+    "signatureVersion": 2,
+    "signature": "d5702353c234a87e41236fdbbd6cf9969d461bdde317f1683d86b91e121dd5cc",
+    "nodes": 39,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0994",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Три краски",
+    "teachingObjective": "Начните с большой кирпичной и закончите её малой правкой или начните с большой синей и закончите синей правкой. Если начали с большой тёмной, малой тёмной одной мало: после неё оставьте малую синюю.",
+    "signatureVersion": 2,
+    "signature": "4e8744eda0fa162ac42bc441361895f69c7c80e57c64e77885f9e2829f0c891e",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0995",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Приладка оси",
+    "teachingObjective": "Для прямого широкого берите малый в 0°. Для широкого 90° берите малый в 270°. Если тёмная основа уже отпечатана, оставьте малую тёмную правку на потом; кирпичная полоса тогда должна лечь ещё позже.",
+    "signatureVersion": 2,
+    "signature": "8e9178e7bc605374db1b050c399219e36562a385c39c82833730a08bfbf73918",
+    "nodes": 253,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0996",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Два сгиба",
+    "teachingObjective": "Кирпичный в 180° вернёт клетку справа после синей полосы. В 0° лучше до полосы: иначе короткой синей придётся вернуть ещё и левый штрих. После раннего кирпичного тёмный в 0° можно поставить поздно и закрыть его короткой синей. Тёмный в 180° держите до полосы, а позднюю выемку чините малой тёмной и короткой синей.",
+    "signatureVersion": 2,
+    "signature": "338e2abce19cc436ff283a93ba99bf16add6a330e298cb4c4ce30611411edd25",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0997",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Стопка у окна",
+    "teachingObjective": "Если широкая лежит в 0°, оставьте тёмный угол на потом. В 180° оставьте кирпичный. Вместо широкой можно взять обе малые: каждая проверяет отдельный угол.",
+    "signatureVersion": 2,
+    "signature": "82a78379e2fe17b4ab955bcae0c1b67a216be4de076c70554c4090f3f1783eba",
+    "nodes": 55,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0998",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Журнал смены",
+    "teachingObjective": "Тёмная в 0° нужна до синего края, в 180° может идти после него, пока кирпичный список ещё не отпечатан. Кирпичная в 0° идёт до синей строки, в 180° до тёмного держателя, даже если строка была раньше.",
+    "signatureVersion": 2,
+    "signature": "ad2d4164df18a7ae50ff3dd7c8873027c06856eb4370ced5a3aada50d3a42893",
+    "nodes": 283,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0999",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Метка на крышке",
+    "teachingObjective": "После широкой рамки ставьте синюю полоску, а узкая может быть позже неё. Если полоска оказалась под тёмной крышкой, прямой знак способен вернуть угол, но его тёмный след закройте малой правкой. При 180° полоска нужна после крышки, а рамка после метки, чтобы вернуть нижнюю кирпичную клетку.",
+    "signatureVersion": 2,
+    "signature": "09c15eb0c3bcf3c8ed04613d530315cea0a3e88c4c10634b418e5f31aad7ec5c",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-1000",
+    "revision": 1,
+    "family": "final-imprint",
+    "seriesId": "final-imprint",
+    "series": "Последняя печать",
+    "name": "Печать атласа",
+    "teachingObjective": "Корешок кладите до левого листа, закладку до правого. Если начали левым краем, правый поставьте после левого листа, а правый лист после правого края. Если начали правым краем, оставьте левый край до конца и отпечатайте его после левого листа.",
+    "signatureVersion": 2,
+    "signature": "a31a0c44665c15bc031743c370366e6ab20ec7961e6b9d7aed10f5fa6fd716b9",
+    "nodes": 142,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
