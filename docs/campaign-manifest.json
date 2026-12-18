@@ -29426,5 +29426,817 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0889",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Тихий шлюз",
+    "teachingObjective": "Две тёмные створки в одном положении дают оба края. Если обе попали наверх, нижний край вернёт припас; кирпичную воду положите после него. Если обе попали вниз, припас не вернёт верхний край.",
+    "signatureVersion": 2,
+    "signature": "e45ed03c0a1595cecd7e0a69ae9b5cca47b56c2905ecd1fa24de1560a0b5a3e4",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0890",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Гул воды",
+    "teachingObjective": "Короткий путь: тёмная рама, кирпичная вода, синяя линия и тёмная опора. Если вода уже была до рамы, малое кирпичное пятно вернёт цвет у балки; саму воду оно не заменяет.",
+    "signatureVersion": 2,
+    "signature": "bb7ad146f53a2ab6e58573a654b16baf29ccb5db09d35b5bcdac58d9c955b1bd",
+    "nodes": 66,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0891",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Окно воды",
+    "teachingObjective": "Синяя створка в 0° или малая синяя форма вернут левое окно после тёмной скобы. Поворот на 90° допустим до кирпичной полосы, если окно затем вернёт малая форма. Поздний поворот закрасит кирпич сверху.",
+    "signatureVersion": 2,
+    "signature": "2e7252e4c35a07de875000a094d456a64cca792b14b07a5f032d93dde96d4524",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0892",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Белый край",
+    "teachingObjective": "Если берёте широкую синюю, положите её до тёмного зубца и кирпичного края. Узкая синяя не достаёт до обеих деталей, поэтому её можно нанести и последней.",
+    "signatureVersion": 2,
+    "signature": "b93ee1e85ce183240218acd97a92d6bed17742f86b291a8e87f131c903f9fa38",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0893",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "След на дне",
+    "teachingObjective": "Широкий след кладите до тёмной перемычки и кирпичной печати. Узкий след можно положить после перемычки: он заденет её нижнюю точку, но след перекроет кирпичная печать.",
+    "signatureVersion": 2,
+    "signature": "9afdebdd78aa6b71e90f5a51118aaab980a390462fc504e06a3795bf016acbd8",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0894",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Верхний паз",
+    "teachingObjective": "В 0° выступ створки закроет верхняя скоба: она должна лечь позже, до кирпичной риски. В 180° после створки нужна нижняя скоба; верхняя и риска могут лечь раньше. Обе синие полосы оставьте после створки.",
+    "signatureVersion": 2,
+    "signature": "f56ffe1881c553bd2ecaf4d0f6fddfb752aa1fa0b067d2a7bd8e158cb180b337",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0895",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Берег в пазу",
+    "teachingObjective": "Синяя широкая заходит на тёмный зубец, поэтому её ставьте до выбранной тёмной формы. С тёмной широкой кирпичную платформу кладите после неё. Синяя узкая не заходит на тёмный зубец, зато её след на платформе накрывает кирпичная.",
+    "signatureVersion": 2,
+    "signature": "363d8170005e0a3f11df1bfdc9c635531880aada1d97b6c116a5e75832043ea4",
+    "nodes": 52,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0896",
+    "revision": 1,
+    "family": "canal-gates",
+    "seriesId": "canal-gates",
+    "series": "Шлюзы",
+    "name": "Шпиль и метка",
+    "teachingObjective": "Если берёте только широкую кирпичную, ставьте её после шпиля, но до синей основы. Узкая кирпичная не перекрывает верхнюю синюю точку: её можно поставить после основы и шпиля. Синяя малая закроет нижний блик и две боковые точки.",
+    "signatureVersion": 2,
+    "signature": "6f7d2b8c5b8972ffa2f7035f02e7ddfa2c8b6e4079900ce75bba385a15febaea",
+    "nodes": 87,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0897",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Четыре угла",
+    "teachingObjective": "Если два края легли сверху и слева, нижний правый угол закроет малая плитка в 180°. Если края легли справа и снизу, малая плитка в 0° вернёт верхний левый угол. Перед печатью проверьте и центр: три клетки у малой тоже поворачиваются.",
+    "signatureVersion": 2,
+    "signature": "b592fdcb51c20fa8241acd9919e8a35e90563d272788f97163cb1786d794a09b",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0898",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Край прилавка",
+    "teachingObjective": "Без запасных форм большой ценник кладите до защёлки и синей отметки; короткий не достаёт до них. На таком пути широкая синяя отметка идёт до защёлки, малая — в любом порядке.",
+    "signatureVersion": 2,
+    "signature": "ea6c8f3f1f21b564dd87043f04ecf495b4f474a391c15a3a123a004843d30ba5",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0899",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Черта на чеке",
+    "teachingObjective": "Широкую полосу кладите до тёмного рычага и синей кнопки. Если рычаг уже лежит, выбирайте узкую: она его не заденет. С ней кнопку можно отпечатать раньше полосы; если рычаг закрыл кнопку, вернёт её синяя основа после рычага.",
+    "signatureVersion": 2,
+    "signature": "64d74fc431508319eeb6606a21df86283ec4175a7178ec458aa15c6562e2dc09",
+    "nodes": 81,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0900",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Поворот стола",
+    "teachingObjective": "На 0° рамка идёт до боковой синей формы, финальная синяя может уже быть на листе. На 90° боковая может быть раньше, а финальная синяя нужна после рамки. Тёмный след вверху вернёт ножка или метка, нанесённая позже.",
+    "signatureVersion": 2,
+    "signature": "bed9b115a8036f9b0def959d1cca074d717c4bfb9af608dba90073ce4b78713b",
+    "nodes": 156,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0901",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Пара срезов",
+    "teachingObjective": "Если широкий срез лёг после основы, левый угол вернёт малая тёмная скоба. Синяя черта после скобы вернёт нижнюю точку. Узкий срез не трогает левый угол, но кладите его до синей черты.",
+    "signatureVersion": 2,
+    "signature": "7bb613a979701976ec55b303d24d1c714a7dd38b2910385a3b7aeb94ef180a46",
+    "nodes": 833,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0902",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Скол на печати",
+    "teachingObjective": "Сначала наметьте положение печати, затем проверьте, какие следы закроют основание и синяя рамка. Если вместо малой кирпичной берёте широкую правку, синяя рамка должна лечь после неё.",
+    "signatureVersion": 2,
+    "signature": "cccf28347ff099321b4ab15ded9ab8bf6913088d3798891906d221860d4b200e",
+    "nodes": 63,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0903",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Блик без рамы",
+    "teachingObjective": "При поздних 180° правый тёмный край вернёт малая скоба, а синяя фольга после неё закроет правую синюю точку. Если широкая рама в 0° легла после тёмной стойки, малая скоба не чинит её левый след.",
+    "signatureVersion": 2,
+    "signature": "7a9bc63aadbe7430922bf06e551bc2beac5b280fe73e02f94a70c2fe1ad0167b",
+    "nodes": 669,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0904",
+    "revision": 1,
+    "family": "market-labels",
+    "seriesId": "market-labels",
+    "series": "Рынок",
+    "name": "Карта с углом",
+    "teachingObjective": "В 0° шарнир оставляет след и на тёмной метке: её нужно положить после него. На 90° он не трогает метку. Если синяя карта уже была на листе, короткая синяя полоса вернёт затронутый край.",
+    "signatureVersion": 2,
+    "signature": "9addc792a7df77143e2e02051f1e1b92c26b8269c0aa422c929c4725bfecc30a",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0905",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Лист на снегу",
+    "teachingObjective": "Короткий путь — ветка, затем снег и синий край в любом порядке. Если снег уже отпечатан, на 0° ему нужна верхняя поправка, на 180° нижняя. В обоих случаях синюю точку у края верните после ветки.",
+    "signatureVersion": 2,
+    "signature": "d03ba0e872c5da4d01c7331f8fee6ca930406ac7275a8a7e05b8d243b8447703",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0906",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Мокрый след",
+    "teachingObjective": "Две широкие накладки без малой тёмной не замкнут кромку: кирпичная должна убрать пятно справа, тёмная должна вернуть тёмный шов. Малая тёмная после обеих закроет шов и не тронет правый край.",
+    "signatureVersion": 2,
+    "signature": "96a59b3e5fd14fe480c75976287b739985f45bd0326daa1df89c74e826293ab3",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0907",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Шов у лейки",
+    "teachingObjective": "Если синяя рамка уже отпечатана, на 270° её восстановит запасная синяя, на 90° дополнительно может потребоваться запасная тёмная. На 0° запасная синяя не дотягивается до клеток основной рамки.",
+    "signatureVersion": 2,
+    "signature": "ab0252234a1ce9938de3402ca2fbbf0d872648be29a8e731397b5729684aa3c2",
+    "nodes": 26,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0908",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Лист от дождя",
+    "teachingObjective": "Если широкую синюю уже положили после кирпичного листа, тёмная правка вернёт кромку, но заденет нижнюю точку. Узкая синяя после правки возвращает эту точку и не закрывает кромку.",
+    "signatureVersion": 2,
+    "signature": "bcd946e760bc647ec57bda247f183e536bc10f280103398017d8dd9c072cba4f",
+    "nodes": 95,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0909",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Дальний фонарь",
+    "teachingObjective": "Если синяя основа уже на листе, берите лепесток в 180° и возвращайте правую точку запасной синей. Последней тёмной нужна узкая: широкая закрасит другой синий блик. Если тёмных две, широкую можно успеть отпечатать до синей основы.",
+    "signatureVersion": 2,
+    "signature": "b33a68af025c1709d1f31dd88a1cdea443b1aa4ad5ef885ca58d6eb568c157d7",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0910",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Мокрый знак",
+    "teachingObjective": "Если защёлка легла до створки, после створки поставьте знак под тем же углом; поле тоже нужно после створки. Если до створки легло поле, знак после неё ставьте под другим углом, а защёлку оставьте на потом.",
+    "signatureVersion": 2,
+    "signature": "01d6e37f9816185ac4ac4879c0f42ad129a59d877ed07ebf5c0f40fe4838387d",
+    "nodes": 1530,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0911",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Две капли",
+    "teachingObjective": "Если длинная легла после синей, верните центр запасной синей и оставьте кирпичную каплю после длинной формы. Малая не трогает кирпичный след, но после неё запасная синяя нужна для выступа.",
+    "signatureVersion": 2,
+    "signature": "0c9073f9fe1c66c54e2b5e928a2ddc334a419231d66da128262b777bf9e6f094",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0912",
+    "revision": 1,
+    "family": "wet-garden",
+    "seriesId": "wet-garden",
+    "series": "Мокрый сад",
+    "name": "Три тихих слоя",
+    "teachingObjective": "На пути из трёх слоёв широкая тёмная идёт до обычной кирпичной формы; узкую можно поставить до синей подложки. Если кирпичный выступ уже накрыл зубец, узкая вернёт его, а малый синий восстановит средний квадрат.",
+    "signatureVersion": 2,
+    "signature": "810ed00295b51779244f692d8c22047918829388e79cb7b62a0ae0e81dd753fb",
+    "nodes": 37,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
   }
 ]
