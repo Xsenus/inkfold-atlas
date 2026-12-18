@@ -27702,5 +27702,869 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0841",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Сургуч и два края",
+    "teachingObjective": "Верхнюю черту может перекрыть сама пломба. Если уже напечатали пломбу перед тёмным узлом, верните её край кирпичной перемычкой. С нижней синей чертой оставьте тёмную пару на потом.",
+    "signatureVersion": 2,
+    "signature": "990eb0a1b775290640793e2f36762f599b82c334e758e2d67b1d8fcda526c2d8",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0842",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Поворот сургуча",
+    "teachingObjective": "В 180° выступ печати может закрыть след тёмного полукольца. У 0° синюю клетку возвращает полоса или короткая риска. Для 90° оставьте тёмную правку поверх печати.",
+    "signatureVersion": 2,
+    "signature": "cb24f7b904309b9c717c6a84309fe8fb7aa555535587906582bf6724ec3dd97a",
+    "nodes": 1288,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0843",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Стяжка конверта",
+    "teachingObjective": "Угловую стяжку можно положить раньше адреса и кирпичного шва. Если поставили её после адреса, на букве останется тёмная клетка.",
+    "signatureVersion": 2,
+    "signature": "40d86ee4f513354571266f16ecfbf3a28631e5aa7053f08978ffe12301fb5808",
+    "nodes": 106,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0844",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Две стороны сургуча",
+    "teachingObjective": "Боковая буква и короткая печать не образуют короткий путь вместе. С основной буквой сначала напечатайте короткую печать, иначе её выступ закроет синюю букву.",
+    "signatureVersion": 2,
+    "signature": "87104b8b7f94255c4b9beaf46fb8e067d1802f9881748f8d23c9d7263762938c",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0845",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Сорванная кромка",
+    "teachingObjective": "Если ставите боковую закладку, кирпичная подкладка закроет её выступ. Финальная заплата скрывает клетки обеих синих форм и тёмного упора.",
+    "signatureVersion": 2,
+    "signature": "a02aae28b7241c97d9c50a748e95ca7ae90778c898381855b6c72276fb95f1a1",
+    "nodes": 415,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0846",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Перекрёстные пломбы",
+    "teachingObjective": "У верхнего ряда светлая клетка возвращается либо прямой, либо боковой синей пластиной. В нижнем центре последний кирпичный оттиск может дать любая из двух кирпичных форм.",
+    "signatureVersion": 2,
+    "signature": "5bb26c6c1d1e7d1701f76b91f23e701fb4a736b4fc89d2241e24ce02e0faf7b3",
+    "nodes": 79,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0847",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Знак на ящике",
+    "teachingObjective": "Обычные тёмные зубья можно спрятать под кирпичным краем. Если короткий тёмный упор оставил пятно сбоку, верните бок кирпичной рамкой или коротким краем.",
+    "signatureVersion": 2,
+    "signature": "b5b3b8195e2be645f557f35eefa6068344151ed5260a70350c7ed727bf0d3213",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0848",
+    "revision": 1,
+    "family": "seals-and-wax",
+    "seriesId": "seals-and-wax",
+    "series": "Сургуч и пломбы",
+    "name": "Двойной обжим",
+    "teachingObjective": "Оба обжима оставляют под кирпичной крышкой левую клетку. Если выбрали нижний, тёмный нижний зажим вернёт угол после него.",
+    "signatureVersion": 2,
+    "signature": "782bf122f6e06b261bfe37150d326d4fa248f7ffb093144b87b59166df25cde7",
+    "nodes": 111,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0849",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Три плитки у края",
+    "teachingObjective": "На коротком пути внешняя кирпичная плитка идёт между левой или нижней синей плиткой и диагональной. Диагональная возвращает верхнюю клетку.",
+    "signatureVersion": 2,
+    "signature": "0f265208789be7da6a64cb316fe05ac808b9ad7c9edacd824f2f536a68ab543e",
+    "nodes": 396,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0850",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Четверть у плитки",
+    "teachingObjective": "Короткий путь в 0°: тёмный край, плитка, кирпичная рамка. В 90° попробуйте обратный порядок этих трёх форм. В 180° след можно спасти короткой синей риской, сохранив кирпичную рамку на потом.",
+    "signatureVersion": 2,
+    "signature": "f9d879f5ba7b10aeb99e055a68e074a15e4a210738fbc4a227eca530e8db1822",
+    "nodes": 33,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0851",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Бордюр с разрывом",
+    "teachingObjective": "Широкую вставку поставьте до нижней синей полосы. Малая может идти после неё, пока верхняя полоса и поздний кирпичный стык ещё впереди.",
+    "signatureVersion": 2,
+    "signature": "5992d820a0d710496842cc7fc5e478c7bd276f8adb4ee246a7ce791f10b57eea",
+    "nodes": 137,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0852",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Северная плитка",
+    "teachingObjective": "Полный тёмный фрагмент нужен поверх левой синей плитки и под кирпичом в общем центре. Короткий не задевает центр, но правую синюю плитку всё равно оставьте на потом.",
+    "signatureVersion": 2,
+    "signature": "0da00fda625f3ded08abbeb997247dd609d24756c6e9a6db7441dbd7b3f32c0c",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0853",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Пустой центр панно",
+    "teachingObjective": "В 0° выступ нужно закрыть тёмной плиткой, в 180° кирпичным углом. Синяя боковая диагональ задевает оба цвета: обе поправки оставьте после неё.",
+    "signatureVersion": 2,
+    "signature": "2d56f653b76b95640bb9c3346d273ba321202226828f8f851cf67b1d50f21a54",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0854",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Шов под двумя плитками",
+    "teachingObjective": "Тёмная плитка в 0° после бортика требует кирпичную плитку в 0° поверх неё. Если поздняя кирпичная плитка задела нижнюю тёмную клетку, тёмная в 180° может вернуть её, а вторая синяя вставка поправит боковую клетку.",
+    "signatureVersion": 2,
+    "signature": "f8faa43e1bd0b65f386057785841c91f0fdf7b3b867588c66f92754a5f2b410b",
+    "nodes": 77,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0855",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Контур по диагонали",
+    "teachingObjective": "С малым тёмным выступом сначала закройте начало контура, потом дайте синей метке восстановить клетку. Полный выступ не пересекается с этой клеткой.",
+    "signatureVersion": 2,
+    "signature": "f6caabe3246bc1277819b9cb70589bd8307bee38ba85482c50e13e561bf5609c",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0856",
+    "revision": 1,
+    "family": "tile-panels",
+    "seriesId": "tile-panels",
+    "series": "Панно из плиток",
+    "name": "Заклеенный паз",
+    "teachingObjective": "Если выбрали левую правку, положите её до верхнего кирпичного следа. С правой этот порядок не обязателен, но нижний кирпичный кант должен закрыть её выступ.",
+    "signatureVersion": 2,
+    "signature": "f536d2c6fb95a743becd19bea3f7701665d78e1c06f7dddedbd053c748d93728",
+    "nodes": 141,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0857",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Окно над рекой",
+    "teachingObjective": "Короткий путь с основной рамой: тёмный угол, рама, левая синяя плитка. С боковой рамой можно сначала напечатать тёмный угол и правую плитку, а боковую раму оставить на конец.",
+    "signatureVersion": 2,
+    "signature": "5c99b7eb26861d1328aa6e71235c635c7618fc719dcf9055fce17abd6dd59cf5",
+    "nodes": 24,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0858",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Подножие фонаря",
+    "teachingObjective": "Полный цоколь закрывает основание после двух кирпичных форм. Если пробуете малую отметку, берегите кирпичную клетку посередине: поздняя отметка может закрасить её.",
+    "signatureVersion": 2,
+    "signature": "2efe491b0e9e17acad911383399aca7637324896eaf694b57845ccb5c2ea9f16",
+    "nodes": 483,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0859",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Провод над водой",
+    "teachingObjective": "Верхнюю правку оставьте под верхним проводом, нижнюю под нижним. Если после правки тёмная опора закроет клетку у воды, кирпичный берег вернёт её.",
+    "signatureVersion": 2,
+    "signature": "0eadf837304ebee7040f6930bf7d54f3e0c480cfc86ed996b7c74b7203115ed1",
+    "nodes": 35,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0860",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Мерцание на воде",
+    "teachingObjective": "С широким берегом попробуйте левую синюю полосу до берега, а правую после. Если сначала отпечатали широкий берег, а затем полную синюю полосу, верхний штрих вернёт кирпичную клетку.",
+    "signatureVersion": 2,
+    "signature": "8bbc407b28f8b6c931c7c7491098e97b77f425fc8c7a778b57000ad9fed1de6c",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0861",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Река огней",
+    "teachingObjective": "При 180° решётка не задевает левую синюю клетку первой вставки: её можно сделать раньше. При 270° решётка не заходит на правую верхнюю клетку второй вставки, поэтому её можно напечатать после второй. Нижний берег оставляйте для возврата кирпичной клетки.",
+    "signatureVersion": 2,
+    "signature": "fd93b9d645c184bff841ec93b4b2bcef63a93135f99f74c4ba649f7310c21a70",
+    "nodes": 1334,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0862",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Белая гладь",
+    "teachingObjective": "0° оставляет след под синей полосой, 180° под кирпичным краем. С полной синей полосой и полным кирпичным краем вместе трёх оттисков не хватит: они закроют нужные клетки друг друга.",
+    "signatureVersion": 2,
+    "signature": "c255f1c216506e72d11bc00d82bdea5536dce7e375348b1027edc598b68ada84",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0863",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Переход по мосткам",
+    "teachingObjective": "На коротком пути короткую опору ставьте перед наружным переходом. Если нужен внутренний переход без наружного, возьмите полный тёмный край.",
+    "signatureVersion": 2,
+    "signature": "7d73b6c826b098c84d62d0891f338e1aed55006583e811881e6d97ff65d64b29",
+    "nodes": 98,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0864",
+    "revision": 1,
+    "family": "river-lanterns",
+    "seriesId": "river-lanterns",
+    "series": "Фонари над рекой",
+    "name": "Вечерний берег",
+    "teachingObjective": "Если берёте среднюю полосу, тёмная опора вернёт клетку поверх неё. Кирпичный кант остаётся под рукой до конца: он закрывает следы выбранных полос у берега.",
+    "signatureVersion": 2,
+    "signature": "de1a9ac24f769db675d07d32dbaf8b8cfe376b75912e6167098fd0cb980fdc88",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
