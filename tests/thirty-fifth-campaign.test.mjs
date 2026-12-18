@@ -53,11 +53,11 @@ const cases=[
  [817,["a b e","a:2 b e","c a f"],["c a b","b e a:2"]],
  [818,["a b c d","a c d f","a d e f"],["a b d c","a d e b"]],
  [819,["a d b c","a:2 d b c","a d f e"],["d b a c","a d b f"]],
- [820,["a b d e c","a b d c f"],["a b d c e","a f b d c"]],
+ [820,["a b e d c","a c f b d","a e c f b d"],["a b d c e","a b d f c","a c f d b"]],
  [821,["a b c","a:2 b c","d e c","f a b"],["f a:2 b","b a c"]],
  [822,["a b c d","a f c b","e f c b"],["a b d c","a f b c"]],
  [823,["a d b e c","a:2 d b:2 e f c"],["a d b:2 e c","a d b:2 e c f"]],
- [824,["a b c d e f","b a:2 c d e f"],["b a c d e f","b c a:2 d e f"]],
+ [824,["c b a e d f","c a:2 b:2 e d f","c a b:2 e d f","c b:2 a e d f"],["c a b e d f","c a:2 b e d f","c b a:2 e d f"]],
  [825,["a b c","d a c","e b c","b f a c"],["c d a","b e c"]],
  [826,["a b c d","a b d e","a b f e"],["a b c f","a b f c"]],
  [827,["a b d c","a b c d f","a b e d f"],["a b e d","a b c d"]],
@@ -86,14 +86,30 @@ test('verified clues have different winning routes and explicit failed paths',()
  }
 });
 
+test('the colliding half-turn and straight plates cannot be repaired in any later order',()=>{
+ const level=levelFor(824);
+ const moves=level.plates.map(({id})=>({id,turn:id==='a'?2:0}));
+ let visited=0;
+ function walk(prefix,remaining){
+  assert.equal(won(level,prefix),false);
+  if(!remaining.length){visited++;return;}
+  for(const m of remaining)walk([...prefix,m],remaining.filter(x=>x!==m));
+ }
+ walk([],moves);
+ assert.equal(visited,720);
+});
+
 const cell=(id,path,x,y)=>replay(levelFor(id),decode(path))[(y-1)*levelFor(id).target.length+x-1];
 test('selected repair and pose conflicts leave the documented residue',()=>{
  const checks=[
   [817,"b e a:2","a:2 b e",3,4,"B","O"],
   [819,"a d b f","a d f e",3,5,"B","K"],
-  [820,"a b d c e","a b d c f",4,5,"K","B"],
+  [820,"a b d f c","a c f b d",3,2,"K","B"],
+  [820,"a b d f c","a c f b d",4,5,"K","O"],
+  [820,"a b d c e","a b e d c",2,4,"K","O"],
   [822,"a f b c","a f c b",5,5,"K","B"],
-  [824,"b a c d e f","b a:2 c d e f",5,2,"O","B"],
+  [824,"c a:2 b e d f","c a:2 b:2 e d f",5,2,"B","O"],
+  [824,"c b a:2 e d f","c b a e d f",4,5,"O","B"],
   [827,"a b e d","a b e d f",2,4,"O","B"],
   [829,"c a:2 b","a:2 b c",2,2,"B","K"],
   [832,"a c b d e f","a c b:2 d e f",5,2,"O","K"],
