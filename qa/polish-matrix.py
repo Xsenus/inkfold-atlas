@@ -9,7 +9,9 @@ from contextlib import contextmanager
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
+from urllib.request import ProxyHandler, build_opener
 from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -25,16 +27,16 @@ MOUNT="/exhibit/inkfold/"
 ROWS={row["id"]:row for row in MAN}
 
 @contextmanager
-def host(dist):
-    files={"/"+p.relative_to(dist).as_posix():p.read_bytes() for p in dist.rglob("*") if p.is_file()}
+def host(dist,mount):
+    # Separate origins: a nested page must never borrow an asset from the root host.
+    files={p.relative_to(dist).as_posix():p.read_bytes() for p in dist.rglob("*") if p.is_file()}
     class Static(BaseHTTPRequestHandler):
         def do_GET(self):
             url=urlsplit(self.path)
             path=url.path
-            if url.query or path not in ["/",MOUNT] and not path.startswith("/assets/") and not path.startswith(MOUNT) and path!="/favicon.svg":
+            if url.query or not path.startswith(mount):
                 self.send_error(404);return
-            rel="/"+path[len(MOUNT):] if path.startswith(MOUNT) else path
-            if rel=="/":rel="/index.html"
+            rel=path[len(mount):] or "index.html"
             if rel not in files:self.send_error(404);return
             raw=files[rel];mime={".js":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".html":"text/html; charset=utf-8"}.get(Path(rel).suffix,"application/octet-stream")
             self.send_response(200);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(raw)));self.send_header("Cache-Control","no-store");self.end_headers();self.wfile.write(raw)
@@ -43,6 +45,36 @@ def host(dist):
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         try:yield f"http://127.0.0.1:{server.server_port}"
         finally:server.shutdown();thread.join(4)
+
+def check_mount(origin,dist,mount):
+    opener=build_opener(ProxyHandler({}))
+    files=[p for p in sorted(dist.rglob("*")) if p.is_file()]
+    assert len(files)>=3
+    with opener.open(origin+mount,timeout=5) as r:
+        assert r.status==200 and r.read()==(dist/"index.html").read_bytes()
+    denied=[]
+    for p in files:
+        rel=p.relative_to(dist).as_posix()
+        with opener.open(origin+mount+rel,timeout=5) as r:
+            assert r.status==200 and r.read()==p.read_bytes(), rel
+        if mount!="/":
+            try:
+                with opener.open(origin+"/"+rel,timeout=5):
+                    raise AssertionError(f"absolute root file must not work in nested fixture: /{rel}")
+            except HTTPError as e:
+                with e:
+                    assert e.code==404, (rel,e.code)
+                denied.append("/"+rel)
+    if mount!="/":
+        try:
+            with opener.open(origin+"/",timeout=5):
+                raise AssertionError("root page must not work in nested fixture")
+        except HTTPError as e:
+            with e:
+                assert e.code==404
+            denied.append("/")
+    return {"mount":mount,"verified_files":len(files),"root_paths_404":denied}
+
 
 def level(page,n):
     item=MAN[n-1];series=CHAPTERS.index(item["seriesId"])+1
@@ -155,30 +187,33 @@ def main():
     assert included and included<=set(range(1,51))
     dist=args.dist.resolve();out=args.report.resolve();out.mkdir(parents=True,exist_ok=True);results=[]
     assert (dist/"index.html").exists()
-    with host(dist) as origin, sync_playwright() as pw:
+    with host(dist,"/") as root_origin, host(dist,MOUNT) as nested_origin, sync_playwright() as pw:
+        assert root_origin!=nested_origin
+        mounts=[check_mount(root_origin,dist,"/"),check_mount(nested_origin,dist,MOUNT)]
         b=pw.chromium.launch(channel=args.channel,headless=True,args=["--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run","--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"])
         try:
             for i,(w,h) in enumerate(WIDTHS):
                 for j in range(10):
                     code=i*10+j+1
                     if code not in included:continue
-                    path=MOUNT if (i+j)%2 else "/";foreign=[];errors=[];failed=[]
+                    path=MOUNT if (i+j)%2 else "/";origin=nested_origin if path==MOUNT else root_origin
+                    foreign=[];errors=[];failed=[]
                     ctx=b.new_context(viewport={"width":w,"height":h},reduced_motion="reduce" if i%2==0 else "no-preference",service_workers="block")
                     def route(r):
                         url=urlsplit(r.request.url)
                         if f"{url.scheme}://{url.netloc}"!=origin:foreign.append(r.request.url);r.abort()
                         else:r.continue_()
                     ctx.route("**/*",route);page=ctx.new_page();page.set_default_timeout(4000)
-                    page.on("pageerror",lambda e:errors.append(str(e)));page.on("response",lambda r:failed.append(r.status) if r.status>=400 else None)
+                    page.on("pageerror",lambda e:errors.append(str(e)));page.on("response",lambda r:failed.append([r.status,urlsplit(r.url).path]) if r.status>=400 else None)
                     try:
                         result=run(page,ctx,origin,path,i,j,out);assert not foreign and not errors and not failed,(foreign,errors,failed)
                     except Exception as e:
-                        result={"pass":code,"journey":KINDS[j],"viewport":[w,h],"route":path,"result":"fail","error":str(e)[:650]}
+                        result={"pass":code,"journey":KINDS[j],"viewport":[w,h],"route":path,"result":"fail","error":str(e)[:650],"http_errors":failed}
                     finally:ctx.close()
                     results.append(result);print(code,result["result"],flush=True)
         finally:b.close()
         edge=b.version
-    receipt={"browser":edge,"assertion":"isolated real browser, local synthetic actions only","index_sha256":sha256((dist/"index.html").read_bytes()).hexdigest(),"results":results,"totals":dict(Counter(x["result"] for x in results))}
+    receipt={"browser":edge,"assertion":"isolated real browser, local synthetic actions only","index_sha256":sha256((dist/"index.html").read_bytes()).hexdigest(),"mount_checks":mounts,"results":results,"totals":dict(Counter(x["result"] for x in results))}
     (out/"polish-results.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if any(x["result"]!="pass" for x in results):raise SystemExit(1)
 if __name__=="__main__":main()

@@ -2,6 +2,24 @@
   "browser": "159.0.4402.55",
   "assertion": "isolated real browser, local synthetic actions only",
   "index_sha256": "0e86bcd309bac10c04ffc0b64c0449be8b2c3c3ea48770ee197aa1d7d30f42ec",
+  "mount_checks": [
+    {
+      "mount": "/",
+      "verified_files": 4,
+      "root_paths_404": []
+    },
+    {
+      "mount": "/exhibit/inkfold/",
+      "verified_files": 4,
+      "root_paths_404": [
+        "/assets/index-B5U-v4KD.css",
+        "/assets/index-CVdX6mYa.js",
+        "/favicon.svg",
+        "/index.html",
+        "/"
+      ]
+    }
+  ],
   "results": [
     {
       "pass": 1,
