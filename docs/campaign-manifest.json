@@ -22750,5 +22750,821 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0697",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Три звезды на просвет",
+    "teachingObjective": "Левая и правая пары обе задевают среднюю звезду: хотя бы одна нужна после горизонта. С верхней парой ориентируйтесь по средней звезде второй пластины.",
+    "signatureVersion": 2,
+    "signature": "e196f384839d886d3268352500d7aff4a6c58e55d5fefaefd65d440ce8398fac",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0698",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Две луны у кромки",
+    "teachingObjective": "Широкий серп ставьте до рамки, короткий может идти позже. Если длинная тень уже перед рамкой, малая линза вернёт синюю клетку в её нижнем углу.",
+    "signatureVersion": 2,
+    "signature": "d5203a9e4a1051bc72cda4075c7bd9af94a00447362dae6612d72bd082333062",
+    "nodes": 103,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0699",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Светлый край кометы",
+    "teachingObjective": "Широкая дуга задевает головку и нужна до неё; короткая этого не делает. Кирпичная скоба всё равно идёт до головки, иначе окрашивает её правый край.",
+    "signatureVersion": 2,
+    "signature": "7049bd603dc10d6c80ed195a936d5f59ef4adbfe3d12bf5638dd819213a9ed9c",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0700",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Полночная координата",
+    "teachingObjective": "Разверните синюю скобку на 180°, а кирпичный поворот оставьте в 0°. Кирпичную поправку ставьте до тёмной кромки или закройте её след поздней тёмной засечкой.",
+    "signatureVersion": 2,
+    "signature": "14e87a1893bce6343f6d6d46883fb24927dfa2a11222dd6ef34ecca7f9332962",
+    "nodes": 18,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0701",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Сдвиг линзы",
+    "teachingObjective": "Без синей поправки верхняя скоба идёт до линзы, боковая после неё. Если низкий тёмный угол уже стоит, можно положить линзу, верхнюю скобу и синюю поправку по очереди.",
+    "signatureVersion": 2,
+    "signature": "cc67de8440abfe002398f74cb4258aafe94131e7eda78fb6418eadd2fcb60e7d",
+    "nodes": 122,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0702",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Две крыши обсерватории",
+    "teachingObjective": "Большой купол нужен до синего окна, малый можно поставить после. Кирпичную подпорку ставьте после окна: она возвращает свой угол у середины.",
+    "signatureVersion": 2,
+    "signature": "0b01bcbdc13490a036375b913245848a276b522833fd16ee206d2dfe02af9c02",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0703",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Тёмный штифт в проёме",
+    "teachingObjective": "Обычные формы идут так: крышка, синяя полоска, кирпичная вставка. После ранней синей полоски синие клетки вернёт её запасная пара, а кирпичную вставку всё равно кладите после полоски.",
+    "signatureVersion": 2,
+    "signature": "5dde1983b15336a84e2d41ee9944a58598558068edac0a079b48a65dfabb76c6",
+    "nodes": 419,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0704",
+    "revision": 1,
+    "family": "observatory-prints",
+    "seriesId": "observatory-prints",
+    "series": "Наблюдения обсерватории",
+    "name": "Разворот у окуляра",
+    "teachingObjective": "Синий выступ в 270° кладите до оправы, кирпичный край в 90° после неё, низкую риску после кирпичного края. Если оправа уже отпечатана, тёмный упор вернёт её левую нижнюю клетку.",
+    "signatureVersion": 2,
+    "signature": "d7585b9b94390e40a6cadf1d164fdbc6e651f9b34906f662c82bc2598faba1ac",
+    "nodes": 1088,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0705",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Просвет в плитке",
+    "teachingObjective": "Синие пластинки, которые задевают центр, кладите до обычной тёмной формы. Короткая тёмная скоба также закрывает верхний угол: после неё нужна нижняя синяя кромка.",
+    "signatureVersion": 2,
+    "signature": "6ab88240f614e5425cf54baf4132e03a1402024be68e37cdd9654d9657cc6a71",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0706",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Три грани пралине",
+    "teachingObjective": "В 0° без малой складки обёртку кладите после крышки и до ребра. При полуобороте малая складка нужна после крышки, а кирпичный запасной борт после обёртки.",
+    "signatureVersion": 2,
+    "signature": "3f2c54bf5f6477d75423c179afd9740cb2651db3ee2644dde7d63aeae2a6bf06",
+    "nodes": 39,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0707",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Шоколадная проба",
+    "teachingObjective": "С широкой полоской короткий путь такой: полоска, тёмная плитка, стружка. Узкую полоску можно ставить позднее, но стружка всё равно должна лечь после плитки.",
+    "signatureVersion": 2,
+    "signature": "f2a70b21b72df41780634b882854d2f2634481b5a4e45f5a43d1a4333908dd3b",
+    "nodes": 86,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0708",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Перевёрнутая формочка",
+    "teachingObjective": "Формочка в 180° идёт до прокладки и малой синей поправки; поправка ещё должна быть после тёмного угла. Кирпичная метка занимает другой край.",
+    "signatureVersion": 2,
+    "signature": "b4309935c49f4d2b44a606697c38833878898bf96f4e305f9adac7e6411646be",
+    "nodes": 920,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0709",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Двойная полоска глазури",
+    "teachingObjective": "Широкая полоса ложится до тёмного шва и печати. Две узкие грани тоже годятся: верхнюю кладите до шва и печати, у нижней свободный порядок.",
+    "signatureVersion": 2,
+    "signature": "2702da8d2beb960bbcbe19575fae404036e331c5a36a8bfdaeb477d1ae939ff4",
+    "nodes": 373,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0710",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Крышка с тремя засечками",
+    "teachingObjective": "Длинную черту кладите до синей крышки. Короткую можно поставить после синей, если скоба или поздняя тёмная точка ещё могут закрыть её след на тёмной клетке.",
+    "signatureVersion": 2,
+    "signature": "43a27ed95ee270f3905de5901b7559c082361f7eb94fd468a56f1a18704f24e3",
+    "nodes": 26,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0711",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "След бумажной обёртки",
+    "teachingObjective": "На коротком пути рама идёт после вставки. Высокая рама заходит на поперечину, средняя на нижнюю точку. Длинная вставка задевает нижнюю точку, узкая нет.",
+    "signatureVersion": 2,
+    "signature": "9e3f736e1319e14e16f7505f6664e8a57bd84a18f393bf234b9b7b0a1d5c6d67",
+    "nodes": 428,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0712",
+    "revision": 1,
+    "family": "confectionery-moulds",
+    "seriesId": "confectionery-moulds",
+    "series": "Формы шоколатье",
+    "name": "Последняя выемка",
+    "teachingObjective": "Кирпичный контур в 90° нужен до тёмной стенки в 180° и до крайней вставки. Кирпичная выемка после стены вернёт цвет внизу; тонкая синяя лента не закрывает эту клетку.",
+    "signatureVersion": 2,
+    "signature": "5a0d0df88bbad9a2f54b9e1e77169cca7a7a2df5feb316ab42b4339ebe084ec7",
+    "nodes": 2555,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0713",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Сухая отметка осадков",
+    "teachingObjective": "Широкую полосу в 0° кладите до порога и кирпичной отметки. В 180° она не достаёт до верхней метки: добавьте узкую ленту и поставьте порог после широкой.",
+    "signatureVersion": 2,
+    "signature": "9b31f7f839059af7172f47fa7880986ade472d8d8c0262da9aa436c2a6beaf32",
+    "nodes": 59,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0714",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Тихий барограф",
+    "teachingObjective": "С запасной линией достаточно поставить низкую дугу до неё. Полную диаграмму положите между низкой и высокой дугами, а кирпичный край шкалы после диаграммы.",
+    "signatureVersion": 2,
+    "signature": "ab280fb513642940199ae397b62932751094fc72a63eb164068d321b4f7e130c",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0715",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Короткая тень флюгера",
+    "teachingObjective": "Без полуоборота лопатка задевает оба цвета, поэтому идёт до синей линии и кирпичного знака. Полуоборот оставил бы пятно вне рисунка.",
+    "signatureVersion": 2,
+    "signature": "d657d35efba85a5f11fa48159e50e16d061854d9b0347a0db030ea05ce5a5109",
+    "nodes": 33,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0716",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Шкала под настом",
+    "teachingObjective": "Большая шкала нужна в любом маршруте. Если полный наст положен после неё, малая синяя форма должна вернуть верхнюю отметку, а крышка затем уберёт след у края.",
+    "signatureVersion": 2,
+    "signature": "9680aa0c7d7bb5ce74158ef31f3971a3f0ce3627efc3f38070b2c12186743213",
+    "nodes": 193,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0717",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Два пробных сектора",
+    "teachingObjective": "Узкий сектор пересекает левое синее деление, заплатка среднее. После ранней синей линии заплатку исправит малая синяя накладка, узкий сектор так не исправить.",
+    "signatureVersion": 2,
+    "signature": "01a6c9dd80b07a31208f35c13a2918f1ee9f80239efc59326b9df17ea919d9db",
+    "nodes": 412,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0718",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Бирки двух метеобудок",
+    "teachingObjective": "Малая кирпичная бирка идёт после старой тёмной бирки и синего ряда. Если берёте широкую кирпичную бирку вместо малой, отпечатайте её после обоих и восстановите тёмный край малой тёмной биркой.",
+    "signatureVersion": 2,
+    "signature": "ff22796afdcc641a6b3babe31ae81da44ecd9bcc015a4f14a5a7a94df7778cd6",
+    "nodes": 333,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0719",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Показания с двух скатов",
+    "teachingObjective": "Без кирпичной последней метки полоса идёт после тёмной черты, малая синяя поправка после обеих. Если полоса уже отпечатана, поздняя кирпичная метка возвращает низ, а синяя поправка всё ещё нужна.",
+    "signatureVersion": 2,
+    "signature": "48f0fa68a61790cce23c4d964966c15f886d9c132100fb14da8e0507401c2bf6",
+    "nodes": 277,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0720",
+    "revision": 1,
+    "family": "weather-station-cards",
+    "seriesId": "weather-station-cards",
+    "series": "Карточки метеостанции",
+    "name": "Три карточки перед грозой",
+    "teachingObjective": "У синей карточки в 270° четыре следа потом закрывают: стойка в 90°, шкала в 180°, боковая накладка и кирпичная нижняя точка. Нижняя синяя накладка этих следов не задевает.",
+    "signatureVersion": 2,
+    "signature": "cf28df2c3cdea9e06ffeaa2735da1138016c7e861548c00718c42b4c9beadee8",
+    "nodes": 7108,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "c",
+        "turn": 2
+      }
+    ]
   }
 ]
