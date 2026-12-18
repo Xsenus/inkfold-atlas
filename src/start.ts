@@ -3,7 +3,7 @@ import {coverage,inks,replay,won,type Cell,type Ink,type Move,type Turn,type Lev
 import type {Campaign,Order} from './campaign.js';
 import {mountAlbum} from './album.js';
 import {describePreview} from './preview.js';
-import {loadSession,saveSession} from './save.js';
+import {loadSession,writeSession,type SaveOutcome} from './save.js';
 
 export function startGame(catalog:Campaign){
   const levels=catalog.orders.map(o=>o.level);
@@ -11,13 +11,23 @@ export function startGame(catalog:Campaign){
   const btn=(id:string)=>el<HTMLButtonElement>(id);
   const safeStore={getItem:(k:string)=>localStorage.getItem(k),setItem:(k:string,v:string)=>localStorage.setItem(k,v)};
   const state=loadSession(safeStore,levels), s=state.s;
-  let saveUnavailable=false;
+  let writeStatus:SaveOutcome['primary']='confirmed';
   let selected:string|null=null, turn:Turn=0, message='',audio:AudioContext|null=null;
   const order=()=>catalog.get(s.levelId)!;
   const level=()=>order().level;
   const setText=(id:string,t:string)=>{el(id).textContent=t};
-  function keep(){if(state.writable)saveUnavailable=!saveSession(safeStore,levels,s);showWarning();}
-  function showWarning(){setText('warning',[state.warning,saveUnavailable?'В этой вкладке игра продолжается, но ход не удалось сохранить.':''].filter(Boolean).join(' '));}
+  function keep(){
+    if(state.writable&&writeStatus!=='uncertain'&&writeStatus!=='conflict')writeStatus=writeSession(safeStore,levels,s).primary;
+    showWarning();
+  }
+  function showWarning(){
+    const storageWarning=writeStatus==='uncertain'
+      ?'Не удалось проверить сохранение. До перезагрузки новые ходы не будут записаны.'
+      :writeStatus==='conflict'
+      ?'Сохранение изменилось в другой вкладке. Новые ходы здесь не записываются. Обновите страницу, чтобы открыть сохранённый лист.'
+      :writeStatus==='unchanged'?'В этой вкладке игра продолжается, но ход не удалось сохранить.':'';
+    setText('warning',[state.warning,storageWarning].filter(Boolean).join(' '));
+  }
   function chooseFirst(){const p=level().plates.find(p=>!s.moves.some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
   function chime(success:boolean){
     if(s.muted||document.hidden)return;
@@ -80,7 +90,8 @@ export function startGame(catalog:Campaign){
   btn('next').onclick=()=>{const next=catalog.orders[order().index+1];if(next)openLevel(next)};
   btn('sound').onclick=()=>{s.muted=!s.muted;keep();chime(false);render()};
   btn('pattern').onclick=()=>{s.patterns=!s.patterns;keep();render()};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){void audio?.suspend().catch(()=>{});keep()}});
+  // Changes are committed where they happen; hiding a stale tab must not write a snapshot.
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)void audio?.suspend().catch(()=>{})});
   const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel);
   chooseFirst();render();
 }
