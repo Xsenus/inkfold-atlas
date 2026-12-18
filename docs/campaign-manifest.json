@@ -26038,5 +26038,809 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0793",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Тихий вход",
+    "teachingObjective": "У длинной иглы выступ у тёмной опоры. У боковой иглы выступ на кирпичном краю. Не складывайте две формы, если они требуют обе очереди сразу.",
+    "signatureVersion": 2,
+    "signature": "4c2276f163c1068ff9207de4d7e0b56ad292513c442b95ae303d044d200aa149",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0794",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Излом борозды",
+    "teachingObjective": "На пути из четырёх оттисков обычная насечка требует широкую синюю иглу после себя. С боковой насечкой сначала положите её, потом тёмную скобу; здесь можно взять короткую иглу.",
+    "signatureVersion": 2,
+    "signature": "d75c7c9fdb830b229154549c46bb45ddbb71b544e1e597683fa9b7641207b793",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0795",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Ступень иглы",
+    "teachingObjective": "С полным захватом верните кирпичный конец малой фаской. Если выбрали нижний кирпичный конец, положите его до короткого захвата. Синюю полку оставьте после захвата и ступени.",
+    "signatureVersion": 2,
+    "signature": "8d808fe236345063053e14afda156d1810120dc16703b22f8d7e61f6fe69c830",
+    "nodes": 86,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0796",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Гул сердцевины",
+    "teachingObjective": "С длинной дорожкой ставьте кирпичную насечку после неё. Синяя игла вернёт верхнюю отметку после насечки. Тёмная сердцевина закрывает дальний конец иглы, а кирпичный хвост идёт поверх сердцевины.",
+    "signatureVersion": 2,
+    "signature": "9fded8e8a884df3bae53a6c24849afa0b1a9c9bfd23728cbbf97d6f1de9efa63",
+    "nodes": 66,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0797",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Полая метка",
+    "teachingObjective": "Кирпичная нижняя пара ложится до синей линзы. Полуоборот тёмного центра заходит на синюю клетку: оставьте правую линзу для поздней поправки, а запасную опору берите для нижнего стыка.",
+    "signatureVersion": 2,
+    "signature": "97b7f5009690003393f6550a7f22a9ab2e144e6ebd54b0ea5aa1c9914d66fb25",
+    "nodes": 37,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0798",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Трещина у зубца",
+    "teachingObjective": "Для пути с широкой кирпичной правкой без узкой поставьте широкую после зубца и верните её синюю клетку короткой линией. Узкая кирпичная правка эту клетку не задевает.",
+    "signatureVersion": 2,
+    "signature": "2bc914b60dd8a3a233c009e978f4161a74137b226ebef9cad5625a797d87f2d1",
+    "nodes": 446,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0799",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Перевёрнутый номер",
+    "teachingObjective": "В 0° верните кирпичную засечку после цифры. При 180° цифра проходит под тёмной скобой. Из двух синих поправок выбирайте ту, которая не опоздает к своей границе.",
+    "signatureVersion": 2,
+    "signature": "4bb3618decdeb659b609f4820c12aa5426fc61a5f16b47b4204639bdc5986225",
+    "nodes": 814,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0800",
+    "revision": 1,
+    "family": "wax-cylinders",
+    "seriesId": "wax-cylinders",
+    "series": "Восковые цилиндры",
+    "name": "Экземпляр с браком",
+    "teachingObjective": "Синяя форма в 0° идёт перед кирпичной вкладкой, при 180° перед тёмной серединой. Кирпичный поворот в 0° кладите до тёмной середины; в 180° его можно поставить позже, но до нижнего штриха.",
+    "signatureVersion": 2,
+    "signature": "ed3a0cbd785b3fe3fd565287d3c1369343cb95ad4eaef03b4f56768750e63615",
+    "nodes": 1225,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0801",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Один закрытый сот",
+    "teachingObjective": "С узкой крышкой две широкие метки можно ставить в любом порядке до крышки. Если берёте одну широкую крышку, а не узкую, чистую кирпичную пару кладите после неё.",
+    "signatureVersion": 2,
+    "signature": "8cd06b1b1ac6212b4e799ba7d9bbda6ed79978eead94e13a9cc2c36fa7ebc371",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0802",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Пустая сердцевина",
+    "teachingObjective": "Длинная опора заходит на белую клетку. Правый выступ положите после кирпичной капли. С левой опорой он также закрывает след тёмного ребра; верхняя опора может сделать это вместо него.",
+    "signatureVersion": 2,
+    "signature": "213176192145648a8002c81fd72553653f469861544e445f7d4047008a4887d6",
+    "nodes": 167,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0803",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Мёд по диагонали",
+    "teachingObjective": "Боковая капля нужна раньше рамки, если выбрана одна рамка. Чтобы вернуть синюю клетку после широкой рамки, оставьте синюю линию на потом. Кирпичный край закрывает лишнюю тёмную клетку у такой рамки.",
+    "signatureVersion": 2,
+    "signature": "5ad8993a0e8d87ac4ac37ff5c17588ab742f439c784478d806a56c6d8ec1f30b",
+    "nodes": 396,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0804",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Лишняя крышечка",
+    "teachingObjective": "Кирпичную метку верните над крышкой. Синяя нить проходит следом и закрывает её боковую клетку. Малый тёмный угол положите поверх хвоста нити и нижнего кирпичного следа.",
+    "signatureVersion": 2,
+    "signature": "c82a62949e23412eded5ba176827f4436ff07f3a18fdcee1f480e42281ed5e46",
+    "nodes": 535,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0805",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "След на воске",
+    "teachingObjective": "У дорожки в 0° один выступ закрывает тёмная опора, другой кирпичная капля. В 180° выбросы приходятся на клетки одной кирпичной капли.",
+    "signatureVersion": 2,
+    "signature": "dca089331983720229d112b297821896f2ef27eb10433f7cf8480ab6b7fcb23c",
+    "nodes": 25,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0806",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Две полусоты",
+    "teachingObjective": "Для двух полусот правую кладите после капли. С широкой формой синюю клетку после капли вернёт либо короткая перемычка, либо правая полусота. Тёмная опора закрывает их след.",
+    "signatureVersion": 2,
+    "signature": "0d502da841e3b70da9722d099249483be59c6a1977a1a2867ce5dca36131a34d",
+    "nodes": 98,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0807",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Стык рядов",
+    "teachingObjective": "В коротком пути с раздельным стыком верхняя часть раньше синего ряда, нижняя позже. Если стык печатаете одной общей формой, поставьте её после ряда и оставьте синюю точку на правку.",
+    "signatureVersion": 2,
+    "signature": "fa4f39a506539e1d678fb0cef3fb85a292c0402d0a405f4910b730a937ab1aeb",
+    "nodes": 71,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0808",
+    "revision": 1,
+    "family": "honeycomb-prints",
+    "seriesId": "honeycomb-prints",
+    "series": "Пчелиные соты",
+    "name": "Запечатанный ряд",
+    "teachingObjective": "В 0° после крышки нужна синяя кромка; в 180° после крышки нужна кирпичная перемычка. Синюю поправку выбирайте по тому, какую границу ещё можно оставить на потом.",
+    "signatureVersion": 2,
+    "signature": "d719ae503513998d941e7a57bdcb4588dc228fa18900b2bc21cd5716129f11f5",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0809",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Паз у торца",
+    "teachingObjective": "В 0° выступы идут под кирпичный торец. При 180° один выступ закроет торец, другой тёмный рез. Если торец широкий, тёмный рез возвращает боковую клетку.",
+    "signatureVersion": 2,
+    "signature": "f0614800a3e30bff7f0e09108593b3629dc371c5bff4297a8a72d5d5a8dc4dbb",
+    "nodes": 118,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0810",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Два волокна",
+    "teachingObjective": "В пути из четырёх оттисков боковая синяя полоска идёт до короткого захвата. Если захват широкий, яркий кончик вернёт малая полоска после него, а кирпичную нитку оставьте после малой полоски.",
+    "signatureVersion": 2,
+    "signature": "803300ea18ce8769f36438f2e8fc40b9afd4e70063a5386b76f35cd3eb06ba44",
+    "nodes": 93,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0811",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Ломаный шпон",
+    "teachingObjective": "Тёмный паз положите до синего шпона; если уже поздно, синюю клетку вернёт малая вставка. Малый тёмный шип после широкой кирпичной вставки закрывает клетку паза.",
+    "signatureVersion": 2,
+    "signature": "829a44e94e74f56825afc402494013b6933c3bce4b80d20fac55236e850f4581",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0812",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Паз под углом",
+    "teachingObjective": "В 0° выступ доски закроет верхняя риска или нижний паз. В 180° видимую тёмную клетку вернёт сам замок: его нельзя потратить до доски.",
+    "signatureVersion": 2,
+    "signature": "3192e8922545d07c11c228774777d235c6567849c20780cb2f49b08bd206de39",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0813",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Один сучок",
+    "teachingObjective": "Для пути из трёх оттисков широкий сучок кладите до синей детали, а кирпичную чистую пару после неё. Узкий сучок не трогает синюю краску.",
+    "signatureVersion": 2,
+    "signature": "bee1af67a3981271bbfc77084e318037a95eb791c73792dab54cca7f69ac40a2",
+    "nodes": 70,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0814",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Открытая вставка",
+    "teachingObjective": "Если шпон лёг поверх вставки, верните её запасной кирпичной формой, пока синяя кромка ещё не отпечатана. Узкий шпон не перекрывает эти клетки.",
+    "signatureVersion": 2,
+    "signature": "57a597fc9b9c45ec32663c2b06b3e353b523646e4b7aaed8034585b66b72ca09",
+    "nodes": 406,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0815",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Скреплённые обрезки",
+    "teachingObjective": "Синюю длинную вставку кладите до тёмного замка. Если синяя стружка уже закрыла кирпичную клетку, верните её заплатой или ещё не отпечатанным краем. Замок закроет тёмные клетки под заплатой.",
+    "signatureVersion": 2,
+    "signature": "f01207d4e27de7d82f66161a98a0dbdd2317a7afd1fb47b70b2fcc1230f51bc4",
+    "nodes": 418,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0816",
+    "revision": 1,
+    "family": "wood-inlay",
+    "seriesId": "wood-inlay",
+    "series": "Деревянная инкрустация",
+    "name": "Панно без шва",
+    "teachingObjective": "В 0° зубец уходит под тёмный ключ; в 90° его закроет кирпичная нижняя пластина. В 270° боковая кирпичная отметка и синяя клетка спорят о порядке одной пары: выберите другой угол.",
+    "signatureVersion": 2,
+    "signature": "e10767f8439558ec18d348b651df5287671bedabbb75e73404d2c0dea40c8bc2",
+    "nodes": 274,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
   }
 ]
