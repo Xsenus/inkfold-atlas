@@ -30238,5 +30238,865 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0913",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Два окна",
+    "teachingObjective": "Если оба отпечатка попали в один угол, выберите запас для другого: верхний или нижний. После больших форм нужна кирпичная планка поверх середины; малый запас можно поставить после планки, он её не задевает.",
+    "signatureVersion": 2,
+    "signature": "c80d8af8a4d02887c61fc5e9503ace90c2307b3687ee5107c62602a878474c52",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0914",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Дым в окне",
+    "teachingObjective": "Повернутое стекло само не вернёт два дальних синих края: нужна короткая синяя. Если обычное стекло легло поздно, запасная глазурь вернёт кирпичную клетку. Если подоконник уже лежит, раму оставьте после стекла.",
+    "signatureVersion": 2,
+    "signature": "12f0fde7fb789f99b199be8d1c0f8b93ff01b04804b10a2d5de7c3e52a575dfd",
+    "nodes": 46,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0915",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Бирка без края",
+    "teachingObjective": "После тёмной опоры синяя нужна для среднего квадрата. Малая тёмная туда не достаёт: если берёте обе малые, их можно менять местами. Кирпичную застёжку положите после малой тёмной, а малую синюю можно отпечатать и после застёжки.",
+    "signatureVersion": 2,
+    "signature": "4c3d729a00603b42166cd7e4544860a95ff76894e6cd9084deeaa59299cf2e94",
+    "nodes": 26,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0916",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Лист на стекле",
+    "teachingObjective": "Короткая синяя не задевает кирпичную точку. Если берёте только широкую синюю, точку поставьте после полосы. Если широкая стойка уже накрыла точку, её может вернуть сама кирпичная основа, пока синяя полоса ещё не положена.",
+    "signatureVersion": 2,
+    "signature": "182047d814f37412f112dbd0b2fcb26d05019cf7d2c6211d4cd40c58d59b999d",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0917",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Капля на стекле",
+    "teachingObjective": "Оба поворота исправляет узкая синяя после кирпичного резервуара. Держатель с выступом идёт до узкой синей, а второй можно отпечатать после неё. Каплю оставьте после держателя.",
+    "signatureVersion": 2,
+    "signature": "3cbcf439d68ecab0c9723ca90b36c1f5937778888f538a5de4121ccf1e2ca843",
+    "nodes": 95,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0918",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "След у рамы",
+    "teachingObjective": "В 0° после уже синей полосы нужен малый синий оттиск. В 180° этот ремонт не нужен, но кирпичная печать должна лечь после колеса: поздняя стена не закроет его следы внизу.",
+    "signatureVersion": 2,
+    "signature": "540ec5d8c0f9be006964b58236d8bf68681edc66ee097d135ad34298495e8274",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0919",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Кромка света",
+    "teachingObjective": "В 0° тёмная засечка должна идти после клейма; на 180° засечку можно отпечатать раньше. Синий ободок в обоих случаях вернёт задетую клетку после клейма. Нижняя кирпичная кромка закрывает следы у обоих.",
+    "signatureVersion": 2,
+    "signature": "86774be019f74aa52bc7e183adf4e8ae698e1fd80d92cc2ea1e2591e8845b23d",
+    "nodes": 924,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 2
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0920",
+    "revision": 1,
+    "family": "quiet-windowpanes",
+    "seriesId": "quiet-windowpanes",
+    "series": "Тихие окна",
+    "name": "Нити у окна",
+    "teachingObjective": "На пути из трёх слоёв выберите хотя бы один узкий край. Если уже поставили оба широких, подходящий узкий вернёт оставшийся неправильный угол. Кирпичную вставку в 0° закроет тёмный угол, в 180° синий.",
+    "signatureVersion": 2,
+    "signature": "23e18ca3af4f48137047e8b658d4da035387c097281944c76cb1caec98b8d995",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0921",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Мост теней",
+    "teachingObjective": "Узкую балку можно положить после берега и вернуть ближний след малой кирпичной. Это не чинит широкий отпечаток: малая не дотягивается до дальнего следа.",
+    "signatureVersion": 2,
+    "signature": "3d768fe1c7cfbab9ac014a8383259ca4d435534ee864776532822178415e38b9",
+    "nodes": 421,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0922",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Стыки пролёта",
+    "teachingObjective": "После длинной полосы тёмную клетку вернёт перемычка или тёмная плита, если она ещё не отпечатана. Короткая полоса не трогает тёмную клетку. Последнюю синюю скобу оставьте после выбранной полосы.",
+    "signatureVersion": 2,
+    "signature": "d3881c49a5066c621fcce9780d32f748d77b1a37f86be8e25d2a534541c4a6de",
+    "nodes": 144,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0923",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "План на мосту",
+    "teachingObjective": "На 90° настил может уже быть на листе. В 0° после настила понадобится малая синяя правка. На 270° знак пачкает белые клетки, до которых правка не дотягивается.",
+    "signatureVersion": 2,
+    "signature": "78f361aa99d27b63135bf8d3282ac2f0102646690a2b71f2201a46503e8ed7b8",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 1
+      }
+    ]
+  },
+  {
+    "id": "IA-0924",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Седло моста",
+    "teachingObjective": "Если высокий лёг после балки, малая тёмная вернёт середину. Синяя крышка после правки закрывает ещё один её след. С коротким оголовком середину возвращать не надо.",
+    "signatureVersion": 2,
+    "signature": "c8affb1996ea63446070227245a9c160400c1708b042f0871250bdb72d4befa3",
+    "nodes": 483,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0925",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Две связки",
+    "teachingObjective": "Если синяя балка уже отпечатана, половинный поворот кирпичной метки потребует синюю скобу в 180°, чтобы вернуть нижнюю точку. Если балка ещё впереди, вернёт её сама балка. Тёмный остаток восстанавливает верхнюю точку, если её закрыли.",
+    "signatureVersion": 2,
+    "signature": "7dbc44cfe72c9e602e8a35c74e30563cdcf916b0a913d6446deb7eeb795f140e",
+    "nodes": 1340,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0926",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Теневая ферма",
+    "teachingObjective": "После широкой фермы кирпичная вода вернёт дальнюю клетку. Узкая ферма может лечь после воды, но до синей метки. Если широкая легла раньше синей рейки, узкая потом вернёт тёмный стык.",
+    "signatureVersion": 2,
+    "signature": "f69c7e75c45df14b6fcec3f36b2057d55ed19607810aeedda4cb7c4dc58d24dd",
+    "nodes": 176,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0927",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Три сваи",
+    "teachingObjective": "Верхнее кирпичное кольцо кладите до выбранной тёмной формы. Тёмная пара в 180° ставит нижнюю левую сваю; малый упор ставит её без поворота. Узкая кирпичная форма не задевает тёмный центр.",
+    "signatureVersion": 2,
+    "signature": "36036de38075fbe6a09fa39cafb08a061a72365c278ffa714c48bbddd3ddb5b7",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0928",
+    "revision": 1,
+    "family": "bridge-shadows",
+    "seriesId": "bridge-shadows",
+    "series": "Мост и тень",
+    "name": "Настил пролёта",
+    "teachingObjective": "Широкий оголовок ставьте до тёмного пролёта, узкий может лечь позже. Если синяя крышка отпечатана рано, две её затронутые клетки вернёт запасная полоса после пролёта.",
+    "signatureVersion": 2,
+    "signature": "efcf9f651c9e912029f11cf1d9142122eda3b4b7edf32c95887f764e41cc8b3d",
+    "nodes": 185,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0929",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Тени в саду",
+    "teachingObjective": "В 0° лист кладите до тёмной правки или до позднего колышка. Если правка уже была под синей полосой, верните тёмные клетки колышком, а синюю клетку под ним — короткой синей формой.",
+    "signatureVersion": 2,
+    "signature": "3cdd9e03e1a5376a57c5bf373912c9a52f58cd20a56c89a3acd9ac433f83a475",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0930",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Свет у листьев",
+    "teachingObjective": "Широкую синюю кладите до кирпичного бортика, узкую можно после. Если бортик уже есть, узкая тёмная стойка сохранит его; широкий тёмный слой на этих клетках заново потребовал бы бортик.",
+    "signatureVersion": 2,
+    "signature": "08d00756d0aefb99433ee39e0a0c337c6fb1164adf2a1479059d0fba1f376602",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0931",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Сон со ставней",
+    "teachingObjective": "В 0° ставню кладите после кирпичной формы. Если ставня уже легла в 180°, кирпичная форма вернёт правую клетку, а малая синяя создаст левую. Тёмный порог нужен после ставни и кирпичной формы.",
+    "signatureVersion": 2,
+    "signature": "de366b1e404f52ca7bfda9b443ca192401d1a67992d87532f0dfb6cf08adceac",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0932",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Грань атласа",
+    "teachingObjective": "В 0° тёмный корешок положите после синего оттиска. В 180° его можно положить раньше, если тёмная страница потом вернёт верхний угол. Кирпичную полосу оставьте после синего оттиска и страницы.",
+    "signatureVersion": 2,
+    "signature": "1778733e1de3b73f28f306c6de1599cb401a32ac242444bdbd93e2732ad454fa",
+    "nodes": 168,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0933",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Знак на листе",
+    "teachingObjective": "Широкий знак нужен до синей бирки. Узкий может лечь после неё, но до кирпичной выемки. Если полоса закрасила раннюю бирку, перед узким знаком её клетку вернёт синяя форма.",
+    "signatureVersion": 2,
+    "signature": "23f2a07e3ff8b19f224303cca021314d6bd957241b925de7f205e11ad5321744",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0934",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Переплёт сбоку",
+    "teachingObjective": "На 90° поставьте боковую метку отдельно; в 0° она уже входит в развилку. Если синий корешок уже отпечатан, его затронутые клетки вернёт запасная синяя после развилки.",
+    "signatureVersion": 2,
+    "signature": "c69e8bbe7b9bd26e3f6e5a945d8a19d6f1bd8681e183cd9afc6e671054bc1098",
+    "nodes": 166,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0935",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Оттиск в тени",
+    "teachingObjective": "Кольцо в 0° кладите до синего пера; в 90° перо может лечь раньше. Если перо в 180°, кирпичная кромка нужна после него, иначе слева останется синяя клетка. Тёмный зажим закрывает боковой след пера при обоих углах.",
+    "signatureVersion": 2,
+    "signature": "4a55159bc740428c54397114df636b613b4cd367ce1827ae55875f3c4f81dbd3",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0936",
+    "revision": 1,
+    "family": "atlas-stamps",
+    "seriesId": "atlas-stamps",
+    "series": "Печати для атласа",
+    "name": "Камень у рамы",
+    "teachingObjective": "Большой камень удобнее поставить до синей формы. Если он уже лёг позже, три синие клетки вернёт запасная форма. Малый камень можно отпечатать до или после синей формы, но после кирпичной рамы.",
+    "signatureVersion": 2,
+    "signature": "032fb6fd7c6d623130cb654e1105ce9263ebf0e13384500da4c83b80bda1c3ed",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
   }
 ]
