@@ -40,7 +40,7 @@ export function startGame(catalog:Campaign){
   }
   function grid(id:string,data:Cell[],n:number,over:number[]=[]){
     const box=el(id);box.replaceChildren();const g=document.createElement('div');g.className='grid';g.style.setProperty('--n',String(n));
-    g.setAttribute('role','img');g.setAttribute('aria-label',Array.from({length:n},(_,i)=>'Строка '+(i+1)+': '+data.slice(i*n,(i+1)*n).map(c=>inks[c].label).join(', ')).join('. '));
+    g.setAttribute('role','img');g.setAttribute('aria-label',(id==='target'?'Образец заказа. ':'Ваш оттиск. ')+Array.from({length:n},(_,i)=>'Строка '+(i+1)+': '+data.slice(i*n,(i+1)*n).map(c=>inks[c].label).join(', ')).join('. '));
     data.forEach((c,i)=>{const u=document.createElement('span');u.className='cell '+inks[c].cls+(over.includes(i)?' preview':'');u.textContent=inks[c].symbol;u.setAttribute('aria-hidden','true');g.append(u)});box.append(g);
   }
   function previewLabel(p:Level['plates'][number],t:Turn,indices:number[]){return 'Пластина «'+p.title+'», '+t*90+'°. Будущий отпечаток: '+describePreview(indices,p.mask.length)+'.';}
@@ -50,19 +50,19 @@ export function startGame(catalog:Campaign){
     const p=l.plates.find(p=>p.id===selected&&!s.moves.some(m=>m.id===p.id));const cells=replay(l,s.moves);
     document.body.classList.toggle('soft-pattern',!s.patterns);document.title=l.title+' · Атлас оттисков';
     const chapterIndex=order().chapterIndex, chapter=catalog.chapters[chapterIndex].definition;
-    setText('series','МАСТЕРСКАЯ / СЕРИЯ '+String(chapterIndex+1).padStart(2,'0'));
+    setText('series','Серия '+String(chapterIndex+1).padStart(2,'0')+' · '+chapter.title);
     setText('series-footer','Серия «'+chapter.title+'»');
-    setText('issue','ЗАКАЗ '+String(i+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0'));setText('title',l.title);setText('brief',l.brief);
-    setText('counter',s.moves.length+' / '+l.plates.length+' сл.');grid('target',l.target.join('').split('') as Cell[],n);
+    setText('issue','Заказ '+String(i+1).padStart(2,'0')+' из '+levels.length);setText('title',l.title);setText('brief',l.brief);
+    setText('counter','Слои: '+s.moves.length+' из '+l.plates.length);grid('target',l.target.join('').split('') as Cell[],n);
     const overlay=p&&!on?coverage(p.mask,turn):[];grid('sheet',cells,n,overlay);
     el('sheet').firstElementChild?.setAttribute('aria-describedby','inspect');
     setText('inspect',on?'✓ Лист принят в альбом.':p?'Пунктир. '+previewLabel(p,turn,overlay):'Сравните лист с образцом или отмените ход.');
     const plates=el('plates');plates.replaceChildren();
     l.plates.forEach((plate,index)=>{const used=s.moves.some(m=>m.id===plate.id);
       const b=makeBtn('',()=>{selected=plate.id;turn=plate.turns[0];message=previewLabel(plate,turn,coverage(plate.mask,turn));render()}); b.id='p-'+plate.id;b.disabled=used||on;b.className='plate';b.setAttribute('aria-pressed',String(p?.id===plate.id));
-      const glyph=document.createElement('span');glyph.className='swatch '+inks[plate.ink].cls;glyph.textContent=inks[plate.ink].symbol;
+      const glyph=document.createElement('span');glyph.className='swatch '+inks[plate.ink].cls;glyph.textContent=inks[plate.ink].symbol; glyph.setAttribute('aria-hidden','true');
       const label=document.createElement('span');label.className='plate-name';label.textContent=plate.title;
-      const fine=document.createElement('small');fine.textContent=used?'Нанесена':'Пластина '+String(index+1).padStart(2,'0');
+      const fine=document.createElement('small');fine.textContent=(used?'Нанесена':'Пластина '+String(index+1).padStart(2,'0'))+' · '+inks[plate.ink].label;
       label.append(fine);b.append(glyph,label);plates.append(b);
     });
     btn('rotate').disabled=on||!p||p.turns.length<2;btn('press').disabled=on||!p;btn('undo').disabled=s.moves.length===0;

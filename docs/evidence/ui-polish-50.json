@@ -1,0 +1,510 @@
+{
+  "browser": "159.0.4402.55",
+  "assertion": "isolated real browser, local synthetic actions only",
+  "index_sha256": "0e86bcd309bac10c04ffc0b64c0449be8b2c3c3ea48770ee197aa1d7d30f42ec",
+  "results": [
+    {
+      "pass": 1,
+      "journey": "keyboard shortcuts",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 2,
+      "journey": "paired print comparison",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 3,
+      "journey": "final-page series navigation",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 4,
+      "journey": "valid/invalid series input",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 5,
+      "journey": "high-contrast selection / text zoom",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 6,
+      "journey": "sound and pattern persistence",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 7,
+      "journey": "keyboard recipe / accepted print",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 8,
+      "journey": "hint, turn and undo",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 9,
+      "journey": "stale-tab write isolation",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 10,
+      "journey": "cancel unfinished switch",
+      "viewport": [
+        320,
+        700
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 11,
+      "journey": "keyboard shortcuts",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 12,
+      "journey": "paired print comparison",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 13,
+      "journey": "final-page series navigation",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 14,
+      "journey": "valid/invalid series input",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 15,
+      "journey": "high-contrast selection / text zoom",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 16,
+      "journey": "sound and pattern persistence",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 17,
+      "journey": "keyboard recipe / accepted print",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 18,
+      "journey": "hint, turn and undo",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 19,
+      "journey": "stale-tab write isolation",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 20,
+      "journey": "cancel unfinished switch",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 21,
+      "journey": "keyboard shortcuts",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 22,
+      "journey": "paired print comparison",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 23,
+      "journey": "final-page series navigation",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 24,
+      "journey": "valid/invalid series input",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 25,
+      "journey": "high-contrast selection / text zoom",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 26,
+      "journey": "sound and pattern persistence",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 27,
+      "journey": "keyboard recipe / accepted print",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 28,
+      "journey": "hint, turn and undo",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 29,
+      "journey": "stale-tab write isolation",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 30,
+      "journey": "cancel unfinished switch",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 31,
+      "journey": "keyboard shortcuts",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 32,
+      "journey": "paired print comparison",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 33,
+      "journey": "final-page series navigation",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 34,
+      "journey": "valid/invalid series input",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 35,
+      "journey": "high-contrast selection / text zoom",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 36,
+      "journey": "sound and pattern persistence",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 37,
+      "journey": "keyboard recipe / accepted print",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 38,
+      "journey": "hint, turn and undo",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 39,
+      "journey": "stale-tab write isolation",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 40,
+      "journey": "cancel unfinished switch",
+      "viewport": [
+        1024,
+        768
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 41,
+      "journey": "keyboard shortcuts",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 42,
+      "journey": "paired print comparison",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 43,
+      "journey": "final-page series navigation",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 44,
+      "journey": "valid/invalid series input",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 45,
+      "journey": "high-contrast selection / text zoom",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 46,
+      "journey": "sound and pattern persistence",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 47,
+      "journey": "keyboard recipe / accepted print",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 48,
+      "journey": "hint, turn and undo",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    },
+    {
+      "pass": 49,
+      "journey": "stale-tab write isolation",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/",
+      "result": "pass"
+    },
+    {
+      "pass": 50,
+      "journey": "cancel unfinished switch",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/exhibit/inkfold/",
+      "result": "pass"
+    }
+  ],
+  "totals": {
+    "pass": 50
+  }
+}

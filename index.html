@@ -1,8 +1,37 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efe4c9"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Атлас оттисков · Мастерская</title></head>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Атлас оттисков · Мастерская</title>
+</head>
 <body><main>
-<header class="mast"><div><span class="seal" aria-hidden="true">А<span>о</span></span><span>ТИПОГРАФИЯ <b>«АТЛАС»</b></span></div><div class="toggles"><button id="pattern" aria-pressed="true">Узоры</button><button id="sound" aria-pressed="false">Звук</button></div></header>
-<section class="intro"><p class="kicker" id="series"></p><h1>Атлас <em>оттисков</em></h1><p>Соберите городской плакат. Каждый слой краски меняет рисунок.</p></section>
-<section class="order"><div><p class="kicker" id="issue"></p><h2 id="title"></h2><p id="brief"></p></div><div class="ticket"><span>ОБРАЗЕЦ ЗАКАЗА</span><div id="target"></div></div></section>
-<section class="workspace" aria-label="Печатный станок"><div class="bench"><div class="caption"><span>01 / РАБОЧИЙ ЛИСТ</span><span id="counter"></span></div><div class="sheet-wrap"><div class="paper-sheet" id="sheet"></div></div><p id="inspect"></p></div><div class="tools"><div class="caption">02 / ПЕЧАТНЫЕ ПЛАСТИНЫ</div><div id="plates"></div><div class="actions"><button id="rotate" aria-describedby="inspect">↻ Повернуть</button><button id="press" aria-describedby="inspect" class="primary">Опустить пресс</button></div><div class="actions secondary"><button id="undo">↶ Отменить ход</button><button id="hint">Подсказка</button></div><p class="status" role="status" id="live" aria-live="polite"></p><button id="next" hidden>Следующий заказ →</button></div></section>
-<p id="warning" role="status"></p><section class="archive"><p class="kicker">АРХИВ ТИПОГРАФИИ</p><h2>Альбом заказов</h2><p>Откройте любой лист. Принятые оттиски отмечены печатью.</p><nav id="album" aria-label="Альбом заказов"></nav></section><footer><span id="series-footer"></span> · Независимая офлайн-мастерская</footer></main><script type="module" src="/src/main.ts"></script></body></html>
+  <nav class="shortcuts" aria-label="Быстрый переход">
+    <a href="#workspace">К печатному станку</a><a href="#album-title">К альбому заказов</a>
+  </nav>
+  <header class="mast">
+    <div class="imprint"><span class="seal" aria-hidden="true">А<span>о</span></span><span>Типография <b>«Атлас»</b></span></div>
+    <div class="toggles" role="group" aria-label="Настройки игры"><button id="pattern" aria-pressed="true">Узоры</button><button id="sound" aria-pressed="false">Звук</button></div>
+  </header>
+  <section class="intro"><p class="kicker" id="series"></p><h1>Атлас <em>оттисков</em></h1><p>Соберите плакат слоями: выберите пластину, сравните пунктир с образцом и опустите пресс.</p></section>
+  <section class="order" aria-labelledby="title"><p class="kicker" id="issue"></p><h2 id="title"></h2><p id="brief" class="brief"></p></section>
+  <section class="workspace" id="workspace" tabindex="-1" aria-label="Печатный станок">
+    <div class="bench">
+      <div class="caption"><h3>Печатный станок</h3><span id="counter"></span></div>
+      <div class="comparison"><figure class="ticket"><div class="paper-sheet" id="target"></div><figcaption>Образец заказа</figcaption></figure>
+        <figure><div class="paper-sheet" id="sheet"></div><figcaption>Ваш оттиск</figcaption></figure></div>
+      <p id="inspect"></p>
+    </div>
+    <div class="tools"><h3 class="caption">Печатные пластины</h3><div id="plates"></div>
+      <div class="actions"><button id="rotate" aria-describedby="inspect"><span aria-hidden="true">↻</span> Повернуть</button><button id="press" aria-describedby="inspect" class="primary">Опустить пресс</button></div>
+      <div class="actions secondary"><button id="undo"><span aria-hidden="true">↶</span> Отменить ход</button><button id="hint">Подсказка</button></div>
+      <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p><button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <p id="warning" role="status"></p>
+  <section class="archive"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><p>Выберите серию и лист. Галочка отмечает принятый отпечаток.</p><nav id="album" aria-label="Альбом заказов"></nav></section>
+  <footer><span id="series-footer"></span> · Атлас оттисков</footer>
+</main><script type="module" src="/src/main.ts"></script></body>
+</html>
