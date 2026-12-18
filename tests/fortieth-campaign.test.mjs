@@ -167,3 +167,17 @@ test('named near misses disagree on a measured target cell',()=>{
   assert.equal(levelFor(id).target[y-1][x-1],wanted,id+' target');
  }
 });
+
+test('three hints separate the strokes that genuinely repair the named edge cells',()=>{
+ assert.equal(cell(940,'d c b',4,3),'B');
+ assert.equal(cell(940,'a c d b f',4,3),'B');
+ assert.equal(cell(940,'d c b a f',4,3),'O');
+ assert.ok(won(levelFor(940),decode('d c b a f')));
+ assert.equal(cell(954,'a b d:2 c:2 e f',3,4),'O');
+ assert.ok(!won(levelFor(954),decode('a b d:2 c:2 e f')));
+ assert.equal(cell(954,'a b c:2 d:2 e f',3,4),'B');
+ assert.ok(won(levelFor(954),decode('a b c:2 d:2 e f')));
+ assert.equal(cell(958,'d a c:2 b',1,3),'B');
+ assert.equal(cell(958,'d a c:2 b e',1,3),'O');
+ assert.ok(won(levelFor(958),decode('d a c:2 b e')));
+});
