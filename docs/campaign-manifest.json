@@ -21142,5 +21142,801 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0649",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Замена витража",
+    "teachingObjective": "В 0° печатайте витраж до оправы и кирпичной полосы. При 180° витраж может идти после оправы; если кирпичная полоса уже напечатана, малая кирпичная правка вернёт её края.",
+    "signatureVersion": 2,
+    "signature": "9efaf02dea57028c96a187d7186165672dc0ba11b4d986d818415551dd403bff",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0650",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Ручка абажура",
+    "teachingObjective": "Без запасной точки ставьте ручку раньше синей метки. Если метка уже отпечатана первой, синяя точка вернёт её клетку после ручки; кирпичная кромка закроет лишний зубец точки.",
+    "signatureVersion": 2,
+    "signature": "e0865da4d9254b76b34563fc3aad41747bd3f749506f7bd2dda6ab863301f06a",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0651",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Колпак со смещением",
+    "teachingObjective": "В 0° к дуге нужна правая боковина; сама дуга до кирпичной черты. При 180° берите левую боковину до кирпичной черты, а повёрнутую дугу до тёмной перекладины.",
+    "signatureVersion": 2,
+    "signature": "56abad2bdf137f489aa5c1ba9f0790401634f63c3193034ad77164f81dc0c681",
+    "nodes": 711,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0652",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Блик под колпаком",
+    "teachingObjective": "Без поворота возьмите правый блик до кирпичного ската. При 180° поворотный блик может заменить правый, если сам уйдёт под скат и тёмную перегородку.",
+    "signatureVersion": 2,
+    "signature": "be3fd78617b7b67d2b6b8ddefb841cf0af99d022a53be4dd13da59ed469fa5f8",
+    "nodes": 38,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0653",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Копоть и отблеск",
+    "teachingObjective": "Широкую копоть положите до стекла и окантовки, малую только до стекла. Окантовку при малой форме можно поставить заранее.",
+    "signatureVersion": 2,
+    "signature": "0c9ac09ad3df619241bfc71713dd005890cb735ca79fdff170839c6f6eed08f5",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0654",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Отливка для стойки",
+    "teachingObjective": "Широкая ножка раньше тёмного крюка. Короткая может идти после крюка; с широкой синей стойкой она должна остаться раньше синей крайней точки. Узкая синяя стойка ложится под крюк.",
+    "signatureVersion": 2,
+    "signature": "232338876fe6776cbcaf0d7b7915a833ca85efc5463f2187104642c4ffcf224b",
+    "nodes": 64,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0655",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "След от дверцы",
+    "teachingObjective": "В 0° дверца идёт до синего щитка и кирпичного крюка. При 180° тыльная точка вернёт две клетки; её лишний след накроет кирпичный крюк или верхняя риска.",
+    "signatureVersion": 2,
+    "signature": "595c09a012ed61a42e59ce4897cbe9ecff8139a192d1c8baf8a2cbb98345c935",
+    "nodes": 876,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0656",
+    "revision": 1,
+    "family": "lamplighter",
+    "seriesId": "lamplighter",
+    "series": "Дом фонарщика",
+    "name": "Уличный фонарь",
+    "teachingObjective": "Если линза в 0°, плафон тоже нужен в 0° и должен идти после неё. Если плафон в 180°, линза нужна в 180° и идёт после плафона. Каждая стойка должна следовать за своим тёмным держателем.",
+    "signatureVersion": 2,
+    "signature": "7f798458a16e393c79907d9a491c201c07f64114952d67540265cb36ddd95309",
+    "nodes": 2242,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0657",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Шаг по классикам",
+    "teachingObjective": "Большая синяя клетка раньше тёмного края и кирпичной цифры. С двумя малыми первую половинку закрывает тёмный край, вторую кирпичная цифра. Их взаимную очередь выбирайте свободно.",
+    "signatureVersion": 2,
+    "signature": "049b59b796eb7870422ff770c2f53e43075359214bc21bc5f7edbca2ac568e1c",
+    "nodes": 134,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0658",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Две тени мяча",
+    "teachingObjective": "Если берёте один синий отблеск, положите его после тёмной тени. Узкий оттиск должен быть до кирпичной метки и правой линии: они закроют его лишние выступы.",
+    "signatureVersion": 2,
+    "signature": "98e721e08b88a540c34bae87a4fa8d1e2a00139d7dc1fab36758a797090a04a1",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0659",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Линия скакалки",
+    "teachingObjective": "При 0° добавьте нижнюю синюю заплату, при 180° верхнюю. В обоих положениях поворотная скакалка до кирпичной черты. Две заплаты без поворота тоже подходят.",
+    "signatureVersion": 2,
+    "signature": "7ad712dfc6aa4f6ab4551610d01a4a7d630ce6c2326d932d1e4e8df9bb5ddfd0",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0660",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Крышки на клетках",
+    "teachingObjective": "Если берёте широкую синюю крышку, оставьте длинную кирпичную после неё. С узкой синей подходит короткая кирпичная, но её нужно отпечатать раньше синей. Тёмную нижнюю отметку оставьте после узкой синей.",
+    "signatureVersion": 2,
+    "signature": "37aa27433967816e209c8817f1b246c5a90f45f4c36462b462538a586c71f869",
+    "nodes": 18,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0661",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Следы под мелом",
+    "teachingObjective": "С широкой чертой любой из двух синих оттисков может вернуть клетку после тёмного следа. С короткой эту клетку возвращает именно нижняя точка, а лишний выступ черты прикрывает кирпичная стрелка.",
+    "signatureVersion": 2,
+    "signature": "769d6cd21d1ea5c793e8cf34b414e4e24d058bb7b00e4971a0c66c1f3bc0db30",
+    "nodes": 430,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0662",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Крест на игровой карте",
+    "teachingObjective": "Без запасного угла широкая перекладина идёт раньше тёмного креста. Если крест уже напечатан, запасной угол вернёт тёмный цвет после перекладины; печатайте этот угол всё ещё до кирпичного нижнего штриха.",
+    "signatureVersion": 2,
+    "signature": "22f9a732754ff1386a023590488d3e2595e5e6329e0bcad76028247c027ea8b2",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0663",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Три меловых числа",
+    "teachingObjective": "При 0° оставьте малую цифру после кирпичного угла. При 180° длинную кладите до первого кирпичного и тёмного края; малую можно относительно кирпичного угла переставлять.",
+    "signatureVersion": 2,
+    "signature": "0ed3e70ef65411b31432eee9e58b0b7d2ddf70b0970b79136107deafa8c069f7",
+    "nodes": 40,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0664",
+    "revision": 1,
+    "family": "courtyard-games",
+    "seriesId": "courtyard-games",
+    "series": "Дворовые игры",
+    "name": "Поле после игры",
+    "teachingObjective": "Короткий путь без кирпичной стрелки: синяя стрелка в 0° до кирпичного края первой клетки, край до тёмной диагонали. Кирпичная стрелка в 180° нужна до обеих синих форм и тёмной малой метки.",
+    "signatureVersion": 2,
+    "signature": "8210ce8b46dafd78e6478d4b7f13f1b3e18164e4310657b91e7826fc00327332",
+    "nodes": 1180,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0665",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Три спицы машинки",
+    "teachingObjective": "Цельное колесо под тёмным кузовом. Малое колесо под кирпичным номером; если номер уже отпечатан, поправку к нему положите после колеса, но ещё до тёмного кузова.",
+    "signatureVersion": 2,
+    "signature": "8ebc8b79b21895dd371af4e8f1730822fe2a21102ea05f8000b904dc0d0d429c",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0666",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Бант мягкого медведя",
+    "teachingObjective": "Синий бант с двумя зубцами идёт до ярлыка и уха. У широкого банта лишний край только под ухом, у короткого только под ярлычком. Достаточно любой одной формы.",
+    "signatureVersion": 2,
+    "signature": "7b36402f5580177188fa843664559f6d33eb4f1ce83fcb88815b482ed911d06a",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0667",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Глаз игрушечной птицы",
+    "teachingObjective": "В 0° кирпичный клюв держите поверх выступа кольца. При 180° положите кольцо до клюва и синего крыла; тёмную точку тоже печатайте до клюва.",
+    "signatureVersion": 2,
+    "signature": "5243796374c0dd2b5c168f40ec1d88cfeee6fd7990ec99365b8521c9cd72084c",
+    "nodes": 613,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0668",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Две лапы заводной мыши",
+    "teachingObjective": "Цельные лапы до заклёпки и флажка. Если печатаете части, левую нужно поставить до заклёпки, правую до заклёпки и флажка. Левую можно после флажка.",
+    "signatureVersion": 2,
+    "signature": "a0e33de57ff861409ccd81c2a9cf189a11de41f5465b438e029241df63ae47af",
+    "nodes": 87,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0669",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Пружина со следом",
+    "teachingObjective": "В обоих положениях пружина раньше кирпичного края. При 180° малый виток вернёт синий участок черты после пружины; сам малый виток оставьте под кирпичным краем.",
+    "signatureVersion": 2,
+    "signature": "3f5c50eb9c2d4742e3417387e0cb551a791ba10983026c591acb195c4fbb9171",
+    "nodes": 7,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0670",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Следы на кубике",
+    "teachingObjective": "Путь из четырёх оттисков: верхняя грань и номер, синяя решётка, нижняя грань. Если решётка уже отпечатана первой, после верхней грани верните левый синий край, затем номер, правый синий край и нижнюю грань.",
+    "signatureVersion": 2,
+    "signature": "8ffd11f980053577b644343202c910a6d13b90520d2fd6f4c881fadd626c3df5",
+    "nodes": 103,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0671",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Боковая дверь машинки",
+    "teachingObjective": "Большую дверцу кладите раньше окошка и колеса. Малая может появиться после колеса, но должна остаться под задним краем. Синяя точка петли нужна для клетки у окошка.",
+    "signatureVersion": 2,
+    "signature": "853594f90280db410f8f627e90ed0d40dfdcbd94a3e68e0c40f819bcb899fd4f",
+    "nodes": 451,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0672",
+    "revision": 1,
+    "family": "toy-repair",
+    "seriesId": "toy-repair",
+    "series": "Починка игрушек",
+    "name": "Оттиск волчка",
+    "teachingObjective": "Синяя накладка после тёмного сердечника возвращает верхнюю клетку. В 180° обод нужен до правой кирпичной полоски, левую можно отпечатать раньше. В 0° можно начать с обеих полосок.",
+    "signatureVersion": 2,
+    "signature": "27761c7121ec7c5c6807ee2d508004751dbcb1cde425d2132df50898f2e544c3",
+    "nodes": 857,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
   }
 ]
