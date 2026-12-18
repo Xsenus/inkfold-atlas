@@ -28566,5 +28566,865 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0865",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Полдень",
+    "teachingObjective": "С прямой синей шкалой попробуйте 0°: шкала, стрелка, малая тёмная. Для 180° возьмите малую синюю поверх стрелки и затем верните левую тёмную клетку.",
+    "signatureVersion": 2,
+    "signature": "479263505774098b97a66d25ecfead68299147b5bf52a10aa42d59222d610264",
+    "nodes": 733,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0866",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Ось часов",
+    "teachingObjective": "При 0° попробуйте синюю отметку, ось, малую насечку и вертикаль. При 90° ось нужна до синей отметки, а горизонталь может вернуть тёмную клетку справа.",
+    "signatureVersion": 2,
+    "signature": "d2ce599466c5ea6a05f0c65dd4643181354d506035379b551d716a5cc6301ada",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0867",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Два кольца",
+    "teachingObjective": "В 0° кирпичный правый край может закрыть выступ кольца. В 180° его закрывает левая пластина; если она перекрыла тёмную клетку, оставьте тёмную спицу на потом.",
+    "signatureVersion": 2,
+    "signature": "c6e9a7de9b39c606b187998aee69078fed5b6a74a0fb4514f5b83b0ef4eb753f",
+    "nodes": 104,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0868",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Два деления",
+    "teachingObjective": "В 180° поставьте тёмную форму в 90° поверх деления: так она не заденет его кирпичную клетку. Если обе формы в 0°, тёмная идёт перед кирпичной.",
+    "signatureVersion": 2,
+    "signature": "2c387bbc876f9c7539d95d0bec0f6d09765f4bb76b52aa5a514ae2d2a11a2a46",
+    "nodes": 60,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0869",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Сбитый час",
+    "teachingObjective": "Кирпичная форма в 180° вместе с тёмной в 0° не оставляет чистого порядка: у одной клетки меняется последний цвет. В 180° попробуйте тёмную в 90° поверх неё, затем сохраните синий штрих до конца.",
+    "signatureVersion": 2,
+    "signature": "c5f7479d4f591543ea4b4ad150a2bcf7db8496e7fc2e3b030f05dc160ba33911",
+    "nodes": 20,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0870",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Синяя стрелка",
+    "teachingObjective": "Простой путь: тёмная ось, синяя, затем два малых кирпичных края. Если взяли широкую дугу поверх синей, тёмная малая точка вернёт клетку.",
+    "signatureVersion": 2,
+    "signature": "6485df815e5b58b99fae635f98ce3505fa5781c7e71adf34929becc34e4f6115",
+    "nodes": 45,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0871",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Край шкалы",
+    "teachingObjective": "В 0° прямая синяя полоса вернёт верхнюю клетку; боковую лучше оставить для варианта 180°. При четвертьобороте выберите подложку другой диагонали.",
+    "signatureVersion": 2,
+    "signature": "0eceeff2581d9a6ccdb09bcf6c5c7e17f8be552087a9230913867deab4f123d3",
+    "nodes": 1087,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0872",
+    "revision": 1,
+    "family": "clock-dials",
+    "seriesId": "clock-dials",
+    "series": "Циферблаты",
+    "name": "Круг шкалы",
+    "teachingObjective": "Широкий круг ставьте раньше синей метки. После неё левый тёмный кончик вернёт свою клетку. Кирпичную правку ставьте после тёмных форм.",
+    "signatureVersion": 2,
+    "signature": "98de8914c8dd93d9ab6f2b80bcabee3c0235c7a062149f272996c31f5c43391d",
+    "nodes": 108,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0873",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Билет у входа",
+    "teachingObjective": "Широкая рамка и боковая синяя буква не складываются в три оттиска. С рамкой берите прямую букву; с боковой буквой оставьте малую рамку после тёмного штифта.",
+    "signatureVersion": 2,
+    "signature": "73d5f9079fb0da734c3f53e202d7ca2577cada2f52d974adf3b8daa6c036f110",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0874",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Вторая марка",
+    "teachingObjective": "На пути с малой синей поставьте её перед тёмной скобой: та закрывает синюю клетку у правого края. Вариант с полной синей берите под первую кирпичную накладку.",
+    "signatureVersion": 2,
+    "signature": "79be735959173ee7294868b0fb667c83f17b7091ecc9acc4fa94e58adb26b1e8",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0875",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Край билета",
+    "teachingObjective": "Под 0° подходит короткий тёмный штифт после синей черты. Если выбрали длинный, короткий путь идёт иначе: штифт до синей, тёмная основа после неё, поворотный край в 180° последним.",
+    "signatureVersion": 2,
+    "signature": "a1590d7042cefea9315c7d574d346c20b21e92a291e9328525efc0d146121131",
+    "nodes": 393,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0876",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Ночной штамп",
+    "teachingObjective": "Если верхняя тёмная метка уже закрыта, её может вернуть нижняя тёмная. След синей формы в нижнем центре закроет любое из двух кирпичных клейм, которое ляжет позже.",
+    "signatureVersion": 2,
+    "signature": "e614d0ea7f6551a585bc3d284067e8c8136a0bc54275b658cebe8e86a1a91698",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0877",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Сбоку метки",
+    "teachingObjective": "С широкой синей на коротком пути возьмите боковую кирпичную метку и прямой тёмный след. Короткая синяя позволяет начать и с основной кирпичной метки.",
+    "signatureVersion": 2,
+    "signature": "6167130afd17559f43408e88b3991221ca79166c2e7ce18d04e6feca059bfd90",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0878",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Пара штампов",
+    "teachingObjective": "С полной синей выберите малый шов и печатайте синюю перед тёмными. С широким швом можно взять короткую синюю: она вернёт правую клетку после шва.",
+    "signatureVersion": 2,
+    "signature": "6995ed0a1b75a5d93d020a074bdc60918b5afc0eabb86ce75c1b68c65b607d58",
+    "nodes": 89,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0879",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Складка билета",
+    "teachingObjective": "В 0° кирпичный низ вернёт клетку после розетки. В 90° её выступ лучше убрать тёмной рамой. Если рама уже отпечатана, ту же клетку вернёт тёмная заплата.",
+    "signatureVersion": 2,
+    "signature": "c8ada42d982f12c23828466f3095506783adad23bab3b1f8bb2a308d2fd26809",
+    "nodes": 65,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0880",
+    "revision": 1,
+    "family": "tickets-and-stamps",
+    "seriesId": "tickets-and-stamps",
+    "series": "Билеты и марки",
+    "name": "Синий талон",
+    "teachingObjective": "Если нижний кирпичный край ещё не использован, им можно вернуть клетку после тёмного штампа. Без него два остальных края не закроют все следы в коротком решении.",
+    "signatureVersion": 2,
+    "signature": "9c791fbbfe166a34f54daad43ea523d73ef55896671782438033275bfe85a785",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0881",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Тихий свет",
+    "teachingObjective": "На коротком пути нужны три плитки. Сравните, какие точки их следы закроют вместе: две плитки не заполняют все семь. У поворотной проверьте чистый край.",
+    "signatureVersion": 2,
+    "signature": "20bd8dc2449dfb19094d36f99826f5eeb915d4782979811841e7d8092fd9769b",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0882",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Окно с рамой",
+    "teachingObjective": "Прямой свет лучше брать с широкой рамой поверх него. С короткой рамой возьмите боковой свет: он возвращает клетку, которую короткая рама могла закрасить.",
+    "signatureVersion": 2,
+    "signature": "3bbd449e85c1b6458147c324c865e7cb53d9e8fc962a059e995af9b361102142",
+    "nodes": 16,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0883",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Окно с узором",
+    "teachingObjective": "Если берёте среднюю деталь, тёмную окантовку ставьте раньше нижней. С широкой средней деталью можно вернуть правый знак уже после поздней тёмной окантовки.",
+    "signatureVersion": 2,
+    "signature": "63570e7c2e80dfb3391b9978ea90a6f35a090bdfc533bd8422c1c93fb417913f",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0884",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Талый свет",
+    "teachingObjective": "У обеих синих форм выберите одинаковый угол: их верх и низ вырезаны по-разному. В 0° короткий путь подходит с нижним кирпичным выступом, в 180° с верхним.",
+    "signatureVersion": 2,
+    "signature": "6056791b291b62f514fe126e1725189f250ff34ae0001bd4a1516540dd8f0b32",
+    "nodes": 75,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0885",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Полюс",
+    "teachingObjective": "После нижнего тёмного следа верните синюю клетку справа. В центре второй кирпичный край тоже может быть последним.",
+    "signatureVersion": 2,
+    "signature": "60f11ebfad2361d5d996ffa2dd565a4ad28a4c2a78064729c5e83184187f8c70",
+    "nodes": 12,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0886",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Белая рама",
+    "teachingObjective": "С широкой тёмной рамой короткий путь идёт через боковую правку. Если выбрали нижнюю тёмную рамку, верхнюю кирпичную можно напечатать перед синим пятном.",
+    "signatureVersion": 2,
+    "signature": "0522ba06b2a4c67d93b9850db6dea39ae2ddacbe95f2d99de1c7fc991cbf39dd",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0887",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Левый свет",
+    "teachingObjective": "В 0° можно закрыть широкую тёмную раму знаком, а затем вернуть синюю клетку. После четвертьоборота лучше взять узкую раму поверх знака: широкая заденет его центр.",
+    "signatureVersion": 2,
+    "signature": "2e7818069085da2ffb51a9d68952bcf091a2742d46428a00e9bc462740f82647",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0888",
+    "revision": 1,
+    "family": "north-windows",
+    "seriesId": "north-windows",
+    "series": "Северные окна",
+    "name": "Карта окон",
+    "teachingObjective": "С тёмной правкой попробуйте основу до синей панели и правку после неё. С синей правкой можно начать с панели, затем тёмной перекладиной вернуть цвет и в конце исправить следы на синем.",
+    "signatureVersion": 2,
+    "signature": "15898f990db81bfe54a72b45a9a4a6002fa6ea47da57080aa5e523f821314adf",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
   }
 ]

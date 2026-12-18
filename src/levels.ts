@@ -36,6 +36,7 @@ import {thirtyThirdOrders} from './orders-thirty-third.js';
 import {thirtyFourthOrders} from './orders-thirty-fourth.js';
 import {thirtyFifthOrders} from './orders-thirty-fifth.js';
 import {thirtySixthOrders} from './orders-thirty-sixth.js';
+import {thirtySeventhOrders} from './orders-thirty-seventh.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -146,7 +147,10 @@ export const chapterDefinitions = [
   {id:'garden-tools',title:'Садовые инструменты',first:833,last:840},
   {id:'seals-and-wax',title:'Сургуч и пломбы',first:841,last:848},
   {id:'tile-panels',title:'Панно из плиток',first:849,last:856},
-  {id:'river-lanterns',title:'Фонари над рекой',first:857,last:864}
+  {id:'river-lanterns',title:'Фонари над рекой',first:857,last:864},
+  {id:'clock-dials',title:'Циферблаты',first:865,last:872},
+  {id:'tickets-and-stamps',title:'Билеты и марки',first:873,last:880},
+  {id:'north-windows',title:'Северные окна',first:881,last:888}
 ] as const;
 
 export const levels: Level[] = [
@@ -192,7 +196,8 @@ export const levels: Level[] = [
   ...thirtyThirdOrders,
   ...thirtyFourthOrders,
   ...thirtyFifthOrders,
-  ...thirtySixthOrders
+  ...thirtySixthOrders,
+  ...thirtySeventhOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);
