@@ -17,15 +17,16 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
   let playing=initiallyPlaying, previous:HTMLElement|null=null;
   let pauseHook=false,resumeHook=false;
   function block(message:string, recover=false){
-    if(!main.inert){
+    const wasInteractive=!main.inert;
+    if(wasInteractive){
       const active=document.activeElement;
       if(active instanceof HTMLElement&&main.contains(active))previous=active;
-      silence();
     }
     main.inert=true;
     text.textContent=message;
     restart.hidden=!recover;
     status.hidden=false;
+    if(wasInteractive){try{silence()}catch{/* Media cleanup must not reopen input. */}}
     if(recover)restart.focus({preventScroll:true});
   }
   function unbind(){
@@ -35,9 +36,12 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
   function fail(){
     if(failed||done)return;
     failed=true;
-    if(marked){try{sdk?.features.GameplayAPI.stop()}catch{}marked=false}
-    unbind();
+    const needsStop=marked;
+    marked=false;
     block('Игровая платформа недоступна. Обновите страницу, чтобы попробовать снова.',true);
+    // A signal can apply before throwing. Try once, with input and reentry already blocked.
+    if(needsStop){try{sdk?.features.GameplayAPI.stop()}catch{/* SDK state remains unknown. */}}
+    unbind();
   }
   function sync(){
     if(failed||done||!sdk||!listening)return;
@@ -57,9 +61,13 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
       }
       const mark=ready&&interactive&&playing;
       if(mark!==marked){
-        if(mark)sdk.features.GameplayAPI.start();
-        else sdk.features.GameplayAPI.stop();
-        marked=mark;
+        if(mark){
+          marked=true;
+          sdk.features.GameplayAPI.start();
+        }else{
+          sdk.features.GameplayAPI.stop();
+          marked=false;
+        }
       }
     }catch{fail()}
     finally{

@@ -187,6 +187,23 @@ def failed_connection(frame,_):
         disabled(frame)
 
 
+def ambiguous_start_cleanup(frame,_):
+    expect(frame.locator("#yandex-stage-status")).to_contain_text("недоступна")
+    disabled(frame)
+    expect(frame.locator("#yandex-stage-status a")).to_be_focused()
+    before=state(frame)
+    assert before==["init","ready","start","stop","off:"+PAUSE,"off:"+RESUME],before
+    assert frame.evaluate("window.__probe12.count()")==0
+    # The fixture can either honor the compensating stop or leave remote state unknown.
+    active=frame.evaluate("window.__probe12.active()")
+    assert active==frame.evaluate("window.__mockYandex.mode==='throw-start-stop'")
+    emit(frame,PAUSE);emit(frame,RESUME);hidden(frame,True);hidden(frame,False)
+    frame.evaluate("dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
+    frame.locator("#press").dispatch_event("click")
+    assert state(frame)==before and not read_save(frame)
+    disabled(frame)
+
+
 def russian_only_fallback(frame,_):
     expect_last(frame,"start")
     expect(frame.locator("html")).to_have_attribute("lang","ru")
@@ -211,7 +228,8 @@ def main():
             cases=[("held",controls_ready_and_pause,"ru"),("ok",solved_reload_and_replay,"ru"),
                    ("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
                    ("reject",failed_connection,"ru"),("missing",failed_connection,"ru"),
-                   ("malformed",failed_connection,"ru"),("timeout",failed_connection,"ru")]
+                   ("malformed",failed_connection,"ru"),("timeout",failed_connection,"ru"),
+                   ("throw-start",ambiguous_start_cleanup,"ru"),("throw-start-stop",ambiguous_start_cleanup,"ru")]
             results=[]
             for mode,flow,lang in cases:
                 try:

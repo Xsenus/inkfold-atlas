@@ -3,7 +3,12 @@
   const fixture = window.__mockYandex;
   const listeners = new Map();
   const calls = [];
-  let finish;
+  let finish, active = false;
+  const throwsStart = fixture.mode === 'throw-start' || fixture.mode === 'throw-start-stop';
+  const pairedEvents = () => {
+    listeners.get('game_api_pause')?.();
+    listeners.get('game_api_resume')?.();
+  };
   const sdk = {
     environment: {i18n: {lang: fixture.language}},
     features: {
@@ -14,7 +19,25 @@
         if (!interactive || !controls) throw Error('ready raised before real game controls');
         calls.push('ready');
       }},
-      GameplayAPI: {start() { calls.push('start'); }, stop() { calls.push('stop'); }},
+      GameplayAPI: {
+        start() {
+          calls.push('start');
+          active = true;
+          if (throwsStart) {
+            pairedEvents();
+            throw Error('fixture start partially applied before error');
+          }
+        },
+        stop() {
+          calls.push('stop');
+          if (throwsStart) {
+            if (!document.querySelector('main').inert) calls.push('unexpected gameplay input');
+            pairedEvents();
+            if (fixture.mode === 'throw-start-stop') throw Error('fixture stop did not acknowledge');
+          }
+          active = false;
+        },
+      },
     },
     on(name, fn) { if (listeners.has(name)) throw Error('duplicate subscription'); listeners.set(name, fn); },
     off(name, fn) { if (listeners.get(name) === fn) { listeners.delete(name);calls.push('off:'+name); } },
@@ -27,7 +50,7 @@
     return Promise.resolve(sdk);
   }};
   window.__probe12 = {
-    calls, finish() { if (finish) finish(sdk); },
+    calls, active() { return active; }, finish() { if (finish) finish(sdk); },
     emit(name) { listeners.get(name)?.(); }, count() { return listeners.size; },
   };
 })();
