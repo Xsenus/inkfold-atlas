@@ -103,3 +103,23 @@ test('white margins and joint-rotation opportunities are mechanical constraints'
  }
  assert.deepEqual(counts,{'1,1':14,'1,3':10,'3,1':10,'3,3':18});
 });
+
+test('a roof repair and the individual frame deadlines match the reviewed clues',()=>{
+ const sheet=(id,path)=>replay(levelFor(id),decode(path));
+ const ok=(id,path)=>won(levelFor(id),decode(path));
+ assert.equal(sheet(684,'a')[8],'O');
+ assert.equal(sheet(684,'a:2')[18],'O');
+ assert.equal(levelFor(684).target.join('')[8],'B');
+ assert.equal(levelFor(684).target.join('')[18],'B');
+ assert.equal(sheet(684,'e c')[13],'K');
+ assert.equal(sheet(684,'e c a:2')[13],'O');
+ assert.ok(ok(684,'e c a:2 d b f'));
+ assert.ok(!ok(684,'a:2 b e c d f'));
+ assert.ok(ok(696,'e f b:1 c a:3 d'));
+ assert.ok(ok(696,'e f b:3 d a:1 c'));
+ assert.ok(!ok(696,'e f c b:1 a:3 d'));
+ assert.ok(!ok(696,'e f d b:3 a:1 c'));
+ assert.equal(sheet(696,'d e f b:1 a:1 c')[16],'B');
+ assert.equal(levelFor(696).target.join('')[16],'K');
+ assert.ok(ok(696,'f d e b:1 a:1 c'));
+});
