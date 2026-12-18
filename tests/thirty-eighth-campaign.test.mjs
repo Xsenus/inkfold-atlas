@@ -159,3 +159,17 @@ test('named near misses disagree on an independently checked cell',()=>{
   assert.equal(levelFor(id).target[y-1][x-1],wanted,id+' target');
  }
 });
+
+test('0899 the narrow strip spares the lever foot and blue button cell but still requires the latch',()=>{
+ for(const x of [3,4]){
+  assert.equal(cell(899,'b',x,2),'K');
+  assert.equal(cell(899,'b f',x,2),'O');
+  assert.equal(cell(899,'b f e',x,2),'K');
+ }
+ assert.equal(cell(899,'b f',3,4),'K');
+ assert.equal(cell(899,'b c',3,4),'O');
+ assert.equal(cell(899,'a b d f',2,2),'B');
+ assert.equal(cell(899,'a b d c',2,2),'O');
+ assert.ok(won(levelFor(899),decode('d b a f e')));
+ assert.ok(!won(levelFor(899),decode('a d b f e')));
+});
