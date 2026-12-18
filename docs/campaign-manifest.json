@@ -23566,5 +23566,857 @@
         "turn": 2
       }
     ]
+  },
+  {
+    "id": "IA-0721",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Бирка с пустым углом",
+    "teachingObjective": "Связка даёт оба зерна, но должна лечь до тёмной надписи. Две синие пары тоже дают оба зерна, если потом перекрыть их общий лишний след кирпичной риской.",
+    "signatureVersion": 2,
+    "signature": "38c1de3896b62ada3fbab546c7f9a621c0ae8f68b6ecd850a6161bb5d647b55a",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0722",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Два сгиба пакетика",
+    "teachingObjective": "Целый сгиб кладите до шва; короткий можно поставить и после него. Кирпичный шов нужен до тёмной накладки, а синяя правая точка должна лечь после неё.",
+    "signatureVersion": 2,
+    "signature": "baa205b4fec804f579c1baeb869b5a8bde22664153fdf48219d3f0780c5ac79f",
+    "nodes": 804,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0723",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Два ряда под клапаном",
+    "teachingObjective": "Продольную пару в 0° ставьте до клапана. Без неё подходят две диагонали: обе можно класть в свободном порядке. Кирпичная нижняя точка должна лечь после клапана.",
+    "signatureVersion": 2,
+    "signature": "c423a1789be6f48a6779693a9b89884c0efbb4b84836ac5af44f3af88dff5031",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0724",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Клеймо на семенах",
+    "teachingObjective": "В 0° без малой метки сначала кирпичная метка, затем синий знак. В 180° знак идёт раньше кирпичной метки, а малую синюю ставьте после обеих, чтобы вернуть левое зерно.",
+    "signatureVersion": 2,
+    "signature": "afcf4f3b1d2082aa2791e7e33d99d57d8fb190ebd0ee60ba1c420ef05ce80f86",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0725",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Пыль на пакетике",
+    "teachingObjective": "С широкой россыпью на пути из четырёх она нужна до основной скобы, а крайняя пара после неё. С узкой россыпью можно поставить крайнюю пару раньше скобы, если поздняя россыпь вернёт нижнее кирпичное зерно.",
+    "signatureVersion": 2,
+    "signature": "aeb593df4914b333dd4a5aee7da9a665fb8d2ee41f15d9de08f2f27333f1e372",
+    "nodes": 35,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0726",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Отметка крупного сорта",
+    "teachingObjective": "Крупный номер заходит на синюю линию, поэтому нужен раньше неё. Короткий номер её не трогает. Кирпичный штамп в обоих случаях ставьте раньше синей линии.",
+    "signatureVersion": 2,
+    "signature": "dd7869ee69368e19549b6969dd000cbe271a219ee2a6c6a4036a8fbb2759a27f",
+    "nodes": 113,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0727",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Пакет с просветом",
+    "teachingObjective": "Длинная полоска ложится до тёмной черты. Короткая не задевает черту и подходит даже после неё. Кирпичную этикетку для этих трёх оттисков можно положить в любой момент.",
+    "signatureVersion": 2,
+    "signature": "c236cfc96341505c747edead8aa0b8b4bb9b0b3b5f5ecf9a0d0bbb5bf8ee008a",
+    "nodes": 96,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0728",
+    "revision": 1,
+    "family": "seed-packets",
+    "seriesId": "seed-packets",
+    "series": "Пакеты семян",
+    "name": "Последний пакет с полки",
+    "teachingObjective": "Синяя форма в 180° нужна до кирпичной формы в 270° и до тёмного угла. Кирпичная боковая риска в конце закрывает следы угла, синей нижней риски и тёмной скобы.",
+    "signatureVersion": 2,
+    "signature": "ba5e3c715c7b44be4519727e820e5e09ff0a81cac3819737458dfbe55818eac7",
+    "nodes": 2900,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 3
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0729",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Две кнопки затвора",
+    "teachingObjective": "Левая форма сразу подходит. У правой лишний след закроет тёмная планка, у широкой кирпичный отсчёт. Если правая уже задела планку, ещё можно вернуть тёмное деление ремонтной риской.",
+    "signatureVersion": 2,
+    "signature": "a0b927f618d53954bc78b35deff3bc0ee0f79311127ef2189dda977765908301",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0730",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Линии ворот",
+    "teachingObjective": "Левый выступ нужен раньше поворотной кромки в 180°. Обе кирпичные формы идут до синей мерной линии; узкую тёмную кромку кладите после линии.",
+    "signatureVersion": 2,
+    "signature": "283e3b8b7d6aab5fae64ef721b9dfeed01284cb707d25307f5314046225d35a3",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      }
+    ]
+  },
+  {
+    "id": "IA-0731",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Вода над порогом",
+    "teachingObjective": "Полный ранний порог и поздний порог кладите до синей отметки на коротком пути. Малый порог можно поставить уже после отметки, но до тёмной формы затвора.",
+    "signatureVersion": 2,
+    "signature": "0f67f791d60b4047c960ea23f37b498cf76cce9bf60f17cac1e3b3e965e8908f",
+    "nodes": 421,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0732",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Край широкого шлюза",
+    "teachingObjective": "Широкая створка идёт до синего отсчёта. Если делите её на две и не берёте синюю крайнюю риску, обе ставьте до отсчёта. Кирпичную точку оставьте после нижней створки.",
+    "signatureVersion": 2,
+    "signature": "97bc84c71ddd018216ce5e9815554d0b14251e16a80ce90d4dbfd698a7dd2b6b",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0733",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Поочерёдный слив",
+    "teachingObjective": "Длинный оттиск нужен до тёмной рамы. Короткий оставляет эту очередь свободной. Если точная скоба задела нижнюю кирпичную клетку, верните её малой риской либо длинной риской с последующей рамой.",
+    "signatureVersion": 2,
+    "signature": "c1ea5417f8793f2412a4f5d5836552994d9307a4e3de286a08b96f7073da38fd",
+    "nodes": 95,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0734",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Метка бокового канала",
+    "teachingObjective": "На пути из трёх широкая лента идёт до порога и выбранного кирпичного следа. С короткой кирпичной пометой не нужно выбирать очередь между пометой и порогом.",
+    "signatureVersion": 2,
+    "signature": "086c4f644dcfd984b9acf9209bbff8ff41ab20748623fd4be7ab51ad2536f7ef",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0735",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Ночной обход ворот",
+    "teachingObjective": "Нижняя кирпичная помета идёт после верхней подпорки. Нижнюю подпорку кладите после пометы и синего края. Если берёте длинную кирпичную полоску, ей место до верхней подпорки.",
+    "signatureVersion": 2,
+    "signature": "a2deb5b8c184009f26d418949dfdbe8d419fa2c32aa825f8956c9badb47eb45c",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0736",
+    "revision": 1,
+    "family": "sluice-drawings",
+    "seriesId": "sluice-drawings",
+    "series": "Схемы шлюзов",
+    "name": "Створки после дождя",
+    "teachingObjective": "Синий знак в 90° и тёмную раму в 180° ставьте до кирпичной створки, затем ставьте тёмную стойку и синюю накладку. Кирпичный край нужен после синего знака.",
+    "signatureVersion": 2,
+    "signature": "09c4978932685de57c8dee55a6b5c23cc7d604eb6c8edf2308277cfc976c738e",
+    "nodes": 5616,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0737",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Кадр с просветом",
+    "teachingObjective": "Полная рамка пачкает чистое поле. Два кирпичных края обходят его; синюю кромку поставьте до тёмной засечки.",
+    "signatureVersion": 2,
+    "signature": "dd441394cd797e029d7367658739263cbd75fbc8b9576d82952fbc1b2ada7040",
+    "nodes": 48,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0738",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Поворот проектора",
+    "teachingObjective": "Кадр в 180° и рельс идут до кирпичной точки плёнки. Точный упор ставьте после точки, край после упора. Если край уже стоит после кадра, но до упора, положите запас края после упора.",
+    "signatureVersion": 2,
+    "signature": "cc679686d217f8a2ba1fa7f0b510fdf20bc59182f4aabf6feea7267002d60187",
+    "nodes": 463,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0739",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Два знака монтажника",
+    "teachingObjective": "Полный верхний указатель нужен до синей засечки, короткий не задевает её. Полный нижний кладите до засечки и тёмного угла, малую точку только до тёмного угла.",
+    "signatureVersion": 2,
+    "signature": "030bdc1a74f44ccb8ec1de0ece9883a0eae0a9217d7504ddd1e637e50350522d",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0740",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Номер на титре",
+    "teachingObjective": "Номер в 0° нужен до тёмного тонкого края. При 180° добавьте запасную кирпичную строку, а широкую тёмную полосу кладите после повёрнутого номера и синей строки.",
+    "signatureVersion": 2,
+    "signature": "ec56b3a449d8ff4bd3959a79995b94ce30ec054a7f8fa9b2a173a70da4f874db",
+    "nodes": 72,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0741",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Экран в проходе",
+    "teachingObjective": "На коротком пути сначала одна из синих диагоналей. С большой завесой затем идут завеса и кирпичный край. Малую завесу и кирпичный край после диагонали можно менять местами.",
+    "signatureVersion": 2,
+    "signature": "3abd46ac7e8c867c404d6a94b6e7745b488e51472d21412983e042e392b07905",
+    "nodes": 415,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0742",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Белое поле титра",
+    "teachingObjective": "В 0° без поправки сначала синяя строка, затем длинная форма и кирпичная скоба. В 180° строка идёт после длинной формы; малый тёмный край затем возвращает одну клетку и добавляет другую.",
+    "signatureVersion": 2,
+    "signature": "531e8742d086ef0712f9b8faad8e9986ef3631e7e95c1494d88094bf05e70c97",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0743",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Монтаж двух кадров",
+    "teachingObjective": "Без короткого сгиба кирпичный кадр нужен до основного синего. Если основной уже на листе, короткий сгиб вернёт закрытую кирпичным кадром синюю клетку; тёмную насечку оставьте после него.",
+    "signatureVersion": 2,
+    "signature": "cd6bd76ae366d425dcb5c8697c147bdbdd63153a06ee03810a1622040bac6688",
+    "nodes": 179,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0744",
+    "revision": 1,
+    "family": "printed-cinema",
+    "seriesId": "printed-cinema",
+    "series": "Печатный кинозал",
+    "name": "Зал после последнего кадра",
+    "teachingObjective": "Синий край в 270° кладите до занавеса и дальней риски. Кирпичную рамку в 180° поставьте до занавеса и малой синей поправки; крайняя тёмная подтяжка тоже идёт до этой поправки.",
+    "signatureVersion": 2,
+    "signature": "c6ec8630a8d33ccafb02febbc9c79d233f2f1c2bdf81acafb9a608e6e956123a",
+    "nodes": 2659,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 3
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
   }
 ]
