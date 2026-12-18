@@ -122,6 +122,11 @@ def framing_and_visibility(frame, profile):
         unlocked(frame)  # do not rely on these native-only Bridge names on desktop
         browser_hidden(frame,True);blocked(frame);assert_no_move(frame)
         browser_hidden(frame,False);unlocked(frame)
+    frame.evaluate("dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))")
+    blocked(frame)
+    assert probe(frame)["phase"]=="ready" and probe(frame)["subscribers"]==1
+    frame.evaluate("dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
+    unlocked(frame)
     assert frame.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     state=probe(frame)
     assert state["calls"]==["VKWebAppInit"] and state["subscribers"]==1 and state["phase"]=="ready"
@@ -163,8 +168,28 @@ def isolated_reload_and_hint(frames, games):
     expect(ok.locator("#press")).to_be_enabled()
     ok.evaluate("dispatchEvent(new PageTransitionEvent('pagehide',{persisted:false}))")
     blocked(ok);action(ok,RESTORE);blocked(ok)
-    assert probe(ok)["subscribers"]==0
-    return {"vk":state,"ok":probe(ok),"separate_origin_save":True}
+    outcome=probe(ok)
+    assert outcome["subscribers"]==0 and outcome["phase"]=="disposed"
+    return {"vk":state,"ok":outcome,"separate_origin_save":True}
+
+
+def late_init_after_dispose(frames):
+    outcomes={}
+    for name,frame in frames.items():
+        await_phase(frame,"waiting")
+        assert probe(frame)["calls"]==["VKWebAppInit"]
+        frame.evaluate("""async () => {
+          dispatchEvent(new PageTransitionEvent('pagehide',{persisted:false}));
+          window.__inkfoldFrameProbe.resolve();
+          await Promise.resolve();await Promise.resolve();
+          dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+        }""")
+        action(frame,RESTORE);browser_hidden(frame,False)
+        blocked(frame);assert_no_move(frame);assert save(frame) is None
+        result=probe(frame)
+        assert result["phase"]=="disposed" and result["subscribers"]==0 and result["calls"]==["VKWebAppInit"]
+        outcomes[name]=result
+    return outcomes
 
 
 def execute(browser, shell, games, profile, scenario):
@@ -194,6 +219,8 @@ def execute(browser, shell, games, profile, scenario):
             result={name:framing_and_visibility(frame,profile) for name,frame in frames.items()}
         elif scenario=="failure":
             result=fail_paths(frames)
+        elif scenario=="late-init-after-dispose":
+            result=late_init_after_dispose(frames)
         else:
             result=isolated_reload_and_hint(frames,games)
         assert not outside and not http and not js,(outside,http,js)
@@ -221,7 +248,8 @@ def main():
             results=[]
             try:
                 for profile,scenario in [("desktop-web","lifecycle"),("native-shape","lifecycle"),
-                                         ("native-shape","failure"),("desktop-web","persistence")]:
+                                         ("native-shape","failure"),("desktop-web","persistence"),
+                                         ("native-shape","late-init-after-dispose")]:
                     try:
                         outcomes=execute(browser,shell,games,profile,scenario)
                         result={"profile":profile,"scenario":scenario,"result":"pass","channels":outcomes}

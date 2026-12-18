@@ -5,7 +5,7 @@
   const {channel, nativeEvents, initMode} = spec;
   const calls = [], subscribers = new Set();
   let fulfill, reject, main, phase = 'waiting', hiddenByHost = false, pageHidden = false;
-  let started = false, dead = false;
+  let started = false, deadline;
   const hostHint = new URLSearchParams(location.search).get('vk_client') === 'ok' ? 'ok' : null;
 
   // This translates only the fixture's own callbacks into the documented public Bridge API shape.
@@ -21,10 +21,10 @@
   };
 
   function sync() {
-    if (main) main.inert = dead || phase !== 'ready' || hiddenByHost || pageHidden || document.hidden;
+    if (main) main.inert = phase !== 'ready' || hiddenByHost || pageHidden || document.hidden;
   }
   function eventHandler({detail}) {
-    if (!nativeEvents || dead) return;
+    if (!nativeEvents || phase === 'disposed') return;
     if (detail.type === 'VKWebAppViewHide') hiddenByHost = true;
     else if (detail.type === 'VKWebAppViewRestore') hiddenByHost = false;
     else return;
@@ -33,7 +33,9 @@
   function pageHide(event) {
     pageHidden = true;
     if (!event.persisted) {
-      dead = true;
+      phase = 'disposed';
+      clearTimeout(deadline);
+      painting.disconnect();
       bridge.unsubscribe(eventHandler);
     }
     sync();
@@ -42,19 +44,19 @@
     if (main.inert) { event.preventDefault();event.stopImmediatePropagation(); }
   }
   function boot() {
-    if (started || !(main = document.querySelector('main'))) return;
+    if (started || phase === 'disposed' || !(main = document.querySelector('main'))) return;
     started = true;
     painting.disconnect();
     for (const type of ['click','keydown','submit']) main.addEventListener(type,prevent,true);
     bridge.subscribe(eventHandler);
     sync();
-    const deadline = setTimeout(() => {
+    deadline = setTimeout(() => {
       if (phase === 'waiting') { phase = 'timeout';bridge.unsubscribe(eventHandler);sync(); }
     },initMode === "timeout" ? 800 : 7500);
     void bridge.send('VKWebAppInit').then(() => {
-      if (!dead && phase === 'waiting') phase = 'ready';
+      if (phase === 'waiting') phase = 'ready';
     }, () => {
-      if (!dead && phase === 'waiting') {
+      if (phase === 'waiting') {
         phase = 'rejected';
         bridge.unsubscribe(eventHandler);
       }
