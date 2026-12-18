@@ -99,3 +99,21 @@ test('moving a plate changes the repair deadline or leaves an irreversible mark'
  assert.equal(cell(743,'b c a d e',5,2),'O');
  assert.equal(cell(743,'b c a f e d',5,2),'B');
 });
+
+test('the reviewed spill and rescue clues preserve their precise cells',()=>{
+ const z=levelFor(729);
+ const marks=path=>replay(z,decode(path)).flatMap((ink,idx)=>ink==='.'?[]:[[idx,ink]]);
+ assert.deepEqual(marks('a'),[[3,'B'],[8,'B']]);
+ assert.deepEqual(marks('b'),[[3,'B'],[8,'B'],[10,'B']]);
+ assert.deepEqual(marks('e'),[[3,'B'],[8,'B'],[11,'B']]);
+ assert.equal(cell(729,'c b d f',3,3),'K');
+ assert.equal(cell(729,'c b d f',2,1),'K');
+ assert.equal(cell(729,'c b f d',2,1),'O');
+ assert.ok(!won(z,decode('c b d f')));
+ assert.equal(levelFor(733).plates.find(p=>p.id==='d').title,'Кирпичная ранняя риска');
+ assert.equal(levelFor(733).plates.find(p=>p.id==='c').title,'Тёмная рама');
+ for(const x of [2,4]){
+  assert.equal(cell(733,'f e a c d',x,3),'O');
+  assert.equal(cell(733,'f e a d c',x,3),'K');
+ }
+});
