@@ -165,3 +165,18 @@ test('named near misses disagree on a specifically checked cell',()=>{
   assert.equal(levelFor(id).target[y-1][x-1],wanted,id+' target');
  }
 });
+
+test('0931 and 0933 distinguish the short route from a recovered early turn or tag',()=>{
+ assert.ok(won(levelFor(931),decode('a b c')));
+ assert.ok(!won(levelFor(931),decode('b a c')));
+ assert.equal(cell(931,'b a c',2,2),'O');
+ assert.equal(cell(931,'b a d c',2,2),'B');
+ assert.ok(won(levelFor(931),decode('b a d c')));
+ assert.ok(won(levelFor(933),decode('a b c d e')));
+ assert.ok(!won(levelFor(933),decode('d b c a e')));
+ assert.equal(cell(933,'d b c a e',2,3),'B');
+ assert.equal(cell(933,'d b c a f e',2,3),'K');
+ assert.equal(cell(933,'d b c e',2,2),'K');
+ assert.equal(cell(933,'d b c a f e',2,2),'B');
+ assert.ok(won(levelFor(933),decode('d b c a f e')));
+});
