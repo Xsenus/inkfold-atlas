@@ -93,3 +93,26 @@ test('joint angles and late-repair guards are checked over every candidate order
  assert.ok(repairs.every(steps=>steps.indexOf('d')<steps.indexOf('b') &&
    steps.indexOf('b')<steps.indexOf('f') && steps.indexOf('f')<steps.indexOf('c')));
 });
+
+test('the four reviewed clues name the proper plate and conceal the correct fault',()=>{
+ const valid=(id,path)=>won(levelFor(id),decode(path));
+ const sheet=(id,path)=>replay(levelFor(id),decode(path));
+ assert.ok(valid(660,'d e b f'));
+ assert.ok(!valid(660,'d e f b'));
+ assert.equal(sheet(660,'d e f b')[21],'B');
+ assert.equal(levelFor(660).target.join('')[21],'K');
+ assert.equal(levelFor(660).plates.find(p=>p.id==='f').title,'Тёмный нижний угол');
+ assert.ok(valid(664,'a:2 f e b d c'));
+ assert.ok(!valid(664,'b a:2 d c e f'));
+ assert.equal(sheet(664,'a:2')[16],'O');
+ assert.equal(sheet(664,'a:2')[13],'O');
+ assert.ok(valid(666,'e a b'));
+ assert.ok(valid(666,'e b a'));
+ assert.ok(!valid(666,'a e b'));
+ assert.ok(!valid(666,'b e a'));
+ assert.ok(valid(672,'c f b:2 e a d'));
+ assert.equal(sheet(672,'b:2')[16],'B');
+ assert.equal(sheet(672,'b:2')[13],'B');
+ assert.equal(sheet(672,'b:2 e')[16],'O');
+ assert.equal(sheet(672,'b:2 e')[13],'O');
+});
