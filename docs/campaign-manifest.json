@@ -31098,5 +31098,837 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0937",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Печать зари",
+    "teachingObjective": "Если синяя полоса уже легла, в 90° блик останется, а след ветки закроет кирпичная кромка. Если уже положили ветку в 0°, верните левый блик малой синей.",
+    "signatureVersion": 2,
+    "signature": "0ce44e2f9450c0d0fbd17c3533d33bfaf0f8140f2996e9ccf24556f7aac57777",
+    "nodes": 36,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0938",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Шелест ткани",
+    "teachingObjective": "На 90° добавьте тонкую синюю полоску, чтобы вернуть оба края. Малый кирпичный клапан не трогает их и может лежать позже. Большой клапан по синей полоске оставит лишний кирпичный след.",
+    "signatureVersion": 2,
+    "signature": "daa3afb91a01d7eef35d92909b44e0658dd8dd69e59c882e22b7f9e4f429573c",
+    "nodes": 137,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0939",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Ключ в ткани",
+    "teachingObjective": "Если используете только широкую нить, правую метку кладите после неё. Если выбрали узкую, метку можно отпечатать раньше. Тёмный замок после любой нити должен вернуть нижнюю тёмную клетку.",
+    "signatureVersion": 2,
+    "signature": "22ecae653259f27df18409cc4486b3c95145d93258aefd6fbda6443eceac8108",
+    "nodes": 111,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0940",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Шов у рамки",
+    "teachingObjective": "Если широкий слой лёг после тёмной складки, верните две клетки малой тёмной формой. Кирпичную рамку оставьте после широкого слоя: малая форма до кирпичного края не достаёт.",
+    "signatureVersion": 2,
+    "signature": "719ac34e026911caba04048ee995ba88e1ffe3543a7320956dab8d35b55800b6",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0941",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Засов в ткани",
+    "teachingObjective": "В 0° кирпичная форма трогает синюю клетку справа, поэтому синюю кладите позже. В 180° синяя может уже быть на листе. Если тёмная основа уже отпечатана, малая тёмная вернёт угол после кирпичной.",
+    "signatureVersion": 2,
+    "signature": "dd4f56327952844d1dd899ff0f92d91edc6d3717940fb728cb7968e7d8da2ea5",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0942",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Оттиск на ткани",
+    "teachingObjective": "Тёмную защёлку кладите после клейма в 0°, но на 90° её можно отпечатать раньше. Синие края остаются видны, если кирпичная заплата вернула только клетки на стыке.",
+    "signatureVersion": 2,
+    "signature": "4a1630290fbd8ce226144615b9f26974b5f561f1b62a418dc38db5a9ecaeb83a",
+    "nodes": 731,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0943",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Три наклона",
+    "teachingObjective": "После широкого кирпичного положите синий в 0°. Если синий уже повёрнут на 180°, малая кирпичная закроет его следы у середины, а запасная синяя вернёт две недостающие клетки.",
+    "signatureVersion": 2,
+    "signature": "bb4d3ccfa85749a6d34e7ca17b6b392f2c67d0b82357cc11ff66efa41bee32b3",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0944",
+    "revision": 1,
+    "family": "cloth-light",
+    "seriesId": "cloth-light",
+    "series": "Ткань и свет",
+    "name": "Поздний завиток",
+    "teachingObjective": "Если малая синяя уже лежит, на 180° основу можно положить после печати: она вернёт синюю клетку слева. Узкий тёмный корешок и кирпичный клин завершат этот путь. На 0° основа не дотягивается до задетой синей клетки.",
+    "signatureVersion": 2,
+    "signature": "bb64bb32a0779df22010d4b9adf0fda4703d445c2ca048542307635e1a6d7b36",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0945",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Дальний край",
+    "teachingObjective": "Малую кирпичную после основы можно положить даже в конце. Если берёте широкую, синюю форму кладите после неё. Тёмный штифт должен идти после широкой синей; малая синяя его не задевает.",
+    "signatureVersion": 2,
+    "signature": "cffb9ac9e868e7341ae1d28d1664c77129864d14a112422173ab79f23b980de2",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0946",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Два сгиба",
+    "teachingObjective": "В 0° верхнюю клетку может вернуть поздняя тёмная основа. В 180° нужен корешок после сгиба: основа не закрывает нижнюю тёмную клетку. Если взяли узкий корешок, синюю метку оставьте после него.",
+    "signatureVersion": 2,
+    "signature": "a3f6564d9981c59c86318f80326eabbd7b2c184b7ba61371c713bf666b3b51d6",
+    "nodes": 93,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0947",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Тонкая нить",
+    "teachingObjective": "Для короткого пути используйте тёмную ветку в 0° перед синей или выберите малый тёмный упор. Если ветка уже легла в 180°, кирпичная вернёт правый угол, малый тёмный упор — левый; поздняя синяя точка может восстановить синий край.",
+    "signatureVersion": 2,
+    "signature": "fb1d8885a7c3ea023f0eb69c9b8f908ce9c052ae5654e20b0204e7ee96c04de2",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0948",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Две капли у края",
+    "teachingObjective": "После кирпичной воды малый синий штамп вернёт среднюю синюю клетку. Для длинной складки после воды нужна ещё малая кирпичная: она вернёт каплю, задетую выбранным углом.",
+    "signatureVersion": 2,
+    "signature": "6d352b567d2c48409e7797ad61361082575137c1aedba651f32216cbe766ef7a",
+    "nodes": 77,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0949",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Быстрый перепад",
+    "teachingObjective": "Если синее завершение уже было на листе до кирпичной полосы, после полосы поставьте клеймо в 90°. В 0° оно не вернёт нижний след; тогда завершение нужно после полосы. Тёмный фиксатор закроет боковую точку клейма.",
+    "signatureVersion": 2,
+    "signature": "ad86ef59e8b35a6c82c11f23cd6b091be7474d4db70a3020bfa772c41dc1f8c2",
+    "nodes": 1213,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0950",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Грань со скобой",
+    "teachingObjective": "В 0° крюк ставит нижнюю тёмную отметку. В 180° её ставит короткий крюк, а кирпичную опору и синюю створку используйте для восстановления следов наверху. Если створка уже отпечатана, малый синий зажим восстановит ещё одну клетку.",
+    "signatureVersion": 2,
+    "signature": "c0651c77aff1934094be8175e89a87b61ed949b6f43a2883224ce3f9211b36d1",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0951",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Игольное ушко",
+    "teachingObjective": "Если синяя заливка уже лежит, в 0° синяя основа вернёт задетую левую клетку, а рама закроет свои следы позже. В 90° основа не дотянется до двух задетых клеток: заливка нужна после иглы.",
+    "signatureVersion": 2,
+    "signature": "ff84de66796ae4d06c9b6ed465a722d1ac2cb3190517aaf0b9cca626220847f4",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0952",
+    "revision": 1,
+    "family": "far-edges",
+    "seriesId": "far-edges",
+    "series": "Дальний край",
+    "name": "Подпись у окна",
+    "teachingObjective": "Если синяя складка уже есть, в 0° её две клетки вернёт поздняя основа. На 180° основа не достаёт до правой синей клетки, поэтому складка должна идти после орбиты.",
+    "signatureVersion": 2,
+    "signature": "0c10343ea226af0ab69b3fffebaf6ff5786ff8205883e1434269481dfd271e60",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0953",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Тихий просвет",
+    "teachingObjective": "Если тёмную форму ещё не поставили, спокойно положите её до синей. Если узкая уже легла поздно, малая синяя вернёт её след. Широкий поздний след малая синяя не накрывает.",
+    "signatureVersion": 2,
+    "signature": "276a4cf2a37d435def7afafcece045ad342f10a9d632876d25c9e0775bfba01d",
+    "nodes": 26,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0954",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Наклон пера",
+    "teachingObjective": "Если кирпичная печать уже лежит, синий оттиск в 0° можно накрыть веером в 0°. В 180° поздний веер закроет синюю клетку внизу; для повернутой пары поставьте печать после синего оттиска.",
+    "signatureVersion": 2,
+    "signature": "f201e1d4fc79a8944a786d4022b64da60b4e61467a1a9b0cb7dbcfdbf742475d",
+    "nodes": 44,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0955",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Стежок на льне",
+    "teachingObjective": "Узкую форму можно положить до кирпичной основы, тогда нижний след закроет сама основа. Если узкая легла позже, поможет кирпичная правка. Синюю вставку оставьте после тёмной формы, а накладку — после вставки.",
+    "signatureVersion": 2,
+    "signature": "df1391e50370daacbf199cdfd6822b40402cd20ddcff2206e2f08ffcfb380177",
+    "nodes": 116,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0956",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Пятно на льне",
+    "teachingObjective": "В коротком решении оставьте оттиск в 0°. Если оттиск уже лёг в 180°, поздняя кирпичная уберёт его след, малая синяя поставит недостающую клетку. Тёмный угол нужен после кирпичной.",
+    "signatureVersion": 2,
+    "signature": "c6aa450a34a9c5834033e1b819227bad7fcea69ebb135dbae145a636d45703b6",
+    "nodes": 32,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0957",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Замок у листа",
+    "teachingObjective": "Если выбрали 90°, поставьте широкую створку до листа, а её синюю отметку верните запасной. Если створка уже легла поздно, добавьте малую кирпичную для четырёх следов и запасную синюю для самой отметки.",
+    "signatureVersion": 2,
+    "signature": "473febd6c3c3800345cf80c7c582d5df3866ccec96bfd470417d740768f3a6f3",
+    "nodes": 45,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0958",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Поздняя метка",
+    "teachingObjective": "Нижнюю скобу можно поставить первой при странице 0° и синей метке 180°: поздняя тёмная основа закроет остальные их следы. При других углах в раннем варианте сохраните малую скобу для нижней клетки.",
+    "signatureVersion": 2,
+    "signature": "817f22b7eb358247da52765504f1767665a10d59e38a5806ff8cd1ed7570fe75",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0959",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Точка на ткани",
+    "teachingObjective": "Если тёмная форма уже легла после широкой синей, в 0° след исправит запасная полоска, в 180° — синяя точка. Если и тёмный край уже лёг поздно, могут понадобиться оба запаса.",
+    "signatureVersion": 2,
+    "signature": "52229cbe82a7a329c109c3295c827a3e11abb0541b9a591b7822635ae15a5cd2",
+    "nodes": 60,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0960",
+    "revision": 1,
+    "family": "master-workbench",
+    "seriesId": "master-workbench",
+    "series": "Стол мастера",
+    "name": "Тонкий ветер",
+    "teachingObjective": "Широкую кирпичную ставьте до синей формы, малую можно и после. Большая тёмная касается следов в верхнем левом углу, а малый штырь стоит отдельно и не мешает их порядку.",
+    "signatureVersion": 2,
+    "signature": "bbe86e6e7b2d00479d9813aabc80ae0b5c7392aaf50e863796f545a19cf81bf6",
+    "nodes": 9,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
