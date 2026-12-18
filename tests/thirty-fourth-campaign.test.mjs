@@ -49,15 +49,15 @@ for(const entry of proof)test(entry.id+' strict minimum, winning replay and fail
 });
 
 const cases=[
- [793,["c a b","a e b","d e b"],["d c b","c b a"]],
+ [793,["c a b","e a b","d c b","a:2 c b"],["c a:2 b","a:2 e b"]],
  [794,["a c b e","a d c f","b a d c f"],["a c b f","a c d f"]],
  [795,["c a f d","e c b d","b c f d"],["a c e d","c f a d"]],
- [796,["a b c d e","b c f d e"],["a b d c e","b c d f e"]],
+ [796,["a b d e c","a d b f c"],["a b d f c","a d b c f"]],
  [797,["b a c","a e c","e f d","b c:2 f d"],["b c:2 d","c:2 f d"]],
  [798,["a b c d","a c f e","f a c b d"],["a c f b","a c e f"]],
  [799,["e a b d c","f a:2 d c b","e d b a:2 c"],["b a d f c","f d c a:2 b"]],
  [800,["a b c d e f","c b:2 a d e f","d a:2 c e b:2 f"],["a:2 c b d e f","d a:2 c e f b:2"]],
- [801,["a b c","b a c","a d e","d f e"],["a e d","d b f"]],
+ [801,["b a d","a e d","b c f","c:2 b f"],["b c:2 f","b f c"]],
  [802,["b c e d","c d e f","f e c d"],["a c e d","b c d e"]],
  [803,["a c d f","f d a c","b e c f"],["e b c f","b c e f"]],
  [804,["a b d c e","a b c f e","a f b c e"],["a b c d e","a b d e c"]],
@@ -88,10 +88,12 @@ test('verified clues have different winning routes and explicit failed paths',()
 const cell=(id,path,x,y)=>replay(levelFor(id),decode(path))[(y-1)*levelFor(id).target.length+x-1];
 test('visible repair and angle constraints leave the documented residue',()=>{
  const checks=[
+  [793,"c a:2 b","a:2 c b",4,3,"B","O"],
   [794,"a c b f","a c b e",4,4,"O","B"],
-  [796,"b c d f e","b c f d e",1,4,"B","K"],
+  [796,"a b d f c","a d b f c",3,4,"K","O"],
   [797,"b c:2 d","b c:2 f d",1,3,".","K"],
   [800,"a:2 c b d e f","d a:2 c e b:2 f",1,3,"O","K"],
+  [801,"b c:2 f","c:2 b f",2,3,"K","O"],
   [802,"a c e d","b c e d",5,5,"B","."],
   [804,"a b c d e","a b c f e",4,5,"O","B"],
   [807,"d a e","d a f e",5,1,"O","B"],
