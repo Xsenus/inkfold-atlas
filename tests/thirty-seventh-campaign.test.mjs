@@ -109,10 +109,16 @@ test('0884 cannot cover both rims with unlike angle choices, even with both spar
 });
 test('0881 keeps white clear with the turned spare and rejects its default mark',()=>{
  const l=levelFor(881);
- const b=replay(l,decode('a b f'));
- assert.equal(l.target[4][0],'.');
- assert.equal(b[20],'B');
+ const b=replay(l,decode('b c f'));
+ const clean=replay(l,decode('b c f:1'));
+ for(const [x,y] of [[5,2],[1,5]]){
+  assert.equal(l.target[y-1][x-1],'.');
+  const index=(y-1)*l.target.length+x-1;
+  assert.equal(b[index],'B');
+  assert.equal(clean[index],'.');
+ }
  assert.equal(won(l,decode('f:1 c b')),true);
+ assert.equal(won(l,decode('a e f:1')),true);
  assert.deepEqual(minimum(l),[3,42]);
 });
 const cell=(id,path,x,y)=>replay(levelFor(id),decode(path))[(y-1)*levelFor(id).target.length+x-1];
@@ -139,4 +145,16 @@ test('targeted near misses leave exactly the documented residue on the checked c
   assert.equal(cell(id,bad,x,y),before,id+' '+bad);
   assert.equal(cell(id,good,x,y),after,id+' '+good);
  }
+});
+test('0876 matches the visible ink labels and only the right stamp restores the lower center',()=>{
+ const l=levelFor(876);
+ assert.equal(l.plates.find(p=>p.id==='b').title,'Синее левое клеймо');
+ assert.equal(l.plates.find(p=>p.id==='c').title,'Кирпичная верхняя метка');
+ assert.equal(won(l,decode('b f c a d e')),true);
+ assert.equal(won(l,decode('b f c a d')),false);
+ assert.equal(won(l,decode('b f a d e c')),false);
+ assert.equal(cell(876,'b f a d e c',4,2),'O');
+ assert.equal(cell(876,'b f c a d e',4,2),'K');
+ assert.equal(cell(876,'b f c a d',3,3),'B');
+ assert.equal(cell(876,'b f c a d e',3,3),'O');
 });
