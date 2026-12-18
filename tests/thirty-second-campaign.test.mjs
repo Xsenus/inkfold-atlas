@@ -108,3 +108,25 @@ test('the actual damaged cells distinguish alternate deadlines and alternate ang
  assert.equal(cell(768,'a:1 b c d e f',3,2),'O');
  assert.equal(cell(768,'b a:1 c d e f',3,2),'B');
 });
+
+test('flag marks and the late half-turn have different repair obligations',()=>{
+ const flag=levelFor(745);
+ assert.ok(won(flag,decode('c e d')));
+ assert.ok(won(flag,decode('a b d c')));
+ for(const [x,y] of [[2,2],[3,3]]){
+  assert.equal(cell(745,'c d e',x,y),'B');
+  assert.equal(cell(745,'c e d',x,y),'O');
+ }
+ for(const route of ['a d b c','b d a c']){
+  assert.ok(!won(flag,decode(route)));
+  assert.equal(cell(745,route,2,2),'B');
+  assert.equal(cell(745,route,3,3),'O');
+ }
+ const cave=levelFor(768);
+ assert.ok(won(cave,decode('a:1 b:2 c d e f')));
+ assert.ok(won(cave,decode('e d b:2 a:1 f c')));
+ assert.ok(!won(cave,decode('a:1 e b:2 c d f')));
+ assert.equal(cell(768,'a:1 e b:2 c d f',1,3),'O');
+ assert.equal(cell(768,'a:1 b:2 c d e f',1,3),'B');
+ assert.equal(cell(768,'e d b:2 a:1 f c',1,3),'B');
+});
