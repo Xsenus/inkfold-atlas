@@ -25238,5 +25238,805 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0769",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Край маленькой чаши",
+    "teachingObjective": "Для трёх оттисков порядок такой: тёмный край, общая синяя грань, кирпичный срез. Если тёмный край уже закрыл правую синюю отметку, срез всё равно нужен позже края, а синюю клетку вернёт крайняя точка.",
+    "signatureVersion": 2,
+    "signature": "1b3fdac68c301d2358a1b7267d857b7f10cbe86d9567d0d233fe004a6377bf9e",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0770",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Шов под ручкой",
+    "teachingObjective": "Широкая ручка нужна и до боковой линии, и до тёмного шва. Малая ручка не задевает шов, но одну из двух кирпичных форм оставьте после неё.",
+    "signatureVersion": 2,
+    "signature": "2ed1be16a6f2e5f2a21a26403c84745d215e56581e2fe0aeb16bc24b3fe361a6",
+    "nodes": 487,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0771",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Кувшин с узором",
+    "teachingObjective": "Широкое кольцо положите раньше синей дуги. Среднее можно положить позже. После кольца и дуги общую кирпичную клетку вернёт линия или малая печать, если она ещё в запасе.",
+    "signatureVersion": 2,
+    "signature": "0e135a0e231f41d3ca46e3f598e453fb84957899ccfad9dff8dcc1e34d855bd7",
+    "nodes": 37,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0772",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Сквозь ручку графина",
+    "teachingObjective": "Синюю ручку в 180° ставьте до кирпичной нити в 0°. Без тёмного края нить и малая синяя точка идут до тёмной линии, а короткая кирпичная риска после неё. Тёмный край может вернуть тёмные клетки позднее.",
+    "signatureVersion": 2,
+    "signature": "c98f028edfa12b1c29261050ff94bac67005dc97276c9c66232d3ec1efa78de5",
+    "nodes": 612,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0773",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Пустой блик",
+    "teachingObjective": "Широкая стенка пачкает белый угол. Тонкая стенка не задевает оправу; кромка блика задевает одну тёмную клетку. Её прикроет оправа или малый тёмный след.",
+    "signatureVersion": 2,
+    "signature": "bb204c91288c4ca6b28673ddb6522525a76b07d4a8645e3514470bdf00445606",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0774",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Дно стеклянной банки",
+    "teachingObjective": "Широкую синюю линию ставьте до кольца и кирпичного следа. Узкая линия их не трогает. Короткая синяя риска идёт после кольца, малая тёмная точка после кирпичного следа.",
+    "signatureVersion": 2,
+    "signature": "2407fa1984711a288fd1dadea6c559594245018ab561a9f33fa1f25b1df52449",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0775",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Царапины у края",
+    "teachingObjective": "Широкая рамка идёт до любой синей царапины. Узкая рамка её не задевает. После длинной царапины оставьте одну кирпичную форму для общей клетки; короткая не трогает эту клетку.",
+    "signatureVersion": 2,
+    "signature": "d6afdce01ee0397c1031cdc9c0e15dccbeab268eb7d8694b862bd0b06d3c2936",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0776",
+    "revision": 1,
+    "family": "glass-vessels",
+    "seriesId": "glass-vessels",
+    "series": "Стеклянная посуда",
+    "name": "Два шара из стекла",
+    "teachingObjective": "Синяя рамка в 90° идёт до кирпичного круга в 180° и до горловины. Синюю краевую поправку ставьте после круга, основание после круга и кирпичной насечки.",
+    "signatureVersion": 2,
+    "signature": "21a60b929177d97ab98eb81b33d442d6757dafbffba139db28a33714c3a945ee",
+    "nodes": 892,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0777",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Багажная бирка на углу",
+    "teachingObjective": "Широкая синяя бирка нужна до держателя. Две синие цифры ставьте тоже до держателя; верхняя цифра должна лечь ещё раньше кирпичного края.",
+    "signatureVersion": 2,
+    "signature": "28e130a98d80b124be07f0e3627f79076369e64b491c886a8ce79ff4001fb560",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0778",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Ярлык без номера",
+    "teachingObjective": "Если синяя линия длинная, тёмная малая риска идёт после неё. Короткую линию можно отпечатать и после риски. Кирпичный край в обоих случаях нужен после тёмной малой риски.",
+    "signatureVersion": 2,
+    "signature": "5b271af5e452e9f03398388834e6156b629d140639f17c1334a96b38d0aaeecc",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0779",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Бирки на двух ручках",
+    "teachingObjective": "Верхняя бирка должна быть до общей синей ленты. Нижняя длинная бирка идёт до тёмного угла; малую кирпичную насечку можно поставить и после него.",
+    "signatureVersion": 2,
+    "signature": "24dd66c569ea74f19fc0c39ad638b830f7e018e9a8d3fbff4b3c0579a26fb9a0",
+    "nodes": 91,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0780",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Ремень чемодана",
+    "teachingObjective": "Без нижней скобы лента в 180° идёт до основной скобы. Если основная уже на листе, нижнюю оставьте после ленты. Кирпичная бирка в 90° всё равно идёт до основной скобы, боковая синяя правка после неё.",
+    "signatureVersion": 2,
+    "signature": "a23be2f4f022d6aa5606a57a90313cd328f4948f3aac6cb1358c579ebf5becb4",
+    "nodes": 2316,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0781",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Номер у багажной ручки",
+    "teachingObjective": "Полный номер кладите до синей полосы, номер с засечкой до тёмной ручки. Для двух цифр первая нужна до полосы, вторая до ручки.",
+    "signatureVersion": 2,
+    "signature": "a9d1adbf154223f2a7b791d09b077c7ba2c360c1653986087c1ad7a791df3b9d",
+    "nodes": 21,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0782",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Стопка с тремя метками",
+    "teachingObjective": "Кирпичная метка в 180° нужна до верхней синей линии и синей крайней точки. Тёмный упор ставьте после верхней линии. Если добавляете позднюю тёмную насечку, положите её до верхней линии.",
+    "signatureVersion": 2,
+    "signature": "39561446297c67135c416cef181148a511090a19bed0f54b0c77d8445e035996",
+    "nodes": 2160,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0783",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "След старого пропуска",
+    "teachingObjective": "Выбранный пропуск кладите до тёмной рамки, донце после неё. Если синяя рамка полная, она тоже идёт до донца; малая синяя рамка не задевает кирпичную клетку.",
+    "signatureVersion": 2,
+    "signature": "46d9d14ac6b7125a124a683c4b9962568c4ae7277d56296d0b310b5528c71f6b",
+    "nodes": 355,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0784",
+    "revision": 1,
+    "family": "luggage-tags",
+    "seriesId": "luggage-tags",
+    "series": "Багажные бирки",
+    "name": "Багажный лист",
+    "teachingObjective": "Синий выступ в 180° и кирпичный в 0° кладите до тёмной полосы и упора. Малую кирпичную бирку ставьте до синей поздней насечки. Между двумя поворотными выступами очередь не обязательна.",
+    "signatureVersion": 2,
+    "signature": "0b13369b7916b361c66cf4e6d5766d91d49b00119e9cd232912c46e6219037eb",
+    "nodes": 72,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0785",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Первая костяшка",
+    "teachingObjective": "На коротком пути кирпичную отметку кладите до тёмного разделителя. Если разделитель уже на листе, короткую отметку ещё можно исправить запасным тёмным краем; длинная заденет клетку, которой он не достаёт.",
+    "signatureVersion": 2,
+    "signature": "727959a2bf78f850b4f41eae7bff66adc6f709f15ac8811abeae3228e0996df3",
+    "nodes": 86,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0786",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Костяшки в косой ряд",
+    "teachingObjective": "Широкую доску кладите до обеих границ. Если она уже поздняя, сначала верните кирпичный край, потом тёмную точку: кирпичная поправка задевает и её. Короткая доска всё равно идёт до тёмной костяшки.",
+    "signatureVersion": 2,
+    "signature": "2f0dfb7cbc340b6dd614ba6599d0ef0b44073120b9859ec0948c59c09661ba4a",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0787",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Счёт на двух табличках",
+    "teachingObjective": "При длинной записи одну из двух кирпичных форм оставьте после синей строки и тёмной границы: она вернёт общую клетку. При короткой записи после обеих нужна крайняя отметка.",
+    "signatureVersion": 2,
+    "signature": "fc8ce8e2aece4caa573afbe9181f3228a7f3b87e9dd6271937ef7920b2d50c9a",
+    "nodes": 506,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0788",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Домино с поворотом",
+    "teachingObjective": "Синюю костяшку в 180° кладите до разделителя и кирпичной малой цифры. Малая синяя цифра идёт после разделителя. Если добавите кирпичную костяшку в 90°, ей место до разделителя и тёмного края.",
+    "signatureVersion": 2,
+    "signature": "aa2400e2b8d85936645a6220104a8c4fe20497db5ef7b79d3f00a6658f1b5f91",
+    "nodes": 854,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0789",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Ряд из двух дублей",
+    "teachingObjective": "Широкая пара идёт до тёмной черты. Запасная пара задевает обе границы, поэтому нужна до тёмной черты и кирпичной точки. С двумя частями левая идёт до тёмной черты, правая до кирпичной точки.",
+    "signatureVersion": 2,
+    "signature": "9035d2c2c4f4e74225fdbd5058dc23d26ac1ab17915a61e568867a64bf3ed212",
+    "nodes": 346,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0790",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Счётчик на исходе",
+    "teachingObjective": "Синюю строку кладите до тёмной нижней метки. Длинная запись идёт до неё и до малой синей поправки, малая кирпичная запись этих пересечений не создаёт.",
+    "signatureVersion": 2,
+    "signature": "aff4583fd045070710c7ef434710ec68762165da5b923096a0da031de7b41336",
+    "nodes": 91,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0791",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Костяшка в коробке",
+    "teachingObjective": "Полоска крышки идёт до отдельной синей точки, строчка до малой кирпичной полоски. Если выбрали поворотную костяшку, она нужна раньше строчки; при 180° ещё и до отдельной точки.",
+    "signatureVersion": 2,
+    "signature": "10df148791ba93a21030edb2834c50e510ca7763a64e69f4b87cc4c2cb9863bc",
+    "nodes": 157,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0792",
+    "revision": 1,
+    "family": "domino-score-sheets",
+    "seriesId": "domino-score-sheets",
+    "series": "Домино и счёт",
+    "name": "Партия закончена",
+    "teachingObjective": "Синяя линия в 90° идёт до тёмной границы. Кирпичная линия в 0° нужна до синей линии, а нижний кирпичный знак после неё. В 180° кирпичную линию можно ставить позже синей, но до малой синей метки и тёмного штриха.",
+    "signatureVersion": 2,
+    "signature": "c10e87f399ae72509c9d414eba14305659f28163bf1bbe723372899374d479ba",
+    "nodes": 669,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
   }
 ]
