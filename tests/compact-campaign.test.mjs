@@ -71,3 +71,14 @@ test('unsupported source expressions or additional fields fail rather than disca
   assert.throws(()=>packOrder({...levels[0],futureField:'red'}),/unexpected campaign data fields/);
   assert.throws(()=>packOrder({...levels[0],plates:[{...levels[0].plates[0],mask:['x!']}]}),/invalid campaign mask/);
 });
+
+test('overflowing authored numbers fail before JSON serialization',()=>{
+  const id='/workspace/src/orders-fixture.ts';
+  const fixture=JSON.stringify(levels[0]);
+  const source=value=>'export const readOrders=['+fixture.replace('"revision":1','"revision":'+value)+']';
+  assert.throws(()=>packOrderModule(source('1e309'),id),/campaign numeric literal must be finite/);
+  // Signed numbers are not part of the restricted literal grammar; they must still fail closed.
+  assert.throws(()=>packOrderModule(source('-1e309'),id),/not an authored literal|must be finite/);
+  const rewritten=packOrderModule(source('1e1'),id);
+  assert.match(rewritten.code,/\\"IA-0001\\",10,/);
+});

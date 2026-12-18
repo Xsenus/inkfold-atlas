@@ -187,7 +187,7 @@ def main():
                     observed[label].append(sample(browser,origins[label],args.cpu))
             receipt={"browser":browser.version,"cpu_rate":args.cpu,"pair_count":args.pairs,
                      "scope":"Edge on one machine, loopback gzip, fresh guest contexts; no physical-device or WAN conclusions",
-                     "first_input_definition":"first render with app plate and enabled Press, not presentation latency",
+                     "first_input_definition":"navigation start to first MutationObserver callback that sees an app plate and enabled Press; not click-response or paint latency",
                      "first_input_samples":observed,
                      "first_input_median_ms":{label:median(x["firstInputMs"] for x in runs) for label,runs in observed.items()},
                      "assets":summaries,

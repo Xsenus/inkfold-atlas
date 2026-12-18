@@ -30,7 +30,11 @@ export function packOrder(order){
 
 function literal(node){
   if(ts.isStringLiteralLike(node))return node.text;
-  if(ts.isNumericLiteral(node))return Number(node.text);
+  if(ts.isNumericLiteral(node)){
+    const value=Number(node.text);
+    if(!Number.isFinite(value))throw Error('campaign numeric literal must be finite: '+node.getText());
+    return value;
+  }
   if(ts.isArrayLiteralExpression(node))return node.elements.map(literal);
   if(ts.isObjectLiteralExpression(node)){
     const value=Object.create(null);
