@@ -81,3 +81,21 @@ test('matching path counts do not conceal differing recovery skills',()=>{
  assert.equal(sheet(642,'c:1')[8],'B');
  assert.equal(levelFor(642).target.join('')[8],'.');
 });
+
+test('reviewed hints distinguish an essential mark, the untouched end and the shared repair',()=>{
+ const sheet=(id,path)=>replay(levelFor(id),decode(path));
+ const valid=(id,path)=>won(levelFor(id),decode(path));
+ assert.ok(valid(631,'a p b k t'));
+ assert.ok(valid(631,'p:2 a b r k t'));
+ assert.equal(levelFor(631).target.join('')[12],'O');
+ assert.equal(sheet(631,'a b r k t')[12],'.');
+ assert.ok(!valid(631,'a b r k t'));
+ assert.ok(valid(635,'e a c d'));
+ assert.equal(sheet(635,'e a')[1],'B');
+ assert.equal(sheet(635,'e a')[2],'O');
+ assert.ok(valid(638,'a c e f'));
+ assert.ok(valid(638,'a d e f'));
+ assert.equal(sheet(638,'a e d f')[6],'K');
+ assert.equal(levelFor(638).target.join('')[6],'B');
+ assert.ok(!valid(638,'a e d f'));
+});
