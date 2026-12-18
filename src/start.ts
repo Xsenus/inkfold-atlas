@@ -1,4 +1,7 @@
 import './style.css';
+import {installYandexPreview} from './yandex-preview.js';
+
+declare const __INKFOLD_YANDEX__:boolean;
 import {coverage,inks,replay,won,type Cell,type Ink,type Move,type Turn,type Level} from './core.js';
 import type {Campaign,Order} from './campaign.js';
 import {mountAlbum} from './album.js';
@@ -13,6 +16,7 @@ export function startGame(catalog:Campaign){
   const state=loadSession(safeStore,levels), s=state.s;
   let writeStatus:SaveOutcome['primary']='confirmed';
   let selected:string|null=null, turn:Turn=0, message='',audio:AudioContext|null=null;
+  let portal:ReturnType<typeof installYandexPreview>|undefined;
   const order=()=>catalog.get(s.levelId)!;
   const level=()=>order().level;
   const setText=(id:string,t:string)=>{el(id).textContent=t};
@@ -30,8 +34,8 @@ export function startGame(catalog:Campaign){
   }
   function chooseFirst(){const p=level().plates.find(p=>!s.moves.some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
   function chime(success:boolean){
-    if(s.muted||document.hidden)return;
-    try{audio??=new AudioContext();const ac=audio; void ac.resume().then(()=>{if(s.muted||document.hidden||ac.state!=='running')return;
+    if(s.muted||document.hidden||(__INKFOLD_YANDEX__&&portal?.isBlocked()))return;
+    try{audio??=new AudioContext();const ac=audio; void ac.resume().then(()=>{if(s.muted||document.hidden||(__INKFOLD_YANDEX__&&(ac!==audio||portal?.isBlocked()))||ac.state!=='running')return;
       const t=ac.currentTime; const o=ac.createOscillator(),g=ac.createGain(); o.type=success?'sine':'triangle';
       o.frequency.setValueAtTime(success?370:170,t);o.frequency.exponentialRampToValueAtTime(success?555:65,t+.12);
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
@@ -69,6 +73,7 @@ export function startGame(catalog:Campaign){
     btn('hint').disabled=on;btn('next').hidden=!on||i===levels.length-1;
     btn('sound').setAttribute('aria-pressed',String(!s.muted));btn('pattern').setAttribute('aria-pressed',String(s.patterns));
     if(el('live').textContent!==message)setText('live',message);showWarning();
+    if(__INKFOLD_YANDEX__)portal?.update(!on);
     if(focus&&document.activeElement===document.body){const prev=document.getElementById(focus) as HTMLButtonElement|null;if(prev&&!prev.disabled&&!prev.hidden)prev.focus({preventScroll:true});}
   }
   function openLevel(entry:Order){if(s.levelId===entry.level.id)return;
@@ -94,4 +99,10 @@ export function startGame(catalog:Campaign){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)void audio?.suspend().catch(()=>{})});
   const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel);
   chooseFirst();render();
+  if(__INKFOLD_YANDEX__)portal=installYandexPreview(!won(level(),s.moves),()=>{
+    // Drop any suspended note; the next user action creates a fresh audio context.
+    const old=audio;audio=null;
+    if(old)void old.close().catch(()=>{});
+    el('sheet').getAnimations?.().forEach(animation=>animation.cancel());
+  });
 }
