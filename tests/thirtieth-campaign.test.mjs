@@ -97,3 +97,27 @@ test('cutouts, narrow tools and late repairs make different errors recoverable',
  assert.equal(cell(719,'a b c d e',3,5),'K');
  assert.equal(cell(719,'a b c d e f',3,5),'O');
 });
+
+// Pin the exact cells counted or described by the four independently reviewed clues.
+test('the corrected clues distinguish one missing mark, local counts and two dark cells',()=>{
+ const sheet=id=>levelFor(id).target;
+ const count=(rows,ink)=>rows.join('').split(ink).length-1;
+ assert.equal(cell(703,'b a c f',3,2),'K');
+ assert.equal(cell(703,'b a d c f',3,2),'B');
+ assert.equal(cell(703,'b a c f',1,3),'B');
+ assert.equal(cell(703,'b a d c f',1,3),'B');
+ assert.equal(count([sheet(710)[3]],'K'),3);
+ assert.equal(count(sheet(710),'K'),5);
+ assert.equal(sheet(716)[0][2],'B');
+ assert.equal(count(sheet(716).slice(1),'B'),3);
+ assert.equal(count(sheet(716),'B'),4);
+ for(const [x,y] of [[2,2],[2,3],[1,4]]){
+  assert.equal(cell(718,'d',x,y),'O');
+  assert.equal(cell(718,'a',x,y),'O');
+ }
+ for(const y of [2,3]){
+  assert.equal(cell(718,'b c d f',4,y),'K');
+  assert.equal(cell(718,'b c a f',4,y),'O');
+  assert.equal(cell(718,'b c a e f',4,y),'K');
+ }
+});
