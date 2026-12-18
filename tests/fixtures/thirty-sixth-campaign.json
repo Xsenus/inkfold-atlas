@@ -432,7 +432,7 @@
   {
     "id": "IA-0851",
     "minLayers": 5,
-    "distinctMinimumRecipes": 3,
+    "distinctMinimumRecipes": 12,
     "recipe": [
       {
         "id": "a",
@@ -443,7 +443,7 @@
         "turn": 0
       },
       {
-        "id": "f",
+        "id": "c",
         "turn": 0
       },
       {
@@ -451,7 +451,7 @@
         "turn": 0
       },
       {
-        "id": "c",
+        "id": "e",
         "turn": 0
       }
     ],
@@ -461,19 +461,15 @@
         "turn": 0
       },
       {
-        "id": "f",
-        "turn": 0
-      },
-      {
         "id": "d",
         "turn": 0
       },
       {
-        "id": "b",
+        "id": "c",
         "turn": 0
       },
       {
-        "id": "c",
+        "id": "b",
         "turn": 0
       }
     ]

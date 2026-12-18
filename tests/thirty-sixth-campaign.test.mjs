@@ -61,7 +61,7 @@ const cases=[
  [848,["b c e a d","c b f a d","b c e f a d"],["b c e d a","b d c f a"]],
  [849,["a e c","b e c","d a e c"],["a b e","e c a"]],
  [850,["d a c b","c a:1 d e","c d a:3 e","a:2 d f c b"],["d a:2 c b","c d a:1 e","c a:1 d b"]],
- [851,["a d f b c","a f e b c","a e f b c"],["a f d b c","a f b e c"]],
+ [851,["a d c b e","a c d b f","c d a e f"],["a d c b","c d a e","a c d f"]],
  [852,["a b c e","a b f e","a d f e","c a d e"],["a d e f","a c e d"]],
  [853,["a b e","a:2 c d","b a:2 e","f d e"],["b a e","c a:2 d","a b c"]],
  [854,["c d a b f e","c a b:2 d f e","c d f b a:2 e"],["c d a b:2 f e","c d f b a e","c d a b e f"]],
@@ -88,6 +88,22 @@ test('verified clues have different winning routes and explicit failed paths',()
 });
 
 
+test('0851 needs two repair colors, and offers every pair at its minimum',()=>{
+ const l=levelFor(851);
+ for(const repair of ['b','e','f']){
+  const chosen=decode('a c d '+repair);
+  let ends=0;
+  function enumerate(seq,rest){
+   assert.equal(won(l,seq),false,repair);
+   if(!rest.length){ends++;return;}
+   for(const m of rest)enumerate([...seq,m],rest.filter(item=>item!==m));
+  }
+  enumerate([],chosen);
+  assert.equal(ends,24);
+ }
+ for(const route of ['a d c b e','a c d b f','c d a e f'])assert.equal(won(l,decode(route)),true,route);
+});
+
 test('in 0842 the white lower cell stays impossible after the fourth turn',()=>{
  const level=levelFor(842);
  const bad=decode('a:3');
@@ -106,7 +122,7 @@ test('exact crossing residues validate the repair hints before and after correct
   [844,'a e f','a f b',2,2,'K','B'],
   [847,'a b d e','a b d f',4,3,'K','O'],
   [850,'d a:2 c b','a:2 d f c b',3,5,'B','K'],
-  [851,'a f d b c','a d f b c',2,2,'K','B'],
+  [851,'a d c b','a d c b e',4,4,'B','K'],
   [853,'b a e','a b e',1,2,'B','K'],
   [854,'c d a b:2 f e','c a b:2 d f e',4,2,'K','O'],
   [857,'c a b','c b a',3,2,'O','B'],
