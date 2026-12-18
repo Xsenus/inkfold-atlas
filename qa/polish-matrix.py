@@ -27,9 +27,8 @@ MOUNT="/exhibit/inkfold/"
 ROWS={row["id"]:row for row in MAN}
 
 @contextmanager
-def host(dist,mount):
-    # Separate origins: a nested page must never borrow an asset from the root host.
-    files={p.relative_to(dist).as_posix():p.read_bytes() for p in dist.rglob("*") if p.is_file()}
+def host(files,mount):
+    # Both servers use the same immutable in-memory file snapshot.
     class Static(BaseHTTPRequestHandler):
         def do_GET(self):
             url=urlsplit(self.path)
@@ -46,17 +45,15 @@ def host(dist,mount):
         try:yield f"http://127.0.0.1:{server.server_port}"
         finally:server.shutdown();thread.join(4)
 
-def check_mount(origin,dist,mount):
+def check_mount(origin,files,mount):
     opener=build_opener(ProxyHandler({}))
-    files=[p for p in sorted(dist.rglob("*")) if p.is_file()]
     assert len(files)>=3
     with opener.open(origin+mount,timeout=5) as r:
-        assert r.status==200 and r.read()==(dist/"index.html").read_bytes()
+        assert r.status==200 and r.read()==files["index.html"]
     denied=[]
-    for p in files:
-        rel=p.relative_to(dist).as_posix()
+    for rel,raw in sorted(files.items()):
         with opener.open(origin+mount+rel,timeout=5) as r:
-            assert r.status==200 and r.read()==p.read_bytes(), rel
+            assert r.status==200 and r.read()==raw, rel
         if mount!="/":
             try:
                 with opener.open(origin+"/"+rel,timeout=5):
@@ -186,10 +183,11 @@ def main():
     included={int(c) for c in args.only.split(",")} if args.only else set(range(1,51))
     assert included and included<=set(range(1,51))
     dist=args.dist.resolve();out=args.report.resolve();out.mkdir(parents=True,exist_ok=True);results=[]
-    assert (dist/"index.html").exists()
-    with host(dist,"/") as root_origin, host(dist,MOUNT) as nested_origin, sync_playwright() as pw:
+    files={p.relative_to(dist).as_posix():p.read_bytes() for p in dist.rglob("*") if p.is_file()}
+    assert "index.html" in files
+    with host(files,"/") as root_origin, host(files,MOUNT) as nested_origin, sync_playwright() as pw:
         assert root_origin!=nested_origin
-        mounts=[check_mount(root_origin,dist,"/"),check_mount(nested_origin,dist,MOUNT)]
+        mounts=[check_mount(root_origin,files,"/"),check_mount(nested_origin,files,MOUNT)]
         b=pw.chromium.launch(channel=args.channel,headless=True,args=["--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run","--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"])
         try:
             for i,(w,h) in enumerate(WIDTHS):
@@ -213,7 +211,7 @@ def main():
                     results.append(result);print(code,result["result"],flush=True)
         finally:b.close()
         edge=b.version
-    receipt={"browser":edge,"assertion":"isolated real browser, local synthetic actions only","index_sha256":sha256((dist/"index.html").read_bytes()).hexdigest(),"mount_checks":mounts,"results":results,"totals":dict(Counter(x["result"] for x in results))}
+    receipt={"browser":edge,"assertion":"isolated real browser, local synthetic actions only","index_sha256":sha256(files["index.html"]).hexdigest(),"distribution_sha256":{name:sha256(raw).hexdigest() for name,raw in sorted(files.items())},"mount_checks":mounts,"results":results,"totals":dict(Counter(x["result"] for x in results))}
     (out/"polish-results.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if any(x["result"]!="pass" for x in results):raise SystemExit(1)
 if __name__=="__main__":main()
