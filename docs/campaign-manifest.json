@@ -31930,5 +31930,849 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0961",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Два зубца",
+    "teachingObjective": "Оба зубца кладите до кирпичной связки. Длинный кладите ещё и до тёмной формы или верните угол малой тёмной. Короткий угол не трогает.",
+    "signatureVersion": 2,
+    "signature": "cbb51a274fe7cc09f952eccd09b2ad4d84186349f040a64024936e9bbe88d9c7",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0962",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Мел для бирки",
+    "teachingObjective": "В 0° тёмная черта закрывает лишний левый след кирпичной бирки. В 180° вместо него появляется правый след: закройте его синей скобой, а маленькой кирпичной верните верхнюю букву.",
+    "signatureVersion": 2,
+    "signature": "b2878a811868c9a0585ddb1cd42b7bef1d15c0a57fa2d4fee5199707a624910f",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0963",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Знак в бюро",
+    "teachingObjective": "Если выбрали синее широкое перо, после него нужны обе кирпичные правки. Когда уже отпечатан один край, можно взять узкое перо и оставить на потом только верхнюю правку.",
+    "signatureVersion": 2,
+    "signature": "dec38321df5f9d21d1b0ed342f847f427c2ee01582abd8dd306baa404ddc515f",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0964",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Панно у двери",
+    "teachingObjective": "Если опоры уже напечатаны, возьмите синюю букву без штриха. Синий широкий знак восстанавливает ту же букву, но его лишние клетки нужно спрятать под опорами.",
+    "signatureVersion": 2,
+    "signature": "d98c549336e10324a0ff1cd2a751a7d2c007117f6dbdd814322e16ecf5c40ea9",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0965",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Гребень волны",
+    "teachingObjective": "Два коротких синих зубца можно взять вместо гребня. Верхний кладите до тёмной кромки или малой метки, нижний до кирпичной. Длинный задевает обе клетки.",
+    "signatureVersion": 2,
+    "signature": "07e8e4986d82c20a6e9743a2998ea8b44e3cbec90f0ac6ce3e8b7041e5dcc3d3",
+    "nodes": 27,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0966",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Два клина",
+    "teachingObjective": "Широкие клинья перекрывают друг друга в двух местах. На пути из четырёх форм замените хотя бы один коротким. Печатайте верхний кант до выбранного тёмного клина, нижний до выбранного кирпичного.",
+    "signatureVersion": 2,
+    "signature": "cfd362f4bff2fb88b341b209cf98f28fc46be987a3d10847f43a905cb6b6e182",
+    "nodes": 19,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0967",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Карта ветра",
+    "teachingObjective": "Два прямых знака оставляют лишние клетки слева, их закрывает тёмная рама. Два повёрнутых проверьте справа: накройте синий след кирпичным пластом, а правый нижний угол оставьте тёмным после рамы или торца.",
+    "signatureVersion": 2,
+    "signature": "3956799dc66241968819a855667330fc4b41ed20237019181a6ce205f186cea7",
+    "nodes": 60,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0968",
+    "revision": 1,
+    "family": "map-seams",
+    "seriesId": "map-seams",
+    "series": "Края карты",
+    "name": "Шов на карте",
+    "teachingObjective": "На коротком пути после кирпичной кромки берите 90° и оставляйте тёмный угол на потом. После тёмного угла берите 0° и оставляйте кирпичную кромку. Кромка и угол должны прикрыть синюю пробу по краям.",
+    "signatureVersion": 2,
+    "signature": "ce268dfe5aab68d8c8c496f674c7a3a7c12778adddaf2aa8132e79a820074263",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0969",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Надпись на ящике",
+    "teachingObjective": "Первая синяя должна быть раньше кирпичной метки и тёмного края. Вторую синюю оставьте после кирпичной метки: она возвращает левую синюю клетку. Если тёмный край широкий, он не должен закрыть кирпичный угол.",
+    "signatureVersion": 2,
+    "signature": "ff56dbd1c10c46fdcec1be8c3586cd6c35f069ce420f4bc204df164d60af0ece",
+    "nodes": 111,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0970",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Ключ от склада",
+    "teachingObjective": "В 0° печатайте ключ до синей ручки. В 90° можно сразу отпечатать ручку и вернуть правый штрих прорезью после ключа. Узкий тёмный замок тогда ставьте после ключа: он уберёт угловой след.",
+    "signatureVersion": 2,
+    "signature": "d3a257664625013ab9de0461cabe906222e5c123876838e5cde5b498316bea97",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0971",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Городская схема",
+    "teachingObjective": "Если ближние скоба и метка уже на листе, за синей чертой оставьте дальнюю скобу, дальнюю метку и синий штрих. Можно начать с дальних, потом нанести черту и закрыть её ближними. Штрих всегда после ближней пары.",
+    "signatureVersion": 2,
+    "signature": "4f44fffcd2f11a168bc4afab255109d3cf1cd9771f400bf9d144daae809f320b",
+    "nodes": 351,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0972",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Круг от лампы",
+    "teachingObjective": "Прямой широкий знак оставляет синюю кляксу на чистой бумаге. Поверните его на 180° и оставьте кирпичный абажур поздним, или сложите край из двух малых синих знаков.",
+    "signatureVersion": 2,
+    "signature": "9e5529924804e94b838237374685ef437bbc0ffaedadb28e55b26a6c21825724",
+    "nodes": 22,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0973",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Бирки у часов",
+    "teachingObjective": "В 0° первую бирку кладите до синей черты и тёмного края, вторую после синей черты, но до синей точки. В 180° вторую кладите до черты, первую после неё, а малую тёмную клемму только после первой.",
+    "signatureVersion": 2,
+    "signature": "1bd8a8033d569f6892c4b724c58f8f925358a17d04ce86430d4b49efbf012fbe",
+    "nodes": 340,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0974",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Строка на кассе",
+    "teachingObjective": "Длинную синюю кладите до кирпичной шапки, короткую до кирпичного торца. У тёмной широкой опоры два лишних следа: их закрывают шапка и торец. Малая касается только клетки, где шапка и торец заменяют друг друга.",
+    "signatureVersion": 2,
+    "signature": "c1fe39305751960459828c831c30d836e68995246e668ae14825e665bf53304e",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0975",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Перо из латуни",
+    "teachingObjective": "В 0° перо само печатает верхнюю точку. В 180° её даёт дополнительный зубец. После него нужен тёмный подхват и кирпичный край: без них останутся два лишних синих следа.",
+    "signatureVersion": 2,
+    "signature": "b1c26e283a28397c742f49e766a20740c2d9d639f33f8e4da6ab30b4f8797158",
+    "nodes": 42,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0976",
+    "revision": 1,
+    "family": "hour-marks",
+    "seriesId": "hour-marks",
+    "series": "Час работы",
+    "name": "Угол под нитью",
+    "teachingObjective": "После прямого узла кирпич вернёт поле или малая правка. У 90° оставьте поле после узла и восстановите синюю клетку кромкой или короткой синей. 180° оставляет две белые клетки закрашенными.",
+    "signatureVersion": 2,
+    "signature": "71b28d060403abf7ccf7fa432ffd57119b8a5db5d19757c87a81dc7b229531c2",
+    "nodes": 212,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0977",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Общее письмо",
+    "teachingObjective": "Прямой знак оставляет след на кирпичной полосе, поэтому полоса после него. При 180° она может появиться раньше, а обе тёмные опоры всё равно нужны после знака. Синий конец печатайте после кирпичного края.",
+    "signatureVersion": 2,
+    "signature": "b666c075844c5f76e9d403d2103dfb2c254dee8381b71a8c46fb88111ef9408b",
+    "nodes": 812,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0978",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Клапан печи",
+    "teachingObjective": "Прямой клапан ставьте после синего колеса. Если прямой клапан оказался под колесом или вы его повернули, левую клетку вернёт кирпичная вставка. Синюю точку на другом конце верните после вставки. Тёмный обод кладите после повёрнутого клапана.",
+    "signatureVersion": 2,
+    "signature": "22de9f611b83a79871dcf8fbbe141e13e6ecab031a2f9561025a14f2cbbafdee",
+    "nodes": 15,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0979",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Флажок над двором",
+    "teachingObjective": "Большой кронштейн прикройте кирпичной кистью. Узкий спрячьте под синей надписью. Если она уже лежит, широкая синяя форма может вернуть буквы, но кисть тогда понадобится после неё.",
+    "signatureVersion": 2,
+    "signature": "b50b7cc03baf5a03cb1d822ddda9c83e54731a75e46f43baa764a3c2c5e3e280",
+    "nodes": 71,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0980",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Узор для витрины",
+    "teachingObjective": "Прямой узор ставьте до синей рамки, повёрнутый до синей ленты. Широкий кирпич кладите до ленты, узкий можно отпечатать позже. Тёмный держатель всегда ставьте после ленты.",
+    "signatureVersion": 2,
+    "signature": "bf5ec67bd0d5b96e2a482dcd9d5cad85b79db712a1ab0ea7028140fdd1194eb3",
+    "nodes": 14,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0981",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Край в альбоме",
+    "teachingObjective": "После диагонали можно взять узкую метку. Широкая тоже подходит, если потом вернуть синий кончик точкой. Когда есть точка, диагональ можно вообще не использовать.",
+    "signatureVersion": 2,
+    "signature": "1af277084304d519dd265fe5a90f998bcc2efabe5a5cd44d6c8da57a0783bb16",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0982",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Книга кромок",
+    "teachingObjective": "Если синяя полоса была после широкой, верните верхнюю кирпичную клетку малой кромкой. Если широкая уже закрыла синюю, в пяти ходах исправьте её синей точкой, а затем положите скобу в 180°. Прямая скоба в этом месте снова пачкает левый край.",
+    "signatureVersion": 2,
+    "signature": "7cc41d4d6cbab1829a01a72ae85e20c7dc3177daaea40d2303e243e8da3b1f8b",
+    "nodes": 814,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0983",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Чистая полка",
+    "teachingObjective": "В 0° тёмный знак можно ставить по обе стороны от синей пары: кирпичный край прикроет левый след. В 180° тёмный знак лучше поставить до синей пары; если пара уже лежит, две её клетки вернёт маленькая синяя.",
+    "signatureVersion": 2,
+    "signature": "be3a9bb5dc4586a30b8d8ab13a1cf97f833bb66db28276a278d60f9675b9edec",
+    "nodes": 43,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0984",
+    "revision": 1,
+    "family": "signal-proof",
+    "seriesId": "signal-proof",
+    "series": "Сигнальный оттиск",
+    "name": "Альбом в печать",
+    "teachingObjective": "Если задник уже отпечатан, оставьте прямой синий знак и широкий край. Для 180° задник нужен после знака. На коротком крае важно ещё место тёмной опоры: если она рисует справа, задник должен закрыть этот след.",
+    "signatureVersion": 2,
+    "signature": "8d7ed0d334d17c3e2816af9a8d146275ad32a9bf6c16dcc5df87bb80b001c91a",
+    "nodes": 135,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
   }
 ]

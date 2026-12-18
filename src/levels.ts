@@ -40,6 +40,7 @@ import {thirtySeventhOrders} from './orders-thirty-seventh.js';
 import {thirtyEighthOrders} from './orders-thirty-eighth.js';
 import {thirtyNinthOrders} from './orders-thirty-ninth.js';
 import {fortiethOrders} from './orders-fortieth.js';
+import {fortyFirstOrders} from './orders-forty-first.js';
 
 export const chapterDefinitions = [
   {id:'street',title:'Улица',first:1,last:8},
@@ -162,7 +163,10 @@ export const chapterDefinitions = [
   {id:'atlas-stamps',title:'Печати для атласа',first:929,last:936},
   {id:'cloth-light',title:'Ткань и свет',first:937,last:944},
   {id:'far-edges',title:'Дальний край',first:945,last:952},
-  {id:'master-workbench',title:'Стол мастера',first:953,last:960}
+  {id:'master-workbench',title:'Стол мастера',first:953,last:960},
+  {id:'map-seams',title:'Края карты',first:961,last:968},
+  {id:'hour-marks',title:'Час работы',first:969,last:976},
+  {id:'signal-proof',title:'Сигнальный оттиск',first:977,last:984}
 ] as const;
 
 export const levels: Level[] = [
@@ -212,7 +216,8 @@ export const levels: Level[] = [
   ...thirtySeventhOrders,
   ...thirtyEighthOrders,
   ...thirtyNinthOrders,
-  ...fortiethOrders
+  ...fortiethOrders,
+  ...fortyFirstOrders
 ];
 levels.forEach(validate);
 export const catalog=makeCampaign(chapterDefinitions,levels);
