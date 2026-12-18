@@ -111,6 +111,13 @@ test('in 0842 the white lower cell stays impossible after the fourth turn',()=>{
  const n=level.target.length;
  assert.equal(level.target[y-1][x-1],'.');
  for(const p of level.plates.filter(p=>p.id!=='a'))assert.equal(p.mask[y-1][x-1],'.');
+ const expectedSpurs=[[2,3],[3,2],[4,3],[3,4]];
+ for(const [turn,[sx,sy]] of expectedSpurs.entries()){
+  const board=replay(level,[{id:'a',turn}]);
+  assert.equal(board.filter(x=>x!=='.').length,2);
+  assert.equal(board[(3-1)*n+3-1],'O');
+  assert.equal(board[(sy-1)*n+sx-1],'O');
+ }
  assert.equal(replay(level,bad)[(y-1)*n+x-1],'O');
 });
 
@@ -121,6 +128,10 @@ test('exact crossing residues validate the repair hints before and after correct
   [842,'b c d e a','b c d e a f',2,3,'O','B'],
   [844,'a e f','a f b',2,2,'K','B'],
   [847,'a b d e','a b d f',4,3,'K','O'],
+  [849,'a','a e',2,2,'B','O'],
+  [849,'a','a e',3,3,'.','O'],
+  [849,'b','b e',2,2,'.','O'],
+  [849,'b','b e',3,3,'B','O'],
   [850,'d a:2 c b','a:2 d f c b',3,5,'B','K'],
   [851,'a d c b','a d c b e',4,4,'B','K'],
   [853,'b a e','a b e',1,2,'B','K'],
