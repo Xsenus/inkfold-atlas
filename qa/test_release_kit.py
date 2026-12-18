@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
+from inkfold_ui_contract import ASSERTION, BROWSER_CHANNEL, MOUNT, RUN_COUNT, scenario_fields
+
 KIT = runpy.run_path(str(Path(__file__).with_name("release-kit.py")))
 ZIP = KIT["ZIP_NAME"]
 REPORT = KIT["PROOF_NAME"]
@@ -19,11 +21,11 @@ SHA = KIT["file_hashes"](ART)
 def matrix():
     mounts = [
         {"mount": "/", "verified_files": len(ART), "root_paths_404": []},
-        {"mount": KIT["MOUNT"], "verified_files": len(ART), "root_paths_404": ["/"+p for p in SHA]+["/"]},
+        {"mount": MOUNT, "verified_files": len(ART), "root_paths_404": ["/"+p for p in SHA]+["/"]},
     ]
-    runs = [{"pass": i+1, "viewport": list(KIT["WIDTHS"][i//10]), "result": "pass",
-             "route": KIT["MOUNT"] if (i//10+i%10)%2 else "/"} for i in range(50)]
-    return {"index_sha256": SHA["index.html"], "distribution_sha256": SHA, "totals": {"pass": 50},
+    runs = [{**scenario_fields(number), "result": "pass"} for number in range(1, RUN_COUNT+1)]
+    return {"index_sha256": SHA["index.html"], "distribution_sha256": SHA, "totals": {"pass": RUN_COUNT},
+            "browser": "159.0.4402.55", "browser_channel": BROWSER_CHANNEL, "assertion": ASSERTION,
             "results": runs, "mount_checks": mounts}
 
 
@@ -84,6 +86,71 @@ class ReleaseKitTests(unittest.TestCase):
         self.set_report(result)
         with self.assertRaisesRegex(ValueError, "scenario 2"):
             self.stage()
+
+    def test_missing_browser_version_or_channel_is_rejected(self):
+        for field in ("browser", "browser_channel"):
+            with self.subTest(field=field):
+                result = matrix()
+                del result[field]
+                self.set_report(result)
+                with self.assertRaisesRegex(ValueError, "Edge browser identity"):
+                    self.stage()
+                self.assertFalse(self.out.exists())
+
+    def test_malformed_browser_version_is_rejected(self):
+        for invalid in ("", "Edge 159", "159.0.4402.55-extra", "159.0", 159, None):
+            with self.subTest(invalid=invalid):
+                result = matrix()
+                result["browser"] = invalid
+                self.set_report(result)
+                with self.assertRaisesRegex(ValueError, "Edge browser identity"):
+                    self.stage()
+
+    def test_other_browser_channel_is_rejected(self):
+        result = matrix()
+        result["browser_channel"] = "chromium"
+        self.set_report(result)
+        with self.assertRaisesRegex(ValueError, "Edge browser identity"):
+            self.stage()
+
+    def test_missing_or_wrong_assertion_is_rejected(self):
+        for invalid in (None, "unit test fixture", True):
+            with self.subTest(invalid=invalid):
+                result = matrix()
+                if invalid is None:
+                    del result["assertion"]
+                else:
+                    result["assertion"] = invalid
+                self.set_report(result)
+                with self.assertRaisesRegex(ValueError, "browser assertion"):
+                    self.stage()
+                self.assertFalse(self.out.exists())
+
+    def test_wrong_missing_or_swapped_journey_is_rejected(self):
+        for mutation in ("unknown", "missing", "other-valid-journey"):
+            with self.subTest(mutation=mutation):
+                result = matrix()
+                if mutation == "missing":
+                    del result["results"][7]["journey"]
+                else:
+                    result["results"][7]["journey"] = (
+                        result["results"][8]["journey"] if mutation=="other-valid-journey" else "placeholder"
+                    )
+                self.set_report(result)
+                with self.assertRaisesRegex(ValueError, "scenario 8"):
+                    self.stage()
+                self.assertFalse(self.out.exists())
+
+    def test_metadata_contract_anchors(self):
+        expected = (
+            (1, "keyboard shortcuts", [320, 700], "/"),
+            (12, "paired print comparison", [390, 844], "/"),
+            (27, "keyboard recipe / accepted print", [768, 1024], "/"),
+            (37, "keyboard recipe / accepted print", [1024, 768], MOUNT),
+            (50, "cancel unfinished switch", [1440, 900], MOUNT),
+        )
+        for n, journey, viewport, route in expected:
+            self.assertEqual(scenario_fields(n), {"pass": n, "journey": journey, "viewport": viewport, "route": route})
 
     def test_permissive_nested_origin_is_rejected(self):
         result = matrix()

@@ -14,16 +14,13 @@ from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, build_opener
 from playwright.sync_api import sync_playwright, expect
 
+from inkfold_ui_contract import ASSERTION, BROWSER_CHANNEL, JOURNEYS, MOUNT, RUN_COUNT, WIDTHS, scenario_fields
+
 ROOT=Path(__file__).resolve().parents[1]
 MAN=json.loads((ROOT/"docs/campaign-manifest.json").read_text("utf-8"))
 CHAPTERS=list(dict.fromkeys(x["seriesId"] for x in MAN))
-WIDTHS=[(320,700),(390,844),(768,1024),(1024,768),(1440,900)]
-KINDS=["keyboard shortcuts","paired print comparison","final-page series navigation",
-       "valid/invalid series input","high-contrast selection / text zoom","sound and pattern persistence",
-       "keyboard recipe / accepted print","hint, turn and undo","stale-tab write isolation","cancel unfinished switch"]
 PKEY="inkfold.v1.primary"
 BKEY="inkfold.v1.backup"
-MOUNT="/exhibit/inkfold/"
 ROWS={row["id"]:row for row in MAN}
 
 @contextmanager
@@ -107,7 +104,7 @@ def common(page):
     assert g.locator(".cell").count()==h.locator(".cell").count()
 
 def run(page,ctx,origin,path,i,j,out):
-    code=i*10+j+1
+    code=i*len(JOURNEYS)+j+1
     page.goto(origin+path);page.locator("#plates button").first.wait_for();common(page)
     press=page.locator("#press");undo=page.locator("#undo")
     current=[1,33,177,641,1000][i]
@@ -175,13 +172,13 @@ def run(page,ctx,origin,path,i,j,out):
         expect(page.locator("#title")).to_have_text(item["name"]);page.reload()
         expect(undo).to_be_enabled();expect(page.locator("#title")).to_have_text(item["name"])
     common(page)
-    return {"pass":code,"journey":KINDS[j],"viewport":WIDTHS[i],"route":path,"result":"pass"}
+    return {**scenario_fields(code),"result":"pass"}
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument("--dist",type=Path,required=True);a.add_argument("--report",type=Path,required=True);a.add_argument("--channel",default="msedge")
+    a=argparse.ArgumentParser();a.add_argument("--dist",type=Path,required=True);a.add_argument("--report",type=Path,required=True);a.add_argument("--channel",default=BROWSER_CHANNEL)
     a.add_argument("--only",help="comma-separated journey numbers");args=a.parse_args()
-    included={int(c) for c in args.only.split(",")} if args.only else set(range(1,51))
-    assert included and included<=set(range(1,51))
+    included={int(c) for c in args.only.split(",")} if args.only else set(range(1,RUN_COUNT+1))
+    assert included and included<=set(range(1,RUN_COUNT+1))
     dist=args.dist.resolve();out=args.report.resolve();out.mkdir(parents=True,exist_ok=True);results=[]
     files={p.relative_to(dist).as_posix():p.read_bytes() for p in dist.rglob("*") if p.is_file()}
     assert "index.html" in files
@@ -191,10 +188,11 @@ def main():
         b=pw.chromium.launch(channel=args.channel,headless=True,args=["--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run","--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"])
         try:
             for i,(w,h) in enumerate(WIDTHS):
-                for j in range(10):
-                    code=i*10+j+1
+                for j in range(len(JOURNEYS)):
+                    code=i*len(JOURNEYS)+j+1
                     if code not in included:continue
-                    path=MOUNT if (i+j)%2 else "/";origin=nested_origin if path==MOUNT else root_origin
+                    fields=scenario_fields(code)
+                    path=fields["route"];origin=nested_origin if path==MOUNT else root_origin
                     foreign=[];errors=[];failed=[]
                     ctx=b.new_context(viewport={"width":w,"height":h},reduced_motion="reduce" if i%2==0 else "no-preference",service_workers="block")
                     def route(r):
@@ -206,12 +204,12 @@ def main():
                     try:
                         result=run(page,ctx,origin,path,i,j,out);assert not foreign and not errors and not failed,(foreign,errors,failed)
                     except Exception as e:
-                        result={"pass":code,"journey":KINDS[j],"viewport":[w,h],"route":path,"result":"fail","error":str(e)[:650],"http_errors":failed}
+                        result={**fields,"result":"fail","error":str(e)[:650],"http_errors":failed}
                     finally:ctx.close()
                     results.append(result);print(code,result["result"],flush=True)
         finally:b.close()
         edge=b.version
-    receipt={"browser":edge,"assertion":"isolated real browser, local synthetic actions only","index_sha256":sha256(files["index.html"]).hexdigest(),"distribution_sha256":{name:sha256(raw).hexdigest() for name,raw in sorted(files.items())},"mount_checks":mounts,"results":results,"totals":dict(Counter(x["result"] for x in results))}
+    receipt={"browser":edge,"browser_channel":args.channel,"assertion":ASSERTION,"index_sha256":sha256(files["index.html"]).hexdigest(),"distribution_sha256":{name:sha256(raw).hexdigest() for name,raw in sorted(files.items())},"mount_checks":mounts,"results":results,"totals":dict(Counter(x["result"] for x in results))}
     (out/"polish-results.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if any(x["result"]!="pass" for x in results):raise SystemExit(1)
 if __name__=="__main__":main()

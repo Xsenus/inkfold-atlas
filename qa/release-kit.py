@@ -11,13 +11,14 @@ import stat
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
+from inkfold_ui_contract import ASSERTION, BROWSER_CHANNEL, MOUNT, RUN_COUNT, scenario_fields
+
 
 FILES_LIMIT = 20 * 1024 * 1024  # deliberately narrower than marketplace limits
 REPORT_LIMIT = 2 * 1024 * 1024
 ENTRY_FILES = {"index.html", "favicon.svg"}
 ASSET_NAME = re.compile(r"assets/[a-zA-Z0-9_-]+\.(css|js)")
-MOUNT = "/exhibit/inkfold/"
-WIDTHS = ((320, 700), (390, 844), (768, 1024), (1024, 768), (1440, 900))
+BROWSER_VERSION = re.compile(r"(?:[0-9]{1,6}\.){3}[0-9]{1,6}")
 ZIP_NAME, RECEIPT_NAME, PROOF_NAME = "inkfold-web-stage.zip", "release-receipt.json", "browser-report.json"
 CHANNELS = {
     "site": {
@@ -145,18 +146,22 @@ def file_hashes(snapshot):
 
 def check_browser(report, snapshot):
     require(isinstance(report, dict), "invalid browser report")
+    version = report.get("browser")
+    require(report.get("browser_channel") == BROWSER_CHANNEL and isinstance(version, str) and
+            BROWSER_VERSION.fullmatch(version), "missing or invalid Edge browser identity")
+    require(report.get("assertion") == ASSERTION, "browser assertion missing or unsupported")
     wanted = file_hashes(snapshot)
     require(report.get("distribution_sha256") == wanted and report.get("index_sha256") == wanted["index.html"],
             "browser report does not match every archive file")
-    require(report.get("totals") == {"pass": 50}, "50 successful browser scenarios required")
+    totals = report.get("totals")
+    require(totals == {"pass": RUN_COUNT} and type(totals["pass"]) is int,
+            f"{RUN_COUNT} successful browser scenarios required")
     results = report.get("results")
-    require(isinstance(results, list) and len(results) == 50, "invalid browser scenario count")
+    require(isinstance(results, list) and len(results) == RUN_COUNT, "invalid browser scenario count")
     for i, result in enumerate(results, 1):
-        row, col = divmod(i-1, 10)
-        route = MOUNT if (row+col) % 2 else "/"
-        require(isinstance(result, dict) and
-                (result.get("pass"), result.get("viewport"), result.get("route"), result.get("result")) ==
-                (i, list(WIDTHS[row]), route, "pass"), f"missing actual matrix result at scenario {i}")
+        expected = {**scenario_fields(i), "result": "pass"}
+        require(result == expected and type(result["pass"]) is int and
+                all(type(v) is int for v in result["viewport"]), f"missing actual matrix result at scenario {i}")
     expected_mounts = [
         {"mount": "/", "verified_files": len(snapshot), "root_paths_404": []},
         {"mount": MOUNT, "verified_files": len(snapshot), "root_paths_404": ["/"+n for n in wanted]+["/"]},
