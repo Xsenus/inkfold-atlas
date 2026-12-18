@@ -113,7 +113,7 @@
   {
     "id": "IA-0964",
     "minLayers": 3,
-    "distinctMinimumRecipes": 8,
+    "distinctMinimumRecipes": 4,
     "recipe": [
       {
         "id": "c",
@@ -121,7 +121,7 @@
       },
       {
         "id": "a",
-        "turn": 0
+        "turn": 2
       },
       {
         "id": "b",
@@ -131,7 +131,7 @@
     "nearMiss": [
       {
         "id": "a",
-        "turn": 0
+        "turn": 2
       },
       {
         "id": "b",
@@ -310,18 +310,18 @@
   {
     "id": "IA-0969",
     "minLayers": 4,
-    "distinctMinimumRecipes": 6,
+    "distinctMinimumRecipes": 5,
     "recipe": [
       {
         "id": "a",
         "turn": 0
       },
       {
-        "id": "c",
+        "id": "d",
         "turn": 0
       },
       {
-        "id": "d",
+        "id": "c",
         "turn": 0
       },
       {
@@ -331,19 +331,19 @@
     ],
     "nearMiss": [
       {
-        "id": "a",
-        "turn": 0
-      },
-      {
         "id": "d",
         "turn": 0
       },
       {
-        "id": "b",
+        "id": "c",
         "turn": 0
       },
       {
-        "id": "e",
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
         "turn": 0
       }
     ]

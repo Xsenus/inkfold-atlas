@@ -59,13 +59,13 @@ for(const entry of proof)test(entry.id+' strict minimum, winning replay and fail
 const cases=[
  [961,["c a b","a d b","d a b","a c b e","c d a b"],["a c b","a b d","b c a","a b e c d"]],
  [962,["a b c","a:2 b d c","b a:2 c d","b d a:2 c","a b e c"],["b c a","b c a:2 d","a:2 b c","a c d"]],
- [963,["a d b c f","d b c f","a c e b f","a d c e b f","d f a e b c","a e b c f","d a c e b f"],["a b d c f","a d b f","a e f b","a b d e f c"]],
- [964,["c a b","b a d","a d b","a c e b","b c f a","a b c e f","a b e d"],["a b c","a b c e","c e b","b c f"]],
+ [963,["a d b c f","d b c f","a c e b f","a d c e b f","d f a e b c","a e b c f","d a c e b f"],["a b d c f","a d b f","a e f b","a b d e f c","a b e c f"]],
+ [964,["c a:2 b","e a:2 b","a:2 b e","a d b e","d a b e","c d a b e","d c a:2 b"],["a:2 b c","a d e","a b e","a d c b","a e d b"]],
  [965,["c a b","d a e b","e d a b","d e f b","a c b f","c b f"],["a c b","b c a","d a b e","a b d f"]],
  [966,["e f a d","f e b c","e f c d","f a b e d c","f e a b c","b f c e d"],["e f a b","f e b a","d a e f","c b e f"]],
  [967,["a b c f e","c b:2 a:2 f e","a b d c e","a b c d e","b:2 c a:2 e f","a:2 b:2 c f e","a b c e f"],["a b:2 c f e","a:2 b c f e","c e a:2 b:2 f","a b c e d","f c a:2 b:2 e"]],
  [968,["a f c d","f a:1 b e","f d a:1 e","f e a d","f a b c d","f a:1 c b e"],["f d a e","f e a:1 d","f a:1 b c","f a c b"]],
- [969,["a c d b","a e d b","a c f b","a e f b","a d c b","a d c f b"],["a d b e","a c b d","d a c b","a c b f"]],
+ [969,["a d c b","d c a b","d a:1 c b","d c a:1 e b","c d f a b","c d a:1 f e b","c d a:1 e f b"],["d c a:1 b","c d a b","c a:1 d e b","d c a:1 f b","c d a:1 f b"]],
  [970,["a b c d f","a c b d f","b a c d f","b c a d f","b c d a:1 e f","a b d c e f","a:1 b c f d"],["b c d f a","a d b c f","b c d a:1 f","a b c d","a:1 b c d"]],
  [971,["a b c d e f","d e c a b f","c a d b e f","d c a e b f","c d a e b f"],["d a e c b f","a d b e c f","a b c e d f","a f b c d e","a b c d e"]],
  [972,["a:2 d e","e a:2 d","b c e d","d e c b","b e a:2 d","e a:2 c d"],["d a:2 e","a d e","b d e","a c d e"]],
@@ -145,12 +145,12 @@ test('named near misses disagree on a measured target cell',()=>{
   [961,"a c b",4,4,"B","K"],
   [962,"b c a",2,2,"O","K"],
   [963,"a b d c f",2,2,"B","O"],
-  [964,"a b c",2,2,"B","K"],
+  [964,"a:2 b c",5,1,"O","B"],
   [965,"a c b",2,2,"B","K"],
   [966,"e f a b",4,3,"K","O"],
   [967,"a b:2 c f e",5,4,".","B"],
   [968,"f d a e",2,3,"B","O"],
-  [969,"a d b e",4,4,"K","O"],
+  [969,"d c a:1 b",4,2,"O","B"],
   [970,"b c d f a",1,3,"O","B"],
   [971,"d a e c b f",2,2,"B","K"],
   [972,"d a:2 e",5,5,"B","O"],
@@ -171,4 +171,31 @@ test('named near misses disagree on a measured target cell',()=>{
   assert.equal(cell(id,path,x,y),actual,id+' '+path);
   assert.equal(levelFor(id).target[y-1][x-1],wanted,id+' target');
  }
+});
+
+test('0963 an already printed lower mark permits the narrow pen, not an early upper mark',()=>{
+ const l=levelFor(963);
+ assert.ok(won(l,decode('a c e b f')));
+ assert.equal(cell(963,'a b e c f',2,2),'B');
+ assert.equal(l.target[1][1],'O');
+ assert.ok(!won(l,decode('a b e c f')));
+});
+test('0964 a late wide orange angle defeats the turned circle; straight needs the small glare',()=>{
+ const l=levelFor(964);
+ assert.ok(won(l,decode('c a:2 b')));
+ assert.ok(won(l,decode('a:2 b e')));
+ assert.equal(cell(964,'a:2 b c',5,1),'O');
+ assert.equal(l.target[0][4],'B');
+ assert.equal(cell(964,'a b e',5,1),'.');
+ assert.ok(won(l,decode('a d b e')));
+});
+test('0969 two early mistakes require distinct blue fixes before the dark support',()=>{
+ const l=levelFor(969);
+ assert.ok(won(l,decode('d c a b')));
+ assert.equal(cell(969,'c d a:1 f b',4,2),'O');
+ assert.equal(cell(969,'c a:1 d e b',5,2),'O');
+ assert.equal(l.target[1][3],'B');
+ assert.equal(l.target[1][4],'B');
+ assert.ok(won(l,decode('c d a:1 e f b')));
+ assert.ok(won(l,decode('c d a:1 f e b')));
 });
