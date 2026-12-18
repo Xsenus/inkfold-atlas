@@ -26846,5 +26846,861 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0817",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Край раковины",
+    "teachingObjective": "При 0° выступ закроет тёмная ложбинка. После 180° оставьте гладкий кирпичный край поверх выступа. У зубчатого края есть собственный выступ у синей точки.",
+    "signatureVersion": 2,
+    "signature": "63d403709e3c622171fc35cbda88eb623e397cd22f5a5823b49f40fd2df7272e",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0818",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Налёт у створки",
+    "teachingObjective": "Обычный кирпичный налёт нужно закрыть нижней скобой. Со светлым налётом оставьте синюю линию поверх его выступа. Короткая линия не задевает нижний тёмный край.",
+    "signatureVersion": 2,
+    "signature": "8b747f1c7f2ec6b4b13cc627e04ed2740f1d8ce3eeffc634dca7020c963690de",
+    "nodes": 179,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0819",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Рельеф гребня",
+    "teachingObjective": "При 0° тёмная борозда закроет два выступа рельефа. При 180° их вернёт синий усик. Если усик широкий, его собственный край ляжет под малую тёмную борозду.",
+    "signatureVersion": 2,
+    "signature": "d5764a8e7b33a0119a7429b173055e97ef5acc0849efd6f86cab404830bba8e6",
+    "nodes": 155,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0820",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Открытая спираль",
+    "teachingObjective": "Широкая правка идёт раньше синей полосы: полоса вернёт узкую клетку. Малая правка эту клетку не захватывает. В обоих случаях правку кладите поверх кирпичного хвоста.",
+    "signatureVersion": 2,
+    "signature": "30a8ef997e1cfc798589b77c326f3c129a28f81491c5f252b1c32a5ed609b8a2",
+    "nodes": 87,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0821",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Две капли",
+    "teachingObjective": "Кончик формы в 0° закрывает кирпичная капля, в 180° тёмная кромка. Если кромка широкая, отпечатайте её до синей пары; поворот тогда изменит допустимую очередь.",
+    "signatureVersion": 2,
+    "signature": "bacf6c21dd9c344d8e256ba9dfbd96e2298e13b8b14573f0ceb61ab9e5be8b4e",
+    "nodes": 24,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0822",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Кольцо у шва",
+    "teachingObjective": "Правую синюю точку ставьте после пояса, если широкая полоса уже легла. Левой точке нужен другой порядок: под тёмный пояс, а широкую полосу тогда можно опустить позже.",
+    "signatureVersion": 2,
+    "signature": "bfa7b8e0e6228271cc7504cbace1ac31801542e3f834713e17eaca892d26089e",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0823",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Скол у горловины",
+    "teachingObjective": "У синей рамки в 0° край можно оставить поверх тёмного уступа. Если развернули её, боковая синяя правка нужна поверх уступа; кирпичный шов накроет дальние клетки правки.",
+    "signatureVersion": 2,
+    "signature": "1e15ae32e66941e1bb0b90606967441958f1388b061c0a68f8f5b02efbc249ce",
+    "nodes": 36,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0824",
+    "revision": 1,
+    "family": "shell-impressions",
+    "seriesId": "shell-impressions",
+    "series": "Оттиски раковин",
+    "name": "Створки под прессом",
+    "teachingObjective": "В 0° поворотную створку поставьте до синей черты; в 180° её выступ закроет тёмный надрез. Синяя накладка завершает середину после надреза и кирпичного седла, а тёмный корешок закрывает её нижний след.",
+    "signatureVersion": 2,
+    "signature": "dfec4e71ada4bdb92e1d0892f05e5e54651df4a8219308ab976290c1ddc16ba6",
+    "nodes": 2033,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0825",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Ребро веера",
+    "teachingObjective": "Длинное ребро спрячьте под узкий шарнир. Боковое ребро перекрывает кирпичная створка; другая створка заходит на его первую синюю клетку.",
+    "signatureVersion": 2,
+    "signature": "73932c4627ac7bb94c9b1d74683d753c8046d908ce4d0e0b6444b35898c31b86",
+    "nodes": 86,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0826",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Складка у ручки",
+    "teachingObjective": "Полный стержень должен лечь перед короткой синей кромкой. Малая опора не задевает её яркую клетку и может закрыть выступ широкой кромки после неё.",
+    "signatureVersion": 2,
+    "signature": "5c0d1cc5a7d353758b97f588371bb21d3d54812beff80241bdfe7b8a18cb6c6b",
+    "nodes": 49,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0827",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Крапины на ткани",
+    "teachingObjective": "Расширенная полоса заходит на кирпичную клетку. Если она уже отпечатана, нижний кирпичный узор вернёт эту клетку, а короткая синяя пара после него поправит середину.",
+    "signatureVersion": 2,
+    "signature": "cc62dd51b1da0ba81afdb997624082bc51683aadaeff39bc22aa5bf1a64e586a",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0828",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Роспись на ткани",
+    "teachingObjective": "Роспись оставьте после синей полосы. Синее донце можно передвинуть, пока задний край не нанесён. Если этот край широкий, положите его до синей полосы.",
+    "signatureVersion": 2,
+    "signature": "24a1908feadfd8958d6fe24063c26f3961860bf35e1fa20ee1351441c4003af5",
+    "nodes": 28,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0829",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Две складки",
+    "teachingObjective": "При 0° синяя полоска закрывает одну кирпичную складку; другая уходит под тёмный край. В 180° обе спорные клетки можно закрыть тёмным оттиском.",
+    "signatureVersion": 2,
+    "signature": "725a39a15a9fc47aef647794198922f4a7e37659aab38f62ddabe68f92848b82",
+    "nodes": 161,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0830",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Пятно на ткани",
+    "teachingObjective": "Кирпичную отметку положите до малой синей правки. Широкая правка заходит на тёмный угол, поэтому её можно отпечатать раньше, но оставьте малую для позднего синего края.",
+    "signatureVersion": 2,
+    "signature": "749708088054851bac3fe91d3030c4174d6b104cde96f099fc6518453d2b1647",
+    "nodes": 83,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0831",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Веер с печатью",
+    "teachingObjective": "Обе поворотные формы оставляют выступы под тёмным основанием. Светлая полоса восстанавливает середину после кирпичной формы. После широкой опоры полосу нельзя потратить раньше.",
+    "signatureVersion": 2,
+    "signature": "b8197d7515a98853c9b982eb08fc8127a8db93f3bd88d9aa1335c3ffd4b1c280",
+    "nodes": 468,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0832",
+    "revision": 1,
+    "family": "paper-fans",
+    "seriesId": "paper-fans",
+    "series": "Бумажные веера",
+    "name": "Веер без залома",
+    "teachingObjective": "В 0° выступ створки закрывает тёмная стойка. В 180° его можно оставить до синей полосы. Кант ставьте поверх синей полосы, а нижнюю скобу после канта.",
+    "signatureVersion": 2,
+    "signature": "ebb947e5168b615964016e5705d4828f3ebb9d7772383c04cbcf04b39933c2a6",
+    "nodes": 230,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0833",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Следы грабель",
+    "teachingObjective": "С основной синей линией обычные зубья идут после неё, а кирпичный край возвращает последнюю клетку. Короткие зубья оставляют клетку открытой и разрешают широкую кирпичную форму раньше.",
+    "signatureVersion": 2,
+    "signature": "8ec8ce267464713674bfe35506b16d389ce33360f790210b842a99b0cc42ab7b",
+    "nodes": 92,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0834",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Трёхзубец",
+    "teachingObjective": "Большую синюю полосу ставьте до обычной земли. Если земля узкая, короткая полоса может идти после неё: она не закроет кирпичную клетку у дальнего зубца.",
+    "signatureVersion": 2,
+    "signature": "0d07aa318d7c5a5476218fa34f986b16210848e1f65a07258ed49707c9fd2c69",
+    "nodes": 17,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0835",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Черенок и обруч",
+    "teachingObjective": "Длинную насечку можно исправить широкой кирпичной меткой поверх неё. Узкая метка не закрывает ту лишнюю клетку. Обруч оставьте раньше метки у края.",
+    "signatureVersion": 2,
+    "signature": "24be5d544ab7055570fab0898f7aa7367122aecbe3acdba16f3c075eadc285f5",
+    "nodes": 13,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0836",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Ковшик для земли",
+    "teachingObjective": "Полная кирпичная поправка заходит на синюю риску, поэтому после неё верните риску. Короткая поправка не задевает риску. Не тратьте поправку до тёмного ковша.",
+    "signatureVersion": 2,
+    "signature": "4f357da6059878d958a7bfca5c80f018acb2428dc14502826437e8f2628de64f",
+    "nodes": 84,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0837",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Пустой след совка",
+    "teachingObjective": "Для длинной тёмной формы сначала сделайте тёмный оттиск, затем широкую синюю полосу и верхнюю кирпичную кромку. Нижняя кромка и короткий тёмный след позволяют оставить синюю малую полосу на конец.",
+    "signatureVersion": 2,
+    "signature": "b03efdbb2c7f689c881418be1b8aad722829c5d28fc52ea43f50139a4ca3ed4c",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0838",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Петля ножниц",
+    "teachingObjective": "Обычная петля кладётся до синей отметки. Петля с выступом может идти позже, но низ её выступа накроет нижняя кирпичная метка. Короткое лезвие поставьте раньше синей отметки.",
+    "signatureVersion": 2,
+    "signature": "25cb624d7c372200d6b329a8a1cbba1f208d7b689d1da67fcc1b1c3267318240",
+    "nodes": 421,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0839",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Зубцы на схеме",
+    "teachingObjective": "После широкой насечки верните синюю клетку коротким концом. Узкая насечка не доходит до синего штриха, но должна закрыть кирпичный след в своих клетках.",
+    "signatureVersion": 2,
+    "signature": "69e83b29a68ec1168c811581871b54b38f011519faa4ed40634f8dba2aeffddb",
+    "nodes": 250,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0840",
+    "revision": 1,
+    "family": "garden-tools",
+    "seriesId": "garden-tools",
+    "series": "Садовые инструменты",
+    "name": "Грядка на плане",
+    "teachingObjective": "В 0° после линии нужен кирпичный номер, в 180° её выступ закрывает тёмная заслонка. Синяя табличка идёт после начертания бортика, а тёмная отметка возвращает край.",
+    "signatureVersion": 2,
+    "signature": "04c9e74326ee6c10484036b86a5f2c620badb80b87a55ae995a012652da2c45d",
+    "nodes": 538,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
   }
 ]
