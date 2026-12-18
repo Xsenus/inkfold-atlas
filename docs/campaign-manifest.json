@@ -24418,5 +24418,825 @@
         "turn": 0
       }
     ]
+  },
+  {
+    "id": "IA-0745",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Два глаза на ветру",
+    "teachingObjective": "Общая пара даёт оба знака. Если берёте два отдельных знака, оба ставьте до кирпичного угла: он перекроет общую лишнюю клетку.",
+    "signatureVersion": 2,
+    "signature": "bbec28bdbb5b8d783d8d6ffe446ed7e77d2fdbdc63d07f91351d8736e40a14b8",
+    "nodes": 94,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0746",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Бирка верхнего паруса",
+    "teachingObjective": "В 0° номер нужен до синей полосы и тёмной черты. При полуобороте добавьте верхнюю точку, а тёмную черту и складку оставьте после номера.",
+    "signatureVersion": 2,
+    "signature": "e22507c5404d5a0f94c957f70b3431b2cf1a16bc257d9e8434f359a3fe521b9d",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0747",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Полосы в обратном порядке",
+    "teachingObjective": "Правую кирпичную полосу кладите до общей каймы. Если левая полоса или тёмная линия уже перекрыла часть синей каймы, поздняя синяя лента восстановит эти клетки.",
+    "signatureVersion": 2,
+    "signature": "b80346e1716820ee883e5cf7a85eb317a75fb076a67035fc98880d0f7ac2ad19",
+    "nodes": 11,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0748",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Флаг судьи у старта",
+    "teachingObjective": "Синюю полосу в 90° ставьте до судейской ленты в 180°. Тёмная фигура идёт после ленты. Малую синюю полоску оставьте после фигуры, у двух остальных малых форм свободный порядок.",
+    "signatureVersion": 2,
+    "signature": "491849e11c16ff48a21e2c851726aea58114aa3d62ea121a1d719b19a6f1521a",
+    "nodes": 2400,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0749",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Флаг у буя",
+    "teachingObjective": "Большой ромб кладите до тёмной складки. Точку у буя ставьте после синей волны и тёмной складки: без неё одна клетка будет не кирпичной.",
+    "signatureVersion": 2,
+    "signature": "934eb7ee4efd51707cfb25917620b7f3b16a0102175d425a19197157ecf0f2cb",
+    "nodes": 30,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0750",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Косая черта на ветру",
+    "teachingObjective": "Косую черту в 180° ставьте до левой кирпичной кромки и тёмной бахромы. Правая кромка идёт после бахромы, а синяя короткая черта после левой кромки.",
+    "signatureVersion": 2,
+    "signature": "f6ad6291cc902685080c4e491078f135383db203384fabe89273b99298f39a46",
+    "nodes": 1513,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0751",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Точка над прямым углом",
+    "teachingObjective": "На коротком пути широкая отметка идёт до синей пары. Если пара уже отпечатана, берите малую кирпичную отметку или оставьте запасную синюю точку после широкой.",
+    "signatureVersion": 2,
+    "signature": "0acb287233d9d1c64229d79508f5e2dc82999c8947becb17939b7bffd47ec31d",
+    "nodes": 8,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0752",
+    "revision": 1,
+    "family": "regatta-flags",
+    "seriesId": "regatta-flags",
+    "series": "Флаги регаты",
+    "name": "Штиль после сигнала",
+    "teachingObjective": "Ломаная в 90° нужна до тёмной рамы и поздней метки. Если взяли большую синюю дугу в 180°, насечка и поздняя метка должны лечь после дуги. Малая синяя дуга нужна после насечки.",
+    "signatureVersion": 2,
+    "signature": "b00dd5f9f5c62584157a5e63652deae2509cb2f5c8e64b1e5300530722c8510e",
+    "nodes": 882,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0753",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Полоска годичных колец",
+    "teachingObjective": "Широкую синюю линию можно заменить двумя узкими. Широкую линию или малую линию кладите до борозды; отдельную кромку кольца можно и после неё.",
+    "signatureVersion": 2,
+    "signature": "54c16baa92b83ff1e6754b036be1737ca875ba8aaf0b931fff5abd99592d9e87",
+    "nodes": 26,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0754",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Край узкой стамески",
+    "teachingObjective": "Крупный скол нужен до синей выемки, малый не трогает её. Кирпичную насечку и тёмную малую насечку кладите после выемки, между ними свободный порядок.",
+    "signatureVersion": 2,
+    "signature": "755dd26865d3d5fb5b24751bd2f91c73775a00c5bc5d904b9c5189c739b2d54a",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0755",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Три грани печатной доски",
+    "teachingObjective": "Длинную отливку кладите до диагонали и кирпичного края. Если оба уже на листе, тёмная малая грань и кирпичная малая точка вернут две разные клетки после отливки.",
+    "signatureVersion": 2,
+    "signature": "4503f5298bddf67e2fa92299a807dcb233ebacb647530bd5bb39817da3b2cd4d",
+    "nodes": 10,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0756",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Сушка доски у окна",
+    "teachingObjective": "Без малой синей поправки кладите кирпичную зарубку до синей линии. Если зарубка легла после линии, поправка возвращает синюю клетку; нож в 180° всё равно после зарубки.",
+    "signatureVersion": 2,
+    "signature": "72d0f0e0bcc06b5e3dd2ca591e12c9139a636fa774fbb500b80232e4efe81196",
+    "nodes": 294,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0757",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Выбоина на светлой доске",
+    "teachingObjective": "Широкая проба пачкает чистое поле. Верхней достаточно. Если добавили нижнюю без тёмного нижнего следа, её лишние клетки закроют тёмный край доски и кирпичный широкий след.",
+    "signatureVersion": 2,
+    "signature": "0cfa4899feee1aac01cb85cfb85fec1142de7212f9cfc267f430cef696620ca8",
+    "nodes": 417,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0758",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Знак с двумя зарубками",
+    "teachingObjective": "Тёмная длинная форма и синяя линия резца идут до кирпичной метки. Короткие варианты её не задевают; тёмная узкая зарубка нужна отдельно.",
+    "signatureVersion": 2,
+    "signature": "61b37103612cf60509b968ab50521dc99878b8ee9336fb144eba4e94aaf60bce",
+    "nodes": 47,
+    "verifiedRecipe": [
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0759",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Склейка после пресса",
+    "teachingObjective": "Пятно клея кладите до большой рамы и крайней риски. Малую кирпичную отметку вместо него можно ставить после крайней риски, но до большой рамы. Короткую синюю полоску оставьте после рамы.",
+    "signatureVersion": 2,
+    "signature": "c4f5e4551d3f15b46039bc79fea624cc046a1e768e7ffcb5b35b3b899ae40b4b",
+    "nodes": 462,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0760",
+    "revision": 1,
+    "family": "carving-blocks",
+    "seriesId": "carving-blocks",
+    "series": "Резные доски",
+    "name": "Краска в резном канале",
+    "teachingObjective": "Синяя пластина в 180° и кирпичный край в 90° нужны до широкого тёмного края. Малая синяя риска идёт после малой тёмной рамки и кирпичной поперечины, но до широкого края.",
+    "signatureVersion": 2,
+    "signature": "4b9e4f8ffb5e2dd7810e8cad9a9eb0a537c3c3d787a7476b32fdc2bb3e9982a1",
+    "nodes": 1290,
+    "verifiedRecipe": [
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0761",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Вход в узкий лаз",
+    "teachingObjective": "Широкая синяя метка нужна до камня и выбранного кирпичного знака. Боковая точка сдвигает только камень на потом. Кирпичная малая точка тоже нужна до камня.",
+    "signatureVersion": 2,
+    "signature": "cc6238b6b03c9c50b721b25d98a05ae56efa3369e3bbc83ccd1534013dff0a86",
+    "nodes": 36,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0762",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Эхо у развилки",
+    "teachingObjective": "Длинная стрелка идёт до трассы, а трасса до тёмного порога. На пути только с длинной стрелкой кирпичная точка нужна после порога. Малую стрелку можно поставить уже после порога.",
+    "signatureVersion": 2,
+    "signature": "b1b7608af2f620e9aea740ea49b431722a4c7807a241ee8d4592c6d404425003",
+    "nodes": 86,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0763",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "След короткого маршрута",
+    "teachingObjective": "Цельная тропа нужна до порога и указателя. С отдельными половинами левый след раньше указателя, правый раньше порога; порядок половин между собой свободный.",
+    "signatureVersion": 2,
+    "signature": "6d18bcb536b3fa5837cb27869e16f6df18f6d44a8528b5d0412b0f4016c5f4ff",
+    "nodes": 24,
+    "verifiedRecipe": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0764",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Поворот у выемки",
+    "teachingObjective": "Синяя выемка в 180° идёт до поворотного порога. В 90° без нижнего порога край кладите раньше поворотного, в 270° после него, а затем нижний порог и указатель. Синяя поправка нужна после поворотного порога.",
+    "signatureVersion": 2,
+    "signature": "4633f50dd72c9fc54d984e6ad948ddb07ebc93f4f6755573b9b249c56ef756c4",
+    "nodes": 273,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 1
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0765",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Над подземным ручьём",
+    "teachingObjective": "Синяя вода нужна до правой скобы. Целая доска может идти и после воды. Если взяли только малую вместо целой, поздняя доска нужна после воды, чтобы тёмное деление не пропало.",
+    "signatureVersion": 2,
+    "signature": "3deac8cba76828150fd5b05074c82a779ea9ac35d7c8d7aa950f4e8ee586f033",
+    "nodes": 29,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0766",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Зарубки на стене",
+    "teachingObjective": "Синяя отметка идёт до малого тёмного следа. В варианте с длинным следом после синей отметки ещё нужны кирпичная зарубка и синяя малая отметка: они возвращают разные клетки.",
+    "signatureVersion": 2,
+    "signature": "74fa55a65ae6e7a9be18fa7f85e97a2b9e8e9995ba8066f72f4beb5887cc33e6",
+    "nodes": 87,
+    "verifiedRecipe": [
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0767",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Указатель под сводом",
+    "teachingObjective": "Без запасных оттисков синий указатель в 180° идёт до кирпичной малой метки и широкой тёмной дуги. Если они уже на листе, после указателя кирпичная дуга вернёт кирпичные клетки, крайняя тёмная дуга вернёт тёмную.",
+    "signatureVersion": 2,
+    "signature": "67262d99068a3273ef8a50a368adcd1726fa143a57dedcd708efed48697788c9",
+    "nodes": 23,
+    "verifiedRecipe": [
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "a",
+        "turn": 2
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "f",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0768",
+    "revision": 1,
+    "family": "cave-maps",
+    "seriesId": "cave-maps",
+    "series": "Карты пещер",
+    "name": "Письмо из пещеры",
+    "teachingObjective": "Синяя дуга в 90° нужна до арки и конечной кромки. Кирпичная дуга в 0° ставится раньше синей дуги и малой синей поправки; в 180° раньше арки и конечной кромки.",
+    "signatureVersion": 2,
+    "signature": "1fc4db9049e2b82638c0e06b6d7400a91a91f83abf626b520d6fda967bbdd46b",
+    "nodes": 1180,
+    "verifiedRecipe": [
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 2
+      },
+      {
+        "id": "a",
+        "turn": 1
+      },
+      {
+        "id": "f",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
   }
 ]
