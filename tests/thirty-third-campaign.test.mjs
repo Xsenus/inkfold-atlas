@@ -50,11 +50,11 @@ for(const entry of proof)test(entry.id+' strict minimum, winning replay and fail
 const cases=[
  [769,["e a d","a e d f","e c b d"],["a e d","e d a"]],
  [770,["a b c e","e d c b","b d c e"],["b c a e","b e c d"]],
- [771,["a b c e","b c d e","e d c b"],["b c e a","b c e d"]],
+ [771,["a b c e","b c d e","e d c b","b c a f e"],["b c e a","b c e d","b c a e"]],
  [772,["a:2 b e c d","a:2 b c d e f","f e a:2 b c d"],["a:2 b c d e","a:2 b:2 e c d f"]],
  [773,["b c d","d e c","c d e f"],["e a c d f","c d e"]],
  [774,["a c d e f","d f c e b","a d f c e"],["c d a e f","a c f d e"]],
- [775,["a c d e","b d e f","a d e f"],["b d e c","c d e a"]],
+ [775,["a c d e","b d e f","a d e f","c e a f d","f e a c d"],["b d e c","c d e a","c e a d"]],
  [776,["a:1 b:2 c d e f","d a:1 c b:2 f e"],["a:3 b:2 c d e f","a:1 b:2 c f d e"]],
  [777,["a d e","c b e d","e a d"],["e b c d","d a e"]],
  [778,["a c e d","b e d f","f e d a"],["a e c d","b d e f"]],
@@ -66,7 +66,7 @@ const cases=[
  [784,["a:2 b c d e f","d e b a:2 f c"],["a:2 b c e d f","a:2 b:2 c d e f"]],
  [785,["a b c","a e c","d e c","d c e f"],["d c b f","d c e"]],
  [786,["a c d","c d a f e","b c d"],["c d a e f","c b d"]],
- [787,["a c d e","e d c a","b c d e"],["b e c d","e b d c"]],
+ [787,["a c d e","e d c a","b c d e","e b d c a"],["b e c d","e b d c"]],
  [788,["a:2 c d e f","b:1 f a:2 e c d"],["a c d e f","b:1 c d e f a:2"]],
  [789,["a d e","f d e","c e b d"],["e f d","d b c e"]],
  [790,["a b c e","e d a c"],["a c b e","a e b c"]],
@@ -90,10 +90,15 @@ test('repair order, compact paths and competing angles target different cells',(
  assert.equal(cell(769,'a e d f',3,2),'B');
  assert.equal(cell(770,'b e c d',3,2),'B');
  assert.equal(cell(770,'b d c e',3,2),'O');
+ assert.equal(cell(771,'b c a e',3,2),'K');
+ assert.equal(cell(771,'b c a f e',3,2),'B');
  assert.equal(cell(772,'a:2 b c d e',2,4),'B');
  assert.equal(cell(772,'a:2 b c d e f',2,4),'K');
  assert.equal(cell(773,'c d e',2,3),'B');
  assert.equal(cell(773,'c d e f',2,3),'K');
+ assert.equal(cell(775,'c e a d',1,4),'K');
+ assert.equal(cell(775,'c e a f d',1,4),'B');
+ assert.equal(cell(775,'f e a c d',1,4),'B');
  assert.equal(cell(780,'b:1 c a:2 d e',3,1),'B');
  assert.equal(cell(780,'b:1 c a:2 d e f',3,1),'K');
  assert.equal(cell(781,'e f d',4,3),'O');
@@ -102,6 +107,8 @@ test('repair order, compact paths and competing angles target different cells',(
  assert.equal(cell(785,'d c e f',4,3),'K');
  assert.equal(cell(786,'c d a e f',1,2),'O');
  assert.equal(cell(786,'c d a f e',1,2),'K');
+ assert.equal(cell(787,'e b d c',2,3),'B');
+ assert.equal(cell(787,'e b d c a',2,3),'O');
  assert.equal(cell(791,'b e a:2 c d',3,1),'K');
  assert.equal(cell(791,'b a:2 e c d',3,1),'B');
  assert.equal(cell(791,'b e a c d',3,1),'B');
