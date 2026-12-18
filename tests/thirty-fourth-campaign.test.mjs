@@ -53,7 +53,7 @@ const cases=[
  [794,["a c b e","a d c f","b a d c f"],["a c b f","a c d f"]],
  [795,["c a f d","e c b d","b c f d"],["a c e d","c f a d"]],
  [796,["a b d e c","a d b f c"],["a b d f c","a d b c f"]],
- [797,["b a c","a e c","e f d","b c:2 f d"],["b c:2 d","c:2 f d"]],
+ [797,["b a c","a e c","e f d","b c:2 f d","a c b d"],["b c:2 d","c:2 f d","a c b"]],
  [798,["a b c d","a c f e","f a c b d"],["a c f b","a c e f"]],
  [799,["e a b d c","f a:2 d c b","e d b a:2 c"],["b a d f c","f d c a:2 b"]],
  [800,["a b c d e f","c b:2 a d e f","d a:2 c e b:2 f"],["a:2 c b d e f","d a:2 c e f b:2"]],
@@ -62,7 +62,7 @@ const cases=[
  [803,["a c d f","f d a c","b e c f"],["e b c f","b c e f"]],
  [804,["a b d c e","a b c f e","a f b c e"],["a b c d e","a b d e c"]],
  [805,["a b c","c a:2 b","d e c"],["c a b","a:2 c d"]],
- [806,["b d c e","a d f e","a d c e"],["d a f e","a c d e"]],
+ [806,["b d c e","a d f e","a d c e","c b d f e"],["d a f e","a c d e","c b d e"]],
  [807,["b d c e","d a f e","a d c e"],["d b c e","d a e"]],
  [808,["a b d c e","b a:2 f e c","d b e a:2 c"],["b a c f e","c a:2 b d e"]],
  [809,["c a b","a:2 c b","a:2 d b","a e c"],["c a:2 b","a:2 b d"]],
@@ -88,6 +88,8 @@ test('verified clues have different winning routes and explicit failed paths',()
 const cell=(id,path,x,y)=>replay(levelFor(id),decode(path))[(y-1)*levelFor(id).target.length+x-1];
 test('visible repair and angle constraints leave the documented residue',()=>{
  const checks=[
+  [806,"c b d e","c b d f e",4,4,"O","B"],
+  [797,"a c b","a c b d",2,2,"O","B"],
   [793,"c a:2 b","a:2 c b",4,3,"B","O"],
   [794,"a c b f","a c b e",4,4,"O","B"],
   [796,"a b d f c","a d b f c",3,4,"K","O"],
