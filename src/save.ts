@@ -47,6 +47,11 @@ function addProof(progress:Progress,id:string,moves:Move[],alternative:Held):voi
   if(!shown)progress.album[id]=moves;
   else if(!sameRecipe(shown,moves))progress.held.push(alternative);
 }
+// A compatible unfinished historical receipt is offered separately. Keep all
+// opaque records and all completed proofs in the normal reconciliation path.
+function historicalProofs(s:Session|null,all:ReadonlyMap<string,Level>):Progress|null {
+  return s&&{album:s.album,held:s.held.filter(h=>!draftMoves(all.get(h.id),h))};
+}
 function combineProgress(preferred:Progress,other:readonly (Progress|null)[],
   all:ReadonlyMap<string,Level>):Progress {
   const result:Progress={album:{...preferred.album},held:[...preferred.held]};
@@ -133,7 +138,8 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
   observed.set(s,denied?null:bytes);
   if(!primary)warnings.push('Открыта запасная копия.');
   else if(backup){
-    const progress=combineProgress(s,[backup.session],new Map(catalog.map(l=>[l.id,l])));
+    const all=new Map(catalog.map(l=>[l.id,l]));
+    const progress=combineProgress(s,[historicalProofs(backup.session,all)],all);
     s.album=progress.album;s.held=progress.held;
     if(result.interrupted&&s.moves.length===0&&s.album[s.levelId])s.moves=s.album[s.levelId].map(m=>({...m}));
   }
@@ -217,7 +223,7 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
     if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return idle;
     const primaryData=readForWrite(old,catalog), backupData=readForWrite(backup,catalog);
     if(!primaryData&&!backupData&&(old!==null||backup!==null))return idle;
-    const progress=combineProgress(s,[primaryData,backupData],all);
+    const progress=combineProgress(s,[primaryData,historicalProofs(backupData,all)],all);
     const album=albumRecords(progress.album,all);
     const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:progress.held};
     const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
@@ -245,4 +251,145 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
 
 export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
   return writeSession(store,catalog,s).primary==='confirmed';
+}
+
+function encodeSession(catalog:Level[],s:Session):string|null {
+  const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
+  if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return null;
+  const album:Record<string,{revision:number;moves:Move[]}>={};
+  for(const [id,moves] of Object.entries(s.album)){
+    const ll=all.get(id);
+    if(!ll||!recipe(ll,moves)||!won(ll,moves))return null;
+    album[id]={revision:ll.revision,moves};
+  }
+  const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:s.held};
+  const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
+  return raw;
+}
+
+export type SlotSnapshot=readonly [string|null,string|null];
+const capture=(store:Store):SlotSnapshot=>[store.getItem(SLOTS[0]),store.getItem(SLOTS[1])];
+const sameSlots=(a:SlotSnapshot,b:SlotSnapshot)=>a[0]===b[0]&&a[1]===b[1];
+export type DraftChoice={index:number;id:string;moves:Move[]};
+function draftMoves(l:Level|undefined,h:Held):Move[]|null {
+  if(!l||h.kind!=='current'||!object(h.value)||h.value.revision!==l.revision
+    ||Object.keys(h.value).length!==2||!Object.hasOwn(h.value,'moves'))return null;
+  const m=h.value.moves;
+  if(!recipe(l,m)||!m.length||m.some(move=>Object.keys(move).length!==2))return null;
+  // The normal press stops at the first exact match. A later non-winning board is not a draft.
+  if(m.some((_,i)=>won(l,m.slice(0,i+1))))return null;
+  return m.map(({id,turn})=>({id,turn}));
+}
+// Only the chooser compares the transcript semantically. The raw records and
+// storage snapshots still retain their original field order and stay exact.
+const draftKey=(id:string,moves:Move[]):string=>JSON.stringify([id,moves.map(({id,turn})=>[id,turn])]);
+function distinctDrafts(catalog:Level[],held:Held[],seen:Set<string>):DraftChoice[]{
+  const all=new Map(catalog.map(l=>[l.id,l]));
+  return held.flatMap((h,index)=>{
+    const moves=draftMoves(all.get(h.id),h);
+    if(!moves)return [];
+    const key=draftKey(h.id,moves);
+    if(seen.has(key))return [];
+    seen.add(key);
+    return [{index,id:h.id,moves}];
+  });
+}
+export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
+  return distinctDrafts(catalog,s.held,new Set([draftKey(s.levelId,s.moves)]));
+}
+
+// Cache the archive independently of the workspace: a press or an undo can
+// change the offer without touching the archived array. Only one matching
+// transcript can be hidden from the already-distinct choices.
+export function makeDraftOffer(catalog:Level[],s:Session):(workspace:Pick<Session,'levelId'|'moves'>)=>boolean {
+  const choices=distinctDrafts(catalog,s.held,new Set());
+  if(choices.length!==1){const multiple=choices.length>1;return ()=>multiple;}
+  const only=choices[0], key=draftKey(only.id,only.moves);
+  return ({levelId,moves})=>draftKey(levelId,moves)!==key;
+}
+
+function comparable(s:Session):string {
+  return JSON.stringify([s.levelId,s.moves,Object.keys(s.album).sort().map(id=>[id,s.album[id]]),
+    s.muted,s.patterns,s.held.map(heldKey)]);
+}
+type DraftOrigin='primary'|'historical';
+type DraftOpen={status:'ready';origin:DraftOrigin;slots:SlotSnapshot;initial:string;choices:DraftChoice[]}
+  |{status:'stale'|'blocked'|'empty'};
+function historicSource(catalog:Level[],slots:SlotSnapshot):Session|null {
+  if(slots[0]===null||slots[1]===null)return null;
+  try{
+    // If primary is unusable, loadSession already reads backup as the workspace, not as an extra archive.
+    read(slots[0],catalog);
+    return read(slots[1],catalog).session;
+  }catch{return null;}
+}
+function choicesFor(catalog:Level[],s:Session,scope:DraftOrigin,slots:SlotSnapshot):DraftChoice[]{
+  const current=listHeldDrafts(catalog,s);
+  if(scope==='primary')return current;
+  const previous=historicSource(catalog,slots);
+  if(!previous)return [];
+  // Exclude the live workspace and current archive, but not the inactive workspace of that copy.
+  const present=new Set([draftKey(s.levelId,s.moves),...current.map(d=>draftKey(d.id,d.moves))]);
+  return distinctDrafts(catalog,previous.held,present);
+}
+export function openHeldDrafts(store:Store,catalog:Level[],s:Session,origin:DraftOrigin='primary'):DraftOpen{
+  try{
+    const slots=capture(store),snapshot={getItem:(k:string)=>k===SLOTS[0]?slots[0]:slots[1],setItem:()=>{throw Error('read only')}};
+    const seen=observed.get(s);
+    if(seen&&!sameSlots(seen,slots))return {status:'stale'};
+    const loaded=loadSession(snapshot,catalog);
+    if(!loaded.writable)return {status:'blocked'};
+    const initial=comparable(s);
+    if(comparable(loaded.s)!==initial)return {status:'stale'};
+    const choices=choicesFor(catalog,s,origin,slots);
+    return choices.length?{status:'ready',origin,slots,initial,choices}:{status:'empty'};
+  }catch{return {status:'blocked'};}
+}
+
+export type DraftRestore={status:'restored';s:Session}
+  |{status:'stale'|'blocked'|'missing'|'too-large'|'not-written'|'unknown'};
+export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
+  selection:Extract<DraftOpen,{status:'ready'}>,index:number):DraftRestore {
+  let intended:string|null=null,next:Session|undefined;
+  try{
+    if(comparable(s)!==selection.initial||!sameSlots(capture(store),selection.slots))return {status:'stale'};
+    if(!selection.choices.some(c=>c.index===index))return {status:'missing'};
+    const selected=choicesFor(catalog,s,selection.origin,selection.slots).find(c=>c.index===index);
+    if(!selected)return {status:'missing'};
+    const moves=selected.moves;
+    const held=selection.origin==='primary'?s.held.filter((_,i)=>i!==index):[...s.held];
+    const current=catalog.find(l=>l.id===s.levelId);
+    if(!current||!recipe(current,s.moves))return {status:'blocked'};
+    if(s.moves.length&&!won(current,s.moves)){
+      const fallback={kind:'current' as const,id:current.id,value:{revision:current.revision,moves:s.moves}};
+      if(!draftMoves(current,fallback))return {status:'blocked'};
+      const key=draftKey(current.id,s.moves);
+      const alreadyHeld=held.some(h=>{
+        if(h.id!==current.id)return false;
+        const archived=draftMoves(current,h);
+        return archived!==null&&draftKey(h.id,archived)===key;
+      });
+      if(key!==draftKey(selected.id,moves)&&!alreadyHeld)held.push(fallback);
+    }
+    next={...s,levelId:selected.id,moves,held:uniqueHeld(held)};
+    try{intended=encodeSession(catalog,next);}
+    catch(err){return {status:err instanceof ProtectedPersistence?'too-large':'blocked'};}
+    if(intended===null)return {status:'blocked'};
+  }catch{return {status:'blocked'};}
+  // Restoring is not an ordinary autosave: never rotate or touch the historical slot.
+  try{if(!sameSlots(capture(store),selection.slots))return {status:'stale'};}
+  catch{return {status:'blocked'};}
+  try{store.setItem(SLOTS[0],intended);}
+  catch{/* A failing adapter may not know whether the write took effect. Read it back. */}
+  try{
+    const primary=store.getItem(SLOTS[0]);
+    if(primary===intended){
+      // The caller may either adopt the result or update its existing session in place.
+      const snapshot:Snapshot=[primary,selection.slots[1]];
+      observed.set(s,snapshot);observed.set(next!,snapshot);
+      return {status:'restored',s:next!};
+    }
+    const backup=store.getItem(SLOTS[1]);
+    return {status:sameSlots([primary,backup],selection.slots)?'not-written':'unknown'};
+  }catch{return {status:'unknown'};}
 }

@@ -31,6 +31,16 @@
     </div>
   </section>
   <p id="warning" role="status"></p>
+  <div class="draft-offers"><button type="button" id="draft-open" hidden>Восстановить черновик</button><button type="button" id="draft-backup-open" hidden>Резервные черновики</button><p id="draft-status" role="status"></p></div>
+<dialog id="draft-dialog" class="draft-dialog" aria-labelledby="draft-title">
+  <h2 id="draft-title">Восстановление черновика</h2>
+  <p>Это незаконченный отпечаток, не принятый заказ. Если на рабочем листе есть другой черновик, он останется в архиве.</p>
+  <p id="draft-historical-note" hidden>Это более ранний снимок, не рабочий список. Его копии не меняются при восстановлении и могут остаться доступны здесь после следующих ходов.</p>
+  <label for="draft-select">Черновик для восстановления</label><select id="draft-select"></select>
+  <div class="actions"><button type="button" id="draft-prev">← Назад</button><span id="draft-page"></span><button type="button" id="draft-next">Дальше →</button></div>
+  <p id="draft-detail" role="status"></p><p id="draft-error" role="status"></p>
+  <div class="actions"><button type="button" id="draft-cancel">Отмена</button><button type="button" class="primary" id="draft-apply" disabled>Восстановить выбранный черновик</button></div>
+</dialog>
   <section class="archive"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><p>Выберите серию и лист. Галочка отмечает принятый отпечаток.</p><nav id="album" aria-label="Альбом заказов"></nav></section>
   <footer><span id="series-footer"></span> · Атлас оттисков</footer>
 </main><script type="module" src="/src/main.ts"></script></body>

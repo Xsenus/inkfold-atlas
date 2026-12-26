@@ -95,3 +95,9 @@ footer {border-top:1px solid var(--line);color:var(--muted);padding:1rem 0;font-
   .plate[aria-pressed="true"],.toggles button[aria-pressed="true"],.archive nav button[aria-current] {outline:2px dashed Highlight;outline-offset:-5px;}
   .plate[aria-pressed="true"]:focus-visible,.toggles button[aria-pressed="true"]:focus-visible,.archive nav button[aria-current]:focus-visible,:where(button,input,a,[tabindex]):focus-visible {outline:3px solid Highlight;outline-offset:2px;}
 }
+
+.draft-dialog{width:min(calc(100% - 24px),38rem);max-height:calc(100% - 24px);overflow:auto;background:#fffaea;color:inherit;border:1px solid #625d50;padding:18px}.draft-dialog::backdrop{background:#302e4290}.draft-dialog select{display:block;width:100%;min-height:44px;margin-top:6px;font:inherit;color:inherit;background:#fcf7e8;border:1px solid #6c6657;border-radius:4px}.draft-dialog .actions{gap:8px 12px}.draft-dialog .actions button{flex:0 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}.draft-dialog p{overflow-wrap:anywhere}#draft-status:empty,#draft-error:empty{display:none}
+
+.draft-offers{display:flex;gap:8px;flex-wrap:wrap;align-items:start}.draft-offers #draft-status{flex-basis:100%;margin:0 0 8px}
+.draft-offers #draft-status:empty{display:none}
+.draft-dialog .actions{display:flex;flex-wrap:wrap;align-items:center}
