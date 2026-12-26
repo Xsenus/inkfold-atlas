@@ -87,11 +87,24 @@ export function startGame(catalog:Campaign){
     // Commit the move and album synchronously; no animation callback owns game state.
     keep();if(firstWin)album.complete(order());selected=null;message=ok?'Заказ принят. '+level().note:'Напечатано: '+p.title+'.';
     chime(ok);render();const target=ok?(!btn('next').hidden?btn('next'):btn('undo')):(el('plates').querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
-    target.focus({preventScroll:true});el('sheet').animate?.([{opacity:.55},{opacity:1}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:160});
+    target.focus({preventScroll:true});
+    if(ok&&target===btn('next')){
+      const {top,bottom}=target.getBoundingClientRect(), viewport=window.visualViewport;
+      const visibleTop=viewport?.offsetTop??0;
+      const visibleBottom=visibleTop+(viewport?.height??document.documentElement.clientHeight);
+      // A nearest reveal can skip a button that fits but has a clipped focus outline.
+      const {outlineStyle,outlineOffset,outlineWidth}=getComputedStyle(target);
+      const outline=outlineStyle==='none'?0:Math.max(0,parseFloat(outlineOffset)+parseFloat(outlineWidth));
+      const inset=outline+10; // Keep at least 8px beyond the outline despite viewport rounding.
+      const above=top-inset-visibleTop, below=bottom+inset-visibleBottom;
+      if(above<0)window.scrollBy({top:Math.floor(above),behavior:'instant'});
+      else if(below>0)window.scrollBy({top:Math.ceil(below),behavior:'instant'});
+    }
+    el('sheet').animate?.([{opacity:.55},{opacity:1}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:160});
   };
   btn('rotate').onclick=()=>{const p=level().plates.find(p=>p.id===selected);if(!p)return;turn=p.turns[(p.turns.indexOf(turn)+1)%p.turns.length];message=previewLabel(p,turn,coverage(p.mask,turn));render()};
   btn('undo').onclick=()=>{const m=s.moves.at(-1);if(!m)return;s.moves=s.moves.slice(0,-1);selected=m.id;turn=m.turn;message='Последний слой снят.';keep();render();btn('press').focus({preventScroll:true})};
-  btn('hint').onclick=()=>{const l=level();const mismatch=replay(l,s.moves).findIndex((c,i)=>c!==l.target.join('')[i]);if(mismatch<0)return;const n=l.target.length;message='Сравните строку '+(1+Math.floor(mismatch/n))+', столбец '+(1+mismatch%n)+': нужна '+inks[l.target.join('')[mismatch] as Ink|'.'].label+'. '+l.note;render()};
+  btn('hint').onclick=()=>{const l=level();const mismatch=replay(l,s.moves).findIndex((c,i)=>c!==l.target.join('')[i]);if(mismatch<0)return;const n=l.target.length;message='Сравните строку '+(1+Math.floor(mismatch/n))+', столбец '+(1+mismatch%n)+'. В образце: '+inks[l.target.join('')[mismatch] as Ink|'.'].label+'. '+l.note;render()};
   btn('next').onclick=()=>{const next=catalog.orders[order().index+1];if(next)openLevel(next)};
   btn('sound').onclick=()=>{s.muted=!s.muted;keep();chime(false);render()};
   btn('pattern').onclick=()=>{s.patterns=!s.patterns;keep();render()};
