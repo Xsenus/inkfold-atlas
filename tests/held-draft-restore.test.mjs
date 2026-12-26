@@ -190,6 +190,12 @@ test('only explicitly opening the healthy historical backup offers its otherwise
  const reopened=loadSession(storage,current).s;
  assert.equal(openHeldDrafts(storage,current,reopened,'historical').status,'empty');
  assert.equal(openHeldDrafts(storage,current,reopened).status,'ready');
+ // The UI keeps its original session object. Rebase both snapshots after
+ // confirmation so the next local edit works, but stale tabs remain blocked.
+ Object.assign(s,applied.s);
+ s.muted=!s.muted;
+ assert.equal(saveSession(storage,current,s),true);
+ assert.equal(saveSession(storage,current,reopened),false);
  // After a later unrelated primary-only snapshot, an explicitly requested earlier backup can
  // offer its archived copy again. There is deliberately no V2 tombstone or private marker.
  storage.files.set(PRIMARY,seed(a,[]));

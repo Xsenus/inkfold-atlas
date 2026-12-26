@@ -73,6 +73,9 @@ try:
             page.goto(url)
             next_order = page.locator("#next")
             assert page.evaluate("window.nextScrolls") == []
+            for shortcut in ("#workspace", "#album-title"):
+                page.keyboard.press("Tab")
+                assert page.evaluate("document.activeElement.getAttribute('href')") == shortcut
             for control in ("pattern", "sound", "p-stamp", "press"):
                 page.keyboard.press("Tab")
                 assert page.evaluate("document.activeElement.id") == control
@@ -138,7 +141,7 @@ try:
             page.keyboard.press("Enter")
             assert page.locator("#title").inner_text() == "Башня на площади"
             page.locator("#press").press("Enter")  # Start with the preselected square.
-            assert page.locator("#counter").inner_text().startswith("1 /")
+            assert page.locator("#counter").inner_text().startswith("Слои: 1 из ")
             assert page.evaluate("window.nextScrolls") == calls
             page.locator("#p-tower").press("Enter")
             page.locator("#press").press("Enter")  # This intentionally reverses the order.
@@ -151,7 +154,7 @@ try:
             page.reload()
             assert page.evaluate("window.nextScrolls") == []
             assert page.locator("#title").inner_text() == "Башня на площади"
-            assert page.locator("#counter").inner_text().startswith("1 /")
+            assert page.locator("#counter").inner_text().startswith("Слои: 1 из ")
             assert page.locator("#album-IA-0001").inner_text().startswith("✓")
             assert page.evaluate(
                 "JSON.parse(localStorage.getItem('inkfold.v1.primary')).schema"
