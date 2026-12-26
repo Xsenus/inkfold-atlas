@@ -23,6 +23,15 @@ const source=copy[entry[1]].toString()
 for(const key of game.storage){
   if(!source.includes('"'+key+'"'))throw Error('Unrecognized storage schema')
 }
+// Only the social copies get the pause hook. Match the game's own scoped
+// context and fail the build if a new Vite entry changes that contract.
+// Dropping it also prevents a suspended note playing on the next gesture.
+const hide=/document\.addEventListener\("visibilitychange",\(\)=>\{document\.hidden&&([\w$]+)\?\.suspend\(\)\.catch\(\(\)=>\{\}\)\}\)/g
+const hooks=[...source.matchAll(hide)]
+if(hooks.length!==1||!source.includes(hooks[0][1]+'??=new AudioContext;'))
+  throw Error('Unrecognized Inkfold audio lifecycle')
+const social=source.replace(hide,(original,ctx)=>
+  original+',window.addEventListener("xsen-channel-pause",()=>{'+ctx+'?.close().catch(()=>{});'+ctx+'=null})')
 const bridge=await readFile(fileURLToPath(import.meta.resolve('@vkontakte/vk-bridge/dist/browser.min.js')))
 const license=await readFile(new URL('./LICENSE',import.meta.resolve('@vkontakte/vk-bridge/package.json')))
 const start=await readFile('channels/start.js')
@@ -31,7 +40,7 @@ await mkdir(out,{recursive:true})
 for(const app of ['vk','ok']){
   // Keep deployments on different HTTPS origins. Distinct keys are another
   // guard for local previews served under one loopback origin.
-  let code=source
+  let code=social
   for(const key of game.storage)code=code.replaceAll('"'+key+'"','"'+app+'.'+key+'"')
   const entryName='assets/'+app+'-'+hash(code).slice(0,14)+'.js'
   const markup=html.replace('<html lang="ru">','<html lang="ru" data-pending data-channel="'+app+'">')

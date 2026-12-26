@@ -58,6 +58,41 @@ def interact(frame,channel):
     assert data and json.loads(data)
     return key
 
+def check_bridge_pause(page,frame,post,key):
+    body=frame.locator("body")
+    assert body.evaluate("() => !document.hidden")
+    snapshot=lambda:body.evaluate("(_,key)=>localStorage.getItem(key)",key)
+    def hide():
+        post({"type":"VKWebAppViewHide","data":{}})
+        expect(body).to_have_attribute("inert","")
+        assert body.evaluate("() => !document.hidden")
+    def restore():
+        post({"type":"VKWebAppViewRestore","data":{}})
+        expect(body).not_to_have_attribute("inert","")
+    # Observe real Web Audio contexts without changing the result of resume().
+    body.evaluate("""() => {
+        const resume=AudioContext.prototype.resume
+        AudioContext.prototype.resume=function(){
+            window.lastAudio=this
+            window.audioReady=resume.call(this)
+            return window.audioReady
+        }
+    }""")
+    frame.locator("#sound").click()
+    expect(frame.locator("#sound")).to_have_attribute("aria-pressed","true")
+    before=snapshot()
+    hide()
+    hide()
+    assert body.evaluate("() => lastAudio.state === 'closed'"), "VK hide left the sound context open"
+    restore()
+    assert snapshot()==before
+    # A fresh context must be usable on the next gesture. Keep the user's sound setting.
+    frame.locator("#undo").click()
+    frame.locator("#press").click()
+    expect(frame.locator("#next")).to_be_visible()
+    assert body.evaluate("async () => {await audioReady; return lastAudio.state === 'running'}")
+    expect(frame.locator("#sound")).to_have_attribute("aria-pressed","true")
+
 def run(browser,channel,mode):
     files=unpack(channel)
     ctx=browser.new_context(viewport={"width":390 if mode=="mobile" else 1280,"height":820},
@@ -117,10 +152,7 @@ def run(browser,channel,mode):
                 post({"type":"VKWebAppInitResult","data":{"request_id":request,"result":True}})
                 expect(frame.locator("#channel-status")).to_have_count(0)
                 key=interact(frame,channel)
-                post({"type":"VKWebAppViewHide","data":{}})
-                expect(frame.locator("body")).to_have_attribute("inert","")
-                post({"type":"VKWebAppViewRestore","data":{}})
-                expect(frame.locator("body")).not_to_have_attribute("inert","")
+                check_bridge_pause(page,frame,post,key)
                 messages=page.evaluate("mobileCalls" if mode=="mobile" else "calls")
                 assert len(messages)==1
         assert not unexpected and not errors,(unexpected,errors)
@@ -135,6 +167,7 @@ with sync_playwright() as pw:
         results=[run(browser,app,case) for app in ("vk","ok") for case in ("web","mobile","rejected")]
         results.append(run(browser,"android","extracted-web-assets"))
         report={"mode":"offline SDK host stubs and APK asset test, not a device or portal run",
+                "bridgePause":"audio shutdown, sound preference and local save",
                 "edge":browser.version,"artifacts":RECEIPT["artifacts"],"results":results}
         (OUT/"verification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     finally:
