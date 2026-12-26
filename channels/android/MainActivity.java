@@ -46,7 +46,11 @@ public final class MainActivity extends Activity {
                 if ("https".equals(url.getScheme()) && HOST.equals(url.getAuthority()) &&
                     "GET".equals(req.getMethod()) && path != null && path.matches("/(index[.]html|favicon[.]svg|assets/[a-zA-Z0-9_-]+[.](js|css))")) {
                     try {
-                        return new WebResourceResponse(mime(path), null, getAssets().open(path.substring(1), AssetManager.ACCESS_STREAMING));
+                        // The Vite URL keeps /assets/ but the APK stores every file at the asset root.
+                        // Resolve only after the exact origin, method and path checks above.
+                        String file = path.substring(path.lastIndexOf('/') + 1);
+                        return new WebResourceResponse(mime(path), "UTF-8",
+                            getAssets().open(file, AssetManager.ACCESS_STREAMING));
                     } catch (IOException missing) { /* Return a local 404 below. */ }
                 }
                 return new WebResourceResponse("text/plain", "UTF-8", 404, "Not found",

@@ -34,7 +34,12 @@ def unpack(channel):
         assert archive.testzip() is None
         if android:
             assert {"classes.dex","AndroidManifest.xml"} <= set(archive.namelist())
-            files={n[7:]:archive.read(n) for n in archive.namelist() if n.startswith("assets/")}
+            # The WebView resolves the whitelisted Vite paths to root APK assets.
+            expected={name: "assets/"+Path(name).name for name in RECEIPT["input"]}
+            assert len(expected)==len(set(expected.values()))
+            paths=[n for n in archive.namelist() if n.startswith("assets/")]
+            assert sorted(paths)==sorted(expected.values()),paths
+            files={name:archive.read(local) for name,local in expected.items()}
             assert {n:sha256(f).hexdigest() for n,f in files.items()}==RECEIPT["input"]
         else:
             files={n:archive.read(n) for n in archive.namelist()}
@@ -61,13 +66,16 @@ def run(browser,channel,mode):
         ctx.add_init_script("""window.mobileCalls=[];
         window.AndroidBridge={VKWebAppInit:raw=>mobileCalls.push({handler:'VKWebAppInit',params:JSON.parse(raw)})}""")
     unexpected,errors=[],[]
+    origin="https://appassets.androidplatform.net" if channel=="android" else ORIGIN
+    served=set()
     def serve(route):
         url=route.request.url
         if url==HOST+"/":
             return route.fulfill(status=200,content_type="text/html",body=HTML)
         name=urlsplit(url).path[1:]
-        if url==ORIGIN+"/"+name and name in files:
-            return route.fulfill(status=200,content_type=MIME[Path(name).suffix],body=files[name])
+        if url==origin+"/"+name and name in files:
+            served.add(name)
+            return route.fulfill(status=200,content_type=MIME[Path(name).suffix]+"; charset=utf-8",body=files[name])
         unexpected.append(url)
         route.abort()
     ctx.route("**/*",serve)
@@ -76,9 +84,12 @@ def run(browser,channel,mode):
     page.set_default_timeout(9000)
     try:
         if channel=="android":
-            page.goto(ORIGIN+"/index.html")
+            page.goto(origin+"/index.html")
             key=interact(page,channel)
+            assert {n for n in files if n.endswith((".js",".css"))} <= served
+            assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href && s.cssRules.length>0)")
             page.reload()
+            assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href && s.cssRules.length>0)")
             expect(page.locator("#next")).to_be_visible()
         else:
             if mode=="mobile":

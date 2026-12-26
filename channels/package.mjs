@@ -48,7 +48,7 @@ for(const app of ['vk','ok']){
   await writeFile(out+'/'+name,zip)
   receipt.artifacts[name]=hash(zip)
 }
-const apk=await buildAndroid(game.source,out,game.slug)
+const apk=await buildAndroid(copy,out,game.slug)
 receipt.artifacts[apk]=hash(await readFile(out+'/'+apk))
 await writeFile(out+'/build.json',JSON.stringify(receipt,null,2)+'\n')
 console.log(receipt.artifacts)
