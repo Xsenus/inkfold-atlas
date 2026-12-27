@@ -424,12 +424,15 @@ test('ambience requires opt-in and a permitted gesture; changing rooms retires b
   await sound.play('toggle');
   assert.equal(contexts.length, 1);
   settings.blocked = false;
-  for (const room of [0, 1, 2]) {
+  for (const room of [0, 1, 2, 3, 4, 5]) {
     await sound.play('page');
     const [wind, accent] = roomSources();
     assert.equal(roomSources().length, 2);
     assert.ok(wind.loop && !accent.loop);
     assert.equal(accent.buffer.channels, 2);
+    assert.equal(wind.buffer.duration, 3.35);
+    assert.equal(accent.buffer.duration, 2.6);
+    assert.equal((wind.buffer.length + 2 * accent.buffer.length) * 4, 547200);
     assert.ok(accent.time > contexts.at(-1).currentTime);
     for (const pcm of [wind.buffer.getChannelData(0), accent.buffer.getChannelData(0), accent.buffer.getChannelData(1)]) {
       assert.ok(pcm.every(v => Math.abs(v) < .05));
@@ -444,7 +447,7 @@ test('ambience requires opt-in and a permitted gesture; changing rooms retires b
     assert.notEqual(later.buffer, accent.buffer);
     assert.ok(later.time >= contexts.at(-1).currentTime + 2.8);
     const late = later.onended;
-    sound.setAmbience(room < 2, room + 1);
+    sound.setAmbience(room < 5, room + 1);
     assert.equal(wind.end, later.end);
     assert.ok(wind.end > contexts.at(-1).currentTime);
     wind.onended();
@@ -454,6 +457,101 @@ test('ambience requires opt-in and a permitted gesture; changing rooms retires b
   await sound.play('toggle');
   assert.deepEqual(roomSources(), []);
   assert.equal(contexts.at(-1).state, 'running');
+});
+
+test('six distinct room textures at equal input, bounded stereo peaks and phase-safe mono fallback', async t => {
+  // Replay identical air pressure and timings on all devices.
+  const original = Math.random;
+  t.after(() => { Math.random = original; });
+  let seed;
+  Math.random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2**32;
+  const air = new Set(), events = new Set();
+  for (let scene = 0; scene < 6; scene++) {
+    let left, right;
+    for (const output of ['stereo', 'mono', 'rejectStereo']) {
+      seed = 124;
+      const {sound, played, active, buses} = fixture(output);
+      sound.setMix(0, 1);
+      sound.setAmbience(true, scene);
+      await sound.play('press');
+      assert.equal(played.length, 2);
+      const [bed, detail] = played;
+      const ambient = bed.getChannelData(0);
+      assert.equal(bed.numberOfChannels, 1);
+      assert.ok(ambient.every(x => Math.abs(x) < .012001));
+      const pcm = detail.getChannelData(0);
+      assert.equal(detail.numberOfChannels, output === 'stereo' ? 2 : 1);
+      if (output === 'stereo') {
+        left = pcm;
+        right = detail.getChannelData(1);
+        assert.ok(left.some((x,i) => Math.abs(x-right[i]) > .001));
+        assert.ok(left.every((x,i) => x*right[i] >= 0));
+      } else {
+        assert.ok(pcm.every((x,i) => Math.abs(x-(left[i]+right[i])/2) < 1e-8));
+        assert.equal((ambient.length + pcm.length) * 4, 380800);
+        for (const data of [ambient, pcm]) {
+          const rms = Math.sqrt(data.reduce((sum,x) => sum + x*x, 0) / data.length);
+          assert.ok(rms > .0019 && rms < .005, `scene ${scene} rms ${rms}`);
+        }
+        air.add(ambient.slice(0, 128).join());
+        events.add(pcm.slice(16000, 16200).join());
+      }
+      sound.silence();
+      assert.equal(active.size, 0);
+      assert.equal(buses.size, 0);
+    }
+  }
+  assert.equal(air.size, 6);
+  assert.equal(events.size, 6);
+});
+
+test('room changes and visibility cancel stale idle work, invalid scene ids stay silent', async () => {
+  const {sound, contexts, played, active, buses} = fixture();
+  const idle = [], cancelled = [];
+  window.requestIdleCallback = fn => idle.push(fn);
+  window.cancelIdleCallback = token => cancelled.push(token);
+  sound.setMix(0, 1);
+  for (const id of [-1, 6, 3.5, NaN, Infinity]) {
+    sound.setAmbience(true, id);
+    await sound.play('page');
+  }
+  assert.equal(contexts.length, 0);
+  sound.setAmbience(true, 3);
+  await sound.play('toggle');
+  const [sea] = active;
+  sound.setAmbience(true, 4);
+  assert.deepEqual(cancelled, [1]);
+  sea.onended();
+  await sound.play('page');
+  idle[0]();
+  assert.equal(played.length, 2);
+  idle[1]();
+  assert.equal(played.length, 3);
+  const [wind, gust] = active;
+  gust.onended();
+  sound.setMix(0, 0);
+  assert.deepEqual(cancelled, [1, 3]);
+  wind.onended();
+  idle[2]();
+  assert.equal(active.size, 0);
+  sound.setAmbience(true, 5);
+  sound.setMix(0, .5);
+  assert.equal(played.length, 4);
+  document.hidden = true;
+  document.dispatchEvent(new Event('visibilitychange'));
+  idle[3]();
+  assert.deepEqual(cancelled, [1, 3, 4]);
+  assert.equal(contexts[0].state, 'closed');
+  assert.equal(active.size, 0);
+  assert.equal(buses.size, 0);
+  document.hidden = false;
+  document.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(played.length, 4);
+  await sound.play('page');
+  idle[4]();
+  assert.equal(played.length, 6);
+  assert.equal(contexts.length, 2);
+  assert.equal(active.size, 2);
 });
 
 test('pause and mute cancel idle work, scheduled events and future ambience', async () => {

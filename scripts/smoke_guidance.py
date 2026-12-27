@@ -72,7 +72,7 @@ run = r"""({names, last, animate}) => {
       check(sheet('sheet')[clue] === sheet('target')[clue] && !read('warning'), 'print/save');
     }
     check(read('album-'+id).startsWith('✓') && sheet('sheet') === sheet('target'), 'wrong proof');
-    motion(['.streetcar', '.petals', '.glints use'][document.body.dataset.edition]);
+    motion(['.streetcar', '.petals', '.glints use', '.sailboat', '.cable-car', '.locomotive'][document.body.dataset.edition]);
     motion(goal ? '#medal svg' : '#stamp');
     if (goal) {
       check(layers === Number(goal[1]) && read('inspect').includes('Цель мастера'), 'minimum not met');

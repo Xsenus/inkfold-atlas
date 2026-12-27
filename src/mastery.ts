@@ -1,3 +1,4 @@
+import {packedPlates} from './packed-plates.js';
 import type {Campaign} from './campaign.js';
 import {won,type Level,type Move} from './core.js';
 import {minimumLayers} from './guidance.js';
@@ -48,7 +49,7 @@ export function createMastery(catalog:Campaign,s:Session,storage:Pick<Storage,'g
       const version=storage.getItem(MASTERY_KEY);
       if(version==='1'){
         for(const {level} of catalog.orders){
-          if(next.has(level)||level.plates.length<2)continue;
+          if(next.has(level)||(packedPlates(level)??level.plates).length<2)continue;
           const raw=storage.getItem(key(level));
           if(raw===null)continue;
           if(verified(level,raw))next.add(level);

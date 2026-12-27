@@ -1,5 +1,6 @@
 import {inflateSync} from 'fflate';
-import type {Ink,Level,ReplayMigration,Turn} from './core.js';
+import type {Ink,Level,Plate,ReplayMigration,Turn} from './core.js';
+import {deferPlates,type BitPlate} from './packed-plates.js';
 
 type PackedPlate = [id:string,title:string,ink:Ink,mask:number,turns:Turn[]];
 type PackedOrder = [id:string,revision:number,title:string,brief:string,note:string,
@@ -85,8 +86,17 @@ function targetRow(n:number,bits:number){
   return row;
 }
 
-// Decode all shapes before levels.forEach(validate). The byte string and
-// dictionaries need not survive the call. No plate shares a mutable array.
+function expand(level:Level,n:number,plates:BitPlate[]):Plate[]{
+  const start=positions.get(level)!;
+  return plates.map(({id,ink,mask,turns},i)=>{
+    const p={id,ink,mask:unpackMask(n,mask),turns:turns.slice()} as Plate;
+    positions.set(p,start+3+i);
+    return Object.defineProperty(p,'title',fields.title);
+  });
+}
+
+// Keep private turn dictionaries and bit masks until an order is opened.
+// The byte string can be discarded immediately after reading each block.
 function decodeShapes({ids,poses,data,history}:Geometry):Level[]{
   const bytes=atob(data),orders:Level[]=[];
   let offset=0;
@@ -102,19 +112,17 @@ function decodeShapes({ids,poses,data,history}:Geometry):Level[]{
     }
     const position=(ordinal-1)*stride;
     const record=history[ordinal],revision=record?.[0]??1;
-    const count=info&15,plates=new Array<Level['plates'][number]>(count);
+    const count=info&15,plates=new Array<BitPlate>(count);
     for(let i=0;i<count;i++){
       let key=bytes.charCodeAt(offset++);
       if(ids.length>256)key|=bytes.charCodeAt(offset++)<<8;
       const tag=bytes.charCodeAt(offset++);
       const bits=bytes.charCodeAt(offset++)|bytes.charCodeAt(offset++)<<8|
         bytes.charCodeAt(offset++)<<16|bytes.charCodeAt(offset++)<<24;
-      const plate={id:ids[key],ink:'BOK'[tag&3] as Ink,mask:unpackMask(n,bits),
-        turns:poses[tag>>>2].slice()} as Level['plates'][number];
-      positions.set(plate,position+3+i);
-      plates[i]=Object.defineProperty(plate,'title',fields.title);
+      plates[i]={id:ids[key],ink:'BOK'[tag&3] as Ink,mask:bits,turns:poses[tag>>>2]};
     }
-    const decoded={id,revision,target,plates} as Level;
+    const decoded={id,revision,target} as Level;
+    deferPlates(decoded,plates,expand);
     positions.set(decoded,position);
     Object.defineProperty(decoded,'title',fields.title);
     Object.defineProperty(decoded,'brief',fields.brief);

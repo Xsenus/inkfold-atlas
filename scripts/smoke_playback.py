@@ -43,6 +43,16 @@ def run(browser, dist, width, animated):
     def stopped():
         expect(player).to_have_attribute('aria-pressed', 'false')
 
+    def play_from(label):
+        # Capture the initial layer in the click itself. A slow automation
+        # round trip may return after the 900 ms timer has already advanced.
+        player.evaluate("""b=>{window.firstFrame=null;b.addEventListener('click',()=>{
+            window.firstFrame=[document.querySelector('#layers button[aria-pressed=true]').textContent,
+                b.getAttribute('aria-pressed')];
+        },{once:true})}""")
+        hit('play-layers')
+        assert page.evaluate('window.firstFrame') == [label, 'true']
+
     def quiet():
         page.evaluate("window.sounds=[];window.flips=[]")
         page.wait_for_timeout(1100)
@@ -56,9 +66,7 @@ def run(browser, dist, width, animated):
     expect(by('#layers button')).to_have_count(3)
     expect(by('#layer-description')).to_contain_text('Слой 2')
     page.evaluate("window.sounds=[];window.flips=[]")
-    hit('play-layers')
-    expect(current).to_have_text('Чистый лист')
-    expect(player).to_have_attribute('aria-pressed', 'true')
+    play_from('Чистый лист')
     stopped()
     expect(current).to_have_attribute('aria-label', by('#layers button').last.get_attribute('aria-label'))
     assert page.evaluate('sounds.filter(ms=>ms===265).length') == 3
@@ -80,8 +88,7 @@ def run(browser, dist, width, animated):
     quiet()
     assert page.evaluate(SNAPSHOT) == original
     hit('studio-open', 'restore-1', 'p-b', 'press', 'compare')
-    hit('play-layers')
-    expect(current).to_have_text('Основа')
+    play_from('Основа')
     stopped()
     expect(by('#differences')).to_contain_text('Все клетки совпадают')
     hit('close-proof')

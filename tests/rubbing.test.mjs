@@ -112,9 +112,15 @@ test('all reachable impressions of 1,000 campaign orders, including wrong turns 
   assert.deepEqual(inspect(campaign), {sheets:408321, transitions:771815, poses:6591, wins:3860});
 });
 
-test('all reachable impressions of 32 restorations with fixed layers and finite ink', () => {
-  assert.equal(repairs.length, 32);
-  assert.deepEqual(inspect(repairs), {sheets:4389, transitions:8324, poses:218, wins:39});
+test('all reachable impressions of 48 restorations with fixed layers and finite ink', () => {
+  assert.equal(repairs.length, 48);
+  assert.deepEqual(inspect(repairs.slice(0,32)), {sheets:4389, transitions:8324, poses:218, wins:39});
+  assert.deepEqual(inspect(repairs.slice(32)), {sheets:4885, transitions:9806, poses:145, wins:22});
+  const {level,fixed} = repairs[39];
+  const shot = rubbing(level,replay(level,[...fixed,move('e')]),move('b'));
+  assert.deepEqual([shot.previous,shot.matched],[18,16]);
+  assert.equal(shot.changes.filter(v=>v==='fixed').length,3);
+  assert.equal(shot.changes.filter(v=>v==='spoiled').length,5);
 });
 
 test('tactics use the actual drawing and available plates, without taking answers from the brief or hint', () => {

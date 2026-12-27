@@ -56,7 +56,7 @@ function instruments(buffer: AudioBuffer) {
 
   // Paper flexing under tension. Friction excites a damped bending mode whose
   // resonance falls as more of the sheet clears the rollers or rises as it curls.
-  function flex(at: number, ms: number, from: number, to: number, volume: number) {
+  function flex(at: number, ms: number, from: number, to: number, volume: number, damping = .55) {
     const start = samples(at), count = samples(ms);
     let displacement = 0, velocity = 0;
     for (let i = 0; i < count; i++) {
@@ -64,7 +64,7 @@ function instruments(buffer: AudioBuffer) {
       const step = radians * (to + (from - to) * (1 - x) ** 2);
       const force = Math.random() * 2 - 1;
       displacement += step * velocity;
-      velocity += step * (force - displacement - .55 * velocity);
+      velocity += step * (force - displacement - damping * velocity);
       pcm[start + i] += volume * velocity * Math.sin(Math.PI * x);
     }
   }
@@ -103,17 +103,17 @@ const inks = {
   O: {latch: 681, bed: 148, grain: .71, touch: .74},
   K: {latch: 292, bed: 89, grain: .18, touch: 1.14},
 };
-function gestureBuffer(ac: AudioContext, length: number, stereo: boolean) {
+function soundBuffer(ac: AudioContext, length: number, stereo: boolean, rate: number) {
   if (stereo && ac.destination?.channelCount !== 1) {
-    try { return ac.createBuffer(2, length, 24000); }
+    try { return ac.createBuffer(2, length, rate); }
     catch { /* Older WebViews may only accept mono. */ }
   }
-  return ac.createBuffer(1, length, 24000);
+  return ac.createBuffer(1, length, rate);
 }
 
 function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
-  const buffer = gestureBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate');
+  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate', 24000);
   const {pcm, strike, rub, sweep, flex, pane} = instruments(buffer);
   const {latch, bed, grain, touch} = inks[ink];
   switch (cue) {
@@ -389,29 +389,56 @@ function gesture(ac: AudioContext, cache: Map<string, AudioBuffer>, cue: Cue,
   return cue === 'frame' ? [clip('slide'), clip('frame')] : [clip(cue)];
 }
 
-type Room = 0 | 1 | 2;
+// Two one-pole filters bound the noise spectrum. Keep the six backgrounds
+// close in perceived level, even when more of the high frequencies pass.
+const rooms = [
+  {name: 'city', low: .009, high: .098, volume: .029},
+  {name: 'garden', low: .009, high: .27, volume: .016},
+  {name: 'night', low: .009, high: .049, volume: .032},
+  {name: 'harbour', low: .015, high: .155, volume: .022},
+  {name: 'pines', low: .027, high: .214, volume: .018},
+  {name: 'depot', low: .006, high: .061, volume: .036},
+] as const;
+type Room = typeof rooms[number];
+
 function air(context: AudioContext, room: Room) {
   const buffer = context.createBuffer(1, 53600, 16000);
   const pcm = buffer.getChannelData(0);
-  const cutoff = [.098, .27, .049][room];
-  const volume = [.029, .016, .032][room];
   for (let i = 0; i < pcm.length; i++) pcm[i] = random(-1, 1);
   // Warm both filters from the tail to avoid a periodic step at the loop seam.
   let low = 0, high = 0;
   for (let i = -768; i < pcm.length; i++) {
     const sample = pcm[i < 0 ? pcm.length + i : i];
-    low += (sample - low) * .009;
-    high += (sample - high) * cutoff;
-    if (i >= 0) pcm[i] = Math.max(-.012, Math.min(.012, (high - low) * volume));
+    low += (sample - low) * room.low;
+    high += (sample - high) * room.high;
+    if (i < 0) continue;
+    // A diesel idling in the yard. Whole cycles preserve the loop seam.
+    const idle = room.name === 'depot' ? 1 + .16 * Math.sin(74 * Math.PI * i / pcm.length) : 1;
+    pcm[i] = Math.max(-.012, Math.min(.012, (high - low) * room.volume * idle));
   }
   return buffer;
 }
 
+// A distant gull opens its beak, then its breath runs out. A short upward
+// inflection, a longer fall, uneven air pressure and a raspy second harmonic.
+function gull(pcm: Float32Array, at: number, ms: number, hz: number, level: number) {
+  const start = Math.round(at * 16), count = Math.round(ms * 16);
+  let phase = 0, breath = 0;
+  for (let i = 0; i < count; i++) {
+    const t = i / count;
+    breath += .18 * (random(-1, 1) - breath);
+    const pitch = .87 + .17 * Math.min(1, t * 5) - .41 * t * t + .034 * breath;
+    phase += 2 * Math.PI * hz * pitch / 16000;
+    const voice = Math.sin(phase) + .26 * Math.sin(2 * phase);
+    pcm[start + i] += level * Math.min(1, 7 * t, 1.9 * (1 - t)) * (1 + .43 * breath) * voice;
+  }
+}
+
 // A new stereo event each time. The air is the only loop, with no periodic calls or chimes.
-function detail(context: AudioContext, room: Room) {
-  const buffer = context.createBuffer(2, 41600, 16000);
-  const {pcm, strike, rub, sweep} = instruments(buffer);
-  if (room === 0) {
+function detail(context: AudioContext, room: Room, first: boolean) {
+  const buffer = soundBuffer(context, 41600, true, 16000);
+  const {pcm, strike, rub, sweep, flex} = instruments(buffer);
+  if (room.name === 'city') {
     // A passing tram. Wheel pairs reach the same rail joint in quick succession.
     rub(0, 2600, .105, .08);
     sweep(100, 2300, 139, 108, .009);
@@ -427,7 +454,7 @@ function detail(context: AudioContext, room: Room) {
       strike(t, 934, 896, .016);
       strike(t, 567, 1511, .009);
     }
-  } else if (room === 1) {
+  } else if (room.name === 'garden') {
     // Leaves brushing against the glass and water dropping off them.
     rub(0, 1740, .47, .026);
     rub(480, 2110, .29, .038);
@@ -437,7 +464,7 @@ function detail(context: AudioContext, room: Room) {
       sweep(t, 38, f, f * 1.8, .022);
       rub(t + 12, 74, .94, .016);
     }
-  } else {
+  } else if (room.name === 'night') {
     // Gust at the dome and a cricket rubbing its wings in short bursts.
     rub(0, 2600, .075, .068);
     const f = random(3330, 4000);
@@ -446,14 +473,64 @@ function detail(context: AudioContext, room: Room) {
       for (let i = 0; i < count; i++)
         sweep(t + i * 32, 24, f, f - 160, .008 * Math.sin(Math.PI * (i + 1) / (count + 1)));
     }
+  } else if (room.name === 'harbour') {
+    // A swell breaks, pushes foam up the slipway and drains through shingle.
+    const crest = random(250, 570);
+    rub(0, 2600, .074, .074);
+    rub(crest, 1220, .36, .037);
+    rub(crest + 620, 1340, .23, .022);
+    for (let t = crest + 360; t < 2100; t += random(32, 114)) {
+      const f = random(460, 1280);
+      sweep(t, random(14, 33), f, f * 1.6, .009);
+      rub(t, 46, .69, .013);
+    }
+    if (first || Math.random() < .42) {
+      const t = random(120, 880), f = random(860, 1100);
+      gull(pcm, t, random(360, 610), f, .012);
+      if (Math.random() < .55) gull(pcm, t + random(660, 1070), random(250, 440), f * .94, .008);
+    }
+  } else if (room.name === 'pines') {
+    // A gust excites a narrow moving resonance between trunks. The canopy
+    // catches up later, with a few dry, irregular knocks from the branches.
+    const peak = random(287, 406);
+    flex(0, 1610, 164, peak, .013, .055);
+    flex(1050, 1550, peak, 196, .012, .048);
+    rub(0, 2600, .114, .054);
+    rub(random(330, 700), 1850, .52, .019);
+    for (let t = random(830, 1310); t < 1920; t += random(92, 561)) {
+      strike(t, 71, random(292, 683), .011);
+      rub(t, 44, .56, .014);
+    }
+  } else {
+    // A shunter slows to a halt. Axles cross the points farther apart in
+    // time, air vents from the brake line, then the couplings take up slack.
+    flex(0, 2030, random(143, 167), 73, .044, .21);
+    rub(0, 2200, .045, .076);
+    const spacing = random(390, 485);
+    for (const t of [95, 95 + spacing, 95 + spacing * 2.54]) {
+      for (const offset of [0, t * .072 + 89]) {
+        strike(t + offset, 201, 109, .029);
+        strike(t + offset + 12, 116, 433, .012);
+        rub(t + offset, 86, .31, .021);
+      }
+    }
+    const vent = random(1220, 1450);
+    rub(vent, 287, .58, .03);
+    rub(vent + 50, 988, .29, .034);
+    strike(2015, 378, 152, .032);
+    strike(2047, 467, 719, .012);
+    strike(2126, 278, 103, .019);
   }
-  const right = buffer.getChannelData(1);
+  const right = buffer.numberOfChannels === 2 ? buffer.getChannelData(1) : undefined;
   const side = random(-.55, .55);
   for (let i = 0; i < pcm.length; i++) {
-    const pan = room === 0 ? (i / pcm.length - .5) * 1.24 : side;
+    const t = i / pcm.length;
+    const pan = room.name === 'city' ? (t - .5) * 1.24 :
+      room.name === 'depot' ? .96 * (1 - t) ** 2 - .41 :
+      room.name === 'pines' || room.name === 'harbour' ? side * (1 - 2 * t) : side;
     const sample = pcm[i] / (1 + Math.abs(pcm[i]) / .045);
-    right[i] = sample * (.7 + .5 * pan);
-    pcm[i] = sample * (.7 - .5 * pan);
+    if (right) right[i] = sample * (.7 + .5 * pan);
+    pcm[i] = sample * (right ? .7 - .5 * pan : .7);
   }
   return buffer;
 }
@@ -477,7 +554,7 @@ function startRoom(ac: AudioContext, room: Room, quiet: () => boolean, volume: n
   bus.gain.linearRampToValueAtTime(volume, ac.currentTime + .55);
   wind.start();
   let accent: AudioBufferSourceNode | undefined;
-  let pending: number | undefined, stopped = false;
+  let pending: number | undefined, stopped = false, first = true;
   function next(delay: number) {
     const when = ac.currentTime + delay;
     // Leave the gesture and the next frame free to play the press animation.
@@ -490,13 +567,16 @@ function startRoom(ac: AudioContext, room: Room, quiet: () => boolean, volume: n
     if (stopped || quiet() || ac.state !== 'running') return;
     try {
       const node = ac.createBufferSource();
-      node.buffer = detail(ac, room);
+      node.buffer = detail(ac, room, first);
       node.connect(bus);
       node.onended = () => {
         node.disconnect();
-        if (accent === node) next(random(2.8, 8.5));
+        if (accent !== node) return;
+        accent = undefined;
+        next(random(2.8, 8.5));
       };
       node.start(Math.max(ac.currentTime, when));
+      first = false;
       accent = node;
     } catch { /* The room can stay quiet on low-memory devices. */ }
   }
@@ -545,8 +625,8 @@ export function createWorkshopSound(blocked: () => boolean) {
     source.disconnect();
   }
 
-  function setAmbience(enabled: boolean, edition: number) {
-    const next = enabled && (edition === 0 || edition === 1 || edition === 2) ? edition : undefined;
+  function setAmbience(enabled: boolean, scene: number) {
+    const next = enabled && Number.isInteger(scene) ? rooms[scene] : undefined;
     if (room === next) return;
     background?.stop();
     background = undefined;

@@ -18,7 +18,11 @@ CHECK = r"""async ([start,stop]) => {
         number:i+1, series:restorationChapters[Math.floor(i/8)], title,
         target:level.target, restored:true
     }));
-    if (orders.length !== 1000 || repairs.length !== 32) throw Error('Unexpected catalog size');
+    if (orders.length !== 1000 || repairs.length !== 48) throw Error('Unexpected catalog size');
+    const additions = [
+        'Парусник','Маяк','Маяк','Парусник','Маяк','Маяк','Парусник','Маяк',
+        'Экспресс','Виадук','Стрижи','Воздушный шар','Планетарий','Планетарий','Планетарий','Планетарий'
+    ];
 
     // Keep the attached SVG measurable without painting a second full-size copy.
     document.body.style.visibility = 'hidden';
@@ -41,6 +45,10 @@ CHECK = r"""async ([start,stop]) => {
         const subject = motifs.find(m => svg.querySelector('title')?.textContent ===
             p.title+' · '+m+' · '+edition);
         check(subject, 'wrong title or edition number');
+        if (p.restored && p.number > 32) {
+            check(p.series === (p.number <= 40 ? 'Берег огней' : 'Над перевалом'), 'new chapter');
+            check(subject === additions[p.number-33], 'unexpected poster subject '+subject);
+        }
         subjects.add(subject);
         check(!svg.querySelector('image,script,style,foreignObject,link,[href]') &&
               !source.includes('xlink:href'), 'unexpected resource');
@@ -123,7 +131,7 @@ def check(browser, engine):
     seen, subjects = {}, set()
     cells = labels = rightmost = 0
     batch = 150
-    for start in range(0, 1032, batch):
+    for start in range(0, 1048, batch):
         page = browser.new_page(service_workers='block', offline=True)
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('console', lambda message: errors.append(message.text) if message.type == 'error' else None)
@@ -141,9 +149,9 @@ def check(browser, engine):
         cells += result['cells']
         labels += result['labels']
         rightmost = max(rightmost, result['rightmost'])
-    if len(seen) != 1032 or len(subjects) != 10:
+    if len(seen) != 1048 or len(subjects) != 10:
         raise AssertionError((len(seen), subjects))
-    return dict(orders=1000, restorations=32, unique=len(seen), motifs=len(subjects),
+    return dict(orders=1000, restorations=48, unique=len(seen), motifs=len(subjects),
                 cells=cells, labels=labels, rightmost=round(rightmost, 2))
 
 

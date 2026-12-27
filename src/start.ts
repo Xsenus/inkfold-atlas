@@ -1,9 +1,13 @@
 import './style.css';
+import {chapterScenes,restorationScenes,settings} from './scenery.js';
 import './atlas.css';
 import './folio.css';
 import './glass.css';
 import {mountGlass} from './glass.js';
 import './exhibit.css';
+import './lens.css';
+import {mountLens} from './lens-view.js';
+import {rubbing} from './rubbing.js';
 import {trialView,exhibition} from './exhibit.js';
 import {mountFolio} from './folio.js';
 import {installYandexPreview} from './yandex-preview.js';
@@ -120,7 +124,7 @@ export function startGame(catalog:Campaign){
     status==='too-large'?'В архиве не хватает места. Рабочий лист и прежние черновики не изменились.':
     status==='not-written'?'Записать черновик не удалось. Рабочий лист и архив не изменились.':
     'Этот черновик сейчас нельзя открыть. Данные не перезаписаны.';
-  let mounted:Level|undefined;
+  let mounted:Level|undefined,scene=0;
   let cells:Cell[]=[];
   let printedMoves:Move[]|undefined;
   let target:Cell[]=[];
@@ -131,7 +135,8 @@ export function startGame(catalog:Campaign){
     const n=l.target.length, idx=chapter(), a=studio.active;
     const series=a?restorationChapters[idx]:catalog.chapters[idx].definition.title;
     document.title=l.title+' · Атлас оттисков';
-    document.body.dataset.edition=String(idx%3);
+    scene=(a?restorationScenes[idx]:chapterScenes.get(catalog.chapters[idx].definition.id))??0;
+    document.body.dataset.edition=String(scene);
     const stage=a?a.index%8:order().indexInChapter;
     document.body.dataset.light=String(Math.floor(stage/2));
     document.body.style.setProperty('--sun-shift',String((stage-3)*8)+'px');
@@ -155,13 +160,7 @@ export function startGame(catalog:Campaign){
     poseMap.clear();
     plates.replaceChildren(...l.plates.map(plate=>{
       const b=makeBtn('',()=>{
-        if(selected!==plate.id)turn=plate.turns[0];
-        selected=plate.id;
-        hint=null;
-        message=previewLabel(plate,turn,coverage(plate.mask,turn));
-        render();
-        motion.pose(b,0);
-        void sound.play('select',plate.ink);
+        selectPose({id:plate.id,turn:selected===plate.id?turn:plate.turns[0]});
       });
       b.id='p-'+plate.id;
       b.className='plate';
@@ -298,10 +297,10 @@ export function startGame(catalog:Campaign){
     el('medal').hidden=!(on&&challenge&&stack.length===min);
     btn('restart').hidden=!on;
     el('stamp').hidden=!on;
-    sound.setAmbience(ambience,chapter()%3);
+    sound.setAmbience(ambience,scene);
     btn('ambience').disabled=s.muted;
     btn('ambience').setAttribute('aria-pressed',String(ambience&&!s.muted));
-    btn('ambience').title=s.muted?'Сначала включите звук':'Звуки окружения · '+['город','оранжерея','обсерватория'][chapter()%3];
+    btn('ambience').title=s.muted?'Сначала включите звук':'Звуки окружения · '+settings[scene];
     btn('sound').setAttribute('aria-pressed',String(!s.muted));
     btn('pattern').setAttribute('aria-pressed',String(s.patterns));
     const status=on?(a?'Реставрация завершена. ':tripLabel?tripLabel:Object.keys(s.album).length===levels.length?'Все заказы приняты! ':'Заказ принят. ')+l.note:message;
@@ -447,6 +446,23 @@ export function startGame(catalog:Campaign){
     }
     setText('master-total','★ Собраны все знаки мастера!');
   };
+  function selectPose(move:Move){
+    const plate=level().plates.find(p=>p.id===move.id)!;
+    selected=plate.id;
+    turn=move.turn;
+    hint=null;
+    message=previewLabel(plate,turn,coverage(plate.mask,turn));
+    render();
+    motion.pose(btn('p-'+plate.id),0);
+    void sound.play('select',plate.ink);
+  }
+  mountLens(sound,motion,updatePortal,()=>({
+    level:level(),before:cells,stack:moves(),fixed:fixed(),clue:hint?.cell,
+    remaining:(studio.active?.order.budget??level().plates.length)+fixed()-moves().length,
+  }),move=>{
+    selectPose(move);
+    focusTool(btn('press'));
+  });
   const trial=trialView(sound,motion,updatePortal);
   btn('try-print').onclick=()=>{
     if(!selected||btn('press').disabled)return;
@@ -563,6 +579,12 @@ export function startGame(catalog:Campaign){
     hint=studio.active?restorationHint(studio.active.order,moves(),reveal,choice):guide(level(),moves(),reveal,choice,goal);
     if(!hint)return;
     message=hint.message;
+    if(hint.move){
+      // Only a verified continuation can promise the overwritten marks back.
+      const {matched,previous}=rubbing(level(),cells,hint.move);
+      if(matched<previous)
+        message+=' Совпадений станет меньше ('+previous+' → '+matched+'). Следующие слои вернут перекрытые метки.';
+    }
     render();
     void sound.play('hint');
     el('live').scrollIntoView({block:'nearest',behavior:'instant'});

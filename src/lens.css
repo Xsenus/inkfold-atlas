@@ -1,0 +1,85 @@
+#target .cell {cursor:zoom-in;touch-action:manipulation;}
+@media (hover:hover){
+  #target .cell:hover {outline:3px solid #f2be57;outline-offset:-3px;}
+}
+.ticket figcaption {display:flex;justify-content:center;}
+#lens-open {
+  padding:0;margin:-.7rem 0;gap:.35rem;min-width:0;line-height:1.2;color:inherit;background:none;
+  border:0;text-decoration:underline dashed #ffdf998c;text-underline-offset:.25em;
+}
+#lens-open .icon {color:#ffdf99;width:1.05rem;}
+#lens-open:hover {color:#ffdf99;}
+#lens-open:focus-visible {outline-color:#ffdf99;}
+#lens {width:min(50rem,calc(100% - 1.5rem));}
+#lens .caption {padding:0 0 .6rem;border-bottom:3px double var(--ink);}
+#lens-title {font-size:clamp(1.35rem,4vw,2.1rem);}
+.lens-layout {
+  display:grid;grid-template-columns:minmax(16rem,.83fr) minmax(0,1fr);gap:1.3rem;
+  margin-top:1.25rem;align-items:start;
+}
+.lens-desk {
+  text-align:center;border-radius:6px;padding:1.1rem;color:var(--sheet);
+  background:radial-gradient(ellipse at top,var(--mat),var(--mat-dark));
+  outline:1px solid #f4ce7f59;outline-offset:-7px;
+}
+.lens-desk h3 {font-size:1.35rem;}
+#lens-grid {margin:1.5rem auto 1rem;width:min(100%,17rem);box-shadow:0 0 0 9px var(--sheet),1px 3px 0 9px #b3a47d,0 10px 14px #091523;}
+#lens-grid .cell {
+  display:grid;padding:0;border:0;border-radius:0;min-width:0;min-height:0;outline-offset:-3px;scroll-margin-block:14px;
+}
+#lens-grid .cell:hover:not([aria-pressed=true]) {outline:2px dashed currentColor;}
+#lens-grid [aria-pressed=true]::after {
+  content:'';position:absolute;inset:7%;border-radius:50%;border:3px solid #ffcb62;
+  box-shadow:0 0 0 1.5px #442606,inset 0 0 0 1.5px #442606,0 2px 3px #09202878;
+}
+#lens-grid .cell:focus-visible {outline:2px solid currentColor;}
+#lens-next {background:none;border:0;padding:.25rem;font-size:.92rem;color:#ffe4a9;}
+#lens-next:focus-visible {outline-color:#ffe4a9;}
+#lens-position {font-size:.87rem;font-weight:700;color:var(--accent);letter-spacing:.035em;text-transform:uppercase;}
+#lens-inks {margin:.55rem 0;font-weight:670;}
+#lens-inks div {display:flex;align-items:center;gap:.7rem;margin:.35rem 0;}
+#lens-inks .swatch {margin:0;border:1px solid var(--frame);}
+#lens-trace {font-size:.94rem;color:var(--muted);margin-bottom:.8rem;}
+#lens-action {border-top:1px solid var(--line);padding:.8rem 0;}
+#lens-choices {display:grid;gap:.5rem;}
+#lens-choices button {justify-content:flex-start;gap:.75rem;text-align:left;padding:.55rem .7rem;font-weight:670;}
+#lens-choices button span:last-child {font-size:1.3rem;color:var(--accent);margin-left:auto;}
+#lens-choices small {display:block;color:var(--muted);margin-top:.25rem;font-weight:500;}
+@media(max-width:700px){
+  #lens {width:calc(100% - 12px);max-width:calc(100% - 12px);padding:.75rem;}
+  #lens .caption {gap:.5rem;}
+  #lens-close {padding:.4rem;font-size:.88rem;}
+  .lens-layout {grid-template-columns:minmax(0,1fr);gap:.85rem;margin-top:.7rem;font-size:.9rem;}
+  .lens-desk {padding:1rem;}
+  .lens-desk:has(#lens-next:not([hidden])) {padding-bottom:.45rem;}
+  #lens-grid {width:min(100%,max(228px,calc(32dvh - 1.25rem)));margin:1.1rem auto .6rem;}
+  #lens-inks div {display:inline-flex;margin:.2rem .4rem .2rem 0;gap:.4rem;}
+  #lens-trace,#lens-action,#lens-inks {font-size:.86rem;margin:.3rem 0;}
+  #lens-action {padding:.35rem 0;}
+}
+@media(max-width:359px){
+  #lens-open {font-size:.75rem;gap:.2rem;}
+  #lens-open .icon {width:.9rem;}
+}
+@media(forced-colors:active){
+  #lens-grid [aria-pressed=true]::after {border-color:Highlight;}
+  #lens-grid .cell {border:1px solid ButtonText;}
+}
+@media(max-width:700px) and (max-height:700px){
+  .lens-desk h3 {display:none;}
+  .lens-desk {padding-top:.65rem;}
+  #lens-grid {margin:.5rem auto;}
+  #lens-inks {display:flex;gap:.25rem;flex-wrap:wrap;}
+  #lens-inks .swatch {width:1.25rem;height:1.25rem;}
+  #lens-inks div {margin:0;font-size:.8rem;}
+  .lens-layout {gap:.5rem;}
+  #lens-trace:empty {display:none;}
+  #lens-choices button {padding:.35rem .55rem;}
+}
+
+@media(min-width:701px) and (max-height:500px){
+  .lens-desk h3 {display:none;}
+  #lens-grid {width:min(100%,228px);margin:.5rem auto;}
+  .lens-layout {margin-top:.7rem;}
+  .lens-desk {padding:.85rem;}
+}

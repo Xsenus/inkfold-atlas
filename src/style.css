@@ -26,7 +26,7 @@ button {
 }
 button:disabled {color:#726e62;background:#eee9da;border-color:var(--line);cursor:default;}
 @media (hover:hover) {
-  button:hover:enabled { background:#f5e9ce; border-color:var(--ink); }
+  button:hover:enabled:where(:not(.cell)) { background:#f5e9ce; border-color:var(--ink); }
   a:hover {color:var(--accent);}
 }
 button:active:enabled {box-shadow:inset 0 2px 3px #32291030;}
@@ -362,3 +362,11 @@ dialog .actions button {flex:1 1 auto;min-width:0;}
   #layer-description,#differences {font-size:.875rem;}
 }
 .restoring footer {margin-top:1.5rem;}
+
+[data-edition="3"] .harbour,[data-edition="4"] .pass,[data-edition="5"] .depot {display:inline;}
+body[data-edition="3"] {--far:#719ba5;--sun:#df5d30;--mat:#135063;--mat-dark:#123649;--sky:#75c4ca;}
+body[data-edition="4"] {--far:#81a4a0;--sun:#f49744;--mat:#244d45;--mat-dark:#15382f;--sky:#83bac4;}
+body[data-edition="5"] {--far:#a99c85;--sun:#e46734;--mat:#3e4758;--mat-dark:#282b38;--sky:#aebfc5;}
+.beacon {transform-origin:327px 38px;}
+.steam {transform-origin:305px 79px;}
+.driver,.idler {transform-box:fill-box;transform-origin:center;}

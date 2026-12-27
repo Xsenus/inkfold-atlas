@@ -1,3 +1,5 @@
+import {packedPlates} from './packed-plates.js';
+
 export type Ink = 'B' | 'O' | 'K';
 export type Cell = Ink | '.';
 export type Turn = 0 | 1 | 2 | 3;
@@ -12,15 +14,26 @@ export function validate(level: Level): void {
   if (!/^IA-\d{4}$/.test(level.id) || !Number.isSafeInteger(level.revision) || level.revision < 1) fail('identity');
   if (n < 2 || n > 5 || !level.target.some(s => /[BOK]/.test(s)) || level.target.some(s => s.length !== n || /[^.BOK]/.test(s))) fail('target');
   const ids = new Set<string>();
-  if (!level.plates.length || level.plates.length > 6) fail('count');
-  for (const p of level.plates) {
+  const packed=packedPlates(level),plates=packed??level.plates;
+  if (!plates.length || plates.length > 6) fail('count');
+  for (const p of plates) {
     if (!/^[a-z][a-z0-9-]*$/.test(p.id) || ids.has(p.id) || !['B','O','K'].includes(p.ink)) fail('plate');
     ids.add(p.id);
-    if (p.mask.length !== n || p.mask.some(s => s.length !== n || /[^.#]/.test(s)) || !p.mask.some(s => s.includes('#'))) fail('mask');
-    if (!p.turns.length || new Set(p.turns).size !== p.turns.length || p.turns.some(v => ![0,1,2,3].includes(v))) fail('turn');
+    // A packed mask is exactly n² bits in row order. At least one mark
+    // must fit on the sheet. Public masks still require the actual strings.
+    if (typeof p.mask==='number') {
+      if (!packed || !Number.isSafeInteger(p.mask) || p.mask<=0 || p.mask>=(1<<(n*n))) fail('mask');
+    } else if (packed || p.mask.length !== n || p.mask.some(s => s.length !== n || /[^.#]/.test(s)) || !p.mask.some(s => s.includes('#'))) fail('mask');
+    if (!p.turns.length || p.turns.length>4) fail('turn');
+    let turns=0;
+    for (const turn of p.turns) {
+      if ((turn!==0 && turn!==1 && turn!==2 && turn!==3) || (turns & (1<<turn))) fail('turn');
+      turns|=1<<turn;
+    }
   }
+  if (level.replayMigrations==null) return;
   const from=new Set<number>();
-  for (const m of level.replayMigrations??[]) {
+  for (const m of level.replayMigrations) {
     if (!Number.isSafeInteger(m.fromRevision)||m.fromRevision<1||m.fromRevision>=level.revision||from.has(m.fromRevision)) fail('migration revision');
     from.add(m.fromRevision);
     const pairs=Object.entries(m.plateIds);

@@ -193,6 +193,36 @@ export function workshopMotion(sheet: HTMLElement) {
         if(scene==='1')run(document.querySelector('.petals'),[
           {transform:'none'},{transform:'skewX(8deg)',offset:.3},{transform:'skewX(-3deg)',offset:.68},{transform:'none'}
         ],670,215);
+        if(scene==='3'){
+          run(document.querySelector('.sailboat'),[
+            {transform:'translate(-67px,1px)'},{transform:'translate(-32px,-2px)',offset:.4},
+            {transform:'translate(-10px,1px)',offset:.7},{transform:'none'}
+          ],1300,165);
+          run(document.querySelector('.beacon'),[
+            {opacity:.15,transform:'scaleY(.1)'},{opacity:.94,transform:'scaleY(1.3)',offset:.7},{opacity:.65,transform:'none'}
+          ],880,215);
+        }
+        if(scene==='4')run(document.querySelector('.cable-car'),[
+          {transform:'translate(96px,16px)'},{transform:'translate(-3px,-.5px)',offset:.88},{transform:'none'}
+        ],1430,150,'cubic-bezier(.3,.24,.33,1)');
+        if(scene==='5'){
+          // One revolution over 2πr. All three crankpins follow the same
+          // phase so the connecting rod stays parallel to the rail.
+          const travel=2*Math.PI*13.5;
+          const roll=(el:Element|null,frames:Keyframe[])=>run(el,frames,1290,150,'cubic-bezier(.22,.48,.36,1)');
+          roll(document.querySelector('.locomotive'),[{transform:'translateX(-'+travel+'px)'},{transform:'none'}]);
+          for(const wheel of document.querySelectorAll('.driver,.idler')){
+            const angle=wheel.classList.contains('driver')?360:480;
+            roll(wheel,[{transform:'rotate(-'+angle+'deg)'},{transform:'rotate(0deg)'}]);
+          }
+          roll(document.querySelector('.coupler'),Array.from({length:17},(_,i)=>{
+            const a=i*Math.PI/8;
+            return {transform:'translate('+(-5*Math.sin(a))+'px,'+(5*Math.cos(a)-5)+'px)'};
+          }));
+          run(document.querySelector('.steam'),[
+            {opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.08)',offset:.78},{transform:'none'}
+          ],1280,150);
+        }
         if(scene==='2')document.querySelectorAll('.glints use').forEach((star,i)=>
           run(star,[{opacity:1},{opacity:.12},{opacity:1}],415,195+i*100));
       }
@@ -235,6 +265,15 @@ export function workshopMotion(sheet: HTMLElement) {
         {transform:'translate(64px,-39px)',opacity:0},{opacity:1,offset:.3},
         {transform:'none',opacity:1}
       ],630);
+      if(scene==='3')run(document.querySelector('.gulls'),[
+        {transform:'translate(70px,16px)',opacity:0},{opacity:1,offset:.48},{transform:'none'}
+      ],1060);
+      if(scene==='4')run(document.querySelector('.ridge-cloud'),[
+        {transform:'translateX(-36px)',opacity:.2},{transform:'none',opacity:1}
+      ],1090);
+      if(scene==='5')run(document.querySelector('.signal'),[
+        {opacity:.1},{opacity:1,offset:.39},{opacity:.3,offset:.57},{opacity:1}
+      ],710);
       run(document.querySelector('.comparison'), [
         {opacity:.6,clipPath:'inset(0 0 14% 0)'},{opacity:1,clipPath:'inset(0)'}
       ],215);
