@@ -22,14 +22,18 @@ export function miniature(n: number, cells: Cell[]) {
   return svg;
 }
 
+export function describeSheet(title:string,data:Cell[],n:number){
+  const rows=Array.from({length:n},(_,i)=>
+    'Строка '+(i+1)+': '+data.slice(i*n,(i+1)*n).map(c=>inks[c].label).join(', '));
+  return title+'. '+rows.join('. ');
+}
+
 export function grid(title: string, data: Cell[], n: number) {
   const g = document.createElement('div');
   g.className = 'grid';
   g.style.setProperty('--n', String(n));
   g.setAttribute('role', 'img');
-  const rows = Array.from({length:n}, (_, i) =>
-    'Строка ' + (i+1) + ': ' + data.slice(i*n,(i+1)*n).map(c => inks[c].label).join(', '));
-  g.setAttribute('aria-label', title + '. ' + rows.join('. '));
+  g.setAttribute('aria-label',describeSheet(title,data,n));
   for (const c of data) {
     const u = document.createElement('span');
     u.className = 'cell ' + inks[c].cls;
@@ -364,10 +368,12 @@ export function workshopMotion(sheet: HTMLElement) {
       if(open){
         run(mark,[{opacity:.5,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],205);
         for(const [i,row] of Array.from(detail.children).entries()){
-          run(row,[{transform:'translateX(9px)',opacity:.45},{transform:'none',opacity:1}],174,24*i);
+          // Keep the moving rows inside the dialog at every width, including
+          // during the stagger when a scrollbar could move the sheet.
+          run(row,[{transform:'translateY(-4px) scale(.985)',opacity:.45},{transform:'none',opacity:1}],174,24*i);
         }
       }else{
-        run(mark,[{transform:'scale(.94)'},{transform:'scale(1.035)',offset:.62},{transform:'none'}],166);
+        run(mark,[{transform:'scale(.94)'},{transform:'translateY(-1px)',offset:.62},{transform:'none'}],166);
         run(detail,[{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],152);
       }
     },

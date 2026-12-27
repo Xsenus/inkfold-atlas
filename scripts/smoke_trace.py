@@ -53,9 +53,9 @@ def check(browser,width,args):
 
     def picture(key):
         panel=find('#'+key)
-        assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),key
+        assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(width,key)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        if args.report and width in (320,1280):
+        if args.report and width in (320,768,1280):
             name=key+'-'+str(width)
             panel.screenshot(path=args.report/(name+'.png'),animations='disabled')
             if args.thumbnails and (key=='trace-area' or width==1280):
@@ -81,7 +81,11 @@ def check(browser,width,args):
     center=find('#trace-board button').nth(4)
     expect(center).to_have_attribute('data-count','2')
     expect(center).to_have_attribute('aria-pressed','true')
-    expect(find('#trace-report')).to_contain_text('Башня → Площадь')
+    expect(find('#trace-report')).to_contain_text('Башня (синяя полоса) → Площадь (кирпичный круг)')
+    assert 'синяя полоса' in find('#trace-rows').aria_snapshot()
+    expected='Лист после снятия. '+'. '.join(f'Строка {i}: бумага, синяя полоса, бумага' for i in (1,2,3))
+    expect(find('#trace-preview')).to_have_accessible_name(expected)
+    assert expected in find('#trace-preview').aria_snapshot()
     expect(find('#trace-rows .touches')).to_have_count(2)
     picture('trace-area')
     center.press('ArrowLeft')
@@ -128,16 +132,27 @@ def check(browser,width,args):
         for index,order in enumerate(walk):
             expect(find('#issue')).to_have_text(f'Заказ {order:02d} из 1000')
             expect(find('#practice-tip')).to_be_visible()
+            if order==248:
+                # A correct long answer earns the album entry, but the lesson
+                # remains on this stop until the player earns the medal.
+                play('p-part-a','press','p-part-b','rotate','press')
+                expect(find('#practice-next')).to_be_hidden()
+                expect(find('#restart')).to_be_focused()
+                page.keyboard.press('Enter')
             count=page.evaluate(SOLVE)
             assert count==1+index+int(group==1),(order,count)
             total+=count
             if index<4:
-                play('practice-next')
+                expect(find('#practice-next')).to_be_focused()
+                page.keyboard.press('Enter')
+            else:
+                expect(find('#practice-return')).to_be_focused()
         play('practice-return')
         expect(find('#'+tab)).to_contain_text('5/5')
     assert total==50
     page.reload()
-    find('#practice summary').click()
+    if not find('#practice').evaluate('e=>e.open'):
+        find('#practice summary').click()
     expect(find('#practice-tabs span')).to_have_count(3)
     for group in range(1,4):
         expect(find('#practice-'+str(group))).to_contain_text('5/5')

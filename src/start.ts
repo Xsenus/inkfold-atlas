@@ -556,13 +556,21 @@ export function startGame(catalog:Campaign){
     for(const i of marks)if(previous[i]!=='.'&&previous[i]!==p.ink)overprint++;
     motion.print(marks,ok,previous,manual);
     void sound.print(finished?'journey':medal?'master':ok?'win':'press',p.ink,marks.length,overprint);
-    const target=ready?btn('press'):ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
+    const target=ready?btn('press'):ok?completionTarget():
+      (plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
   };
   // Holding Enter must not activate the new focus, including a dialog's close button.
   document.querySelector('main')!.addEventListener('keydown',e=>{
     if(e.repeat&&e.key==='Enter'&&e.target instanceof HTMLButtonElement)e.preventDefault();
   });
+  function completionTarget(){
+    if(!el('practice-now').hidden){
+      if(!btn('practice-next').hidden)return btn('practice-next');
+      return btn(practice.passed()?'practice-return':'restart');
+    }
+    return btn(btn('next').hidden?'undo':'next');
+  }
   function focusTool(target:HTMLButtonElement){
     target.focus({preventScroll:true});
     const {top,bottom}=target.getBoundingClientRect(), viewport=window.visualViewport;

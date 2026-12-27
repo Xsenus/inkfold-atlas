@@ -1,6 +1,6 @@
 import {inks, replay, type Cell, type Level, type Move} from './core.js';
 import {inkTrail} from './ink-trail.js';
-import {miniature, type workshopMotion} from './print.js';
+import {describeSheet,miniature, type workshopMotion} from './print.js';
 import type {createWorkshopSound} from './sound.js';
 
 // The comparison may currently be showing an earlier receipt. Inspection
@@ -94,6 +94,7 @@ export function prepareTrace(level:Level,moves:Move[],fixed:number,
       }
       const keep=replay(level,moves.slice(0,index));
       result.replaceChildren(miniature(n,keep));
+      result.setAttribute('aria-label',describeSheet('Лист после снятия',keep,n));
       const left=index-fixed;
       const start=left?'Останется слоёв — '+left:fixed?'Останется основа':'Останется чистый лист';
       explain.textContent=start+'. В клетке — '+inks[keep[where]].label+'. Слои можно вернуть по одному.';
@@ -110,16 +111,16 @@ export function prepareTrace(level:Level,moves:Move[],fixed:number,
         b.tabIndex=i===j?0:-1;
       });
       const path=hits[i];
-      const story=path.map(k=>layers[k].plate.title).join(' → ');
+      const story=path.map(k=>layers[k].plate.title+' ('+inks[layers[k].ink].label+')').join(' → ');
       get('report').textContent=position(i)+'. На листе — '+inks[sheet[i]].label+
         '. На образце — '+inks[target[i]].label+'. '+(story||'Здесь не было краски')+'.';
       buttons.forEach((b,k)=>{
         const at=path.indexOf(k);
         const same=at>0&&layers[path[at-1]].ink===layers[k].ink;
         b.classList.toggle('touches',at>=0);
-        b.querySelector('small')!.textContent=at<0?'В стороне':
+        b.querySelector('small')!.textContent=inks[layers[k].ink].label+' · '+(at<0?'В стороне':
           (same?'Повтор цвета':at===0?'Первый цвет':'Другой цвет')+
-          (at===path.length-1?' · виден':' · перекрыт');
+          (at===path.length-1?' · виден':' · перекрыт'));
       });
       select(path.length&&path[path.length-1]>=fixed?path[path.length-1]:moves.length-1,false);
       if(animate){

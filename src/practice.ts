@@ -74,5 +74,5 @@ export function practiceDesk(catalog:Campaign,done:(entry:Order,star:boolean)=>b
     if(el('tip').textContent!==text)el('tip').textContent=text;
     next.hidden=index===lesson.stops.length-1||!complete(active,index);
   }
-  return {show,score};
+  return {show,score,passed:()=>active>=0&&complete(active,index)};
 }

@@ -5,7 +5,7 @@
 #trace-area {margin-top:.75rem}
 .trace-bench {display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1fr);gap:1rem}
 .trace-mat {
-  align-self:start;display:grid;justify-items:center;padding:.6rem 1.15rem .85rem;
+  align-self:start;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:.6rem 1.15rem .85rem;
   border-radius:8px;color:#fff7de;border:1px solid #0b3036;
   background:
     linear-gradient(#e2f1d80a 1px,transparent 1px) 0 0/18px 18px,
@@ -39,7 +39,7 @@
 .trace-mat p {max-width:22rem;font-size:.88rem;margin:.3rem 0 0}
 .trace-notes {min-width:0}
 #trace-report {border-block:1px solid #be9e74;padding:.65rem 0;font-weight:600}
-#trace-rows {display:grid;gap:.35rem;margin-top:.55rem}
+#trace-rows {display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin-top:.55rem}
 #trace-rows button {
   justify-content:start;padding:.4rem .55rem;gap:.65rem;text-align:left;
   background:#f3eddd;color:#514f48;border-color:#bfb398;font-size:.93rem;
