@@ -1,0 +1,2966 @@
+{
+  "scope": "Editorial diagnostics, not a release gate. Graphs apply to minimum-length paths only.",
+  "from": 193,
+  "verifiedProfiles": 216,
+  "profilesOutsideBudget": [],
+  "warnings": [
+    {
+      "id": "IA-0195",
+      "possible": [
+        "IA-0024",
+        "IA-0032",
+        "IA-0060"
+      ],
+      "total": 3
+    },
+    {
+      "id": "IA-0197",
+      "possible": [
+        "IA-0196"
+      ],
+      "total": 1
+    },
+    {
+      "id": "IA-0198",
+      "possible": [
+        "IA-0119"
+      ],
+      "total": 1
+    },
+    {
+      "id": "IA-0205",
+      "possible": [
+        "IA-0066"
+      ],
+      "total": 1
+    },
+    {
+      "id": "IA-0206",
+      "possible": [
+        "IA-0004",
+        "IA-0006"
+      ],
+      "total": 2
+    },
+    {
+      "id": "IA-0207",
+      "possible": [
+        "IA-0011",
+        "IA-0165",
+        "IA-0173"
+      ],
+      "total": 3
+    },
+    {
+      "id": "IA-0211",
+      "possible": [
+        "IA-0210"
+      ],
+      "total": 1
+    },
+    {
+      "id": "IA-0213",
+      "possible": [
+        "IA-0110"
+      ],
+      "total": 1
+    },
+    {
+      "id": "IA-0215",
+      "possible": [
+        "IA-0093"
+      ],
+      "total": 1
+    }
+  ],
+  "projectedWarnings": [
+    {
+      "id": "IA-0195",
+      "removed": [],
+      "possible": [
+        {
+          "id": "IA-0060",
+          "removed": []
+        },
+        {
+          "id": "IA-0080",
+          "removed": [
+            "lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0207",
+      "removed": [],
+      "possible": [
+        {
+          "id": "IA-0002",
+          "removed": []
+        },
+        {
+          "id": "IA-0005",
+          "removed": [
+            "lanterns"
+          ]
+        },
+        {
+          "id": "IA-0067",
+          "removed": [
+            "cap"
+          ]
+        },
+        {
+          "id": "IA-0089",
+          "removed": [
+            "frame",
+            "ink"
+          ]
+        },
+        {
+          "id": "IA-0091",
+          "removed": [
+            "stamp"
+          ]
+        },
+        {
+          "id": "IA-0092",
+          "removed": [
+            "number"
+          ]
+        },
+        {
+          "id": "IA-0115",
+          "removed": [
+            "field",
+            "serial"
+          ]
+        },
+        {
+          "id": "IA-0118",
+          "removed": [
+            "frame",
+            "mark"
+          ]
+        },
+        {
+          "id": "IA-0132",
+          "removed": []
+        },
+        {
+          "id": "IA-0147",
+          "removed": []
+        },
+        {
+          "id": "IA-0157",
+          "removed": []
+        },
+        {
+          "id": "IA-0161",
+          "removed": [
+            "low"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0216",
+      "removed": [
+        "cap"
+      ],
+      "possible": [
+        {
+          "id": "IA-0182",
+          "removed": []
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "IA-0193",
+      "status": "complete",
+      "visited": 520,
+      "minimum": 4,
+      "orders": 34,
+      "plans": [
+        {
+          "orders": 24,
+          "graph": "0:0,0:0,0:0,0:0",
+          "placements": [
+            {
+              "id": "orange",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "fine",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "bar",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": []
+        },
+        {
+          "orders": 10,
+          "graph": "0:0,0:0,0:1,1:0",
+          "placements": [
+            {
+              "id": "orange",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "wide",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "bar",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "wide",
+              "orange"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "orange",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "dark",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "fine",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "wide",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "bar",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0194",
+      "status": "complete",
+      "visited": 1107,
+      "minimum": 5,
+      "orders": 24,
+      "plans": [
+        {
+          "orders": 12,
+          "graph": "0:1,0:1,0:1,1:1,3:0",
+          "placements": [
+            {
+              "id": "paper",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "line",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "upper",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "lock",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "edge",
+              "upper"
+            ],
+            [
+              "line",
+              "upper"
+            ],
+            [
+              "lock",
+              "upper"
+            ],
+            [
+              "paper",
+              "line"
+            ]
+          ]
+        },
+        {
+          "orders": 12,
+          "graph": "0:1,0:1,0:1,1:1,3:0",
+          "placements": [
+            {
+              "id": "paper",
+              "turns": [
+                2
+              ]
+            },
+            {
+              "id": "line",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "upper",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "lock",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "edge",
+              "upper"
+            ],
+            [
+              "line",
+              "upper"
+            ],
+            [
+              "lock",
+              "upper"
+            ],
+            [
+              "paper",
+              "lock"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "paper",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "line",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "upper",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "edge",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "lock",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0195",
+      "status": "complete",
+      "visited": 650,
+      "minimum": 5,
+      "orders": 1,
+      "plans": [
+        {
+          "orders": 1,
+          "graph": "0:1,1:0,1:1,1:1,1:1",
+          "placements": [
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "c",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "e",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "d",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "c"
+            ],
+            [
+              "c",
+              "d"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "e",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "d",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0196",
+      "status": "complete",
+      "visited": 1564,
+      "minimum": 5,
+      "orders": 4,
+      "plans": [
+        {
+          "orders": 4,
+          "graph": "0:1,0:1,1:1,1:1,2:0",
+          "placements": [
+            {
+              "id": "frame",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "right",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "joint",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "left",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "frame",
+              "left"
+            ],
+            [
+              "joint",
+              "end"
+            ],
+            [
+              "left",
+              "joint"
+            ],
+            [
+              "right",
+              "end"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "frame",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "right",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "joint",
+          "allowed": [
+            0,
+            1,
+            3
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "left",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "end",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0197",
+      "status": "complete",
+      "visited": 650,
+      "minimum": 5,
+      "orders": 4,
+      "plans": [
+        {
+          "orders": 4,
+          "graph": "0:1,0:1,1:1,1:1,2:0",
+          "placements": [
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "left",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "right",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "tie",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "left",
+              "tie"
+            ],
+            [
+              "red",
+              "blue"
+            ],
+            [
+              "right",
+              "blue"
+            ],
+            [
+              "tie",
+              "red"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "red",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "left",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "right",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "tie",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0198",
+      "status": "complete",
+      "visited": 1564,
+      "minimum": 5,
+      "orders": 2,
+      "plans": [
+        {
+          "orders": 2,
+          "graph": "0:2,1:0,1:1,1:1,2:1",
+          "placements": [
+            {
+              "id": "orange",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "name",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "cap",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "black",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "black",
+              "cap"
+            ],
+            [
+              "blue",
+              "cap"
+            ],
+            [
+              "cap",
+              "name"
+            ],
+            [
+              "orange",
+              "black"
+            ],
+            [
+              "orange",
+              "blue"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "orange",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "name",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "cap",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0,
+            1,
+            3
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "black",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0199",
+      "status": "complete",
+      "visited": 1890,
+      "minimum": 5,
+      "orders": 30,
+      "plans": [
+        {
+          "orders": 30,
+          "graph": "0:0,0:0,0:1,0:1,2:0",
+          "placements": [
+            {
+              "id": "cap",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "turns": [
+                3
+              ]
+            },
+            {
+              "id": "divider",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "divider",
+              "b"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "cap",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "a",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "allowed": [
+            1,
+            3
+          ],
+          "inMinimum": [
+            3
+          ]
+        },
+        {
+          "id": "divider",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "edge",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0200",
+      "status": "complete",
+      "visited": 1506,
+      "minimum": 4,
+      "orders": 21,
+      "plans": [
+        {
+          "orders": 6,
+          "graph": "0:1,0:1,1:0,1:0",
+          "placements": [
+            {
+              "id": "wide",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "tile",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "tile",
+              "end"
+            ],
+            [
+              "wide",
+              "dark"
+            ]
+          ]
+        },
+        {
+          "orders": 12,
+          "graph": "0:0,0:0,0:1,1:0",
+          "placements": [
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "narrow",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "tile",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "tile",
+              "end"
+            ]
+          ]
+        },
+        {
+          "orders": 3,
+          "graph": "0:2,1:0,1:0,1:1",
+          "placements": [
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "fold",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "tile",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "fold",
+              "dark"
+            ],
+            [
+              "fold",
+              "tile"
+            ],
+            [
+              "tile",
+              "end"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "wide",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "dark",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "narrow",
+          "allowed": [
+            0,
+            1,
+            3
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "fold",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "tile",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "end",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0201",
+      "status": "complete",
+      "visited": 18,
+      "minimum": 2,
+      "orders": 2,
+      "plans": [
+        {
+          "orders": 1,
+          "graph": "0:1,1:0",
+          "placements": [
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "blue",
+              "red"
+            ]
+          ]
+        },
+        {
+          "orders": 1,
+          "graph": "0:1,1:0",
+          "placements": [
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                2
+              ]
+            }
+          ],
+          "before": [
+            [
+              "blue",
+              "red"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "red",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0202",
+      "status": "complete",
+      "visited": 81,
+      "minimum": 3,
+      "orders": 7,
+      "plans": [
+        {
+          "orders": 3,
+          "graph": "0:0,0:1,1:0",
+          "placements": [
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                2
+              ]
+            },
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "dark",
+              "red"
+            ]
+          ]
+        },
+        {
+          "orders": 2,
+          "graph": "0:2,1:0,1:0",
+          "placements": [
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "dark",
+              "blue"
+            ],
+            [
+              "dark",
+              "red"
+            ]
+          ]
+        },
+        {
+          "orders": 2,
+          "graph": "0:2,1:0,1:0",
+          "placements": [
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                1
+              ]
+            },
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "dark",
+              "blue"
+            ],
+            [
+              "dark",
+              "red"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "blue",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "dark",
+          "allowed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "inMinimum": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "red",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0203",
+      "status": "complete",
+      "visited": 47,
+      "minimum": 3,
+      "orders": 7,
+      "plans": [
+        {
+          "orders": 4,
+          "graph": "0:0,0:0,0:0",
+          "placements": [
+            {
+              "id": "o-b",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "o-a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": []
+        },
+        {
+          "orders": 3,
+          "graph": "0:0,0:1,1:0",
+          "placements": [
+            {
+              "id": "o-b",
+              "turns": [
+                2
+              ]
+            },
+            {
+              "id": "o-a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "blue",
+              "o-a"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "o-b",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "o-a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0204",
+      "status": "complete",
+      "visited": 74,
+      "minimum": 3,
+      "orders": 2,
+      "plans": [
+        {
+          "orders": 2,
+          "graph": "0:1,0:1,2:0",
+          "placements": [
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dot",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "turns": [
+                2
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "dot"
+            ],
+            [
+              "b",
+              "dot"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "dot",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0205",
+      "status": "complete",
+      "visited": 96,
+      "minimum": 3,
+      "orders": 4,
+      "plans": [
+        {
+          "orders": 3,
+          "graph": "0:0,0:1,1:0",
+          "placements": [
+            {
+              "id": "patch",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "redo",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "patch"
+            ]
+          ]
+        },
+        {
+          "orders": 1,
+          "graph": "0:1,1:0,1:1",
+          "placements": [
+            {
+              "id": "redo",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "redo"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "patch",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "redo",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0206",
+      "status": "complete",
+      "visited": 18,
+      "minimum": 2,
+      "orders": 2,
+      "plans": [
+        {
+          "orders": 2,
+          "graph": "0:0,0:0",
+          "placements": [
+            {
+              "id": "orange",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                1
+              ]
+            }
+          ],
+          "before": []
+        }
+      ],
+      "cards": [
+        {
+          "id": "orange",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            3,
+            1
+          ],
+          "inMinimum": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0207",
+      "status": "complete",
+      "visited": 20,
+      "minimum": 2,
+      "orders": 1,
+      "plans": [
+        {
+          "orders": 1,
+          "graph": "0:1,1:0",
+          "placements": [
+            {
+              "id": "b",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "b",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "trial",
+          "allowed": [
+            0,
+            1
+          ],
+          "inMinimum": []
+        },
+        {
+          "id": "a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0208",
+      "status": "complete",
+      "visited": 96,
+      "minimum": 3,
+      "orders": 9,
+      "plans": [
+        {
+          "orders": 6,
+          "graph": "0:0,0:0,0:0",
+          "placements": [
+            {
+              "id": "shade",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "note",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "n",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": []
+        },
+        {
+          "orders": 3,
+          "graph": "0:0,0:1,1:0",
+          "placements": [
+            {
+              "id": "shade",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "note",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "w",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "w",
+              "shade"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "shade",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "note",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "w",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "n",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0209",
+      "status": "complete",
+      "visited": 324,
+      "minimum": 4,
+      "orders": 2,
+      "plans": [
+        {
+          "orders": 1,
+          "graph": "0:1,1:0,1:1,1:1",
+          "placements": [
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "red-fix",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "blue",
+              "red-fix"
+            ],
+            [
+              "red",
+              "blue"
+            ],
+            [
+              "red-fix",
+              "edge"
+            ]
+          ]
+        },
+        {
+          "orders": 1,
+          "graph": "0:1,1:0,1:1,1:1",
+          "placements": [
+            {
+              "id": "red",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue-fix",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "blue",
+              "red"
+            ],
+            [
+              "blue-fix",
+              "edge"
+            ],
+            [
+              "red",
+              "blue-fix"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "red",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue-fix",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "edge",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "red-fix",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0210",
+      "status": "complete",
+      "visited": 1564,
+      "minimum": 5,
+      "orders": 4,
+      "plans": [
+        {
+          "orders": 4,
+          "graph": "0:2,1:0,1:0,1:1,1:1",
+          "placements": [
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "t",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "base",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "end"
+            ],
+            [
+              "base",
+              "a"
+            ],
+            [
+              "base",
+              "t"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "t",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "base",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "allowed": [
+            0,
+            1,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "end",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0211",
+      "status": "complete",
+      "visited": 2673,
+      "minimum": 5,
+      "orders": 4,
+      "plans": [
+        {
+          "orders": 4,
+          "graph": "0:2,1:0,1:0,1:1,1:1",
+          "placements": [
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "tag",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "finish",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "blue"
+            ],
+            [
+              "a",
+              "finish"
+            ],
+            [
+              "blue",
+              "dark"
+            ],
+            [
+              "dark",
+              "tag"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "dark",
+          "allowed": [
+            0,
+            1,
+            3
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "tag",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "finish",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0212",
+      "status": "complete",
+      "visited": 3260,
+      "minimum": 5,
+      "orders": 10,
+      "plans": [
+        {
+          "orders": 7,
+          "graph": "0:1,0:2,1:0,1:0,2:1",
+          "placements": [
+            {
+              "id": "pair",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "reserve",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "z",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "finish",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "pair",
+              "finish"
+            ],
+            [
+              "reserve",
+              "pair"
+            ],
+            [
+              "z",
+              "edge"
+            ],
+            [
+              "z",
+              "pair"
+            ]
+          ]
+        },
+        {
+          "orders": 3,
+          "graph": "0:1,1:0,1:0,1:1,1:2",
+          "placements": [
+            {
+              "id": "pair",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "edge",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "z",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "floor",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "finish",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "floor",
+              "z"
+            ],
+            [
+              "pair",
+              "finish"
+            ],
+            [
+              "z",
+              "edge"
+            ],
+            [
+              "z",
+              "pair"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "pair",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "edge",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "reserve",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "z",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "floor",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "finish",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0213",
+      "status": "complete",
+      "visited": 1890,
+      "minimum": 5,
+      "orders": 9,
+      "plans": [
+        {
+          "orders": 9,
+          "graph": "0:1,0:2,1:0,1:1,2:0",
+          "placements": [
+            {
+              "id": "o",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "label",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "finish",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "frame",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "blue",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "finish",
+              "label"
+            ],
+            [
+              "frame",
+              "blue"
+            ],
+            [
+              "frame",
+              "label"
+            ],
+            [
+              "o",
+              "finish"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "o",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "label",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "finish",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "frame",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "blue",
+          "allowed": [
+            0,
+            1
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0214",
+      "status": "complete",
+      "visited": 3260,
+      "minimum": 5,
+      "orders": 11,
+      "plans": [
+        {
+          "orders": 9,
+          "graph": "0:1,0:2,1:0,1:1,2:0",
+          "placements": [
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "left",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "backfill",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "mark",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "backfill",
+              "mark"
+            ],
+            [
+              "dark",
+              "end"
+            ],
+            [
+              "dark",
+              "mark"
+            ],
+            [
+              "left",
+              "backfill"
+            ]
+          ]
+        },
+        {
+          "orders": 2,
+          "graph": "0:1,1:0,1:0,1:1,1:2",
+          "placements": [
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "dark",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "orbit",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "left",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "mark",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "dark",
+              "end"
+            ],
+            [
+              "dark",
+              "mark"
+            ],
+            [
+              "left",
+              "orbit"
+            ],
+            [
+              "orbit",
+              "dark"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "end",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "dark",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "orbit",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "left",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "backfill",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "mark",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0215",
+      "status": "complete",
+      "visited": 2673,
+      "minimum": 5,
+      "orders": 25,
+      "plans": [
+        {
+          "orders": 25,
+          "graph": "0:0,0:1,0:2,1:0,2:0",
+          "placements": [
+            {
+              "id": "end",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "label",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "a",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "corr",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "a",
+              "corr"
+            ],
+            [
+              "b",
+              "corr"
+            ],
+            [
+              "b",
+              "end"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "end",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "label",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "a",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "corr",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "allowed": [
+            0,
+            1,
+            3
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IA-0216",
+      "status": "complete",
+      "visited": 1112,
+      "minimum": 4,
+      "orders": 8,
+      "plans": [
+        {
+          "orders": 8,
+          "graph": "0:0,0:1,0:1,2:0",
+          "placements": [
+            {
+              "id": "cap",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "mask",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "base",
+              "turns": [
+                0
+              ]
+            },
+            {
+              "id": "whole",
+              "turns": [
+                0
+              ]
+            }
+          ],
+          "before": [
+            [
+              "base",
+              "mask"
+            ],
+            [
+              "whole",
+              "mask"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "small-a",
+          "allowed": [
+            0
+          ],
+          "inMinimum": []
+        },
+        {
+          "id": "cap",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "small-b",
+          "allowed": [
+            0
+          ],
+          "inMinimum": []
+        },
+        {
+          "id": "mask",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "base",
+          "allowed": [
+            0
+          ],
+          "inMinimum": [
+            0
+          ]
+        },
+        {
+          "id": "whole",
+          "allowed": [
+            0,
+            2
+          ],
+          "inMinimum": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

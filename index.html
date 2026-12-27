@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Атлас оттисков · Мастерская</title>
+</head>
+<body><main>
+  <nav class="shortcuts" aria-label="Быстрый переход">
+    <a href="#workspace">К печатному станку</a><a href="#album-title">К альбому заказов</a>
+  </nav>
+  <header class="mast">
+    <div class="imprint"><span class="seal" aria-hidden="true">А<span>о</span></span><span>Типография <b>«Атлас»</b></span></div>
+    <div class="toggles" role="group" aria-label="Настройки игры"><button id="pattern" aria-pressed="true">Узоры</button><button id="sound" aria-pressed="false">Звук</button></div>
+  </header>
+  <section class="intro"><p class="kicker" id="series"></p><h1>Атлас <em>оттисков</em></h1><p>Соберите плакат слоями: выберите пластину, сравните пунктир с образцом и опустите пресс.</p></section>
+  <section class="order" aria-labelledby="title"><p class="kicker" id="issue"></p><h2 id="title"></h2><p id="brief" class="brief"></p></section>
+  <section class="workspace" id="workspace" tabindex="-1" aria-label="Печатный станок">
+    <div class="bench">
+      <div class="caption"><h3>Печатный станок</h3><span id="counter"></span></div>
+      <div class="comparison"><figure class="ticket"><div class="paper-sheet" id="target"></div><figcaption>Образец заказа</figcaption></figure>
+        <figure><div class="paper-sheet" id="sheet"></div><figcaption>Ваш оттиск</figcaption></figure></div>
+      <p id="inspect"></p>
+    </div>
+    <div class="tools"><h3 class="caption">Печатные пластины</h3><div id="plates"></div>
+      <div class="actions"><button id="rotate" aria-describedby="inspect"><span aria-hidden="true">↻</span> Повернуть</button><button id="press" aria-describedby="inspect" class="primary">Опустить пресс</button></div>
+      <div class="actions secondary"><button id="undo"><span aria-hidden="true">↶</span> Отменить ход</button><button id="hint">Подсказка</button></div>
+      <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p><button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <p id="warning" role="status"></p>
+  <div class="draft-offers"><button type="button" id="draft-open" hidden>Восстановить черновик</button><button type="button" id="draft-backup-open" hidden>Резервные черновики</button><p id="draft-status" role="status"></p></div>
+<dialog id="draft-dialog" class="draft-dialog" aria-labelledby="draft-title">
+  <h2 id="draft-title">Восстановление черновика</h2>
+  <p>Это незаконченный отпечаток, не принятый заказ. Если на рабочем листе есть другой черновик, он останется в архиве.</p>
+  <p id="draft-historical-note" hidden>Это более ранний снимок, не рабочий список. Его копии не меняются при восстановлении и могут остаться доступны здесь после следующих ходов.</p>
+  <label for="draft-select">Черновик для восстановления</label><select id="draft-select"></select>
+  <div class="actions"><button type="button" id="draft-prev">← Назад</button><span id="draft-page"></span><button type="button" id="draft-next">Дальше →</button></div>
+  <p id="draft-detail" role="status"></p><p id="draft-error" role="status"></p>
+  <div class="actions"><button type="button" id="draft-cancel">Отмена</button><button type="button" class="primary" id="draft-apply" disabled>Восстановить выбранный черновик</button></div>
+</dialog>
+  <section class="archive"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><p>Выберите серию и лист. Галочка отмечает принятый отпечаток.</p><nav id="album" aria-label="Альбом заказов"></nav></section>
+  <footer><span id="series-footer"></span> · Атлас оттисков</footer>
+</main><script type="module" src="/src/main.ts"></script></body>
+</html>

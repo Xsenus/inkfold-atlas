@@ -1,0 +1,6 @@
+{
+  "source":"release-dist",
+  "name":"Атлас оттисков",
+  "slug":"inkfold",
+  "storage":["inkfold.v1.primary","inkfold.v1.backup"]
+}

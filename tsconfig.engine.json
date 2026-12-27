@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": ".test-build",
+    "rootDir": "src",
+    "noEmit": false
+  },
+  "include": [
+    "src/core.ts",
+    "src/decode-orders.ts",
+    "src/campaign.ts",
+    "src/levels.ts",
+    "src/save.ts", "src/preview.ts",
+    "src/solver.ts"
+  ]
+}

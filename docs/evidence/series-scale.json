@@ -1,0 +1,54 @@
+{
+  "scope": "Synthetic 1000 records / 50 groups. Local Chromium Edge, non-throttled desktop tests with mobile and desktop viewports. Not game content or device performance.",
+  "before": "5bbb699aa3a5b6e71468b42dd7b1e3fa8f285ae2",
+  "samples": {
+    "selection": 40,
+    "settingsAndV2Save": 12,
+    "win": 1
+  },
+  "records": 1000,
+  "metrics": [
+    {
+      "viewport": "390×844",
+      "before": {
+        "selection_p95_ms": 36.3,
+        "save_p95_ms": 69.9,
+        "win_ms": 74,
+        "album_nodes": 1150,
+        "selection_mutations": 2040,
+        "settings_mutations": 612,
+        "win_mutations": 51
+      },
+      "after": {
+        "selection_p95_ms": 0.7,
+        "save_p95_ms": 20.5,
+        "win_ms": 29.2,
+        "album_nodes": 20,
+        "selection_mutations": 0,
+        "settings_mutations": 0,
+        "win_mutations": 3
+      }
+    },
+    {
+      "viewport": "1440×900",
+      "before": {
+        "selection_p95_ms": 25.9,
+        "save_p95_ms": 30.5,
+        "win_ms": 88.2,
+        "album_nodes": 1150,
+        "selection_mutations": 2040,
+        "settings_mutations": 612,
+        "win_mutations": 51
+      },
+      "after": {
+        "selection_p95_ms": 0.3,
+        "save_p95_ms": 47.5,
+        "win_ms": 24.2,
+        "album_nodes": 20,
+        "selection_mutations": 0,
+        "settings_mutations": 0,
+        "win_mutations": 3
+      }
+    }
+  ]
+}

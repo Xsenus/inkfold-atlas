@@ -1,0 +1,1066 @@
+[
+  {
+    "id": "IA-0337",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 11,
+    "recipe": [
+      {
+        "id": "bank",
+        "turn": 0
+      },
+      {
+        "id": "toe",
+        "turn": 0
+      },
+      {
+        "id": "water",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "name",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "bank",
+        "turn": 0
+      },
+      {
+        "id": "toe",
+        "turn": 0
+      },
+      {
+        "id": "rim",
+        "turn": 0
+      },
+      {
+        "id": "water",
+        "turn": 0
+      },
+      {
+        "id": "name",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0338",
+    "minLayers": 3,
+    "distinctMinimumRecipes": 6,
+    "recipe": [
+      {
+        "id": "arrow",
+        "turn": 0
+      },
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "shadow",
+        "turn": 0
+      },
+      {
+        "id": "arrow",
+        "turn": 0
+      },
+      {
+        "id": "label",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0339",
+    "minLayers": 2,
+    "distinctMinimumRecipes": 1,
+    "recipe": [
+      {
+        "id": "tail",
+        "turn": 2
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "tail",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0340",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 18,
+    "recipe": [
+      {
+        "id": "wash",
+        "turn": 0
+      },
+      {
+        "id": "pool",
+        "turn": 0
+      },
+      {
+        "id": "pad",
+        "turn": 0
+      },
+      {
+        "id": "heel",
+        "turn": 0
+      },
+      {
+        "id": "paperclip",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "wash",
+        "turn": 0
+      },
+      {
+        "id": "pool",
+        "turn": 0
+      },
+      {
+        "id": "heel",
+        "turn": 0
+      },
+      {
+        "id": "pad",
+        "turn": 0
+      },
+      {
+        "id": "paperclip",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0341",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 8,
+    "recipe": [
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "ochre",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "ochre",
+        "turn": 0
+      },
+      {
+        "id": "wide",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0342",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 11,
+    "recipe": [
+      {
+        "id": "roof",
+        "turn": 0
+      },
+      {
+        "id": "beam",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "plug",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "roof",
+        "turn": 0
+      },
+      {
+        "id": "beam",
+        "turn": 1
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "plug",
+        "turn": 0
+      },
+      {
+        "id": "pin",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0343",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 25,
+    "recipe": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "trace",
+        "turn": 0
+      },
+      {
+        "id": "fleck",
+        "turn": 0
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "left",
+        "turn": 0
+      },
+      {
+        "id": "trace",
+        "turn": 0
+      },
+      {
+        "id": "fleck",
+        "turn": 2
+      },
+      {
+        "id": "right",
+        "turn": 0
+      },
+      {
+        "id": "hook",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0344",
+    "minLayers": 6,
+    "distinctMinimumRecipes": 19,
+    "recipe": [
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "seam",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "close",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "blue",
+        "turn": 2
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "seam",
+        "turn": 0
+      },
+      {
+        "id": "tip",
+        "turn": 0
+      },
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "close",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0345",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 8,
+    "recipe": [
+      {
+        "id": "rule",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "rule",
+        "turn": 2
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "seal",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0346",
+    "minLayers": 2,
+    "distinctMinimumRecipes": 2,
+    "recipe": [
+      {
+        "id": "star",
+        "turn": 0
+      },
+      {
+        "id": "ray",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "ray",
+        "turn": 0
+      },
+      {
+        "id": "star",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0347",
+    "minLayers": 6,
+    "distinctMinimumRecipes": 90,
+    "recipe": [
+      {
+        "id": "sky",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      },
+      {
+        "id": "lift",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "sky",
+        "turn": 0
+      },
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "lift",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0348",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 16,
+    "recipe": [
+      {
+        "id": "plate",
+        "turn": 0
+      },
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "top",
+        "turn": 0
+      },
+      {
+        "id": "plate",
+        "turn": 0
+      },
+      {
+        "id": "bottom",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0349",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 50,
+    "recipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "arc",
+        "turn": 0
+      },
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "centre",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "arc",
+        "turn": 2
+      },
+      {
+        "id": "join",
+        "turn": 0
+      },
+      {
+        "id": "centre",
+        "turn": 0
+      },
+      {
+        "id": "spot",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0350",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 20,
+    "recipe": [
+      {
+        "id": "back",
+        "turn": 0
+      },
+      {
+        "id": "mist",
+        "turn": 0
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "border",
+        "turn": 0
+      },
+      {
+        "id": "guide",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "back",
+        "turn": 0
+      },
+      {
+        "id": "mist",
+        "turn": 2
+      },
+      {
+        "id": "fix",
+        "turn": 0
+      },
+      {
+        "id": "border",
+        "turn": 0
+      },
+      {
+        "id": "guide",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0351",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 8,
+    "recipe": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "plate",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "plate",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0352",
+    "minLayers": 6,
+    "distinctMinimumRecipes": 282,
+    "recipe": [
+      {
+        "id": "ground",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "ground",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "r",
+        "turn": 0
+      },
+      {
+        "id": "p",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0353",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 2,
+    "recipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0354",
+    "minLayers": 2,
+    "distinctMinimumRecipes": 2,
+    "recipe": [
+      {
+        "id": "line",
+        "turn": 1
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "line",
+        "turn": 0
+      },
+      {
+        "id": "mark",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0355",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 8,
+    "recipe": [
+      {
+        "id": "long",
+        "turn": 0
+      },
+      {
+        "id": "clamp",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "keep",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "clamp",
+        "turn": 0
+      },
+      {
+        "id": "long",
+        "turn": 0
+      },
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "keep",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0356",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 8,
+    "recipe": [
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "x",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "k",
+        "turn": 0
+      },
+      {
+        "id": "x",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0357",
+    "minLayers": 6,
+    "distinctMinimumRecipes": 42,
+    "recipe": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "tab",
+        "turn": 0
+      },
+      {
+        "id": "heel",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "base",
+        "turn": 0
+      },
+      {
+        "id": "blue",
+        "turn": 0
+      },
+      {
+        "id": "black",
+        "turn": 0
+      },
+      {
+        "id": "o",
+        "turn": 0
+      },
+      {
+        "id": "heel",
+        "turn": 0
+      },
+      {
+        "id": "tab",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0358",
+    "minLayers": 5,
+    "distinctMinimumRecipes": 23,
+    "recipe": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "a",
+        "turn": 0
+      },
+      {
+        "id": "b",
+        "turn": 0
+      },
+      {
+        "id": "c",
+        "turn": 0
+      },
+      {
+        "id": "e",
+        "turn": 0
+      },
+      {
+        "id": "d",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0359",
+    "minLayers": 4,
+    "distinctMinimumRecipes": 2,
+    "recipe": [
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "band",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "red",
+        "turn": 0
+      },
+      {
+        "id": "end",
+        "turn": 0
+      },
+      {
+        "id": "dark",
+        "turn": 0
+      },
+      {
+        "id": "band",
+        "turn": 0
+      }
+    ]
+  },
+  {
+    "id": "IA-0360",
+    "minLayers": 6,
+    "distinctMinimumRecipes": 43,
+    "recipe": [
+      {
+        "id": "start",
+        "turn": 0
+      },
+      {
+        "id": "cloud",
+        "turn": 0
+      },
+      {
+        "id": "code",
+        "turn": 0
+      },
+      {
+        "id": "hinge",
+        "turn": 0
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      }
+    ],
+    "nearMiss": [
+      {
+        "id": "start",
+        "turn": 0
+      },
+      {
+        "id": "cloud",
+        "turn": 0
+      },
+      {
+        "id": "code",
+        "turn": 0
+      },
+      {
+        "id": "hinge",
+        "turn": 2
+      },
+      {
+        "id": "edge",
+        "turn": 0
+      },
+      {
+        "id": "last",
+        "turn": 0
+      }
+    ]
+  }
+]

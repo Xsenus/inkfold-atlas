@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release-dist/
+channel-dist/
+yandex-preview-dist/
+.test-build/
+__pycache__/
+*.local

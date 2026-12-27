@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {coverage,replay,validate,won} from '../.test-build/core.js';
+import {referencePaint,solve} from '../.test-build/solver.js';
+import {levels} from '../.test-build/levels.js';
+import {fresh,loadSession,saveSession,SLOTS} from '../.test-build/save.js';
+const move=(id,turn=0)=>({id,turn});
+const permutations=a=>a.length===0?[[]]:a.flatMap((v,i)=>permutations(a.filter((_,j)=>j!==i)).map(rest=>[v,...rest]));
+for(const l of levels)test(l.id+' independently solved and replayed',()=>{validate(l);const r=solve(l);assert.ok(r.solution);assert.ok(!r.exhausted);assert.equal(referencePaint(l,r.solution),l.target.join(''));assert.ok(won(l,r.solution));});
+test('stamp committed in the correct corner; empty paper not a win',()=>{assert.equal(won(levels[0],[]),false);assert.equal(replay(levels[0],[move('stamp')]).join(''),'B...');});
+test('crossing is noncommutative and undo via replay preserves the old sheet',()=>{const l=levels[1],a=move('tower'),b=move('square');const start=replay(l,[a]);assert.ok(won(l,[a,b]));assert.ok(!won(l,[b,a]));assert.deepEqual(replay(l,[a]),start);});
+test('L: all turns correct around fixed pivot, three quarters wins',()=>{assert.deepEqual([0,1,2,3].map(turn=>replay(levels[2],[move('step',turn)]).join('')),['BB.B','.BBB','B.BB','BBB.']);});
+test('fixed square rejects an off-sheet painted cell',()=>{assert.throws(()=>coverage(['#.','..'],0,-1,0),RangeError);assert.deepEqual(coverage(['#.','..'],0,1,0),[1]);});
+test('transparent frame does not cover central paper; both orders accepted',()=>{const l=levels[3];for(const order of permutations(l.plates.map(p=>move(p.id))))assert.ok(won(l,order));});
+test('three of six legal city orders accepted; oracle agrees for every prefix',()=>{const l=levels[4];const all=permutations(l.plates.map(p=>move(p.id)));assert.equal(all.length,6);let num=0;for(const path of all){for(let i=0;i<=path.length;i++)assert.equal(referencePaint(l,path.slice(0,i)),replay(l,path.slice(0,i)).join(''));if(won(l,path))num++;}assert.equal(num,3);});
+test('unknown plate, duplicate stamp, forbidden turn, malformed level rejected',()=>{for(const m of [[move('xx')],[move('stamp'),move('stamp')],[move('stamp',1)]])assert.throws(()=>replay(levels[0],m));assert.throws(()=>validate({...levels[0],target:['XXX','...','...']}));});
+test('solver budget differentiates unresolved vs proven impossible',()=>{const l=levels[0];assert.deepEqual(solve(l,1),{solution:null,nodes:1,exhausted:true});assert.equal(solve({...l,target:['.B','..']}).exhausted,false);assert.equal(solve({...l,target:['.B','..']}).solution,null);});
+function memory(){const map=new Map();return{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};}
+test('first press persists album immediately; reopen and undo do not lose artifact',()=>{const st=memory(),s=fresh(levels);s.moves=[move('stamp')];s.album[s.levelId]=[...s.moves];assert.ok(saveSession(st,levels,s));const {s:t}=loadSession(st,levels);assert.deepEqual(s,t);t.moves=[];assert.ok(saveSession(st,levels,t));assert.equal(loadSession(st,levels).s.album[t.levelId].length,1);});
+test('corrupt primary uses good backup; no silently replaced corrupt backups',()=>{const st=memory(),s=fresh(levels);saveSession(st,levels,s);s.muted=false;saveSession(st,levels,s);const backup=st.getItem(SLOTS[1]);st.setItem(SLOTS[0],'{');const rec=loadSession(st,levels);assert.equal(rec.s.muted,true);assert.match(rec.warning,/копия/);saveSession(st,levels,rec.s);assert.equal(st.getItem(SLOTS[1]),backup);st.setItem(SLOTS[0],'broken');st.setItem(SLOTS[1],'broken');assert.equal(loadSession(st,levels).writable,false);});
+test('tampered album and invalid saves are not accepted',()=>{const st=memory(),s=fresh(levels);s.album['IA-0001']=[];assert.equal(saveSession(st,levels,s),false);st.setItem(SLOTS[0],JSON.stringify({schema:4,data:s}));assert.equal(loadSession(st,levels).writable,false);});
+test('storage denial does not throw; quota failure is returned to UI',()=>{const st={getItem(){throw Error('denied')},setItem(){throw Error()}};assert.equal(loadSession(st,levels).writable,false);assert.equal(saveSession({...memory(),setItem(){throw Error('full')}},levels,fresh(levels)),false);});
