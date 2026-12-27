@@ -8,7 +8,7 @@ type Sdk={
 };
 type GameWindow=Window&{YaGames?:{init():Promise<Sdk>}};
 
-export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void){
+export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void, restore:()=>void){
   const main=document.querySelector('main')!;
   const status=document.querySelector<HTMLElement>('#yandex-stage-status')!;
   const text=status.querySelector<HTMLElement>('span')!;
@@ -61,7 +61,7 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
         status.hidden=true;
         if(previous?.isConnected)previous.focus({preventScroll:true});
         previous=null;
-        if(!ready){sdk.features.LoadingAPI.ready();ready=true}
+        if(!ready){sdk.features.LoadingAPI.ready();ready=true;restore()}
         if(resync)return;
       }else{
         block('Игра на паузе. Вернитесь в мастерскую, чтобы продолжить.');

@@ -43,17 +43,21 @@ export function grid(title: string, data: Cell[], n: number) {
 export function workshopMotion(sheet: HTMLElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set<Animation>();
+  const coats=new Set<HTMLElement>();
   let still=false;
 
   function cancel() {
     for (const a of active) a.cancel();
     active.clear();
+    for(const coat of coats)coat.remove();
+    coats.clear();
   }
-  function run(el: Element | null, frames: Keyframe[], duration: number, delay = 0) {
+  function run(el: Element | null, frames: Keyframe[], duration: number, delay = 0, easing='ease-out') {
     if (still || motion.matches || !el?.animate || document.hidden) return;
-    const a = el.animate(frames, {duration, delay, fill:'backwards', easing:'ease-out'});
+    const a = el.animate(frames, {duration, delay, fill:'backwards', easing});
     active.add(a);
     a.onfinish = a.oncancel = () => active.delete(a);
+    return a;
   }
   motion.addEventListener?.('change', cancel);
   document.addEventListener('visibilitychange', cancel);
@@ -65,6 +69,28 @@ export function workshopMotion(sheet: HTMLElement) {
       still=value;
       document.body.classList.toggle('still',value);
       if(still)cancel();
+    },
+    unfold(cards:HTMLElement[]){
+      cancel();
+      cards.forEach((b,i)=>run(b,[
+        {opacity:.15,transform:'translateY(12px) rotate(-1deg)'},{opacity:1,transform:'none'}
+      ],210,22*i));
+    },
+    hang(board:HTMLElement){
+      cancel();
+      run(board,[{opacity:.5,transform:'scale(.98)'},{opacity:1,transform:'none'}],195);
+    },
+    slide(board:HTMLElement,tiles:HTMLElement[],x:number,y:number,complete:boolean){
+      cancel();
+      // State already reflects the destination. The wrapped piece carries a
+      // copy on its far edge, moving out exactly as its twin moves in.
+      const from='translate('+(-100*x)+'%,'+(-100*y)+'%)';
+      for(const tile of tiles)run(tile,[
+        {transform:from},{transform:'translate('+x+'%,'+y+'%)',offset:.88},{transform:'none'}
+      ],240);
+      if(complete)run(board,[
+        {transform:'none'},{transform:'scale(.977)',offset:.36},{transform:'scale(1.006)',offset:.76},{transform:'none'}
+      ],320,240);
     },
     map(opening:boolean){
       cancel();
@@ -89,22 +115,37 @@ export function workshopMotion(sheet: HTMLElement) {
       for (const spot of sheet.querySelectorAll('.preview'))
         run(spot, [{opacity:.6}, {opacity:1}], 110);
     },
-    print(indices: number[], success: boolean) {
+    print(indices: number[], success: boolean, previous: readonly Cell[]) {
       cancel();
       // Only inked cells develop. Layout, save and keyboard focus are already final.
       run(sheet, [
         {transform:'none'}, {offset:.6, transform:'translateY(3px) scale(.975)'},
         {offset:.92, transform:'translateY(-1px) scale(1.005)'}, {transform:'none'}
       ], 265);
-      run(sheet.querySelector('.brayer'), [
-        {transform:'translateY(0)',opacity:0}, {opacity:1,offset:.15},
-        {opacity:1,offset:.8}, {transform:'translateY(900%)',opacity:0}
-      ],235,45);
-      const n=Math.sqrt(sheet.querySelectorAll('.cell').length);
-      for (const index of indices) {
-        run(sheet.querySelector('.grid')!.children[index], [
-          {opacity:.32}, {opacity:1}
-        ], 125, 55+Math.floor(index/n)*210/n);
+      const pass=run(sheet.querySelector('.brayer'), [
+        {transform:'translateY(0)',opacity:0}, {opacity:1,offset:.09},
+        {opacity:1,offset:.91}, {transform:'translateY(900%)',opacity:0}
+      ],240,40,'linear');
+      // Wipe off the previous ink under the roller. Only the new mark is
+      // part of the grid text. Turning off motion removes all masks at once.
+      if(pass){
+        const grid=sheet.querySelector('.grid')!,n=Math.sqrt(grid.children.length);
+        for (const index of indices) {
+          const cell=grid.children[index],ink=inks[previous[index]];
+          const coat=document.createElement('span');
+          coat.className='old-coat '+ink.cls;
+          coat.dataset.mark=ink.symbol;
+          cell.append(coat);
+          coats.add(coat);
+          const delay=40+Math.floor(index/n)*240/n;
+          const wipe=run(coat,[{clipPath:'inset(0)'},{clipPath:'inset(100% 0 0 0)'}],240/n,delay,'linear');
+          const discard=()=>{coat.remove();coats.delete(coat)};
+          wipe?.addEventListener('finish',discard,{once:true});
+          wipe?.addEventListener('cancel',discard,{once:true});
+          run(cell,[{boxShadow:'inset 0 0 0 0 transparent'},
+            {boxShadow:'inset 0 2px 9px #ffebae88',offset:.35},
+            {boxShadow:'inset 0 0 0 0 transparent'}],150,delay);
+        }
       }
       if (success) {
         // One short illustration in the visible panorama. No ambient render loop.

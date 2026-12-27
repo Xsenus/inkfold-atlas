@@ -42,6 +42,8 @@
       <button id="studio-open" aria-haspopup="dialog" title="Реставрация">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 13-3-3 8-8q3-2 3 1Zm-3-3C5 9 8 17 2 17q10 5 12-4M3 6h5M5.5 3.5v5"/></svg>
         <span>Реставрация</span></button>
+      <button id="folio-open" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM3 17l6-7 4 5 3-3 6 6"/><circle cx="16" cy="8" r="2"/></svg>Гравюры</button>
     </nav>
   </header>
   <aside id="trip" hidden aria-label="Активный маршрут">
@@ -228,6 +230,45 @@
       </div>
     </div>
   </section>
+  <dialog id="folio" aria-labelledby="folio-title">
+    <div class="folio-head">
+      <button id="folio-back" aria-label="Все гравюры" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        <span>Все гравюры</span>
+      </button>
+      <h2 id="folio-title" tabindex="-1">Гравюры</h2>
+      <button id="folio-sound" aria-label="Звук" aria-pressed="false" title="Звук"></button>
+      <button id="folio-close" autofocus aria-label="Закрыть гравюры" title="Закрыть">×</button>
+    </div>
+    <section id="folio-collection">
+      <div class="folio-intro"><p>Соберите гравюру, сдвигая ряды и столбцы по кругу.</p><strong id="folio-total"></strong></div>
+      <div id="prints"></div>
+    </section>
+    <section id="folio-player" hidden>
+      <div id="easel">
+        <div id="up" class="rail"></div>
+        <div id="left" class="rail"></div>
+        <div id="artboard" role="img" aria-label="Фрагменты гравюры"></div>
+        <div id="right" class="rail"></div>
+        <div id="down" class="rail"></div>
+      </div>
+      <div class="folio-tools">
+        <div class="kicker" id="folio-index"></div>
+        <div class="folio-tally"><b id="folio-moves"></b><span id="folio-goal"></span></div>
+        <button id="folio-look" aria-pressed="false"><span id="proof-print"></span><span id="look-label">Показать образец</span></button>
+        <p id="folio-note" role="status"></p>
+        <button id="folio-next" class="primary" hidden></button>
+        <div class="folio-controls">
+          <button id="folio-undo">↶ Отменить</button>
+          <button id="folio-redo">↷ Вернуть</button>
+          <button id="folio-numbers" aria-pressed="false">Номера</button>
+          <button id="folio-hint">Подсказка</button>
+        </div>
+        <div class="folio-end"><span id="folio-best"></span><button id="folio-reset">С начала</button></div>
+      </div>
+    </section>
+    <p id="folio-notice" role="status"></p>
+  </dialog>
   <dialog id="preferences" aria-labelledby="pref-title">
     <div class="caption"><h2 id="pref-title">Настройки</h2><button id="preferences-close" autofocus>Готово</button></div>
     <p>Динамик в шапке включает звук. Значок ветра добавляет звуки за окном.</p>

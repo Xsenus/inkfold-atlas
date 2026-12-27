@@ -52,6 +52,45 @@ function literal(node){
   throw Error('campaign expression is not an authored literal');
 }
 
+// Each source block is self-contained. Only this production representation
+// uses byte offsets. The standalone packOrder tuple stays human-readable.
+function encodeGeometry(rows){
+  const ids=[...new Set(rows.flatMap(row=>row[4].map(plate=>plate[0])))];
+  if(ids.length>65536)throw Error('campaign plate dictionary overflow');
+  const keys=new Map(ids.map((id,i)=>[id,i]));
+  const poses=[],data=[],history={};
+  for(const [id,revision,n,target,plates,...migration] of rows){
+    if(!/^IA-\d{4}$/.test(id)||!plates.length||plates.length>6||/[^.BOK]/.test(target))
+      throw Error('invalid campaign geometry');
+    const index=Number(id.slice(3));
+    if(revision!==1||migration.length)history[index]=[revision,...migration];
+    // Little-endian ordinal, side and plate count, then two bits per cell.
+    // The fifth column alone needs the high byte of a target row.
+    data.push(index,index>>>8,n<<4|plates.length);
+    for(let y=0;y<n;y++){
+      let bits=0;
+      for(let x=0;x<n;x++)bits|='.BOK'.indexOf(target[y*n+x])<<(2*x);
+      data.push(bits);
+      if(n===5)data.push(bits>>>8);
+    }
+    for(const [key,ink,bits,turns] of plates){
+      if(!['B','O','K'].includes(ink)||!Array.isArray(turns)||!turns.every(t=>[0,1,2,3].includes(t))
+        ||!turns.length||new Set(turns).size!==turns.length)throw Error('invalid campaign ink or turns');
+      const num=keys.get(key);
+      // A pose is one of 64 nonempty ordered subsets of four turns.
+      // This leaves two bits for the ink, without sorting authored rotations.
+      const label=turns.join('');
+      let angle=poses.indexOf(label);
+      if(angle<0)angle=poses.push(label)-1;
+      if(angle>63)throw Error('campaign pose dictionary overflow');
+      data.push(num);
+      if(ids.length>256)data.push(num>>>8);
+      data.push(angle*4+'BOK'.indexOf(ink),bits,bits>>>8,bits>>>16,bits>>>24);
+    }
+  }
+  return {ids,poses:poses.map(s=>Array.from(s,Number)),history,data:Buffer.from(data).toString('base64')};
+}
+
 export function packOrderModule(code,id,collect){
   if(!orderModule.test(id.replaceAll('\\','/')))return null;
   const file=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true);
@@ -65,7 +104,7 @@ export function packOrderModule(code,id,collect){
   let packed=[], replacement=[];
   function flush(){
     if(!packed.length)return;
-    const payload=collect?{rows:packed.map(collect)}:packed;
+    const payload=collect?encodeGeometry(packed.map(collect)):packed;
     replacement.push('...decodeOrders('+JSON.stringify(JSON.stringify(payload))+')');
     packed=[];
   }
@@ -83,7 +122,20 @@ export function packOrderModule(code,id,collect){
 }
 
 const license=readFileSync(new URL('../LICENSE',import.meta.resolve('fflate')),'utf8');
-const compress=data=>deflateRawSync(JSON.stringify(data),{level:9}).toString('base64');
+// Index UTF-16 code units, including both halves of a surrogate pair. For a
+// larger alphabet, use ordinary UTF-8 instead of narrowing or rejecting text.
+function textPage(rows){
+  const json=JSON.stringify(rows);
+  const chars=[...new Set(json.split(''))];
+  let source=json,alphabet='';
+  if(chars.length<=256){
+    alphabet=chars.join('');
+    const index=new Map(chars.map((c,i)=>[c,i]));
+    source=new Uint8Array(json.length);
+    for(let i=0;i<source.length;i++)source[i]=index.get(json[i]);
+  }
+  return [alphabet,deflateRawSync(source,{level:9}).toString('base64')];
+}
 
 export function compactCampaign(){
   return {
@@ -110,7 +162,7 @@ export function compactCampaign(){
       const copy=text.map(([,title,brief,note,plates])=>[title,brief,note,...plates]);
       const data={first:copy.slice(0,8),size:256,pages:[]};
       for(let i=data.first.length;i<copy.length;i+=data.size){
-        data.pages.push(compress(copy.slice(i,i+data.size)));
+        data.pages.push(textPage(copy.slice(i,i+data.size)));
       }
       return {code:'const __INKFOLD_TEXT__='+JSON.stringify(data)+';\n'+code,map:null};
     },

@@ -4,9 +4,11 @@ import type {Ink} from './core.js';
 const lengths = {
   select: 90, rotate: 145, press: 310, win: 780, undo: 235, hint: 165, page: 325, toggle: 115,
   compare: 315, restore: 455, shelve: 365, map: 540, master: 900, journey: 1090,
+  slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
 };
 type Cue = keyof typeof lengths;
-const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey']);
+type Direction = 'left' | 'right' | 'up' | 'down';
+const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey', 'slide']);
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer) {
@@ -57,8 +59,17 @@ const inks = {
   O: {latch: 681, bed: 148, grain: .71},
   K: {latch: 292, bed: 89, grain: .18},
 };
-function render(context: AudioContext, cue: Cue, variation: number, ink: Ink) {
-  const buffer = context.createBuffer(1, lengths[cue] * 24, 24000);
+function gestureBuffer(ac: AudioContext, length: number, stereo: boolean) {
+  if (stereo && ac.destination?.channelCount !== 1) {
+    try { return ac.createBuffer(2, length, 24000); }
+    catch { /* Older WebViews may only accept mono. */ }
+  }
+  return ac.createBuffer(1, length, 24000);
+}
+
+function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction) {
+  const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
+  const buffer = gestureBuffer(context, lengths[cue] * 24, horizontal);
   const {pcm, strike, rub, sweep} = instruments(buffer);
   const {latch, bed, grain} = inks[ink];
   switch (cue) {
@@ -71,6 +82,55 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink) {
       rub(0, 110, grain, .15);
       for (const t of [0, 38, 69]) strike(t, 24, latch * 2.03, .08);
       strike(94, 51, latch * 1.21, .16);
+      break;
+    case 'slide': {
+      // Release, travel along the felt, then seat the tile in the last 46 ms.
+      // The rail resonance and the change of texture also convey direction in mono.
+      const rail = {left: 317, right: 416, up: 537, down: 241}[direction];
+      const lift = direction === 'up' ? .51 : direction === 'down' ? -.48 :
+        direction === 'right' ? .17 : -.15;
+      strike(0, 51, rail, .092);
+      strike(4, 33, latch * 1.64, .054);
+      rub(9, 133, .45 - lift * .65, .118);
+      rub(48, 135, .45 + lift * .65, .109);
+      rub(17, 151, grain, .114);
+      if (ink === 'B') sweep(36, 67, 381, 245, .019);
+      if (ink === 'O') for (const t of [28, 44, 52, 66, 87, 114]) rub(t, 14, .87, .093);
+      if (ink === 'K') strike(61, 95, 132, .048);
+      strike(194, 46, bed * 1.58, .133);
+      strike(200, 36, rail * 1.56, .078);
+      strike(213, 27, latch, .046);
+      break;
+    }
+    case 'unfold':
+      // A cloth portfolio opens, its leaves fan out, then the spine rests flat.
+      strike(0, 78, 519, .107);
+      strike(18, 132, 1241, .043);
+      rub(25, 327, .23, .198);
+      for (const t of [82, 174, 240, 291, 332, 364]) rub(t, 99, .64, .104);
+      rub(333, 228, .29, .14);
+      strike(434, 185, 139, .125);
+      strike(449, 111, 311, .068);
+      break;
+    case 'inspect':
+      // A loupe touches down on its rim. The glass responds through the brass.
+      rub(0, 93, .35, .105);
+      strike(49, 96, 461, .121);
+      strike(52, 229, 1397, .051);
+      strike(54, 175, 2339, .026);
+      rub(114, 136, .18, .075);
+      break;
+    case 'frame':
+      // The print settles between two wooden corners and a hanging ring swings back.
+      rub(0, 185, .29, .168);
+      strike(35, 206, 162, .158);
+      strike(43, 113, 421, .078);
+      strike(126, 229, 128, .146);
+      strike(132, 107, 336, .061);
+      strike(159, 454, 913, .07);
+      strike(162, 289, 2125, .028);
+      strike(284, 81, 568, .064);
+      strike(296, 271, 1411, .033);
       break;
     case 'press':
     case 'win':
@@ -162,7 +222,33 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink) {
   }
   // Leave headroom even when three impacts coincide.
   for (let i = 0; i < pcm.length; i++) pcm[i] = .29 * Math.tanh(pcm[i] / .29);
+  if (buffer.numberOfChannels === 2) {
+    // Pan through the centre, slowing down at the stop. Keep both channels in phase.
+    const right = buffer.getChannelData(1), sign = direction === 'left' ? -1 : 1;
+    for (let i = 0; i < pcm.length; i++) {
+      const t = Math.min(1, i / (194 * 24));
+      const pan = sign * (.22 - .44 * (1 - t) ** 2);
+      right[i] = pcm[i] * (.76 + pan);
+      pcm[i] *= .76 - pan;
+    }
+  }
   return buffer;
+}
+
+function gesture(ac: AudioContext, cache: Map<string, AudioBuffer>, cue: Cue,
+                 ink: Ink, direction: Direction, variation: number): AudioBuffer[] {
+  function clip(name: Cue) {
+    const color = colored.has(name) ? ink : 'B';
+    const key = name + color + (name === 'slide' ? direction : variation);
+    let buffer = cache.get(key);
+    if (!buffer) {
+      buffer = render(ac, name, variation, color, direction);
+      cache.set(key, buffer);
+    }
+    return buffer;
+  }
+  // Exact handoff on the audio clock. All twelve winning moves share one frame tail.
+  return cue === 'frame' ? [clip('slide'), clip('frame')] : [clip(cue)];
 }
 
 type Room = 0 | 1 | 2;
@@ -375,7 +461,7 @@ export function createWorkshopSound(blocked: () => boolean) {
     if (old && old.state !== 'closed') void old.close().catch(() => {});
   }
 
-  async function play(cue: Cue, ink: Ink = 'B') {
+  async function play(cue: Cue, ink: Ink = 'B', direction: Direction = 'right') {
     if (quiet() || (!effects && (!atmosphere || room === undefined))) return;
     const effectVersion = effects ? muteVersion : undefined;
     const ticket = ++request;
@@ -388,31 +474,29 @@ export function createWorkshopSound(blocked: () => boolean) {
         ensureRoom(ac);
         return;
       }
-      const color = colored.has(cue) ? ink : 'B';
       const variation = cue === 'page' ? page++ % 3 : 0;
-      const key = cue + color + variation;
-      let buffer = cache.get(key);
-      if (!buffer) {
-        buffer = render(ac, cue, variation, color);
-        cache.set(key, buffer);
-      }
+      const buffers = gesture(ac, cache, cue, ink, direction, variation);
       // Keep a burst of rapid keyboard repeats below full scale.
-      if (voices.size >= 3) {
+      while (voices.size + buffers.length > 3) {
         const oldest = voices.values().next().value!;
         oldest.stop();
         release(oldest);
       }
-      const source = ac.createBufferSource();
-      source.buffer = buffer;
       if (!effectsBus) {
         effectsBus = ac.createGain();
         effectsBus.gain.setValueAtTime(effects, ac.currentTime);
         effectsBus.connect(ac.destination);
       }
-      source.connect(effectsBus);
-      source.onended = () => release(source);
-      source.start();
-      voices.add(source);
+      let at = ac.currentTime;
+      for (const buffer of buffers) {
+        const source = ac.createBufferSource();
+        source.buffer = buffer;
+        source.connect(effectsBus);
+        source.onended = () => release(source);
+        source.start(at);
+        voices.add(source);
+        at += buffer.duration;
+      }
       ensureRoom(ac);
     } catch {
       // Unavailable or denied Web Audio must never interfere with a move.

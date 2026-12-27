@@ -1,5 +1,7 @@
 import './style.css';
 import './atlas.css';
+import './folio.css';
+import {mountFolio} from './folio.js';
 import {installYandexPreview} from './yandex-preview.js';
 
 declare const __INKFOLD_YANDEX__:boolean;
@@ -293,8 +295,10 @@ export function startGame(catalog:Campaign){
     updatePortal();
   }
 
+  const folio=mountFolio(safeStore,tab,sound,motion,updatePortal);
+  function playing(){return folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
   function updatePortal(){
-    if(__INKFOLD_YANDEX__)portal?.update(!won(level(),moves())&&!document.querySelector('dialog[open]'));
+    if(__INKFOLD_YANDEX__)portal?.update(playing());
   }
 
   function focusOrder(){
@@ -452,9 +456,10 @@ export function startGame(catalog:Campaign){
     const finished=!a&&ok&&!wasDone&&journey.current()?.done;
     selected=null;
     hint=null;
+    const previous=cells;
     message='Напечатано: '+p.title+'.';
     render();
-    motion.print(coverage(p.mask,move.turn),ok);
+    motion.print(coverage(p.mask,move.turn),ok,previous);
     void sound.play(finished?'journey':medal?'master':ok?'win':'press',p.ink);
     const target=ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
@@ -625,8 +630,12 @@ export function startGame(catalog:Campaign){
   awards();
   chooseFirst();
   render();
-  if(__INKFOLD_YANDEX__)portal=installYandexPreview(!won(level(),moves()),()=>{
+  // A modal escapes inert ancestors. Restore it only once the platform
+  // has enabled input, including after a reload in the middle of a puzzle.
+  if(__INKFOLD_YANDEX__)portal=installYandexPreview(playing(),()=>{
+    folio.cancel();
     sound.silence();
     motion.cancel();
-  });
+  },folio.resume);
+  else folio.resume();
 }

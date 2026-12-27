@@ -4,17 +4,30 @@ import type {Ink,Level,ReplayMigration,Turn} from './core.js';
 type PackedPlate = [id:string,title:string,ink:Ink,mask:number,turns:Turn[]];
 type PackedOrder = [id:string,revision:number,title:string,brief:string,note:string,
   targetSize:number,flatTarget:string,plates:PackedPlate[],migrations?:ReplayMigration[]];
-type PlateShape = [id:string,ink:Ink,mask:number,turns:Turn[]];
-type OrderShape = [id:string,revision:number,n:number,target:string,plates:PlateShape[],migrations?:ReplayMigration[]];
+type Geometry={
+  ids:string[];
+  poses:Turn[][];
+  history:Partial<Record<number,[revision:number,migrations?:ReplayMigration[]]>>;
+  data:string;
+};
+type TextPage=[alphabet:string,encoded:string];
 
 // The build plugin puts the text table into the same chunk as the order data.
 // The opening series can be drawn without inflating any later series.
-declare const __INKFOLD_TEXT__:{first:string[][];size:number;pages:string[]};
+declare const __INKFOLD_TEXT__:{first:string[][];size:number;pages:TextPage[]};
 const decodedPages:string[][][]=[];
-function readPage(encoded:string){
+function readPage([alphabet,encoded]:TextPage){
   const binary=atob(encoded),data=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);
-  return JSON.parse(new TextDecoder().decode(inflateSync(data))) as string[][];
+  const raw=inflateSync(data);
+  if(!alphabet)return JSON.parse(new TextDecoder().decode(raw)) as string[][];
+  const utf16=new Uint8Array(raw.length*2);
+  for(let i=0;i<raw.length;i++){
+    const code=alphabet.charCodeAt(raw[i]);
+    utf16[i*2]=code;
+    utf16[i*2+1]=code>>>8;
+  }
+  return JSON.parse(new TextDecoder('utf-16le').decode(utf16)) as string[][];
 }
 function orderText(index:number){
   const {first,size,pages}=__INKFOLD_TEXT__;
@@ -60,22 +73,61 @@ function unpackTarget(n:number,flat:string){
   return target;
 }
 
-function decodeShapes([id,revision,n,flat,plates,migrations]:OrderShape):Level{
-  const position=(Number(id.slice(3))-1)*stride;
-  const decoded={id,revision,target:unpackTarget(n,flat),plates:plates.map(([id,ink,bits,turns],i)=>{
-    const plate={id,ink,mask:unpackMask(n,bits),turns};
-    positions.set(plate,position+3+i);
-    return Object.defineProperty(plate,'title',fields.title);
-  })} as Level;
-  positions.set(decoded,position);
-  Object.defineProperties(decoded,fields);
-  if(migrations!==undefined)decoded.replayMigrations=migrations;
-  return decoded;
+// Cache only rows actually used. A target row fits in at most ten bits.
+const targetRows=Array.from({length:6},(_,n)=>new Array<string>(1<<(n*2)));
+function targetRow(n:number,bits:number){
+  let row=targetRows[n][bits];
+  if(row===undefined){
+    row='';
+    for(let i=0;i<n;i++)row+='.BOK'[(bits>>>(2*i))&3];
+    targetRows[n][bits]=row;
+  }
+  return row;
+}
+
+// Decode all shapes before levels.forEach(validate). The byte string and
+// dictionaries need not survive the call. No plate shares a mutable array.
+function decodeShapes({ids,poses,data,history}:Geometry):Level[]{
+  const bytes=atob(data),orders:Level[]=[];
+  let offset=0;
+  while(offset<bytes.length){
+    const ordinal=bytes.charCodeAt(offset++)|bytes.charCodeAt(offset++)<<8;
+    const id='IA-'+String(ordinal).padStart(4,'0');
+    const info=bytes.charCodeAt(offset++),n=info>>>4;
+    const target=new Array<string>(n);
+    for(let y=0;y<n;y++){
+      let bits=bytes.charCodeAt(offset++);
+      if(n===5)bits|=bytes.charCodeAt(offset++)<<8;
+      target[y]=targetRow(n,bits);
+    }
+    const position=(ordinal-1)*stride;
+    const record=history[ordinal],revision=record?.[0]??1;
+    const count=info&15,plates=new Array<Level['plates'][number]>(count);
+    for(let i=0;i<count;i++){
+      let key=bytes.charCodeAt(offset++);
+      if(ids.length>256)key|=bytes.charCodeAt(offset++)<<8;
+      const tag=bytes.charCodeAt(offset++);
+      const bits=bytes.charCodeAt(offset++)|bytes.charCodeAt(offset++)<<8|
+        bytes.charCodeAt(offset++)<<16|bytes.charCodeAt(offset++)<<24;
+      const plate={id:ids[key],ink:'BOK'[tag&3] as Ink,mask:unpackMask(n,bits),
+        turns:poses[tag>>>2].slice()} as Level['plates'][number];
+      positions.set(plate,position+3+i);
+      plates[i]=Object.defineProperty(plate,'title',fields.title);
+    }
+    const decoded={id,revision,target,plates} as Level;
+    positions.set(decoded,position);
+    Object.defineProperty(decoded,'title',fields.title);
+    Object.defineProperty(decoded,'brief',fields.brief);
+    Object.defineProperty(decoded,'note',fields.note);
+    if(record?.[1]!==undefined)decoded.replayMigrations=record[1];
+    orders.push(decoded);
+  }
+  return orders;
 }
 
 export function decodeOrders(payload:string):Level[]{
-  const packed=JSON.parse(payload) as PackedOrder[]|{rows:OrderShape[]};
-  if(!Array.isArray(packed))return packed.rows.map(decodeShapes);
+  const packed=JSON.parse(payload) as PackedOrder[]|Geometry;
+  if(!Array.isArray(packed))return decodeShapes(packed);
   // Standalone packOrder/packOrderModule retain their self-contained format.
   return packed.map(([id,revision,title,brief,note,n,flat,plates,migrations])=>{
     const decoded:Level={id,revision,title,brief,note,target:unpackTarget(n,flat),

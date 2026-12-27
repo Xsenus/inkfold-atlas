@@ -139,6 +139,43 @@ def controls_ready_and_pause(frame,_):
     assert read_save(frame)==before
 
 
+def engraving_reload_and_pause(frame,page):
+    expect_last(frame,"init")
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    frame.locator("#folio-open").click()
+    expect_last(frame,"stop")
+    frame.locator("#engraving-12").click()
+    expect_last(frame,"start")
+    frame.locator("#shift-down-3").click()
+    expect(frame.locator("#folio-moves")).to_have_text("Ходов 1")
+    frame.goto(frame.url)
+    expect_last(frame,"init");disabled(frame)
+    expect(frame.locator("#folio")).to_be_hidden()
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start");playable(frame)
+    expect(frame.locator("#folio-title")).to_be_focused()
+    moves=frame.locator("#folio-moves")
+    expect(moves).to_have_text("Ходов 1")
+    assert state(frame)==["init","ready","start"]
+    board=frame.locator("#artboard").bounding_box()
+    x,y=board["x"]+30,board["y"]+30
+    page.mouse.move(x,y);page.mouse.down()
+    emit(frame,PAUSE);disabled(frame)
+    expect(frame.locator("#folio")).to_have_attribute("inert","")
+    emit(frame,RESUME);playable(frame)
+    page.mouse.move(x+60,y);page.mouse.up()
+    expect(moves).to_have_text("Ходов 1")
+    page.mouse.move(x,y);page.mouse.down()
+    page.mouse.move(x+60,y);page.mouse.up()
+    expect(moves).to_have_text("Ходов 2")
+    frame.locator("#folio-look").click()
+    expect_last(frame,"stop")
+    page.keyboard.press("Escape")
+    expect_last(frame,"start")
+    assert state(frame)==["init","ready","start","stop","start","stop","start"]
+
+
 def solved_reload_and_replay(frame,page):
     expect_last(frame,"start")
     frame.locator("#press").press("Enter")
@@ -242,7 +279,7 @@ def main():
           "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
         try:
             cases=[("held",controls_ready_and_pause,"ru"),("ok",solved_reload_and_replay,"ru"),
-                   ("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
+                   ("held",engraving_reload_and_pause,"ru"),("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
                    ("reject",failed_connection,"ru"),("missing",failed_connection,"ru"),
                    ("malformed",failed_connection,"ru"),("timeout",failed_connection,"ru"),
                    ("throw-start",ambiguous_start_cleanup,"ru"),("throw-start-stop",ambiguous_start_cleanup,"ru")]

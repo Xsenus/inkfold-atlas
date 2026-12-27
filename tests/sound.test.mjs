@@ -2,19 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorkshopSound} from '../.test-build/sound.js';
 
-function fixture() {
+function fixture(output = 'stereo') {
   globalThis.document = Object.assign(new EventTarget(), {hidden: false, body: {inert: false}});
   globalThis.window = new EventTarget();
   const contexts = [], played = [], active = new Set(), buses = new Set();
   globalThis.AudioContext = class {
     state = 'running';
     currentTime = 1;
+    destination = {channelCount: output === 'mono' ? 1 : 2};
     constructor() { contexts.push(this); }
     async resume() {}
     async close() { this.state = 'closed'; }
     createBuffer(channels, length, sampleRate) {
+      if (channels === 2 && output === 'rejectStereo') throw Error('Only mono buffers available');
       const data = Array.from({length: channels}, () => new Float32Array(length));
-      return {channels, length, sampleRate, getChannelData: i => data[i]};
+      return {channels, numberOfChannels: channels, length, sampleRate, duration: length/sampleRate,
+        getChannelData: i => data[i]};
     }
     createGain() {
       const gain = {
@@ -106,6 +109,83 @@ test('awards preserve the same ink and contact timing, with distinct finishing s
   await sound.play('map', 'B');
   await sound.play('map', 'K');
   assert.equal(played.at(-1), played.at(-2));
+});
+
+test('engravings pan across the row, seat at 194 ms and reuse the move on a 240 ms handoff', async () => {
+  const {sound, played, active} = fixture();
+  const power = (pcm, from, to) => pcm.slice(from*24, to*24).reduce((n, v) => n + v*v, 0);
+  for (const ink of ['B', 'O', 'K']) {
+    for (const direction of ['left', 'right', 'up', 'down']) {
+      await sound.play('slide', ink, direction);
+      const move = played.at(-1);
+      assert.equal(move.duration, .24);
+      const horizontal = direction === 'left' || direction === 'right';
+      assert.equal(move.numberOfChannels, horizontal ? 2 : 1);
+      const left = move.getChannelData(0), right = move.getChannelData(1);
+      if (horizontal) {
+        const [near, far] = direction === 'left' ? [left, right] : [right, left];
+        assert.ok(power(near, 0, 14) < power(far, 0, 14));
+        assert.ok(power(near, 194, 217) > power(far, 194, 217));
+        assert.ok(near.every((v, i) => v*far[i] >= 0)); // No cancellation in a mono downmix.
+      }
+      assert.equal(power(left, 186, 194), 0);
+      assert.ok(power(left, 194, 204) > .05);
+      await sound.play('frame', ink, direction);
+      assert.equal(played.at(-2), move);
+      assert.equal(played.at(-1).duration, .62);
+      const [slide, frame] = [...active].slice(-2);
+      assert.equal(frame.time, slide.time + move.duration);
+      assert.equal(active.size, 3);
+    }
+  }
+  await sound.play('unfold');
+  await sound.play('inspect');
+  const unique = new Set(played);
+  assert.equal(unique.size, 15); // 12 moves, a shared frame, the gallery and the loupe.
+  let bytes = 0;
+  for (const buffer of unique) {
+    for (let i = 0; i < buffer.numberOfChannels; i++) {
+      const pcm = buffer.getChannelData(i);
+      bytes += pcm.byteLength;
+      assert.ok(pcm.every(v => Number.isFinite(v) && Math.abs(v) <= .29));
+      assert.ok(pcm.some(v => Math.abs(v) > .04));
+      assert.ok(Math.abs(pcm[0]) < .001 && Math.abs(pcm.at(-1)) < .001);
+    }
+  }
+  assert.equal(bytes, 561120);
+});
+
+test('mono outputs and WebViews rejecting stereo preserve the rail and ink resonances', async () => {
+  for (const output of ['mono', 'rejectStereo']) {
+    const {sound, played} = fixture(output);
+    for (const direction of ['left', 'right', 'up', 'down']) {
+      for (const ink of ['B', 'O', 'K']) await sound.play('slide', ink, direction);
+    }
+    assert.equal(played.length, 12);
+    assert.ok(played.every(b => b.numberOfChannels === 1));
+    // Isolate the rail and latch before the first random scrape.
+    const attacks = played.map(b => b.getChannelData(0).slice(0, 9*24).join());
+    assert.equal(new Set(attacks).size, 12);
+  }
+});
+
+test('mute and pause cancel both halves of a winning engraving, including pending playback', async () => {
+  const {sound, active, played, contexts} = fixture();
+  await sound.play('frame');
+  const [move, tail] = active;
+  sound.setMix(0, 1);
+  assert.ok(move.end < tail.time && tail.end < tail.time);
+  await sound.play('frame');
+  assert.equal(played.length, 2);
+  sound.setMix(1, 1);
+  const pending = sound.play('frame', 'K', 'left');
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await pending;
+  assert.equal(played.length, 2);
+  assert.equal(active.size, 0);
+  assert.equal(contexts[0].state, 'closed');
+  await sound.play('slide', 'B', 'right');
+  assert.equal(played.at(-1), move.buffer);
 });
 
 test('live mix ramps affect existing sources independently and retire muted ones', async () => {

@@ -2,9 +2,13 @@
 
 **Актуальная версия находится в [`main`](https://github.com/Xsenus/inkfold-atlas/tree/main).** В неё вошла вся история кампании из [PR №52](https://github.com/Xsenus/inkfold-atlas/pull/52). Старые ветки `dev/campaign-*`, `integration/*` и `release/xsenplay-audit` сохраняют промежуточные этапы разработки. Начинайте изменения с обновлённой `origin/main` и открывайте PR в `main`. Перед слиянием проверьте GitHub Actions и независимый Codex Review для последнего коммита. [Правила разработки](AGENTS.md).
 
-![Карта маршрутов по мастерским](docs/media/route-map.jpg)
+![Галерея из двенадцати гравюр](docs/media/engravings.jpg)
 
-[8 маршрутов](docs/59-routes.md) · [691 знак мастера](docs/mastery.md) · [32 новых задачи](docs/58-restoration.md) · [Звуки трёх мастерских](docs/soundscape.md) · [Мастерская реставрации](docs/media/restoration-desktop.jpg) · [Мастерская на телефоне](docs/media/workshop-phone.jpg) · [Готовый оттиск](docs/media/workshop-win.jpg) · [Новое в игре и проверки](docs/57-workshop.md)
+В [«Гравюрах»](docs/62-folio.md) соберите 12 иллюстраций, сдвигая целые ряды и столбцы по кругу. Проведите пальцем по маяку или нажмите стрелку у верхнего ряда. Постепенно поле вырастет с 2 × 2 до 4 × 4. На всю коллекцию нужно минимум [54 хода](docs/61-engravings.md). Рекорды хранятся отдельно от заказов.
+
+[Карта мастерских](docs/media/route-map.jpg) · [Упаковка и скорость запуска](docs/perf-folio.md)
+
+[8 маршрутов](docs/59-routes.md) · [691 знак мастера](docs/mastery.md) · [32 реставрации](docs/58-restoration.md) · [Звуки трёх мастерских](docs/soundscape.md) · [Мастерская реставрации](docs/media/restoration-desktop.jpg) · [Мастерская на телефоне](docs/media/workshop-phone.jpg) · [Готовый оттиск](docs/media/workshop-win.jpg) · [Новое в игре и проверки](docs/57-workshop.md)
 
 Соберите 1 000 городских плакатов в 125 сериях. Выберите пластину и сверьте её пунктир с образцом. Если требуется, поверните пластину и опустите пресс. Новая краска перекрывает предыдущий слой. У любой ошибки есть отмена. В альбоме можно перейти к заказу по номеру или продолжить с первого непройденного.
 
