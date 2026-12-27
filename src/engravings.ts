@@ -150,14 +150,22 @@ function replay(p: Engraving, path: string) {
   }
   return boards;
 }
-function decode(p: Engraving, raw: string): Attempt | undefined {
-  if (raw.length > maxSaved + 6) return;
-  const split = raw.indexOf('/');
-  if (split < 1) return;
-  const path = raw.slice(split+1), cursor = raw.slice(0, split), at = Number(cursor);
-  if (String(at) !== cursor || !Number.isInteger(at) || at < 0 || at > path.length) return;
+function validProof(p: Engraving, path: string) {
   const boards = replay(p, path);
-  if (boards) return {path, at, boards};
+  return boards && boards[boards.length-1] === target(p.size);
+}
+
+function decode(p: Engraving, raw: string) {
+  // Older drafts contain only cursor/path. A third field carries a verified
+  // win when storage rejected it and the new attempt no longer proves it.
+  if (raw.length > maxSaved * 2 + 7) return;
+  const fields = raw.split('/', 4);
+  if (fields.length !== 2 && fields.length !== 3) return;
+  const [cursor, path, pending] = fields, at = Number(cursor);
+  if (String(at) !== cursor || !Number.isInteger(at) || at < 0 || at > path.length) return;
+  if (pending !== undefined && !validProof(p, pending)) return;
+  const boards = replay(p, path);
+  if (boards) return {attempt:{path, at, boards}, pending};
 }
 
 export function createEngravings(storage: Store, tab: Store) {
@@ -180,9 +188,11 @@ export function createEngravings(storage: Store, tab: Store) {
     }
   }
   function write(store: Store, key: string, value: string) {
-    if (protectedKeys.has(key)) return;
+    if (protectedKeys.has(key)) return false;
     try { store.setItem(key, value); } catch { /* Some stores throw after committing. */ }
-    if (read(store, key) !== value) notice = unavailable;
+    if (read(store, key) === value) return true;
+    notice = unavailable;
+    return false;
   }
   const selected = read(tab, selection);
   let index = Math.max(0, engravings.findIndex(p => p.id === selected));
@@ -198,7 +208,8 @@ export function createEngravings(storage: Store, tab: Store) {
     const saved = raw == null ? undefined : decode(p, raw);
     if (raw === undefined) protectedKeys.add(key);
     if (raw != null && !saved) protect(key);
-    const a = saved ?? fresh(p);
+    const a = saved?.attempt ?? fresh(p);
+    if (saved?.pending) remember(p, saved.pending);
     // If persistent writes failed, a complete replay in this tab still proves
     // a win, including when the player has just undone the last move.
     if (a.boards[a.path.length] === target(p.size)) remember(p, a.path);
@@ -218,8 +229,7 @@ export function createEngravings(storage: Store, tab: Store) {
     if (raw === undefined) return;
     if (raw === null) return Infinity;
     if (checked.get(p) !== raw) {
-      const boards = replay(p, raw);
-      if (!boards || boards[boards.length-1] !== target(p.size)) {
+      if (!validProof(p, raw)) {
         protect(key);
         return;
       }
@@ -232,19 +242,23 @@ export function createEngravings(storage: Store, tab: Store) {
     const p = engravings[i];
     if (!p) return null;
     stored(p);
-    if (!records.has(p)) attempt(p);
+    attempt(p);
     return records.get(p)?.length ?? null;
   }
   function save() {
     const p = puzzle(), a = attempt(p);
-    if (solved()) {
-      const current = stored(p);
-      remember(p, a.path);
-      const shortest = records.get(p)!;
-      if (current !== undefined && shortest.length < current && shortest.length <= maxSaved)
-        write(storage, proofKey(p), shortest);
+    if (solved()) remember(p, a.path);
+    // Retry the best proof independently of the current cursor. Reset and
+    // branching after undo can otherwise erase the tab's sole copy of a win.
+    const current = records.has(p) ? stored(p) : undefined;
+    const shortest = records.get(p);
+    let draft = a.at + '/' + a.path;
+    if (shortest && shortest.length <= maxSaved) {
+      const confirmed = current !== undefined && (current <= shortest.length ||
+        write(storage, proofKey(p), shortest));
+      if (!confirmed && shortest !== a.path) draft += '/' + shortest;
     }
-    if (a.path.length <= maxSaved) write(tab, draftKey(p), a.at + '/' + a.path);
+    if (a.path.length <= maxSaved) write(tab, draftKey(p), draft);
     else notice = unavailable;
     return true;
   }

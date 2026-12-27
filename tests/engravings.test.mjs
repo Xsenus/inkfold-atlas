@@ -248,7 +248,7 @@ test('invalid sequences, out-of-range lines, fabricated records and shifts after
     assert.equal(game.best(0), 1);
     assert.equal(storage.getItem(key), invalid);
   }
-  for (const invalid of ['', '9/B', '0/AA', '1/Y', '-1/B', '1.1/B', '0/' + 'B'.repeat(18000)]) {
+  for (const invalid of ['', '9/B', '0/AA', '1/Y', '0//B', '0//A/A', '0//', '-1/B', '1.1/B', '0/' + 'B'.repeat(18000)]) {
     const draft = key + '.draft';
     tab.setItem(draft, invalid);
     const game = createEngravings(memory(), tab);
@@ -290,4 +290,45 @@ test('a valid replay in the tab also recovers a win when the persistent write wa
   assert.equal(recovered.best(11), 8);
   assert.ok(!recovered.solved && recovered.redo() && recovered.solved);
   assert.equal(createEngravings(blocked, memory()).count(), 0);
+});
+
+test('restart retries a recovered proof before clearing the winning draft', () => {
+  const tab = memory(), storage = memory();
+  const lost = {getItem:storage.getItem, setItem:()=>{}};
+  const first = createEngravings(lost, tab);
+  finish(first, 1);
+  assert.ok(first.notice);
+  const recovered = createEngravings(storage, tab);
+  assert.equal(recovered.best(0), 1);
+  assert.ok(recovered.reset());
+  assert.equal(createEngravings(storage, memory()).best(0), 1);
+  assert.equal(createEngravings(storage, tab).moves, 0);
+});
+
+test('a pending better proof survives persistent refusal, undo, branching and restarts', () => {
+  const tab = memory(), storage = memory(), lost = {getItem:storage.getItem, setItem:()=>{}};
+  // An older permanent record must not hide a shorter, recovered solution.
+  const other = createEngravings(storage, memory());
+  other.select(2);
+  const move = other.hint();
+  other.play(move);
+  other.play(reverse(move));
+  finish(other, 3);
+  assert.equal(other.best(2), 5);
+  const game = createEngravings(lost, tab);
+  game.select(2);
+  finish(game, 3);
+  assert.ok(game.undo() && game.undo());
+  assert.ok(game.play(reverse(move)));
+  const restored = createEngravings(lost, tab);
+  assert.equal(restored.best(2), 3);
+  assert.deepEqual(restored.board, game.board);
+  assert.equal(restored.canRedo, false);
+  assert.ok(restored.reset() && restored.notice);
+  const next = createEngravings(storage, tab);
+  assert.equal(next.best(2), 3);
+  assert.equal(next.moves, 0);
+  assert.ok(next.play(next.hint()));
+  assert.equal(other.best(2), 3);
+  assert.equal(tab.getItem(ENGRAVING_KEY + engravings[2].id + '.draft').split('/').length, 2);
 });
