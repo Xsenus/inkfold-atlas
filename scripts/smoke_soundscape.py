@@ -9,11 +9,17 @@ ORIGIN = 'http://localhost/'
 PROBE = """
 const started = AudioBufferSourceNode.prototype.start;
 const stopped = AudioBufferSourceNode.prototype.stop;
+const connectSource = AudioBufferSourceNode.prototype.connect;
+const mix = new WeakMap();
+AudioBufferSourceNode.prototype.connect = function(output, ...ports) {
+    mix.set(this, output.gain);
+    return connectSource.call(this, output, ...ports);
+};
 window.sounds = [];
 AudioBufferSourceNode.prototype.start = function(...args) {
     const b = this.buffer;
     const item = {
-        source:this, ctx:this.context, loop:this.loop, stereo:b.numberOfChannels===2,
+        source:this, ctx:this.context, loop:this.loop, stereo:b.numberOfChannels===2, gain:mix.get(this),
         duration:Math.round(b.duration*1000), signal:b.getChannelData(0).some(x => Math.abs(x) > .001)
     };
     this.addEventListener('ended', () => item.ended = true);
@@ -26,6 +32,7 @@ AudioBufferSourceNode.prototype.stop = function(...args) {
     if (item) item.stopped = true;
 };
 window.playing = () => sounds.filter(s => s.ctx.state === 'running' && !s.ended && !s.stopped);
+window.level = (loop, v) => Math.abs(sounds.findLast(s => !s.stereo && s.loop === loop)?.gain.value - v) < .001;
 """
 
 
@@ -47,7 +54,14 @@ def check(page, dist):
     page.goto(ORIGIN)
     sound = page.locator('#sound')
     ambience = page.locator('#ambience')
+    mix = page.locator('#mix-open')
+    close_mix = page.locator('#preferences-close')
+    effects, air = page.locator('#effects-volume'), page.locator('#room-volume')
     expect(ambience).to_be_disabled()
+    mix.click()
+    expect(effects).to_have_value('100')
+    expect(air).to_have_value('100')
+    close_mix.click()
     assert page.evaluate('sounds.length === 0')
     sound.click()
     page.wait_for_function('sounds.length > 0')
@@ -64,11 +78,36 @@ def check(page, dist):
     # One natural event ends on its own. The next must be scheduled exactly once.
     page.wait_for_function('sounds.filter(s => s.stereo).length >= 2')
     room(1)
-    for count, number in enumerate((9, 17), start=2):
+    mix.click()
+    effects.press('Home')
+    # Browsers can stop updating gain.value while a bus has no active sources.
+    expect(effects).to_have_value('0')
+    page.wait_for_function('level(true, 1) && playing().every(s => s.loop || s.stereo)')
+    close_mix.click()
+    page.locator('#routes-open').click()
+    page.locator('#route-close').click()
+    assert page.evaluate('!sounds.some(s => s.duration === 540)')
+    mix.click()
+    effects.fill('35')
+    air.fill('50')
+    page.wait_for_function('level(false, .35) && level(true, .5)')
+    close_mix.click()
+    page.locator('#routes-open').click()
+    page.wait_for_function('sounds.some(s => s.duration === 540)')
+    page.locator('#route-close').click()
+    room(1)
+    for count, number in enumerate((11, 17), start=2):
         order = page.locator('#album-order-number')
         order.fill(str(number))
         order.press('Enter')
         room(count)
+        if number == 11:
+            # A two-layer print wins a master badge. Only one press should play.
+            for plate in ('tag', 'mark'):
+                page.locator('#p-' + plate).click()
+                page.locator('#press').press('Enter')
+            page.wait_for_function('sounds.some(s => s.duration === 900)')
+            assert page.evaluate('!sounds.some(s => s.duration === 780)')
     page.locator('#compare').click()
     page.wait_for_function('sounds.some(s => s.duration === 315)')
     page.locator('#close-proof').click()
@@ -94,10 +133,20 @@ def check(page, dist):
     expect(ambience).to_have_attribute('aria-pressed', 'true')
     page.reload()
     expect(ambience).to_have_attribute('aria-pressed', 'true')
+    expect(effects).to_have_value('35')
+    expect(air).to_have_value('50')
     assert page.evaluate('sounds.length === 0')
     page.locator('#compare').click()
     room(1)
     page.locator('#close-proof').click()
+    page.wait_for_function('level(false, .35) && level(true, .5)')
+    mix.click()
+    air.press('Home')
+    expect(air).to_have_value('0')
+    page.wait_for_function('level(false, .35) && playing().every(s => !s.loop && !s.stereo)')
+    air.press('End')
+    room(2)
+    close_mix.click()
     ambience.click()
     page.wait_for_function('playing().every(s => !s.loop && !s.stereo)')
     assert page.evaluate('sounds[0].ctx.state === "running"')
@@ -121,6 +170,6 @@ if __name__ == '__main__':
         browser = pw.chromium.launch(channel=args.channel, headless=True)
         try:
             check(browser.new_page(service_workers='block'), args.dist.resolve())
-            print(args.channel, browser.version, 'opt-in, three rooms, comparison, drafts, restoration, pause, mute and reload passed')
+            print(args.channel, browser.version, 'mix, map, master badge, three rooms, comparison, drafts, restoration, pause, mute and reload passed')
         finally:
             browser.close()

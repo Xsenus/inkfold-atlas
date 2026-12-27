@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--dist', type=Path, default=ROOT / 'dist')
 parser.add_argument('--channel', default=os.environ.get('SMOKE_CHANNEL', 'msedge'))
+parser.add_argument('--motion', action='store_true', help='check press, rotation and reward animations on every order')
 parser.add_argument('--count', type=int, default=1000, help='play this many orders, starting at 1')
 args = parser.parse_args()
 DIST = args.dist.resolve()
@@ -22,7 +23,7 @@ assert len(orders) == 1000 and 1 <= args.count <= len(orders)
 orders = orders[:args.count]
 
 # No game imports, internal state injection, recipe or localStorage seeding.
-run = r"""({names, last}) => {
+run = r"""({names, last, animate}) => {
   const el = id => document.getElementById(id);
   const read = id => el(id).textContent;
   function check(condition, label) {
@@ -31,6 +32,10 @@ run = r"""({names, last}) => {
   function click(id) {
     check(el(id) && !el(id).disabled && !el(id).hidden, id);
     el(id).click();
+  }
+  function motion(selector) {
+    const node = document.querySelector(selector);
+    check(node && !!node.getAnimations().length === animate, 'motion ' + selector);
   }
   const sheet = id => Array.from(el(id).querySelectorAll('.cell'), c => c.textContent).join('');
   let presses = 0, goals = 0;
@@ -53,13 +58,22 @@ run = r"""({names, last}) => {
       const turn = read('live').match(/\((\d+)°\)/)?.[1];
       check(suggested && turn && before === sheet('sheet'), 'unusable hint');
       click(suggested.id);
-      for (let i=0; i<4 && !read('inspect').includes('», '+turn+'°'); i++) click('rotate');
+      motion('.plate[aria-pressed=true] .miniature');
+      for (let i=0; i<4 && !read('inspect').includes('», '+turn+'°'); i++) {
+        click('rotate');
+        motion('.plate[aria-pressed=true] .miniature');
+      }
       check(read('inspect').includes('», '+turn+'°'), 'unreachable turn');
       click('press');
+      motion('#sheet');
+      motion('.brayer');
+      motion('#sheet .cell:nth-child('+(clue+1)+')');
       layers++;
       check(sheet('sheet')[clue] === sheet('target')[clue] && !read('warning'), 'print/save');
     }
     check(read('album-'+id).startsWith('✓') && sheet('sheet') === sheet('target'), 'wrong proof');
+    motion(['.streetcar', '.petals', '.glints use'][document.body.dataset.edition]);
+    motion(goal ? '#medal svg' : '#stamp');
     if (goal) {
       check(layers === Number(goal[1]) && read('inspect').includes('Цель мастера'), 'minimum not met');
       goals++;
@@ -122,7 +136,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(channel=None if args.channel == 'bundled' else args.channel, headless=True)
-            page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+            page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='no-preference' if args.motion else 'reduce')
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             url = f'http://127.0.0.1:{server.server_port}/'
@@ -133,7 +147,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
             presses = goals = 0
             for i in range(0, len(orders), 10):
                 rows = [{'id': r['id'], 'name': r['name']} for r in orders[i:i + 10]]
-                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id']})
+                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id'], 'animate': args.motion})
                 presses += counts['presses']
                 goals += counts['goals']
                 if i % 100 == 90 and len(rows) == 10:
@@ -142,6 +156,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
             assert page.locator('#title').inner_text() == orders[-1]['name']
             assert page.locator('#progress').evaluate('el => el.value') == len(orders)
             if len(orders) == 1000:
+                assert page.locator('#master-total').inner_text().endswith('691')
                 assert goals == 691, goals
                 assert presses == 4174, presses
             assert not errors, errors

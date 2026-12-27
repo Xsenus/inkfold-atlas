@@ -21,9 +21,6 @@
       <h1>Атлас <em>оттисков</em></h1>
     </div>
     <div class="toggles" role="group" aria-label="Настройки игры">
-      <button id="studio-open" aria-haspopup="dialog" title="Реставрация">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 13-3-3 8-8q3-2 3 1Zm-3-3C5 9 8 17 2 17q10 5 12-4M3 6h5M5.5 3.5v5"/></svg>
-        <span>Реставрация</span></button>
       <button id="pattern" aria-pressed="true" title="Узоры на краске">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11 11 3M3 17 17 3M7 21 21 7M13 21 21 13"/></svg>
         <span>Узоры</span></button>
@@ -33,13 +30,29 @@
       <button id="ambience" aria-pressed="false" disabled aria-label="Звуки окружения" title="Сначала включите звук">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2-4M4 16h9a3 3 0 1 1-3 3"/></svg>
         <span>Окружение</span></button>
+      <button id="mix-open" aria-label="Настройки" title="Громкость и вид игры" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h8m5 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>
+      </button>
     </div>
+    <nav class="modes" aria-label="Разделы игры">
+      <button id="orders-open" title="Альбом заказов">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM7 2h11M8 5v16m3-11h6"/></svg>Альбом</button>
+      <button id="routes-open" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Маршруты</button>
+      <button id="studio-open" aria-haspopup="dialog" title="Реставрация">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 13-3-3 8-8q3-2 3 1Zm-3-3C5 9 8 17 2 17q10 5 12-4M3 6h5M5.5 3.5v5"/></svg>
+        <span>Реставрация</span></button>
+    </nav>
   </header>
+  <aside id="trip" hidden aria-label="Активный маршрут">
+    <button id="trip-map"></button><span id="trip-status"></span>
+    <button id="trip-exit" title="Выйти из маршрута" aria-label="Выйти из маршрута">×</button>
+  </aside>
   <section class="order" aria-labelledby="title">
     <div class="commission">
       <button id="back-to-order" hidden>← К заказу</button>
       <p class="kicker"><span id="issue"></span><span id="series"></span></p>
-      <h2 id="title"></h2><p id="brief" class="brief"></p>
+      <h2 id="title"></h2><p id="brief" class="brief"></p><p id="trip-tip" hidden></p>
     </div>
     <svg class="city" viewBox="0 0 472 164" aria-hidden="true">
       <defs>
@@ -196,6 +209,12 @@
         <button id="hint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4"/></svg><span id="hint-label">Подсказка</span></button>
       </div>
       <div class="response">
+        <span id="medal" hidden><svg viewBox="0 0 44 48" aria-hidden="true">
+          <path d="M11 23 4 46l10-4 5 6 4-24 4 24 5-6 9 4-7-24" fill="#ab3e25"/>
+          <path d="M22 0l6 4 8 1 2 7 5 7-4 6-2 8-8 1-7 4-7-4-8-1-2-8-4-6 5-7 2-7 8-1Z" fill="#e9b14c" stroke="#70431d"/>
+          <circle cx="22" cy="19" r="13" fill="#ffe6a1" stroke="#70431d"/>
+          <path fill="#804322" d="m22 8 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+        </svg>Знак мастера</span>
         <span id="stamp" hidden>Принято</span>
         <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p>
         <button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
@@ -209,6 +228,104 @@
       </div>
     </div>
   </section>
+  <dialog id="preferences" aria-labelledby="pref-title">
+    <div class="caption"><h2 id="pref-title">Настройки</h2><button id="preferences-close" autofocus>Готово</button></div>
+    <p>Динамик в шапке включает звук. Значок ветра добавляет звуки за окном.</p>
+    <label for="effects-volume">Инструменты <output id="effects-value" for="effects-volume"></output></label>
+    <input type="range" min="0" max="100" value="100" id="effects-volume">
+    <label for="room-volume">Окружение <output id="room-value" for="room-volume"></output></label>
+    <input type="range" min="0" max="100" value="100" id="room-volume">
+    <label><input type="checkbox" id="still"> Уменьшить движение</label>
+    <label><input type="checkbox" id="big-symbols"> Крупные символы на листах</label>
+    <p id="pref-note" role="status"></p>
+  </dialog>
+  <dialog id="route-map" aria-labelledby="map-title">
+    <div class="caption"><h2 id="map-title">Маршруты</h2><button id="route-close" autofocus>Закрыть</button></div>
+    <div class="cartography">
+      <svg viewBox="0 0 800 264" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="stubble" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0v8" stroke="#e9d293" stroke-width="3"/>
+          </pattern>
+          <pattern id="waves" width="32" height="16" patternUnits="userSpaceOnUse">
+            <path d="M1 6h9m6 7h12" stroke="#e2ebd9" stroke-width="1.8"/>
+          </pattern>
+          <g id="fir">
+            <path d="M-2 0v-11h-9l6-11h-4l9-18 9 18H5l6 11H2V0Z" fill="#32574e"/>
+            <path d="M0-12v-18m0 13-5-5" stroke="#bdd0a4" fill="none"/>
+          </g>
+          <g id="copse">
+            <use href="#fir" transform="translate(0 4) scale(.74)"/>
+            <use href="#fir" transform="translate(14 -6) scale(.92)"/>
+            <use href="#fir" x="27" y="6"/>
+            <use href="#fir" transform="translate(40 -3) scale(.55)"/>
+          </g>
+          <g id="roof">
+            <path d="M-18 0v-27L-4-40h25l11 13V0Z" fill="#fffae7"/>
+            <path d="M-4-40l12 13H32L20-40Z" fill="#be4c2b"/>
+            <path d="M8-27H32V0H8Z" fill="#e5b456"/>
+            <path d="M-21-26-5-42 9-26M-10 0v-14h8V0m16-19v9m10-9v9" stroke="#294853" stroke-width="3" fill="none"/>
+          </g>
+          <path id="coast" d="M564-10c11 42-86 99-66 142s73 65 91 142"/>
+          <path id="trail" d="M64 174C127 164 71 43 152 77S181 191 248 172 260 68 352 79 410 179 448 182 485 79 544 90 632 215 640 174 621 91 736 82"/>
+        </defs>
+        <path fill="#edd9aa" d="M0 0H800V264H0Z"/>
+        <path d="M-10 107Q24 68 98 86T209 59 341 60 425 47 549 32 650 40 833 31V0H0Z" fill="#f8ebc9"/>
+        <path fill="url(#stubble)" d="M0 14h150l29 45-71 66-93-38zm261 152 85-50 92 86-62 81H205ZM542-1h192l-24 39-78 28-86-16Z"/>
+        <path fill="#aec098" d="M0 29Q90 8 138 79T256 71 342 44 462 86 677 46 826 28V-3H0ZM0 220q64-68 166-30t186 24 133 30 153-45 183-65v141H0Z"/>
+        <path fill="#719987" d="M0 42Q84 22 91 64T181 42 251 30 332 19L360 0H0ZM1 246q78-49 131-35t103 5q-9 12-20 55H0Zm631 20q102-69 182-84v90H611Z"/>
+        <g fill="#486d68">
+          <path d="m217 86 61-76 36 49 33-28 57 64ZM641 51l36-47 29 34 29-30 61 42Z"/>
+          <path d="M0 174 55 112 109 163 178 130 198 237 129 241Z" fill="#8aaa83"/>
+        </g>
+        <path fill="#fcf4d8" d="m253 41 25-31 23 32-18-11-5 9-9-7Zm79 3 15-13 24 27-23-11-4 7Zm331-21 14-19 16 19-17-7Zm55 2 17-17 20 14-19-2-7 5Z"/>
+        <g fill="none" stroke-width="56">
+          <use href="#coast" stroke="#f9edcb" stroke-width="65"/>
+          <use href="#coast" stroke="#729ca4"/>
+          <use href="#coast" stroke="url(#waves)"/>
+        </g>
+        <g fill="none" stroke="#fcf5d8" stroke-width="8">
+          <path d="M-5 124q88 1 157-47l85-6 77 76 52 51L297 266M214-1v82L153 201 174 269M801 218 645 103 635 0m49 170-84 91M388 0l7 73 78 96-67 105"/>
+        </g>
+        <g fill="#f2eee0" stroke="#284858" stroke-width="2">
+          <path d="m468 116 72 8-2 18-72-8Z"/>
+          <path stroke="#b95b3e" stroke-width="6" d="m477 120-1 12m12-11-1 12m12-11-1 12m12-11-1 12m12-11-1 12m12-11-1 12"/>
+        </g>
+        <use href="#copse" x="32" y="79"/><use href="#copse" x="5" y="102"/>
+        <use href="#copse" x="171" y="214"/><use href="#copse" x="307" y="212"/>
+        <use href="#copse" x="382" y="54"/><use href="#copse" x="445" y="87"/>
+        <use href="#copse" x="597" y="75"/><use href="#copse" x="695" y="186"/>
+        <use href="#copse" x="736" y="164"/><use href="#copse" x="753" y="218"/>
+        <use href="#roof" transform="translate(116 211) scale(.88)"/>
+        <use href="#roof" transform="translate(164 175) scale(.67)"/>
+        <use href="#roof" transform="translate(235 98) scale(.66)"/>
+        <use href="#roof" transform="translate(369 184) scale(.7)"/>
+        <use href="#roof" transform="translate(405 227) scale(.92)"/>
+        <use href="#roof" transform="translate(639 93) scale(.85)"/>
+        <use href="#roof" transform="translate(654 227) scale(.7)"/>
+        <use href="#roof" transform="translate(692 218) scale(.58)"/>
+        <path d="M289 164V106l12-22 12 22v58Z" fill="#fff2d5"/>
+        <path d="m284 107 17-33 17 33Z" fill="#b94329"/>
+        <circle cx="301" cy="120" r="7" fill="#2d4f55"/>
+        <path d="M301 115v5l3-1" stroke="#f3eec9" stroke-width="2"/>
+        <g fill="none" stroke-linecap="round">
+          <use href="#trail" stroke="#fff6d7" stroke-width="12"/>
+          <use id="route-line" href="#trail" stroke="#a73921" stroke-width="4.5" stroke-dasharray="7 10"/>
+        </g>
+        <g transform="translate(48 229)">
+          <circle r="24" fill="#f7ebc9" stroke="#294853" stroke-width="1.5"/>
+          <path d="m0-29 5 24 24 5-24 5-5 24-5-24-24-5 24-5Z" fill="#294853"/>
+          <path d="m0-29 5 24-5 5Z" fill="#c44928"/>
+          <circle r="3" fill="#fff7d9"/>
+        </g>
+      </svg>
+      <div id="pins" role="group" aria-label="Выбор маршрута"></div>
+    </div>
+    <div class="route-label" aria-live="polite"><h3 id="route-heading"></h3><span id="route-score"></span></div>
+    <p id="route-intro"></p>
+    <div id="stops" class="chapter-orders"></div>
+    <button id="follow" class="primary"></button>
+  </dialog>
   <dialog id="proof" aria-labelledby="proof-title">
     <div class="caption"><h2 id="proof-title">Сравнение</h2>
       <button id="close-proof" autofocus>К станку</button></div>
@@ -253,6 +370,10 @@
 </dialog>
   <section class="archive" id="archive"><div class="album-head"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><span id="total"></span></div>
     <progress id="progress" aria-label="Принятые заказы"></progress>
+    <div class="medal-bar">
+      <span id="master-total"></span>
+      <button id="master-find">Найти цель мастера →</button>
+    </div>
     <nav id="album" aria-label="Альбом заказов"></nav></section>
   <footer><span id="series-footer"></span> · Атлас оттисков</footer>
 </main><script type="module" src="/src/main.ts"></script></body>

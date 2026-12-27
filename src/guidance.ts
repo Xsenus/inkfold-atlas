@@ -83,13 +83,13 @@ function clue(step: Step, selected?: Move) {
   return 'Найдите пластину, которая добавит этот знак и сохранит все верные клетки.';
 }
 
-export function guide(level: Level, moves: readonly Move[], reveal = false, selected?: Move): Guidance | null {
+export function guide(level: Level, moves: readonly Move[], reveal = false, selected?: Move, goal = Infinity): Guidance | null {
   const target = level.target.join(''), n = level.target.length;
   const options = placements(level, target);
   const compare = (cell: number) =>
     'Сравните строку ' + (1 + Math.floor(cell / n)) + ', столбец ' + (1 + cell % n) +
     '. В образце: ' + inks[target[cell] as Cell].label + '.';
-  let blocked = 0;
+  let blocked = 0, overBudget = false;
   // Find the longest playable prefix, including an alternative route or repair.
   for (let undo = 0; undo <= moves.length; undo++) {
     const path = moves.slice(0, moves.length - undo);
@@ -97,6 +97,15 @@ export function guide(level: Level, moves: readonly Move[], reveal = false, sele
     if (!missing && !undo) return null;
     const used = path.reduce((bits, m) => bits | (1 << level.plates.findIndex(p => p.id === m.id)), 0);
     const step = missing ? continuation(options, used, missing, selected) : undefined;
+    // A route can require a master proof. Keep the longest prefix from
+    // which the goal is still reachable, even after the limit was exceeded.
+    if (step && path.length + step.layers > goal) {
+      if (!undo) {
+        blocked = step.cell;
+        overBudget = true;
+      }
+      continue;
+    }
     if (!step && missing) {
       if (!undo) {
         const reachable = options.reduce((bits, q) => used & q.plate ? bits : bits | (q.footprint & ~q.wrong), 0);
@@ -107,7 +116,7 @@ export function guide(level: Level, moves: readonly Move[], reveal = false, sele
     }
     if (undo) {
       const layers = undo === 1 ? 'последний слой' : undo + (undo < 5 ? ' слоя' : ' слоёв');
-      const reason = target[blocked] === '.' ? 'Здесь нужна чистая бумага.' : 'Оставшимися пластинами узор не собрать.';
+      const reason = overBudget ? 'Для знака мастера нужно меньше слоёв.' : target[blocked] === '.' ? 'Здесь нужна чистая бумага.' : 'Оставшимися пластинами узор не собрать.';
       return {message: reason + ' Снимите ' + layers + '. ' + compare(blocked), cell: blocked, move: null, undo};
     }
     if (step) {

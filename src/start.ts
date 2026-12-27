@@ -1,4 +1,5 @@
 import './style.css';
+import './atlas.css';
 import {installYandexPreview} from './yandex-preview.js';
 
 declare const __INKFOLD_YANDEX__:boolean;
@@ -6,6 +7,10 @@ import {createWorkshopSound} from './sound.js';
 import {guide,minimumLayers,workshopBrief,type Guidance} from './guidance.js';
 import {showProof} from './proof.js';
 import {restorationChapters,restorationHint} from './restoration.js';
+import {createMastery,MASTERY_KEY} from './mastery.js';
+import {createJourney} from './journey.js';
+import {mountMap} from './map.js';
+import {preferences} from './preferences.js';
 import {createStudio} from './studio.js';
 import {mountPicker} from './studio-picker.js';
 import {grid,miniature,workshopMotion} from './print.js';
@@ -23,6 +28,8 @@ export function startGame(catalog:Campaign){
   const state=loadSession(safeStore,levels), s=state.s;
   const tab={getItem:(k:string)=>sessionStorage.getItem(k),setItem:(k:string,v:string)=>sessionStorage.setItem(k,v)};
   const studio=createStudio(catalog,safeStore,tab);
+  const mastery=createMastery(catalog,s,safeStore);
+  const journey=createJourney(catalog,s,mastery.has,tab);
   const ambienceKey=SLOTS[0]+'.ambience.v1';
   let ambience=false;
   try {ambience=safeStore.getItem(ambienceKey)==='1'} catch { /* session only */ }
@@ -63,7 +70,7 @@ export function startGame(catalog:Campaign){
       :writeStatus==='conflict'
       ?'Сохранение изменилось в другой вкладке. Новые ходы здесь не записываются. Обновите страницу, чтобы открыть сохранённый лист.'
       :writeStatus==='unchanged'?'В этой вкладке игра продолжается, но ход не удалось сохранить.':'';
-    setText('warning',[state.warning,storageWarning,studio.notice].filter(Boolean).join(' '));
+    setText('warning',[state.warning,storageWarning,studio.notice,mastery.notice].filter(Boolean).join(' '));
   }
   function chooseFirst(){const p=level().plates.find(p=>!moves().some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
   function previewLabel(p:Level['plates'][number],t:Turn,indices:number[]){return 'Пластина «'+p.title+'», '+t*90+'°. Будущий отпечаток: '+describePreview(indices,p.mask.length)+'.';}
@@ -72,7 +79,7 @@ export function startGame(catalog:Campaign){
   function offerDrafts(){
     if(lastDraftArchive!==s.held){lastDraftArchive=s.held;draftOffer=makeDraftOffer(levels,s);}
     el('draft-offers').hidden=!!studio.active;
-    const disabled=!state.writable||writesBlocked();
+    const disabled=!state.writable||writeStatus!=='confirmed';
     const offer=btn('draft-open');offer.hidden=!draftOffer(s);offer.disabled=disabled;
     const historic=btn('draft-backup-open');historic.hidden=!hasBackup;historic.disabled=disabled;
   }
@@ -109,6 +116,7 @@ export function startGame(catalog:Campaign){
     'Этот черновик сейчас нельзя открыть. Данные не перезаписаны.';
   let mounted:Level|undefined;
   let cells:Cell[]=[];
+  let printedMoves:Move[]|undefined;
   let target:Cell[]=[];
   const plates=el('plates'),sheet=el('sheet');
   const poseMap=new Map<string, Turn>();
@@ -125,7 +133,6 @@ export function startGame(catalog:Campaign){
     setText('title',l.title);
     setText('brief',a?a.order.brief:workshopBrief(l));
     setText('stamp',a?'Восстановлено':'Принято');
-    btn('next').firstChild!.textContent=a?'Следующий лист ':'Следующий заказ ';
     btn('back-to-order').hidden=!a;
     setText('to-studio',a?'Все реставрации':'Реставрация');
     el('archive').hidden=el('to-album').hidden=!!a;
@@ -135,6 +142,7 @@ export function startGame(catalog:Campaign){
     target=l.target.join('').split('') as Cell[];
     el('target').replaceChildren(grid('Образец заказа',target,n));
     cells=[];
+    printedMoves=undefined;
     poseMap.clear();
     plates.replaceChildren(...l.plates.map(plate=>{
       const b=makeBtn('',()=>{
@@ -161,12 +169,44 @@ export function startGame(catalog:Campaign){
     }));
   }
 
+  function awards(){
+    setText('master-total','★ Знаки мастера · '+mastery.count());
+    album.awards();
+  }
+  let currentSection='';
+  function renderTrip(on:boolean){
+    const a=studio.active,trip=a?undefined:journey.current();
+    el('trip').hidden=el('trip-tip').hidden=!trip;
+    const section=a?'studio-open':trip?'routes-open':'orders-open';
+    if(section!==currentSection){
+      if(currentSection)btn(currentSection).removeAttribute('aria-current');
+      btn(section).setAttribute('aria-current','page');
+      currentSection=section;
+    }
+    el('brief').hidden=!!trip;
+    if(trip){
+      setText('trip-map',trip.route.title);
+      setText('trip-status','Остановка '+trip.number+' из '+trip.route.stops.length);
+      setText('trip-tip',(trip.stop.master?(trip.met?'★ Знак получен. ':'★ Нужен минимум. '):'')+trip.stop.tip);
+    }
+    const next=btn('next');
+    next.hidden=!on||!!(a?a.index===studio.orders().length-1:!trip&&order().index===levels.length-1);
+    const label=a?'Следующий лист ':!trip?'Следующий заказ ':!trip.met?'Попробовать за минимум ':
+      trip.next?'Следующая остановка ':'К карте маршрутов ';
+    if(next.firstChild!.textContent!==label)next.firstChild!.textContent=label;
+    if(!trip||!on)return '';
+    if(!trip.met)return 'Рисунок принят. Для этой остановки нужен знак мастера. ';
+    return trip.done?'Маршрут пройден! ':'Остановка пройдена. ';
+  }
   function render(){
     const l=level(),n=l.target.length;
     if(mounted!==l)mountOrder(l);
     const a=studio.active,stack=moves(),base=fixed();
     const left=a?a.order.budget-(stack.length-base):l.plates.length-stack.length;
-    const printed=replay(l,stack);
+    // Move arrays are replaced on commit. Selecting, turning or opening a hint
+    // does not change the ink already on the sheet.
+    const printed=printedMoves===stack?cells:replay(l,stack);
+    printedMoves=stack;
     if(printed.some((c,i)=>cells[i]!==c)){
       cells=printed;
       const g=grid('Ваш оттиск',cells,n);
@@ -235,7 +275,8 @@ export function startGame(catalog:Campaign){
     btn('undo').classList.toggle('suggested',!!hint?.undo);
     btn('hint').disabled=on;
     setText('hint-label',hint&&!hint.undo&&!hint.move?'Показать ход':'Подсказка');
-    btn('next').hidden=!on||(a?a.index===studio.orders().length-1:order().index===levels.length-1);
+    const tripLabel=renderTrip(on);
+    el('medal').hidden=!(on&&challenge&&stack.length===min);
     btn('restart').hidden=!on;
     el('stamp').hidden=!on;
     sound.setAmbience(ambience,chapter()%3);
@@ -244,7 +285,7 @@ export function startGame(catalog:Campaign){
     btn('ambience').title=s.muted?'Сначала включите звук':'Звуки окружения · '+['город','оранжерея','обсерватория'][chapter()%3];
     btn('sound').setAttribute('aria-pressed',String(!s.muted));
     btn('pattern').setAttribute('aria-pressed',String(s.patterns));
-    const status=on?(a?'Реставрация завершена. ':Object.keys(s.album).length===levels.length?'Все заказы приняты! ':'Заказ принят. ')+l.note:message;
+    const status=on?(a?'Реставрация завершена. ':tripLabel?tripLabel:Object.keys(s.album).length===levels.length?'Все заказы приняты! ':'Заказ принят. ')+l.note:message;
     el('live').classList.toggle('album-sr',!!p&&message.startsWith('Пластина «'));
     setText('live',status);
     showWarning();
@@ -259,15 +300,22 @@ export function startGame(catalog:Campaign){
   function focusOrder(){
     el('title').tabIndex=-1;
     el('title').focus({preventScroll:true});
-    document.querySelector('.order')!.scrollIntoView({block:'start',behavior:'instant'});
+    (el('trip').hidden?document.querySelector('.order')!:el('trip')).scrollIntoView({block:'start',behavior:'instant'});
   }
 
-  let pending:Order|undefined;
-  function openLevel(entry:Order){
-    if(studio.active)return;
-    if(s.levelId===entry.level.id){focusOrder();return;}
-    if(s.moves.length&&!won(level(),s.moves)){
-      pending=entry;
+  let pending:{entry:Order,route?:number}|undefined;
+  function openLevel(entry:Order,route?:number){
+    if(s.levelId===entry.level.id){
+      if(studio.active)switchMode();
+      if(hint){hint=null;message=''}
+      journey.select(route);
+      render();
+      focusOrder();
+      return;
+    }
+    if(s.moves.length&&!won(order().level,s.moves)){
+      pending={entry,route};
+      setText('switch-title','Перейти от заказа № '+(order().index+1)+' к № '+(entry.index+1)+'?');
       setText('switch-info',state.writable&&!writesBlocked()
         ?'Незаконченный лист можно будет открыть через «Восстановить черновик».'
         :'Сейчас запись недоступна. При переходе незаконченный лист будет потерян.');
@@ -275,11 +323,11 @@ export function startGame(catalog:Campaign){
       updatePortal();
       return;
     }
-    changeOrder(entry);
+    changeOrder(entry,route);
   }
-  function changeOrder(entry:Order){
+  function changeOrder(entry:Order,route?:number){
     const previous={levelId:s.levelId,moves:s.moves,held:s.held};
-    const archive=s.moves.length&&!won(level(),s.moves)&&state.writable&&!writesBlocked();
+    const archive=s.moves.length&&!won(order().level,s.moves)&&state.writable&&!writesBlocked();
     if(archive&&!archiveDraft(levels,s,entry.level.id)){
       setText('switch-info','Не удалось добавить лист в архив. Освободите место или закончите печать.');
       return;
@@ -294,8 +342,15 @@ export function startGame(catalog:Campaign){
       offerDrafts();
       return;
     }
+    // Keep the restoration visible until the campaign draft is safe.
+    if(studio.active){
+      parkSheet();
+      studio.select(undefined);
+      parked.delete(catalog.get(previous.levelId)!.level);
+    }
     if(switchOrder.open)switchOrder.close();
     setText('draft-status','');
+    journey.select(route);
     album.select(entry);
     message='';
     hint=null;
@@ -306,7 +361,7 @@ export function startGame(catalog:Campaign){
     void sound.play(archive?'shelve':'page');
   }
   btn('stay').onclick=()=>switchOrder.close();
-  btn('leave').onclick=()=>{if(pending)changeOrder(pending)};
+  btn('leave').onclick=()=>{if(pending)changeOrder(pending.entry,pending.route)};
   switchOrder.onclose=()=>{
     pending=undefined;
     btn('leave').disabled=false;
@@ -315,9 +370,12 @@ export function startGame(catalog:Campaign){
   // Leaving the press to try a restoration must preserve the unprinted pose
   // and undo history, including a partially rotated plate in the campaign.
   const parked=new Map<Level,{selected:string|null,turn:Turn,redos:Move[],message:string,hint:Guidance|null,path:string}>();
+  function parkSheet(){
+    parked.set(level(),{selected,turn,redos:[...redos],message,hint,path:JSON.stringify(moves())});
+  }
   function switchMode(index?:number){
     if(studio.active?.index===index){focusOrder();return}
-    parked.set(level(),{selected,turn,redos:[...redos],message,hint,path:JSON.stringify(moves())});
+    parkSheet();
     studio.select(index);
     const previous=parked.get(level());
     parked.delete(level());
@@ -337,6 +395,34 @@ export function startGame(catalog:Campaign){
   const picker=mountPicker(studio,switchMode,updatePortal,()=>void sound.play('page'));
   btn('studio-open').onclick=btn('to-studio').onclick=picker;
   btn('back-to-order').onclick=()=>switchMode();
+  const map=mountMap(catalog,journey,openLevel,updatePortal,(opening)=>{
+    motion.map(opening);
+    void sound.play(opening?'map':'page');
+  });
+  btn('trip-map').onclick=map.open;
+  btn('trip-exit').onclick=()=>{
+    journey.select();
+    if(hint){hint=null;message=''}
+    render();
+    focusOrder();
+    void sound.play('page');
+  };
+  btn('orders-open').onclick=()=>{
+    if(studio.active)switchMode();
+    el('album-title').focus();
+    el('archive').scrollIntoView({block:'start',behavior:'instant'});
+  };
+  btn('master-find').onclick=()=>{
+    for(let i=1;i<=levels.length;i++){
+      const entry=catalog.orders[(order().index+i)%levels.length],l=entry.level;
+      if(!mastery.has(l)&&(minimumLayers(l)??l.plates.length)<l.plates.length){
+        openLevel(entry);
+        return;
+      }
+    }
+    setText('master-total','★ Собраны все знаки мастера!');
+  };
+  preferences(sound,motion,safeStore,updatePortal);
   btn('press').onclick=e=>{
     if(e.detail<=1&&selected)printMove({id:selected,turn},false);
   };
@@ -353,17 +439,23 @@ export function startGame(catalog:Campaign){
     const ok=won(level(),next);
     if(redo)redos.pop();
     else redos.length=0;
+    const wasDone=!a&&ok&&journey.current()?.done;
+    const hadMedal=!a&&ok&&mastery.has(level());
     const firstWin=!a&&ok&&!Object.hasOwn(s.album,s.levelId);
     if(firstWin)s.album[s.levelId]=next.map(m=>({...m}));
     // Commit the move and album synchronously; no animation callback owns game state.
     record(next);
     if(firstWin)album.complete(order());
+    if(!a&&ok)mastery.earn(level(),next);
+    const medal=!a&&ok&&!hadMedal&&mastery.has(level());
+    if(medal)awards();
+    const finished=!a&&ok&&!wasDone&&journey.current()?.done;
     selected=null;
     hint=null;
     message='Напечатано: '+p.title+'.';
     render();
     motion.print(coverage(p.mask,move.turn),ok);
-    void sound.play(ok?'win':'press',p.ink);
+    void sound.play(finished?'journey':medal?'master':ok?'win':'press',p.ink);
     const target=ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
   };
@@ -418,7 +510,7 @@ export function startGame(catalog:Campaign){
     void sound.play('undo');
     focusTool(btn('press'));
   };
-  btn('restart').onclick=()=>{
+  function restart(){
     if(!won(level(),moves()))return;
     redos.length=0;
     record(moves().slice(0,fixed()));
@@ -430,9 +522,11 @@ export function startGame(catalog:Campaign){
     void sound.play('page');
     focusTool(btn('p-'+selected));
   };
+  btn('restart').onclick=restart;
   btn('hint').onclick=()=>{
     const reveal=!!hint&&!hint.move, choice=selected?{id:selected,turn}:undefined;
-    hint=studio.active?restorationHint(studio.active.order,moves(),reveal,choice):guide(level(),moves(),reveal,choice);
+    const goal=!studio.active&&journey.current()?.stop.master?minimumLayers(level())??undefined:undefined;
+    hint=studio.active?restorationHint(studio.active.order,moves(),reveal,choice):guide(level(),moves(),reveal,choice,goal);
     if(!hint)return;
     message=hint.message;
     render();
@@ -455,6 +549,13 @@ export function startGame(catalog:Campaign){
       const next=studio.active.index+1;
       if(studio.orders()[next])switchMode(next);
     }else{
+      const trip=journey.current();
+      if(trip){
+        if(!trip.met)restart();
+        else if(trip.next)openLevel(trip.next,trip.index);
+        else map.open();
+        return;
+      }
       const next=catalog.orders[order().index+1];
       if(next)openLevel(next);
     }
@@ -488,7 +589,12 @@ export function startGame(catalog:Campaign){
   }
   btn('draft-open').onclick=()=>showDrafts('primary');
   btn('draft-backup-open').onclick=()=>showDrafts('historical');
-  window.addEventListener('storage',e=>{if(e.key===SLOTS[1]||e.key===null){probeBackup();offerDrafts();}});
+  window.addEventListener('storage',e=>{
+    if(e.key===SLOTS[1]||e.key===null){probeBackup();offerDrafts();}
+    if(e.key===null||e.key.startsWith(MASTERY_KEY)){
+      mastery.refresh();awards();map.refresh();render();
+    }
+  });
   draftSelect.onchange=draftDetails;
   btn('draft-prev').onclick=()=>{if(draftPage>0){draftPage--;draftList();draftSelect.focus();}};
   btn('draft-next').onclick=()=>{
@@ -510,11 +616,13 @@ export function startGame(catalog:Campaign){
     // Update the workspace only after exact primary read-back. Album receipts are not changed.
     Object.assign(s,result.s);writeStatus='confirmed';
     const loaded=loadSession(safeStore,levels);state.warning=loaded.warning;state.writable=loaded.writable;
+    journey.select();mastery.refresh();awards();
     redos.length=0;album.select(order());chooseFirst();hint=null;
     message='Черновик восстановлен. Можно продолжить печать.';
     draftDialog.close();render();focusOrder();motion.page();void sound.play('restore');
   };
-  const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel,()=>void sound.play('page'));
+  const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel,()=>void sound.play('page'),o=>mastery.has(o.level));
+  awards();
   chooseFirst();
   render();
   if(__INKFOLD_YANDEX__)portal=installYandexPreview(!won(level(),moves()),()=>{

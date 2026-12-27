@@ -5,7 +5,7 @@ import {createWorkshopSound} from '../.test-build/sound.js';
 function fixture() {
   globalThis.document = Object.assign(new EventTarget(), {hidden: false, body: {inert: false}});
   globalThis.window = new EventTarget();
-  const contexts = [], played = [], active = new Set();
+  const contexts = [], played = [], active = new Set(), buses = new Set();
   globalThis.AudioContext = class {
     state = 'running';
     currentTime = 1;
@@ -19,14 +19,14 @@ function fixture() {
     createGain() {
       const gain = {
         setValueAtTime(v) { this.value = v; },
-        linearRampToValueAtTime(v) { this.value = v; },
+        linearRampToValueAtTime(v, t) { this.value = v; this.until = t; },
         cancelScheduledValues() {}
       };
-      return {gain, connect() {}, disconnect() {}};
+      return {gain, connect() { buses.add(this); }, disconnect() { buses.delete(this); }};
     }
     createBufferSource() {
       return {
-        connect() { active.add(this); },
+        connect(output) { this.output = output; active.add(this); },
         disconnect() { active.delete(this); },
         start(time) { this.time = time; played.push(this.buffer); },
         stop(time) { this.end = time; }
@@ -35,7 +35,7 @@ function fixture() {
   };
   const settings = {blocked: false};
   const sound = createWorkshopSound(() => settings.blocked);
-  return {sound, settings, contexts, played, active};
+  return {sound, settings, contexts, played, active, buses};
 }
 
 test('gestures have bounded non-silent mono samples and reuse a small cache', async () => {
@@ -66,16 +66,16 @@ test('gestures have bounded non-silent mono samples and reuse a small cache', as
 test('ink-specific sounds, comparison and archive occupy a bounded, reusable cache', async () => {
   const {sound, played} = fixture();
   const playAll = async () => {
-    for (const cue of ['select', 'rotate', 'press', 'win']) {
+    for (const cue of ['select', 'rotate', 'press', 'win', 'master', 'journey']) {
       for (const ink of ['B', 'O', 'K']) await sound.play(cue, ink);
     }
-    for (const cue of ['undo','hint','toggle','compare','shelve','restore','page','page','page'])
+    for (const cue of ['undo','hint','toggle','compare','shelve','restore','map','page','page','page'])
       await sound.play(cue);
   };
   await playAll();
   const unique = new Set(played);
-  assert.equal(unique.size, 21);
-  assert.ok(played.reduce((bytes, b) => bytes + b.length * 4, 0) < 640 * 1024);
+  assert.equal(unique.size, 28);
+  assert.ok(played.reduce((bytes, b) => bytes + b.length * 4, 0) < 1250 * 1024);
   for (const b of unique) {
     const pcm = b.getChannelData(0);
     assert.ok(pcm.every(v => Math.abs(v) <= .29));
@@ -83,13 +83,89 @@ test('ink-specific sounds, comparison and archive occupy a bounded, reusable cac
     assert.ok(Math.abs(pcm[0]) < .001 && Math.abs(pcm.at(-1)) < .001);
   }
   // Compare isolated resonances after the noisy attack, not random friction.
-  for (const [cue, ms] of [48, 112, 185, 185].entries()) {
+  for (const [cue, ms] of [48, 112, 185, 185, 185, 185].entries()) {
     const timbres = played.slice(3*cue, 3*cue+3).map(b => b.getChannelData(0).slice(ms*24, ms*24+30).join());
     assert.equal(new Set(timbres).size, 3);
   }
   await playAll();
-  assert.equal(played.length, 42);
+  assert.equal(played.length, 56);
   assert.ok(played.every(b => unique.has(b)));
+});
+
+test('awards preserve the same ink and contact timing, with distinct finishing sounds', async () => {
+  const {sound, played} = fixture();
+  for (const ink of ['B', 'O', 'K']) {
+    for (const cue of ['press', 'win', 'master', 'journey']) await sound.play(cue, ink);
+    const [press, win, master, journey] = played.slice(-4).map(b => b.getChannelData(0));
+    // At 185–192 ms the contact is isolated from the randomized roller texture.
+    const segment = a => a.slice(185 * 24, 192 * 24);
+    for (const award of [win, master, journey]) assert.deepEqual(segment(award), segment(press));
+    assert.ok(master.slice(460 * 24, 490 * 24).some(v => Math.abs(v) > .08));
+    assert.ok(journey.slice(630 * 24, 660 * 24).some(v => Math.abs(v) > .08));
+  }
+  await sound.play('map', 'B');
+  await sound.play('map', 'K');
+  assert.equal(played.at(-1), played.at(-2));
+});
+
+test('live mix ramps affect existing sources independently and retire muted ones', async () => {
+  const {sound, active, buses, played, contexts} = fixture();
+  sound.setMix(0, 0);
+  sound.setAmbience(true, 2);
+  await sound.play('journey');
+  assert.equal(contexts.length, 0);
+  sound.setMix(.6, .25);
+  await sound.play('master', 'O');
+  const [stamp, wind, cricket] = active;
+  const fx = stamp.output.gain, room = wind.output.gain;
+  assert.equal(wind.output, cricket.output);
+  assert.equal(fx.value, .6);
+  assert.equal(room.value, .25);
+  assert.equal(buses.size, 2);
+  sound.setMix(.34, .57);
+  assert.deepEqual([fx.value, room.value], [.34, .57]);
+  assert.ok(fx.until > contexts[0].currentTime && room.until > contexts[0].currentTime);
+  sound.setMix(-1, 3);
+  assert.deepEqual([fx.value, room.value], [0, 1]);
+  assert.equal(stamp.end, fx.until);
+  stamp.onended();
+  await sound.play('press');
+  assert.equal(played.length, 3);
+  assert.equal(active.size, 2);
+  sound.setMix(2, 0);
+  assert.equal(wind.end, cricket.end);
+  wind.onended();
+  assert.equal(buses.size, 1);
+  await sound.play('map');
+  assert.equal(active.size, 1);
+  assert.equal([...active][0].output.gain.value, 1);
+  sound.setMix(.25, .5);
+  assert.equal(active.size, 3);
+  assert.equal(buses.size, 2);
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  assert.equal(active.size, 0);
+  assert.equal(buses.size, 0);
+  await sound.play('toggle');
+  assert.deepEqual([...buses].map(b => b.gain.value), [.25, .5]);
+});
+
+test('zero suppresses stale awards, while ambience alone can use a fresh context', async () => {
+  const {sound, played, contexts} = fixture();
+  const pending = sound.play('journey');
+  sound.setMix(0, 1);
+  sound.setMix(1, 1);
+  await pending;
+  assert.equal(played.length, 0);
+  sound.silence();
+  sound.setAmbience(true, 1);
+  sound.setMix(NaN, Infinity);
+  await sound.play('map');
+  assert.equal(contexts.length, 1);
+  sound.setMix(0, .5);
+  await sound.play('master');
+  assert.equal(contexts.length, 2);
+  assert.equal(played.length, 2);
+  assert.ok(played.every(b => b.sampleRate === 16000));
 });
 
 test('ambience requires opt-in and a permitted gesture; changing rooms retires both sources', async () => {

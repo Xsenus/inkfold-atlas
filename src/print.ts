@@ -43,13 +43,14 @@ export function grid(title: string, data: Cell[], n: number) {
 export function workshopMotion(sheet: HTMLElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set<Animation>();
+  let still=false;
 
   function cancel() {
     for (const a of active) a.cancel();
     active.clear();
   }
   function run(el: Element | null, frames: Keyframe[], duration: number, delay = 0) {
-    if (motion.matches || !el?.animate || document.hidden) return;
+    if (still || motion.matches || !el?.animate || document.hidden) return;
     const a = el.animate(frames, {duration, delay, fill:'backwards', easing:'ease-out'});
     active.add(a);
     a.onfinish = a.oncancel = () => active.delete(a);
@@ -60,6 +61,25 @@ export function workshopMotion(sheet: HTMLElement) {
   window.addEventListener('xsen-channel-pause', cancel);
   return {
     cancel,
+    reduce(value:boolean){
+      still=value;
+      document.body.classList.toggle('still',value);
+      if(still)cancel();
+    },
+    map(opening:boolean){
+      cancel();
+      if(opening){
+        run(document.querySelector('.cartography'),[
+          {clipPath:'inset(0 40% 0 40%)'},{clipPath:'inset(0)'}
+        ],265);
+        document.querySelectorAll('#pins button').forEach((b,i)=>run(b,[
+          {scale:.65,opacity:0},{scale:1.09,opacity:1,offset:.7},{scale:1}
+        ],185,148+28*i));
+      }
+      run(document.getElementById('stops'),[
+        {transform:'translateY(6px)',opacity:.7},{transform:'none',opacity:1}
+      ],170);
+    },
     pose(plate: HTMLElement, degrees: number) {
       cancel();
       run(plate.querySelector('.miniature'), [
@@ -98,7 +118,12 @@ export function workshopMotion(sheet: HTMLElement) {
         if(scene==='2')document.querySelectorAll('.glints use').forEach((star,i)=>
           run(star,[{opacity:1},{opacity:.12},{opacity:1}],415,195+i*100));
       }
-      if (success) run(document.getElementById('stamp'), [
+      if(success)run(document.querySelector('#medal:not([hidden]) svg'),[
+        {transform:'translateY(-12px) rotate(-20deg) scale(.6)',opacity:0},
+        {transform:'translateY(2px) rotate(8deg)',opacity:1,offset:.65},
+        {transform:'none'}
+      ],325,310);
+      if (success && document.getElementById('medal')?.hidden) run(document.getElementById('stamp'), [
         {transform:'rotate(-12deg) scale(1.32)', opacity:0},
         {transform:'rotate(-5deg) scale(.94)', opacity:1, offset:.65},
         {transform:'rotate(-5deg)'}

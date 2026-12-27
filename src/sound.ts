@@ -3,9 +3,10 @@ import type {Ink} from './core.js';
 // Milliseconds. The contact of the press lands at 160 ms.
 const lengths = {
   select: 90, rotate: 145, press: 310, win: 780, undo: 235, hint: 165, page: 325, toggle: 115,
-  compare: 315, restore: 455, shelve: 365,
+  compare: 315, restore: 455, shelve: 365, map: 540, master: 900, journey: 1090,
 };
 type Cue = keyof typeof lengths;
+const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey']);
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer) {
@@ -73,6 +74,8 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink) {
       break;
     case 'press':
     case 'win':
+    case 'master':
+    case 'journey':
       strike(0, 67, 367, .11);
       rub(0, 162, .14, .42);
       rub(137, 44, grain, .21);
@@ -82,11 +85,31 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink) {
       if (ink === 'O') for (const t of [41, 55, 78, 84, 98, 106, 111, 114]) rub(t, 9, .93, .15);
       if (ink === 'K') strike(193, 116, 185, .116);
       strike(244, 61, latch, .09);
-      if (cue === 'win') {
+      if (cue !== 'press') {
         rub(231, 160, .53, .09);
         strike(270, 500, 652, .092);
         strike(270, 420, 978, .049);
         strike(270, 295, 1630, .029);
+      }
+      if (cue === 'master') {
+        // A brass badge pressed into card. The pin clicks shut after the die lifts.
+        rub(358, 157, .37, .116);
+        strike(465, 144, 192, .127);
+        strike(468, 415, 1436, .067);
+        strike(470, 193, 2511, .036);
+        rub(599, 91, .81, .058);
+        strike(674, 64, 816, .074);
+        strike(685, 131, 1642, .043);
+      }
+      if (cue === 'journey') {
+        // The stack settles under a heavy cover. A sprung catch snaps into place.
+        rub(331, 362, .26, .176);
+        for (const t of [356, 431, 478, 519, 551, 573, 591]) rub(t, 41, .77, .078);
+        strike(633, 316, 104, .159);
+        strike(641, 186, 217, .085);
+        rub(611, 112, .41, .134);
+        strike(813, 87, 576, .102);
+        strike(828, 255, 1183, .047);
       }
       break;
     case 'undo':
@@ -98,6 +121,15 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink) {
       rub(0, 155 + variation * 16, .75, .14);
       rub(82 + variation * 24, 189, .33, .23);
       strike(221 + variation * 10, 84, 183, .086);
+      break;
+    case 'map':
+      // Two folds open in opposite directions and a weighted corner lands.
+      rub(0, 182, .69, .13);
+      strike(91, 92, 217, .076);
+      rub(115, 295, .42, .175);
+      for (const t of [175, 198, 238, 290]) rub(t, 24, .85, .094);
+      strike(352, 176, 148, .105);
+      strike(390, 142, 857, .053);
       break;
     case 'compare':
       rub(0, 145, .44, .16);
@@ -202,7 +234,15 @@ function detail(context: AudioContext, room: Room) {
   return buffer;
 }
 
-function startRoom(ac: AudioContext, room: Room, quiet: () => boolean) {
+function ramp(gain: AudioParam, now: number, volume: number) {
+  // Read the value at the playhead before replacing an unfinished slider ramp.
+  const current = gain.value;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(current, now);
+  gain.linearRampToValueAtTime(volume, now + .04);
+}
+
+function startRoom(ac: AudioContext, room: Room, quiet: () => boolean, volume: number) {
   const bus = ac.createGain();
   const wind = ac.createBufferSource();
   wind.buffer = air(ac, room);
@@ -210,7 +250,7 @@ function startRoom(ac: AudioContext, room: Room, quiet: () => boolean) {
   wind.connect(bus);
   bus.connect(ac.destination);
   bus.gain.setValueAtTime(0, ac.currentTime);
-  bus.gain.linearRampToValueAtTime(1, ac.currentTime + .55);
+  bus.gain.linearRampToValueAtTime(volume, ac.currentTime + .55);
   wind.start();
   let accent: AudioBufferSourceNode | undefined;
   let pending: number | undefined, stopped = false;
@@ -237,15 +277,17 @@ function startRoom(ac: AudioContext, room: Room, quiet: () => boolean) {
     } catch { /* The room can stay quiet on low-memory devices. */ }
   }
   next(.45);
-  return (immediate = false) => {
+  function stop(immediate = false) {
     // Invalidate the successor before stopping even a not-yet-started event.
     stopped = true;
-    if (pending !== undefined) window.cancelIdleCallback(pending);
+    if (pending !== undefined) window.cancelIdleCallback?.(pending);
     const old = accent;
     accent = undefined;
     if (old) old.onended = null;
     const release = () => { wind.disconnect(); old?.disconnect(); bus.disconnect(); };
     if (immediate || ac.state !== 'running') {
+      wind.stop();
+      old?.stop();
       release();
       return;
     }
@@ -257,14 +299,17 @@ function startRoom(ac: AudioContext, room: Room, quiet: () => boolean) {
     wind.onended = release;
     wind.stop(now + .05);
     old?.stop(now + .05);
-  };
+  }
+  return {stop, setVolume: (v: number) => ramp(bus.gain, ac.currentTime, v)};
 }
 
 export function createWorkshopSound(blocked: () => boolean) {
   let context: AudioContext | undefined;
+  let effectsBus: GainNode | undefined;
+  let effects = 1, atmosphere = 1, muteVersion = 0;
   let page = 0, leaving = false, request = 0;
   let room: Room | undefined;
-  let stopRoom: ReturnType<typeof startRoom> | undefined;
+  let background: ReturnType<typeof startRoom> | undefined;
   const cache = new Map<string, AudioBuffer>();
   const voices = new Set<AudioBufferSourceNode>();
   const quiet = () => leaving || document.hidden || document.body.inert || blocked();
@@ -278,30 +323,72 @@ export function createWorkshopSound(blocked: () => boolean) {
   function setAmbience(enabled: boolean, edition: number) {
     const next = enabled && (edition === 0 || edition === 1 || edition === 2) ? edition : undefined;
     if (room === next) return;
-    stopRoom?.();
-    stopRoom = undefined;
+    background?.stop();
+    background = undefined;
     room = next;
+  }
+
+  function ensureRoom(ac: AudioContext) {
+    if (room !== undefined && atmosphere > 0 && !background)
+      background = startRoom(ac, room, quiet, atmosphere);
+  }
+
+  function setMix(fx: number, ambience: number) {
+    const clamp = (v: number) => Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
+    const beforeFx = effects, beforeAir = atmosphere;
+    effects = clamp(fx);
+    atmosphere = clamp(ambience);
+    if (beforeFx && !effects) ++muteVersion;
+    if (!context) return;
+    try {
+      if (effectsBus && effects !== beforeFx) {
+        if (voices.size) ramp(effectsBus.gain, context.currentTime, effects);
+        else {
+          // A silent bus can retain a stale gain.value until the next gesture.
+          effectsBus.gain.cancelScheduledValues(context.currentTime);
+          effectsBus.gain.setValueAtTime(effects, context.currentTime);
+        }
+        // A muted award must not resume halfway through after raising the slider.
+        if (!effects) for (const source of voices) source.stop(context.currentTime + .04);
+      }
+      if (atmosphere === beforeAir) return;
+      if (!atmosphere) {
+        background?.stop();
+        background = undefined;
+      } else if (background) {
+        background.setVolume(atmosphere);
+      } else if (!quiet() && context.state === 'running') {
+        ensureRoom(context);
+      }
+    } catch { /* Audio hardware can disappear mid-gesture. Keep the settings. */ }
   }
 
   function silence() {
     ++request;
     const old = context;
     context = undefined;
-    stopRoom?.(true);
-    stopRoom = undefined;
+    background?.stop(true);
+    background = undefined;
     for (const source of voices) release(source);
+    effectsBus?.disconnect();
+    effectsBus = undefined;
     if (old && old.state !== 'closed') void old.close().catch(() => {});
   }
 
   async function play(cue: Cue, ink: Ink = 'B') {
-    if (quiet()) return;
+    if (quiet() || (!effects && (!atmosphere || room === undefined))) return;
+    const effectVersion = effects ? muteVersion : undefined;
     const ticket = ++request;
     try {
       const ac = context ??= new AudioContext();
       await ac.resume();
       // A late resume must never replay a previous move or a muted sound.
       if (ticket !== request || ac.state !== 'running' || quiet()) return;
-      const color = ['select', 'rotate', 'press', 'win'].includes(cue) ? ink : 'B';
+      if (effectVersion !== muteVersion) {
+        ensureRoom(ac);
+        return;
+      }
+      const color = colored.has(cue) ? ink : 'B';
       const variation = cue === 'page' ? page++ % 3 : 0;
       const key = cue + color + variation;
       let buffer = cache.get(key);
@@ -317,11 +404,16 @@ export function createWorkshopSound(blocked: () => boolean) {
       }
       const source = ac.createBufferSource();
       source.buffer = buffer;
-      source.connect(ac.destination);
+      if (!effectsBus) {
+        effectsBus = ac.createGain();
+        effectsBus.gain.setValueAtTime(effects, ac.currentTime);
+        effectsBus.connect(ac.destination);
+      }
+      source.connect(effectsBus);
       source.onended = () => release(source);
       source.start();
       voices.add(source);
-      if (room !== undefined && !stopRoom) stopRoom = startRoom(ac, room, quiet);
+      ensureRoom(ac);
     } catch {
       // Unavailable or denied Web Audio must never interfere with a move.
     }
@@ -331,5 +423,5 @@ export function createWorkshopSound(blocked: () => boolean) {
   window.addEventListener('xsen-channel-pause', silence);
   window.addEventListener('pagehide', () => { leaving = true; silence(); });
   window.addEventListener('pageshow', () => { leaving = false; });
-  return {play, silence, setAmbience};
+  return {play, silence, setAmbience, setMix};
 }

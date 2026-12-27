@@ -14,6 +14,7 @@
     "src/sound.ts",
     "src/guidance.ts",
     "src/solver.ts",
-    "src/restoration.ts", "src/studio.ts"
+    "src/restoration.ts", "src/studio.ts",
+    "src/routes.ts", "src/journey.ts", "src/mastery.ts"
   ]
 }

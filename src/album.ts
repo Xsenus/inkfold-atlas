@@ -11,7 +11,7 @@ function button(id:string,text:string,click:()=>void){
   const b=element('button',text);b.id=id;b.type='button';b.addEventListener('click',click);return b;
 }
 
-export function mountAlbum(host:HTMLElement,catalog:Campaign,progress:readonly string[],active:Order,open:(entry:Order)=>void, onPage:()=>void){
+export function mountAlbum(host:HTMLElement,catalog:Campaign,progress:readonly string[],active:Order,open:(entry:Order)=>void, onPage:()=>void,hasMedal:(order:Order)=>boolean=()=>false){
   const completed=new Set<string>(),tallies=Array<number>(catalog.chapters.length).fill(0);
   for(const id of progress){
     const order=catalog.get(id);
@@ -94,6 +94,10 @@ export function mountAlbum(host:HTMLElement,catalog:Campaign,progress:readonly s
       else b.lastChild!.textContent=label;
       b.classList.toggle('finished',completed.has(order.level.id));
     }
+    const gold=hasMedal(order);
+    b.classList.toggle('mastered',gold);
+    if(gold)b.setAttribute('aria-label',label+'. Знак мастера');
+    else b.removeAttribute('aria-label');
     if(order===current){if(!b.hasAttribute('aria-current'))b.setAttribute('aria-current','page');}
     else if(b.hasAttribute('aria-current'))b.removeAttribute('aria-current');
   }
@@ -143,5 +147,8 @@ export function mountAlbum(host:HTMLElement,catalog:Campaign,progress:readonly s
     }
   }
   progressLabel();drawPage();
-  return {select,complete};
+  function awards(){
+    for(const [id,b] of visible)mark(b,catalog.get(id)!);
+  }
+  return {select,complete,awards};
 }

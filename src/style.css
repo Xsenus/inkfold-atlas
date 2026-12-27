@@ -286,8 +286,6 @@ dialog .actions button {flex:1 1 auto;min-width:0;}
 [data-edition="1"] .city {color:#254d42;}
 [data-edition="2"] .city {color:#233852;}
 .petals {transform-origin:50% 95%;}
-.toggles #studio-open {color:var(--accent);border-color:var(--accent);}
-.toggles #studio-open:hover,.restoring .toggles #studio-open {color:var(--sheet);background:var(--accent);}
 .toggles #ambience:disabled {color:var(--muted);border-style:dashed;}
 #back-to-order {font-size:.875rem;margin-bottom:.65rem;}
 .locked .plate-name {color:var(--ink);}
