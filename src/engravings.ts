@@ -59,7 +59,7 @@ export function shift(board: readonly number[], move: Shift): number[] {
 }
 
 // Authored from the finished picture. Each prefix is a waypoint at a known
-// distance. Independent, bidirectional enumeration checks all twelve minima.
+// distance. Independent enumeration checks all eighteen minima.
 const layouts = [
   ['01', 'Маяк на рассвете', 2, 'A'],
   ['02', 'Красный трамвай', 2, 'BX'],
@@ -73,6 +73,12 @@ const layouts = [
   ['10', 'Белые паруса', 4, 'BXczDx'],
   ['11', 'Зимний город', 4, 'XBzAcwD'],
   ['12', 'Полярное сияние', 4, 'AwBXcyDz'],
+  ['13', 'Колесо у реки', 4, 'AwBxdCyZ'],
+  ['14', 'Китовый пролив', 4, 'AxcZBwDy'],
+  ['15', 'Бумажный змей', 4, 'AdwYcxBzW'],
+  ['16', 'Воздушный порт', 4, 'XbWcYdZax'],
+  ['17', 'Пёстрый риф', 4, 'XbWAzyCdXB'],
+  ['18', 'Жар-птица', 4, 'DwAxCyBzDx'],
 ] as const;
 
 export const engravings: readonly Engraving[] = layouts.map(([id, title, size, path]) => {

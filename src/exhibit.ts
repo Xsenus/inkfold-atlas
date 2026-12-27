@@ -18,29 +18,54 @@ export function trialView(sound:Sound,motion:Motion,portal:()=>void){
   const rotate=btn('trial-turn'),press=btn('trial-press');
   dialog.onclose=portal;
   btn('trial-close').onclick=()=>dialog.close();
-  // A local pose on a copy of the sheet. Only the explicit print action
-  // goes through the very same commit path as a regular press.
-  return (level:Level,before:Cell[],choice:Move,fixed:Move[],commit:(move:Move)=>void)=>{
-    const plate=level.plates.find(p=>p.id===choice.id)!;
+  const add=btn('trial-add'),swap=btn('trial-swap'),spin=btn('trial-spin');
+  const picker=el('trial-choice') as HTMLSelectElement;
+  // Two independent trial poses over the same snapshot. The second layer can
+  // only be previewed if the first one leaves the order playable.
+  return (level:Level,before:Cell[],choice:Move,fixed:Move[],stack:readonly Move[],left:number,
+      commit:(move:Move,prepare?:Move)=>void)=>{
+    const available=level.plates.filter(p=>!stack.some(m=>m.id===p.id));
+    const plate=(m:Move)=>available.find(p=>p.id===m.id)!;
+    const name=(m:Move)=>plate(m).title+' · '+m.turn*90+'°';
+    const firstPose=(id:string)=>({id,turn:available.find(p=>p.id===id)!.turns[0]});
     const n=level.target.length;
-    let turn=choice.turn;
+    let first=choice,second:Move|undefined,finished=false;
     const goal=level.target.join('').split('') as Cell[];
-    el('trial-before').replaceChildren(grid('На станке',before,n));
     el('trial-goal').replaceChildren(grid('Образец',goal,n));
     text('trial-tactic',tactic(level,fixed));
-    rotate.disabled=plate.turns.length===1;
-    function draw(turned:number){
-      const {cells,changes,summary}=rubbing(level,before,{id:plate.id,turn});
-      const proof=grid('После печати',cells,n);
+    el('trial-plan').hidden=left<2||available.length<2;
+    function draw(turned=0){
+      const lower=rubbing(level,before,first);
+      finished=lower.matched===goal.length;
+      const upper=finished?undefined:second;
+      const {cells,changes,summary,matched}=upper?rubbing(level,lower.cells,upper):lower;
+      add.textContent=second?'− Второй слой':'+ Второй слой';
+      add.setAttribute('aria-expanded',String(!!second));
+      add.disabled=finished&&!second;
+      rotate.disabled=plate(first).turns.length===1;
+      el('trial-upper').hidden=!second;
+      if(second){
+        picker.replaceChildren(...available.filter(p=>p.id!==first.id).map(p=>
+          new Option(name(p.id===second!.id?second!:firstPose(p.id)),p.id)));
+        picker.value=second.id;
+        spin.disabled=plate(second).turns.length===1;
+      }
+      const from=upper?'После первого':'На станке',to=upper?'После второго':'После печати';
+      text('trial-from',from);
+      text('trial-to',to);
+      el('trial-before').replaceChildren(grid(from,upper?lower.cells:before,n));
+      const proof=grid(to,cells,n);
       changes.forEach((kind,i)=>{
         const tile=proof.children[i] as HTMLElement;
         tile.dataset.change=kind;
       });
       el('trial-after').replaceChildren(proof);
-      const affected=coverage(plate.mask,turn);
-      el('trial-mini').replaceChildren(miniature(n,before.map((_,i)=>affected.includes(i)?plate.ink:'.')));
-      text('trial-name',plate.title+' · '+turn*90+'°');
-      text('trial-summary',summary);
+      const p=plate(first),affected=coverage(p.mask,first.turn);
+      el('trial-mini').replaceChildren(miniature(n,before.map((_,i)=>affected.includes(i)?p.ink:'.')));
+      text('trial-name',(second?'1. ':'')+name(first));
+      text('trial-summary',upper?'Совпадения '+lower.previous+' → '+lower.matched+' → '+matched+'. '+summary:summary);
+      text('trial-explain',upper?'Второй слой останется выбранным.':second?
+        'Первый слой завершит работу. Второй не понадобится.':'Проба не расходует слой.');
       const places=(kind:'fixed'|'spoiled')=>changes.flatMap((v,i)=>v===kind?
         ['ряд '+(Math.floor(i/n)+1)+', столбец '+(i%n+1)]:[]);
       for(const kind of ['fixed','spoiled'] as const){
@@ -48,20 +73,32 @@ export function trialView(sound:Sound,motion:Motion,portal:()=>void){
         if(coords.length)proof.setAttribute('aria-label',proof.getAttribute('aria-label')+
           (kind==='fixed'?'. Исправится — ':'. Испортится — ')+coords.join('. '));
       }
-      press.setAttribute('aria-label','Напечатать · '+plate.title+' · '+turn*90+'°');
+      press.textContent=second?'Напечатать первый':'Напечатать';
+      press.setAttribute('aria-label',press.textContent+' · '+name(first));
       if(turned)motion.pose(el('trial-mini'),turned);
       else motion.hang(proof);
-      void sound.play('proof',plate.ink);
+      void sound.play('proof',plate(upper??first).ink);
+    }
+    function advance(m:Move){
+      const {turns}=plate(m);
+      return {id:m.id,turn:turns[(turns.indexOf(m.turn)+1)%turns.length]};
     }
     rotate.onclick=()=>{
-      const previous=turn;
-      turn=plate.turns[(plate.turns.indexOf(turn)+1)%plate.turns.length];
-      draw(((turn-previous+4)%4)*90);
+      const previous=first;
+      first=advance(first);
+      draw(((first.turn-previous.turn+4)%4)*90);
     };
+    add.onclick=()=>{
+      second=second?undefined:firstPose(available.find(p=>p.id!==first.id)!.id);
+      draw();
+    };
+    picker.onchange=()=>{second=firstPose(picker.value);draw()};
+    spin.onclick=()=>{if(second){second=advance(second);draw()}};
+    swap.onclick=()=>{if(second){[first,second]=[second,first];draw()}};
     press.onclick=()=>{
       if(!dialog.open)return;
       dialog.close();
-      commit({id:plate.id,turn});
+      commit(first,finished?undefined:second);
     };
     dialog.showModal();
     draw(0);

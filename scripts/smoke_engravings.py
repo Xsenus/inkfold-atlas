@@ -1,4 +1,4 @@
-"""Solve all twelve engravings via the built UI in fresh mobile and desktop profiles."""
+"""Solve all eighteen engravings via the built UI in fresh mobile and desktop profiles."""
 import argparse
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 ORIGIN = 'http://localhost/'
-MINIMUM = (1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8)
+MINIMUM = (1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 9, 9, 10, 10)
 
 # Observe real Web Audio sources and WAAPI effects, even if a slow runner misses a short animation.
 PROBE = """
@@ -129,8 +129,8 @@ def run(browser, dist, width, animated):
         return clips[0]
 
     def gallery(done):
-        expect(find('#folio-total')).to_have_text(f'Собрано {done} из 12')
-        expect(find('#prints button')).to_have_count(12)
+        expect(find('#folio-total')).to_have_text(f'Собрано {done} из 18')
+        expect(find('#prints button')).to_have_count(18)
         expect(find('#prints .folio-seal')).to_have_count(done)
         # Opening cards rotate briefly into the dialog's padding. Measure the settled grid.
         page.wait_for_function("!document.querySelector('#prints').getAnimations({subtree:true}).length")
@@ -150,9 +150,9 @@ def run(browser, dist, width, animated):
     click('#folio-open')
     audio(620)
     gallery(0)
-    assert page.evaluate(GALLERY) == 12
+    assert page.evaluate(GALLERY) == 18
     titles = find('#prints button b').all_text_contents()
-    assert len(set(titles)) == 12 and all(titles)
+    assert len(set(titles)) == 18 and all(titles)
     click('#engraving-01')
     total = 0
     for i, minimum in enumerate(MINIMUM):
@@ -209,21 +209,21 @@ def run(browser, dist, width, animated):
         expect(find('#folio-best')).to_have_text(f'Рекорд {minimum}')
         expect(find('#folio-hint')).to_be_disabled()
         expect(find('.rail button:enabled')).to_have_count(0)
-        if i == 11:
+        if i == 17:
             expect(find('#folio-note')).to_contain_text('Вся коллекция готова.')
         click('#folio-next')
 
-    assert total == 54
-    gallery(12)
+    assert total == 108
+    gallery(18)
     click('#folio-close')
     assert page.evaluate(CAMPAIGN) == before
     page.reload()
     click('#folio-open')
-    gallery(12)
+    gallery(18)
     click('#folio-close')
     assert page.evaluate(CAMPAIGN) == before and not errors, errors
     page.close()
-    print(width, 'animated' if animated else 'reduced', '12 engravings, 54 moves, sound, undo, reload and campaign passed')
+    print(width, 'animated' if animated else 'reduced', '18 engravings, 108 moves, sound, undo, reload and campaign passed')
 
 
 if __name__ == '__main__':

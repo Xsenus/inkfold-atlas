@@ -41,6 +41,15 @@ function fixture(output = 'stereo') {
   return {sound, settings, contexts, played, active, buses};
 }
 
+// Compare timbres under the same input noise without recording every draw.
+function repeatNoise(t) {
+  const original = Math.random;
+  t.after(() => { Math.random = original; });
+  let seed;
+  Math.random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2**32;
+  return value => { seed = value; };
+}
+
 test('gestures have bounded non-silent mono samples and reuse a small cache', async () => {
   const {sound, played, active, contexts} = fixture();
   const cues = ['select','select','rotate','rotate','press','win','undo','hint','page','page','page','toggle'];
@@ -275,6 +284,116 @@ test('awards preserve the same ink and contact timing, with distinct finishing s
   assert.equal(played.at(-1), played.at(-2));
 });
 
+test('different roller textures precede equally loud impressions', async t => {
+  const {sound, played} = fixture();
+  const reset = repeatNoise(t);
+  for (const ink of ['B','O','K']) {
+    reset(103);
+    await sound.play('press', ink);
+  }
+  const pcm = played.map(b => b.getChannelData(0));
+  const rms = a => Math.sqrt(a.reduce((s,v) => s+v*v,0)/a.length);
+  const levels = pcm.map(rms);
+  assert.ok(Math.max(...levels)/Math.min(...levels) < 1.15);
+  // First differences emphasise the scratch of grains over the felt rumble.
+  const [blue, orange, black] = pcm.map(a => {
+    const roll = a.slice(20*24, 136*24);
+    return rms(roll.map((x,i) => x - (roll[i-1] ?? x))) / rms(roll);
+  });
+  assert.ok(orange > blue*1.5 && blue > black*1.1, [blue,orange,black].join());
+});
+
+test('a grip and its soft return each play once and reuse three ink textures', async () => {
+  const {sound, active, played} = fixture();
+  for (const cue of ['lift','settle']) {
+    for (const ink of ['B','O','K']) {
+      await sound.play(cue, ink);
+      const clip = played.at(-1);
+      assert.equal(clip.duration, cue === 'lift' ? .088 : .138);
+      assert.equal(clip.numberOfChannels, 1);
+      const pcm = clip.getChannelData(0);
+      const rms = Math.sqrt(pcm.reduce((s,x) => s+x*x,0)/pcm.length);
+      assert.ok(rms > .009 && rms < .027);
+      assert.ok(pcm.every(v => Math.abs(v) < .29));
+      assert.equal(pcm[0], 0);
+      assert.ok(Math.abs(pcm.at(-1)) < .001);
+      const [source] = active;
+      assert.ok(!source.loop);
+      source.onended();
+      assert.equal(active.size, 0);
+      await sound.play(cue, ink, 'up', 4);
+      assert.equal(played.at(-1), clip);
+      [...active][0].onended();
+    }
+  }
+  assert.equal(played.length, 12);
+  assert.equal(new Set(played).size, 6);
+});
+
+test('living print opens out from the centre, falls back to mono and stops on mute or pause', async () => {
+  for (const output of ['stereo','mono','rejectStereo']) {
+    const {sound, played, active, buses, contexts} = fixture(output);
+    await sound.play('reveal');
+    const [b] = played;
+    assert.equal(b.duration, .96);
+    assert.equal(b.numberOfChannels, output === 'stereo' ? 2 : 1);
+    for (let c=0; c<b.numberOfChannels; c++) {
+      const data = b.getChannelData(c);
+      assert.ok(data.every(v => Math.abs(v) <= .29));
+      assert.ok(data.slice(595*24,705*24).some(v => Math.abs(v) > .05));
+      assert.ok(Math.abs(data.at(-1)) < .001);
+    }
+    if (output === 'stereo') {
+      const left = b.getChannelData(0), right = b.getChannelData(1);
+      assert.deepEqual(left.slice(0,219*24), right.slice(0,219*24));
+      assert.ok(left.some((v,i) => Math.abs(v-right[i]) > .075));
+    }
+    await sound.play('lift');
+    await sound.play('settle');
+    sound.setMix(0, 1);
+    assert.ok([...active].every(s => s.end === contexts[0].currentTime + .04));
+    await sound.play('lift');
+    sound.setMix(1, 1);
+    const pending = sound.play('reveal');
+    window.dispatchEvent(new Event('xsen-channel-pause'));
+    await pending;
+    assert.equal(played.length, 3);
+    assert.equal(active.size, 0);
+    assert.equal(buses.size, 0);
+  }
+});
+
+test('three board sizes share one winning frame and keep a bounded cache for 36 distinct slides', async () => {
+  const {sound, played} = fixture();
+  const attacks = new Set(), frames = new Set();
+  for (const size of [2,3,4]) {
+    for (const ink of ['B','O','K']) {
+      for (const dir of ['left','right','up','down']) {
+        await sound.play('slide', ink, dir, size);
+        const move = played.at(-1);
+        assert.equal(move.duration, .24);
+        const pcm = move.getChannelData(0);
+        attacks.add(pcm.slice(0,9*24).join());
+        assert.ok(pcm.slice(186*24,194*24).every(x => x === 0));
+        assert.ok(pcm.slice(194*24).some(x => Math.abs(x) > .04));
+        await sound.play('frame', ink, dir, size);
+        assert.equal(played.at(-2), move);
+        frames.add(played.at(-1));
+      }
+    }
+  }
+  assert.equal(attacks.size, 36);
+  assert.equal(frames.size, 1);
+  const cache = new Set(played);
+  assert.equal([...cache].reduce((s,b) => s+b.length*b.numberOfChannels*4,0), 1303680);
+  await sound.play('slide', 'B', 'left', 3);
+  const standard = played.at(-1);
+  for (const size of [undefined,0,2.5,9,NaN]) {
+    await sound.play('slide', 'B', 'left', size);
+    assert.equal(played.at(-1), standard);
+  }
+});
+
 test('engravings pan across the row, seat at 194 ms and reuse the move on a 240 ms handoff', async () => {
   const {sound, played, active} = fixture();
   const power = (pcm, from, to) => pcm.slice(from*24, to*24).reduce((n, v) => n + v*v, 0);
@@ -460,16 +579,12 @@ test('ambience requires opt-in and a permitted gesture; changing rooms retires b
 });
 
 test('six distinct room textures at equal input, bounded stereo peaks and phase-safe mono fallback', async t => {
-  // Replay identical air pressure and timings on all devices.
-  const original = Math.random;
-  t.after(() => { Math.random = original; });
-  let seed;
-  Math.random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2**32;
+  const reset = repeatNoise(t);
   const air = new Set(), events = new Set();
   for (let scene = 0; scene < 6; scene++) {
     let left, right;
     for (const output of ['stereo', 'mono', 'rejectStereo']) {
-      seed = 124;
+      reset(124);
       const {sound, played, active, buses} = fixture(output);
       sound.setMix(0, 1);
       sound.setAmbience(true, scene);

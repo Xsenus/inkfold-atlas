@@ -65,6 +65,7 @@ export function workshopMotion(sheet: HTMLElement) {
   window.addEventListener('xsen-channel-pause', cancel);
   return {
     cancel,
+    enabled:()=>!still&&!motion.matches&&!document.hidden,
     reduce(value:boolean){
       still=value;
       document.body.classList.toggle('still',value);
@@ -108,11 +109,15 @@ export function workshopMotion(sheet: HTMLElement) {
       cancel();
       run(board,[{opacity:.5,transform:'scale(.98)'},{opacity:1,transform:'none'}],195);
     },
-    slide(board:HTMLElement,tiles:HTMLElement[],x:number,y:number,complete:boolean){
+    returnStrip(tiles:HTMLElement[],from:string){
+      for(const tile of tiles)run(tile,[{transform:from},{transform:'none'}],138);
+    },
+    slide(board:HTMLElement,tiles:HTMLElement[],x:number,y:number,complete:boolean,progress=0){
       cancel();
       // State already reflects the destination. The wrapped piece carries a
       // copy on its far edge, moving out exactly as its twin moves in.
-      const from='translate('+(-100*x)+'%,'+(-100*y)+'%)';
+      const remaining=100*(1-progress);
+      const from='translate('+(-remaining*x)+'%,'+(-remaining*y)+'%)';
       for(const tile of tiles)run(tile,[
         {transform:from},{transform:'translate('+x+'%,'+y+'%)',offset:.88},{transform:'none'}
       ],240);

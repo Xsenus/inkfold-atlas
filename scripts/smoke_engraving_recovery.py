@@ -57,7 +57,7 @@ def run(browser, mode, dist):
         # A new top-level tab shares durable storage only. No opener or cloning.
         other = open_tab()
         badge = other.locator('#engraving-01 .folio-seal')
-        expect(other.locator('#folio-total')).to_have_text('Собрано ' + ('1' if best else '0') + ' из 12')
+        expect(other.locator('#folio-total')).to_have_text('Собрано ' + ('1' if best else '0') + ' из 18')
         if best:
             expect(badge).to_have_text('★' if best == 1 else '✓')
             expect(other.locator('#engraving-01 small')).to_contain_text('Рекорд ' + str(best))

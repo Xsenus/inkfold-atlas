@@ -70,7 +70,7 @@ export function coverage(mask: readonly string[], turn: Turn, dx = 0, dy = 0): n
   return indices;
 }
 
-export function replay(level: Level, moves: readonly Move[]): Cell[] {
+function paint(level: Level, moves: readonly Move[], stopOnWin: boolean): Cell[]|null {
   const result: Cell[] = Array(level.target.length ** 2).fill('.');
   // Six plates fit in one word. Keep the public replay function usable on
   // larger, unvalidated orders without aliasing plates 0 and 32.
@@ -85,24 +85,37 @@ export function replay(level: Level, moves: readonly Move[]): Cell[] {
     if(i<32)used|=flag;
     else (extra??=new Set()).add(p.id);
     stamp(p.mask,m.turn,0,0,result,p);
+    if(stopOnWin && matches(result,level.target))return null;
   }
   return result;
 }
 
-// Completed album sheets are verified on each save. Avoid creating two
-// joined strings for a matching sheet, while keeping join semantics on
-// unusual unvalidated input (e.g. multi-character ink).
-function sameCells(cells: Cell[], target: string[]): boolean {
+// A mismatch between two single characters cannot be repaired by later
+// cells. Keep join semantics for non-string rows and unusual ink values.
+function matches(cells: Cell[], target: string[]): boolean {
   let i=0;
   for (const row of target) {
-    if (typeof row !== 'string') return false;
-    for (let x=0;x<row.length;x++) if (cells[i++] !== row[x]) return false;
+    if (typeof row !== 'string') return cells.join('')===target.join('');
+    for (let x=0;x<row.length;x++) {
+      const cell=cells[i++];
+      if(cell!==row[x]){
+        if(typeof cell==='string' && cell.length===1)return false;
+        return cells.join('')===target.join('');
+      }
+    }
   }
-  return i === cells.length;
+  return i===cells.length || cells.join('')===target.join('');
+}
+export function replay(level: Level, moves: readonly Move[]): Cell[] {
+  return paint(level,moves,false)!;
 }
 export function won(level: Level, moves: readonly Move[]): boolean {
-  const cells=replay(level,moves),target=level.target;
-  return sameCells(cells,target) || cells.join('') === target.join('');
+  return matches(replay(level,moves),level.target);
+}
+// The press stops at its first win. A later layer hiding that win cannot
+// turn the transcript back into an unfinished sheet.
+export function unfinished(level: Level, moves: readonly Move[]): boolean {
+  return moves.length>0 && paint(level,moves,true)!==null;
 }
 export const inks: Record<Cell,{label:string; symbol:string; cls:string}> = {
   '.':{label:'бумага',symbol:'·',cls:'paper'}, B:{label:'синяя полоса',symbol:'≋',cls:'blue'},

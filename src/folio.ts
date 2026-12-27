@@ -1,6 +1,8 @@
 import type {createWorkshopSound} from './sound.js';
 import type {workshopMotion} from './print.js';
 import {createEngravings, engravings, ENGRAVING_KEY, type Shift} from './engravings.js';
+import {stripGesture} from './strip.js';
+import {livePrints} from './live-prints.js';
 import {folioArt} from './folio-art.js';
 
 type Store=Pick<Storage,'getItem'|'setItem'>;
@@ -29,7 +31,8 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
   const cache:string[]=[];
   const artwork=(i:number)=>cache[i]??='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(folioArt(i))+'")';
   let numbers=false,peek=false,sessionNotice='';
-  let start:{id:number,x:number,y:number,r:DOMRect}|undefined;
+  const live=livePrints(sound,motion);
+  const ink=()=>(['B','O','K'] as const)[(game?.index??0)%3];
   const allowed=()=>dialog.open&&!dialog.inert&&!document.hidden&&!player.hidden;
   function remember(key:string,value:string){
     try{tab.setItem(key,value)}catch{sessionNotice='Браузер не запомнил вид гравюры.'}
@@ -37,7 +40,7 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
   function notice(){el('folio-notice').textContent=game?.notice||sessionNotice}
   function showPlayer(playing:boolean){
     peek=false;
-    start=undefined;
+    release();
     player.hidden=!playing;
     collection.hidden=playing;
     btn('folio-back').hidden=!playing;
@@ -50,13 +53,16 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
     game??=createEngravings(storage,tab);
     showPlayer(false);
     title.textContent='Гравюры';
-    el('folio-total').textContent='Собрано '+game.count()+' из '+engravings.length;
+    const completed=game.count();
+    el('folio-total').textContent='Собрано '+completed+' из '+engravings.length;
+    btn('live-gallery').hidden=!completed;
     const current=game.index;
     const cards=engravings.map((p,i)=>{
       const card=document.createElement('button'),picture=document.createElement('span');
       const best=game!.best(i);
       card.id=p.id;
       picture.className='folio-image';
+      picture.dataset.issue=String(i+1).padStart(2,'0');
       picture.style.backgroundImage=artwork(i);
       const caption=document.createElement('b'),info=document.createElement('small');
       caption.textContent=p.title;
@@ -114,7 +120,8 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
     dialog.scrollTop=0;
     motion.hang(board);
   }
-  function draw(move?:Shift){
+  function draw(move?:Shift,progress=0){
+    release();
     if(!game)return;
     const {puzzle:p,solved,index,moves,canUndo,canRedo}=game,n=p.size;
     const pieces=game.board;
@@ -146,6 +153,8 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
     el('folio-moves').textContent='Ходов '+moves;
     el('folio-best').textContent=best===null?'Рекорда пока нет':'Рекорд '+best;
     look.disabled=solved;
+    look.hidden=solved;
+    btn('live-open').hidden=!solved;
     look.setAttribute('aria-pressed',String(peek));
     el('look-label').textContent=peek?'Вернуться к игре':'Показать образец';
     btn('folio-undo').disabled=!canUndo||peek;
@@ -168,8 +177,8 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
     if(move){
       const x=move.axis==='row'?move.dir:0,y=move.axis==='column'?move.dir:0;
       board.style.setProperty('--wrap',`translate(${n*x*100}%,${n*y*100}%)`);
-      motion.slide(board,moving,x,y,solved);
-      void sound.play(solved?'frame':'slide',(['B','O','K'] as const)[index%3],direction(move));
+      motion.slide(board,moving,x,y,solved,progress);
+      void sound.play(solved?'frame':'slide',ink(),direction(move),n);
       if(solved)next.focus();
     }
   }
@@ -179,27 +188,59 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
     const r=easel.getBoundingClientRect(),box=dialog.getBoundingClientRect();
     if(r.top<box.top+4)dialog.scrollTop+=r.top-box.top-5;
   }
-  function play(move:Shift){
-    if(allowed()&&!peek&&game?.play(move))draw(move);
+  function play(move:Shift,progress=0){
+    if(allowed()&&!peek&&game?.play(move))draw(move,progress);
   }
-  // Commit on release. A cancelled gesture (including a platform pause) is free.
-  board.onpointerdown=e=>{
-    if(!allowed()||game?.solved||peek||!e.isPrimary||e.button!==0)return;
-    board.setPointerCapture(e.pointerId);
-    start={id:e.pointerId,x:e.clientX,y:e.clientY,r:board.getBoundingClientRect()};
+  const release=stripGesture(board,motion,()=>allowed()&&!peek&&game&&!game.solved?game.puzzle.size:0,
+    play,cue=>void sound.play(cue,ink()));
+  let collectionView=false,at=0;
+  let prints:{index:number;best:number}[]=[];
+  function turn(delta:number){
+    at=(at+delta+prints.length)%prints.length;
+    const {index,best}=prints[at];
+    el('live-name').textContent=engravings[index].title;
+    el('live-count').textContent=(at+1)+' из '+prints.length;
+    live.show(index,best);
+    dialog.scrollTop=0;
+  }
+  function view(fromGallery:boolean){
+    if(!game)return;
+    prints=engravings.flatMap((_,index)=>{
+      const best=game!.best(index);
+      return best===null?[]:[{index,best}];
+    });
+    if(!prints.length)return;
+    release();
+    motion.cancel();
+    at=Math.max(0,prints.findIndex(p=>p.index===game!.index));
+    collectionView=fromGallery;
+    title.textContent='Живые гравюры';
+    btn('live-return').textContent=fromGallery?'К коллекции':'К задаче';
+    btn('live-prev').disabled=btn('live-next').disabled=prints.length===1;
+    btn('folio-back').hidden=player.hidden=collection.hidden=true;
+    turn(0);
+    title.focus({preventScroll:true});
+    portal();
+  }
+  btn('live-open').onclick=()=>view(false);
+  btn('live-gallery').onclick=()=>view(true);
+  btn('live-next').onclick=()=>turn(1);
+  btn('live-prev').onclick=()=>turn(-1);
+  btn('live-return').onclick=()=>{
+    live.close();
+    showPlayer(!collectionView);
+    title.textContent=collectionView?'Гравюры':game!.puzzle.title;
+    btn(collectionView?'live-gallery':'live-open').focus();
   };
-  board.onlostpointercapture=board.onpointercancel=e=>{if(e.pointerId===start?.id)start=undefined};
-  board.onpointerup=e=>{
-    if(!start||start.id!==e.pointerId||!game)return;
-    const {x,y,r}=start;
-    start=undefined;
-    const dx=e.clientX-x,dy=e.clientY-y,n=game.puzzle.size;
-    const row=Math.abs(dx)>Math.abs(dy);
-    if(Math.max(Math.abs(dx),Math.abs(dy))<Math.max(12,r.width/n*.17))return;
-    const position=row?(y-r.top)/r.height:(x-r.left)/r.width;
-    play({axis:row?'row':'column',line:Math.floor(position*n),dir:(row?dx:dy)>0?1:-1});
-  };
+  dialog.addEventListener('keydown',e=>{
+    if(!live.open||e.target===el('live-track')||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      btn(e.key==='ArrowLeft'?'live-prev':'live-next').click();
+    }
+  });
   btn('folio-hint').onclick=()=>{
+    release();
     const move=game?.hint();
     if(!move||!game)return;
     const last=game.last;
@@ -262,15 +303,17 @@ export function mountFolio(storage:Store,tab:Store,sound:ReturnType<typeof creat
   btn('folio-close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     if(dialog.open)return;
-    start=undefined;
+    release();
+    live.close();
     motion.cancel();
     remember(openKey,'');
     portal();
   };
   dialog.oncancel=e=>{
-    if(peek){e.preventDefault();look.click()}
+    if(live.open){e.preventDefault();btn('live-return').click()}
+    else if(peek){e.preventDefault();look.click()}
   };
-  const cancel=()=>{start=undefined};
+  const cancel=()=>{release();live.pause()};
   window.addEventListener('xsen-channel-pause',cancel);
   document.addEventListener('visibilitychange',cancel);
   return {

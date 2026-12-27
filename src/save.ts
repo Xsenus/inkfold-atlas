@@ -1,4 +1,4 @@
-import {replay,won,type Level,type Move} from './core.js';
+import {replay,unfinished,won,type Level,type Move} from './core.js';
 
 type Held = { kind:'album'|'current'|'raw'; id:string; value:unknown };
 export interface Session {
@@ -32,9 +32,13 @@ function inspection(catalog:Level[]){
 type Inspection=ReturnType<typeof inspection>;
 const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validId=(v:unknown):v is string=>typeof v==='string'&&/^IA-\d{4}$/.test(v);
-function recipe(l:Level,v:unknown,proofs?:ReadonlyMap<Level,Move[]>):v is Move[] {
+function moveList(l:Level,v:unknown):v is Move[] {
   if(!Array.isArray(v)||v.length>l.plates.length)return false;
   for(const m of v)if(!object(m)||typeof m.id!=='string'||!Number.isInteger(m.turn))return false;
+  return true;
+}
+function recipe(l:Level,v:unknown,proofs?:ReadonlyMap<Level,Move[]>):v is Move[] {
+  if(!moveList(l,v))return false;
   try{
     // won() already replays the transcript and rejects illegal moves.
     if(proofs)return sameRecipe(proofs.get(l),v)||won(l,v);
@@ -57,7 +61,9 @@ function restore(l:Level|undefined,record:unknown,proofs?:Map<Level,Move[]>):Mov
 const isHeld=(v:unknown):v is Held=>object(v)&&(v.kind==='current'||v.kind==='album'||v.kind==='raw')&&validId(v.id)&&Object.hasOwn(v,'value');
 const heldKey=(h:Held)=>JSON.stringify([h.kind,h.id,h.value]);
 function uniqueHeld(entries:Held[]):Held[] {
-  return [...new Map(entries.map(h=>[heldKey(h),h])).values()];
+  const seen=new Map<string,Held>();
+  for(const h of entries)seen.set(heldKey(h),h);
+  return [...seen.values()];
 }
 type Progress=Pick<Session,'album'|'held'>;
 function addProof(progress:Progress,id:string,moves:Move[],alternative:Held):void {
@@ -67,8 +73,16 @@ function addProof(progress:Progress,id:string,moves:Move[],alternative:Held):voi
 }
 // A compatible unfinished historical receipt is offered separately. Keep all
 // opaque records and all completed proofs in the normal reconciliation path.
-function historicalProofs(s:Session|null,all:ReadonlyMap<string,Level>):Progress|null {
-  return s&&{album:s.album,held:s.held.filter(h=>!draftMoves(all.get(h.id),h))};
+function historicalProofs(s:Session|null,primary:Session|null,all:ReadonlyMap<string,Level>):Progress|null {
+  if(!s)return null;
+  const held=s.held.filter((h,i)=>{
+    if(h.kind!=='current')return true;
+    // Exact V2 suffix reuse can give us the very same object, which
+    // is already preserved by the primary regardless of its validity.
+    if(primary?.held[i]===h)return false;
+    return !draftMoves(all.get(h.id),h);
+  });
+  return {album:s.album,held};
 }
 function combineProgress(preferred:Progress,other:readonly (Progress|null)[],
   all:ReadonlyMap<string,Level>):Progress {
@@ -188,7 +202,13 @@ function read(raw:string,check:Inspection,rememberFirst=false):ReadResult {
   return {session:s,interrupted};
 }
 
-export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:string;writable:boolean}{
+type Loaded={s:Session;warning:string;writable:boolean};
+export function loadSession(store:Store,catalog:Level[]):Loaded{
+  return inspectSlots(store,catalog).loaded;
+}
+// Keep the verified historical slot local to this operation. Opening a
+// chooser need not parse the same two strings or verify every receipt twice.
+function inspectSlots(store:Store,catalog:Level[]):{loaded:Loaded;previous:Session|null}{
   let damaged=false,protectedSlot=false,denied=false;
   const check=inspection(catalog),{all}=check;
   const bytes:[string|null,string|null]=[null,null];
@@ -203,13 +223,13 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
   if(!result){
     const blocked=damaged||denied,s=fresh(catalog);
     observed.set(s,denied?null:bytes);
-    return {s,warning:blocked?'Сохранение недоступно. Играйте в этой вкладке; прежние данные не перезаписываются.':'',writable:!blocked};
+    return {previous:null,loaded:{s,warning:blocked?'Сохранение недоступно. Играйте в этой вкладке; прежние данные не перезаписываются.':'',writable:!blocked}};
   }
   const s=result.session, warnings:string[]=[];
   observed.set(s,denied?null:bytes);
   if(!primary)warnings.push('Открыта запасная копия.');
   else if(backup){
-    const progress=combineProgress(s,[historicalProofs(backup.session,all)],all);
+    const progress=combineProgress(s,[historicalProofs(backup.session,s,all)],all);
     s.album=progress.album;s.held=progress.held;
     if(result.interrupted&&s.moves.length===0&&s.album[s.levelId])s.moves=s.album[s.levelId].map(m=>({...m}));
   }
@@ -219,7 +239,8 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
     :!draftMoves(all.get(h.id),h));
   if(unrecognized)warnings.push('Есть записи прошлой версии или неподтверждённые оттиски. Они сохранены отдельно. Остальные заказы доступны.');
   if(protectedSlot||denied)warnings.push('Перезапись отключена, чтобы не потерять данные из другого сохранения.');
-  return {s,warning:warnings.join(' '),writable:!protectedSlot&&!denied};
+  return {previous:primary&&backup?backup.session:null,
+    loaded:{s,warning:warnings.join(' '),writable:!protectedSlot&&!denied}};
 }
 
 function readForWrite(raw:string|null,check:Inspection,first=false):Session|null {
@@ -295,7 +316,7 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
     if(s.held.some(h=>!isHeld(h)))return idle;
     const primaryData=readForWrite(old,check,true), backupData=backup===old?primaryData:readForWrite(backup,check);
     if(!primaryData&&!backupData&&(old!==null||backup!==null))return idle;
-    const progress=combineProgress(s,[primaryData,backup===old?null:historicalProofs(backupData,all)],all);
+    const progress=combineProgress(s,[primaryData,backup===old?null:historicalProofs(backupData,primaryData,all)],all);
     const encoded=encodeSession(check,{...s,...progress});
     if(!encoded)return idle;
     const {raw}=encoded;
@@ -348,10 +369,9 @@ function draftMoves(l:Level|undefined,h:Held):Move[]|null {
   if(!l||h.kind!=='current'||!object(h.value)||h.value.revision!==l.revision
     ||Object.keys(h.value).length!==2||!Object.hasOwn(h.value,'moves'))return null;
   const m=h.value.moves;
-  if(!recipe(l,m)||!m.length||m.some(move=>Object.keys(move).length!==2))return null;
-  // The normal press stops at the first exact match. A later non-winning board is not a draft.
-  if(m.some((_,i)=>won(l,m.slice(0,i+1))))return null;
-  return m.map(({id,turn})=>({id,turn}));
+  if(!moveList(l,m)||!m.length||m.some(move=>Object.keys(move).length!==2))return null;
+  try{return unfinished(l,m)?m:null;}
+  catch{return null;}
 }
 function appendDraft(level:Level,moves:Move[],held:Held[]):boolean {
   const record:Held={kind:'current',id:level.id,value:{revision:level.revision,moves}};
@@ -380,17 +400,23 @@ export function archiveDraft(catalog:Level[],s:Session,nextId=s.levelId):boolean
 // The chooser compares the transcript semantically. The raw records and
 // storage snapshots still retain their original field order and stay exact.
 const draftKey=(id:string,moves:Move[]):string=>JSON.stringify([id,moves.map(({id,turn})=>[id,turn])]);
-function distinctDrafts(catalog:Level[],held:Held[],seen:Set<string>):DraftChoice[]{
+function distinctDrafts(catalog:Level[],held:Held[],seen:Set<string>,limit=Infinity,onlyId?:string):DraftChoice[]{
   if(!held.length)return [];
   const all=new Map(catalog.map(l=>[l.id,l]));
-  return held.flatMap((h,index)=>{
+  const choices:DraftChoice[]=[];
+  for(let index=0;index<held.length;index++){
+    if(!(index in held))continue;
+    const h=held[index];
+    if(onlyId!==undefined&&h.id!==onlyId)continue;
     const moves=draftMoves(all.get(h.id),h);
-    if(!moves)return [];
+    if(!moves)continue;
     const key=draftKey(h.id,moves);
-    if(seen.has(key))return [];
+    if(seen.has(key))continue;
     seen.add(key);
-    return [{index,id:h.id,moves}];
-  });
+    choices.push({index,id:h.id,moves:moves.map(({id,turn})=>({id,turn}))});
+    if(choices.length===limit)break;
+  }
+  return choices;
 }
 export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
   return distinctDrafts(catalog,s.held,new Set([draftKey(s.levelId,s.moves)]));
@@ -400,7 +426,7 @@ export function listHeldDrafts(catalog:Level[],s:Session):DraftChoice[]{
 // change the offer without touching the archived array. Only one matching
 // transcript can be hidden from the already-distinct choices.
 export function makeDraftOffer(catalog:Level[],s:Session):(workspace:Pick<Session,'levelId'|'moves'>)=>boolean {
-  const choices=distinctDrafts(catalog,s.held,new Set());
+  const choices=distinctDrafts(catalog,s.held,new Set(),2);
   if(choices.length!==1){const multiple=choices.length>1;return ()=>multiple;}
   const only=choices[0], key=draftKey(only.id,only.moves);
   return ({levelId,moves})=>draftKey(levelId,moves)!==key;
@@ -418,29 +444,33 @@ function historicSource(catalog:Level[],slots:SlotSnapshot):Session|null {
   try{
     // If primary is unusable, loadSession already reads backup as the workspace, not as an extra archive.
     const check=inspection(catalog);
-    read(slots[0],check);
+    read(slots[0],check,true);
     return read(slots[1],check).session;
   }catch{return null;}
 }
-function choicesFor(catalog:Level[],s:Session,scope:DraftOrigin,slots:SlotSnapshot):DraftChoice[]{
-  const current=listHeldDrafts(catalog,s);
+function choicesFor(catalog:Level[],s:Session,scope:DraftOrigin,previous:Session|null,index?:number):DraftChoice[]{
+  const source=scope==='primary'?s:previous;
+  if(!source)return [];
+  // Different orders cannot be aliases. Confirm only the selected order,
+  // checking all its entries for duplicates and hidden active transcripts.
+  const id=index===undefined?undefined:source.held[index]?.id;
+  if(index!==undefined&&id===undefined)return [];
+  const present=new Set([draftKey(s.levelId,s.moves)]);
+  const current=distinctDrafts(catalog,s.held,present,Infinity,id);
   if(scope==='primary')return current;
-  const previous=historicSource(catalog,slots);
-  if(!previous)return [];
-  // Exclude the live workspace and current archive, but not the inactive workspace of that copy.
-  const present=new Set([draftKey(s.levelId,s.moves),...current.map(d=>draftKey(d.id,d.moves))]);
-  return distinctDrafts(catalog,previous.held,present);
+  // The inactive workspace of the historical copy is not an exclusion.
+  return distinctDrafts(catalog,source.held,present,Infinity,id);
 }
 export function openHeldDrafts(store:Store,catalog:Level[],s:Session,origin:DraftOrigin='primary'):DraftOpen{
   try{
     const slots=capture(store),snapshot={getItem:(k:string)=>k===SLOTS[0]?slots[0]:slots[1],setItem:()=>{throw Error('read only')}};
     const seen=observed.get(s);
     if(seen&&!sameSlots(seen,slots))return {status:'stale'};
-    const loaded=loadSession(snapshot,catalog);
+    const {loaded,previous}=inspectSlots(snapshot,catalog);
     if(!loaded.writable)return {status:'blocked'};
     const initial=comparable(s);
     if(comparable(loaded.s)!==initial)return {status:'stale'};
-    const choices=choicesFor(catalog,s,origin,slots);
+    const choices=choicesFor(catalog,s,origin,previous);
     return choices.length?{status:'ready',origin,slots,initial,choices}:{status:'empty'};
   }catch{return {status:'blocked'};}
 }
@@ -453,7 +483,10 @@ export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
   try{
     if(comparable(s)!==selection.initial||!sameSlots(capture(store),selection.slots))return {status:'stale'};
     if(!selection.choices.some(c=>c.index===index))return {status:'missing'};
-    const selected=choicesFor(catalog,s,selection.origin,selection.slots).find(c=>c.index===index);
+    // Confirmation is a new operation. Check the current catalog and
+    // captured slots again, never trusting moves returned to the caller.
+    const previous=selection.origin==='historical'?historicSource(catalog,selection.slots):null;
+    const selected=choicesFor(catalog,s,selection.origin,previous,index).find(c=>c.index===index);
     if(!selected)return {status:'missing'};
     const moves=selected.moves;
     const held=selection.origin==='primary'?s.held.filter((_,i)=>i!==index):[...s.held];

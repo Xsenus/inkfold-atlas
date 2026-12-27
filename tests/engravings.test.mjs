@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createEngravings, engravings, ENGRAVING_KEY, shift} from '../.test-build/engravings.js';
 import {SLOTS} from '../.test-build/save.js';
+import {folioArt} from '../.test-build/folio-art.js';
 
 const goal = n => Array.from({length:n*n}, (_,i) => i);
 const key = board => board.join(',');
@@ -81,33 +82,67 @@ function finish(game, limit) {
   return steps;
 }
 
-test('twelve layouts, independent shortest distances, number of shortest paths and full hint playthrough', () => {
+// Meet at one fixed depth to avoid counting a shortest path twice.
+function meet(initial, n, limit) {
+  const fromStart = search(initial, Math.floor(limit/2));
+  const fromGoal = search(goal(n), Math.ceil(limit/2));
+  let min = Infinity;
+  const paths = [];
+  for (const [board, a] of fromStart) {
+    const b = fromGoal.get(board);
+    if (!b) continue;
+    const d = a.distance + b.distance;
+    if (d < min) {min = d; paths.length = 0;}
+    if (d === min && a.distance === Math.floor(d/2)) {
+      for (const left of towards(fromStart, a)) for (const right of towards(fromGoal, b))
+        paths.push([...left].reverse().map(reverse).concat(right));
+    }
+  }
+  return {min,paths};
+}
+
+// At depth 5 a full second frontier is expensive. Instead, each tile has
+// a horizontal and vertical wrap distance. A row shift can reduce only the
+// horizontal sum by at most n. Column shifts have the opposite restriction.
+// Enumerate all paths that could still fit, preserving every optimal prefix.
+function bounded(initial, n, limit) {
+  const actions = choices(n), paths = [], path = [];
+  let min = limit;
+  function visit(board) {
+    let x = 0, y = 0;
+    for (const [i,tile] of board.entries()) {
+      const dx = Math.abs(i % n - tile % n), dy = Math.abs(Math.floor(i/n) - Math.floor(tile/n));
+      x += Math.min(dx, n-dx);
+      y += Math.min(dy, n-dy);
+    }
+    if (path.length + Math.ceil(x/n) + Math.ceil(y/n) > min) return;
+    if (!x && !y) {
+      if (path.length < min) {min = path.length; paths.length = 0;}
+      paths.push([...path]);
+      return;
+    }
+    for (const move of actions) {
+      path.push(move);
+      visit(reference(board,move));
+      path.pop();
+    }
+  }
+  visit(initial);
+  return {min:paths.length ? min : Infinity, paths};
+}
+
+test('eighteen layouts, independent shortest distances, number of shortest paths and full hint playthrough', () => {
   const game = createEngravings(memory(), memory());
-  assert.equal(engravings.length, 12);
+  assert.equal(engravings.length, 18);
   for (const field of ['id','title','initial']) {
-    assert.equal(new Set(engravings.map(p => String(p[field]))).size, 12);
+    assert.equal(new Set(engravings.map(p => String(p[field]))).size, 18);
   }
   const distances = [], counts = [];
   let total = 0;
   for (const [i,p] of engravings.entries()) {
     const {size:n, initial} = p;
     assert.deepEqual([...initial].sort((a,b) => a-b), goal(n));
-    // A midpoint must be reachable in <=4 steps from both sides for any
-    // solution of length <=8. Count each shortest path at a single depth.
-    const fromStart = search(initial, Math.floor(p.minimum/2));
-    const fromGoal = search(goal(n), Math.ceil(p.minimum/2));
-    let min = Infinity;
-    const paths = [];
-    for (const [board, a] of fromStart) {
-      const b = fromGoal.get(board);
-      if (!b) continue;
-      const d = a.distance + b.distance;
-      if (d < min) {min = d; paths.length = 0;}
-      if (d === min && a.distance === Math.floor(d/2)) {
-        for (const left of towards(fromStart, a)) for (const right of towards(fromGoal, b))
-          paths.push([...left].reverse().map(reverse).concat(right));
-      }
-    }
+    const {min,paths} = p.minimum <= 8 ? meet(initial, n, p.minimum) : bounded(initial, n, p.minimum);
     assert.equal(min, p.minimum, p.title);
     distances.push(min);
     counts.push(paths.length);
@@ -123,10 +158,10 @@ test('twelve layouts, independent shortest distances, number of shortest paths a
       assert.equal(finish(game, min-cut), min-cut);
     }
   }
-  assert.deepEqual(distances, [1,2,3,3,4,4,5,5,6,6,7,8]);
-  assert.deepEqual(counts, [1,1,4,2,4,1,4,1,8,1,2,1]);
-  assert.equal(total, 54);
-  assert.equal(game.count(), 12);
+  assert.deepEqual(distances, [1,2,3,3,4,4,5,5,6,6,7,8,8,8,9,9,10,10]);
+  assert.deepEqual(counts, [1,1,4,2,4,1,4,1,8,1,2,1,4,1,8,1,4,1]);
+  assert.equal(total, 108);
+  assert.equal(game.count(), 18);
 });
 
 test('shifts wrap exactly one line, invert and leave the original board untouched', () => {
@@ -145,7 +180,7 @@ test('shifts wrap exactly one line, invert and leave the original board untouche
   for (const board of [[0,0,1,2], [0,1,2,4], goal(5), goal(1), [0,1,2]])
     assert.throws(() => shift(board, move), RangeError);
   assert.equal(game.moves, 0);
-  assert.equal(game.select(12), false);
+  assert.equal(game.select(18), false);
   assert.equal(game.select(-1), false);
 });
 
@@ -331,4 +366,47 @@ test('a pending better proof survives persistent refusal, undo, branching and re
   assert.ok(next.play(next.hint()));
   assert.equal(other.best(2), 3);
   assert.equal(tab.getItem(ENGRAVING_KEY + engravings[2].id + '.draft').split('/').length, 2);
+});
+
+test('the original final record and draft coexist with the new final picture', () => {
+  const storage = memory(), tab = memory();
+  const old = ENGRAVING_KEY + 'engraving-12';
+  storage.setItem(old, 'ZdYCxbWa');
+  tab.setItem(old + '.draft', '4/ZdYCxbWa');
+  const game = createEngravings(storage, tab);
+  assert.equal(game.best(11), 8);
+  game.select(11);
+  assert.equal(game.moves, 4);
+  const half = game.board;
+  game.select(17);
+  finish(game, 10);
+  const again = createEngravings(storage, tab);
+  assert.equal(again.count(), 2);
+  assert.equal(again.best(17), 10);
+  again.select(11);
+  assert.deepEqual(again.board, half);
+  for (let i=0; i<4; i++) assert.ok(again.redo());
+  assert.ok(again.solved);
+  assert.equal(storage.getItem(old), 'ZdYCxbWa');
+});
+
+test('the six new woodcuts are distinct self-contained SVGs with animatable parts', () => {
+  const actors = [
+    {wheel:1,cabin:16,boat:1}, {gulls:1,fluke:1}, {cloud:1,kite:1},
+    {smoke:1,airship:1}, {turtle:1,flipper:2,fish:1}, {firebird:1,wing:2,sparks:1}
+  ];
+  const seen = new Set();
+  for (const [i,expected] of actors.entries()) {
+    const svg = folioArt(12+i);
+    assert.match(svg, /^<svg [^>]+viewBox="0 0 600 600"/);
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity|<script|<image|href\s*=|url\((?!#)/);
+    const ids = new Set([...svg.matchAll(/ id="([^"]+)"/g)].map(match=>match[1]));
+    for (const [,name] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.has(name));
+    const parts = {};
+    for (const [,name] of svg.matchAll(/<g data-actor="([^"]+)">/g))
+      parts[name] = 1 + (parts[name] ?? 0);
+    assert.deepEqual(parts, expected);
+    seen.add(svg);
+  }
+  assert.equal(seen.size, 6);
 });

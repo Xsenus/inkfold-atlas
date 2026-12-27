@@ -435,13 +435,21 @@
     <div class="trial-pose"><div id="trial-mini"></div><b id="trial-name"></b>
       <button id="trial-turn" aria-label="Повернуть пластину на пробе">↻ Повернуть</button>
     </div>
+    <div id="trial-plan">
+      <button id="trial-add" aria-expanded="false" aria-controls="trial-upper">+ Второй слой</button>
+      <div id="trial-upper" hidden>
+        <select id="trial-choice" aria-label="Пластина второго слоя"></select>
+        <button id="trial-spin" aria-label="Повернуть вторую пластину">↻</button>
+        <button id="trial-swap">⇅ Поменять</button>
+      </div>
+    </div>
     <div class="trial-pair">
-      <figure><div id="trial-before"></div><figcaption>На станке</figcaption></figure>
-      <figure><div id="trial-after"></div><figcaption>После печати</figcaption></figure>
+      <figure><div id="trial-before"></div><figcaption id="trial-from">На станке</figcaption></figure>
+      <figure><div id="trial-after"></div><figcaption id="trial-to">После печати</figcaption></figure>
     </div>
     <div id="trial-key"><span><b>✓</b> Исправится</span><span><b>!</b> Испортится</span></div>
     <p id="trial-summary" role="status"></p>
-    <div class="trial-actions"><span>Проба не расходует слой.</span>
+    <div class="trial-actions"><span id="trial-explain">Проба не расходует слой.</span>
       <button class="primary" id="trial-press">Напечатать</button>
     </div>
     <div id="trial-guide"><div id="trial-goal"></div>
@@ -525,7 +533,8 @@
       <button id="folio-close" autofocus aria-label="Закрыть гравюры" title="Закрыть">×</button>
     </div>
     <section id="folio-collection">
-      <div class="folio-intro"><p>Соберите гравюру, сдвигая ряды и столбцы по кругу.</p><strong id="folio-total"></strong></div>
+      <div class="folio-intro"><p>Сдвигайте ряды и столбцы по кругу. Собранные гравюры можно оживить.</p><strong id="folio-total"></strong></div>
+      <button id="live-gallery" hidden>Оживить коллекцию</button>
       <div id="prints"></div>
     </section>
     <section id="folio-player" hidden>
@@ -539,6 +548,10 @@
       <div class="folio-tools">
         <div class="kicker" id="folio-index"></div>
         <div class="folio-tally"><b id="folio-moves"></b><span id="folio-goal"></span></div>
+        <button id="live-open" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>
+          Оживить гравюру
+        </button>
         <button id="folio-look" aria-pressed="false"><span id="proof-print"></span><span id="look-label">Показать образец</span></button>
         <p id="folio-note" role="status"></p>
         <button id="folio-next" class="primary" hidden></button>
@@ -549,6 +562,24 @@
           <button id="folio-hint">Подсказка</button>
         </div>
         <div class="folio-end"><span id="folio-best"></span><button id="folio-reset">С начала</button></div>
+      </div>
+    </section>
+    <section id="folio-live" hidden aria-label="Живые гравюры">
+      <div class="live-mat"><div id="live-image" role="img"></div></div>
+      <div class="live-caption">
+        <div class="kicker" id="live-record"></div>
+        <h3 id="live-name" aria-live="polite"></h3>
+        <p id="live-story"></p>
+        <div class="live-controls">
+          <button id="live-play">Пуск</button>
+          <input id="live-track" type="range" min="0" step="1" aria-label="Кадр гравюры">
+        </div>
+        <nav aria-label="Собранные гравюры">
+          <button id="live-prev" aria-label="Предыдущая картина">←</button>
+          <span id="live-count"></span>
+          <button id="live-next" aria-label="Следующая картина">→</button>
+        </nav>
+        <button id="live-return">К игре</button>
       </div>
     </section>
     <p id="folio-notice" role="status"></p>

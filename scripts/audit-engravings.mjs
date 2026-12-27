@@ -1,5 +1,5 @@
-// Slow, optional audit after npm test. Explore a single starting plate for
-// each size. Replay public moves, including the hint after a wrong turn.
+// Slow, optional audit after npm test. Check all small boards from one start per size,
+// then sample 4×4 engravings 12–18. Replay hints after wrong turns too.
 import {createEngravings} from '../.test-build/engravings.js';
 import assert from 'node:assert/strict';
 
@@ -22,7 +22,8 @@ function actionsFor(n){
   return actions;
 }
 
-for(const [index,expected,sample] of [[2,24,false],[7,181440,false],[11,10000,true]]){
+const sampled=[11,12,13,14,15,16,17].map(index=>[index,10000,true]);
+for(const [index,expected,sample] of [[2,24,false],[7,181440,false],...sampled]){
   const game=createEngravings(memory(),memory());
   assert.ok(game.select(index));
   const n=game.puzzle.size,actions=actionsFor(n);
@@ -52,5 +53,5 @@ for(const [index,expected,sample] of [[2,24,false],[7,181440,false],[11,10000,tr
     }
   }
   assert.equal(count,expected);
-  console.log({size:n,sample,count,longest,hints});
+  console.log({id:game.puzzle.id,size:n,sample,count,longest,hints});
 }

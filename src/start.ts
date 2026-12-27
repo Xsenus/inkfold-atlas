@@ -466,7 +466,11 @@ export function startGame(catalog:Campaign){
   const trial=trialView(sound,motion,updatePortal);
   btn('try-print').onclick=()=>{
     if(!selected||btn('press').disabled)return;
-    trial(level(),cells,{id:selected,turn},studio.active?.order.fixed??[],move=>printMove(move,false));
+    const stack=moves(),base=studio.active?.order.fixed??[];
+    const left=(studio.active?.order.budget??level().plates.length)+base.length-stack.length;
+    trial(level(),cells,{id:selected,turn},base,stack,left,(move,prepare)=>{
+      if(stack===moves())printMove(move,false,prepare);
+    });
   };
   const posters=exhibition(catalog,studio,l=>Object.hasOwn(s.album,l.id),sound,motion,updatePortal,
     !__INKFOLD_YANDEX__&&!document.documentElement.hasAttribute('data-channel'));
@@ -479,7 +483,7 @@ export function startGame(catalog:Campaign){
     const move=redos.at(-1);
     if(move)printMove(move,true);
   };
-  function printMove(move:Move,redo:boolean){
+  function printMove(move:Move,redo:boolean,prepare?:Move){
     const stack=moves(),a=studio.active;
     if(won(level(),stack)||a&&stack.length>=fixed()+a.order.budget)return;
     const p=level().plates.find(p=>p.id===move.id);
@@ -499,14 +503,19 @@ export function startGame(catalog:Campaign){
     const medal=!a&&ok&&!hadMedal&&mastery.has(level());
     if(medal)awards();
     const finished=!a&&ok&&!wasDone&&journey.current()?.done;
-    selected=null;
+    // Applying a plan spends exactly one turn. Prepare the second plate like
+    // a normal selection without firing a second sound or cancelling the press.
+    const ready=prepare&&!ok&&(!a||next.length<fixed()+a.order.budget)&&
+      !next.some(m=>m.id===prepare.id)&&level().plates.find(q=>q.id===prepare.id&&q.turns.includes(prepare.turn));
+    selected=ready?ready.id:null;
+    if(ready)turn=prepare!.turn;
     hint=null;
     const previous=cells;
-    message='Напечатано: '+p.title+'.';
+    message='Напечатано: '+p.title+'.'+(ready?' Выбрана «'+ready.title+'» · '+turn*90+'°.':'');
     render();
     motion.print(coverage(p.mask,move.turn),ok,previous);
     void sound.play(finished?'journey':medal?'master':ok?'win':'press',p.ink);
-    const target=ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
+    const target=ready?btn('press'):ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
   };
   // Holding Enter must not activate the new focus, including a dialog's close button.
