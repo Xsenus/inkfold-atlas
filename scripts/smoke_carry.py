@@ -21,8 +21,8 @@ def check(browser,args,width):
     page.add_init_script('('+PROBE+')()')
     page.add_init_script("""(()=>{
       window.trace=[];
-      for(const type of ['pointerdown','pointerup','click'])document.addEventListener(type,e=>{
-        trace.push([type,e.target.closest('button')?.id,e.clientY,scrollY,e.pointerId]);
+      for(const type of ['pointerdown','pointerup','click','mousedown','mouseup','touchend'])document.addEventListener(type,e=>{
+        trace.push([type,e.target.closest('button')?.id,e.clientY,scrollY,e.pointerId,Math.round(e.timeStamp)]);
         if(trace.length>10)trace.shift();
       },true);
     })()""")
@@ -226,6 +226,13 @@ if __name__=='__main__':
         args.report.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel=args.channel)
+        failures=[]
         for width in (320,390,768,1280):
-            check(browser,args,width)
+            try:
+                check(browser,args,width)
+            except Exception as exc:
+                exc.add_note(f'Viewport width {width}')
+                failures.append(exc)
         browser.close()
+        if failures:
+            raise ExceptionGroup('Plate transfer checks',failures)

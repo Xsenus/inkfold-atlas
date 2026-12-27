@@ -153,6 +153,11 @@ export function carryPlates(rack:HTMLElement,sheet:HTMLElement,
     grip={state,button,pointer:e.pointerId,x:e.clientX,y:e.clientY};
   });
   rack.addEventListener('pointermove',move);
+  // Keep an active transfer out of native fling and compatibility-tap
+  // handling. Ordinary taps and scrolling on the labels remain native.
+  rack.addEventListener('touchmove',e=>{
+    if(flight&&e.cancelable)e.preventDefault();
+  },{passive:false});
   rack.addEventListener('pointerup',move);
   for(const name of ['pointercancel','lostpointercapture'] as const)
     rack.addEventListener(name,e=>{if(grip?.pointer===e.pointerId)cancel()});
