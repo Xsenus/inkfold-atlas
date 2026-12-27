@@ -23,3 +23,48 @@ jobs:
       - run: npm run build:release
       - run: python3 -B -m unittest discover -s qa -p test_release_kit.py
       - run: git diff --exit-code --stat
+
+  play:
+    name: Play campaign and workshops
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.14.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Install Playwright for the runner's Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/inkfold"
+          "$RUNNER_TEMP/inkfold/bin/pip" install playwright==1.56.0
+          echo "$RUNNER_TEMP/inkfold/bin" >> "$GITHUB_PATH"
+          google-chrome --version
+      - name: Check the clock prints at 320 and 1280 pixels
+        run: python -Bu scripts/smoke_clockwork.py --channel chrome --report evidence
+      - name: Motion, sound and accessible controls
+        run: |
+          python -Bu scripts/smoke_motion.py --channel chrome --report evidence/animation.json
+          python -Bu scripts/smoke_soundscape.py --channel chrome
+          python -Bu scripts/smoke_hand_roll.py --channel chrome
+      - name: Play the special collections
+        run: |
+          for suite in restoration engravings live_prints glass binding; do
+            python -Bu "scripts/smoke_$suite.py" --channel chrome
+          done
+      - name: Print all 1000 orders with motion
+        run: python -Bu scripts/smoke_guidance.py --channel chrome --motion
+      - name: Print all 1000 orders with the manual roller and reduced motion
+        run: python -Bu scripts/smoke_guidance.py --channel chrome --roller
+      - name: Keep screenshots and animation reports for review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: workshop-checks
+          path: evidence/
+          if-no-files-found: ignore
+          retention-days: 7

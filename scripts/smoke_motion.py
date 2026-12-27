@@ -77,6 +77,13 @@ TRACE = r"""async mode=>{
    if(checks[label].finished!==spans.length) throw Error(label+' incomplete');
    if(state().coats||logs.some(x=>x.a.playState==='running'))throw Error('leak after '+label);
  }
+ await action('clock gallery',()=>press('clock-open'),[210]);
+ press('clock-hint');
+ await action('clockwork',()=>press('.clock-tip'),[140,280,850]);
+ await action('rewind gears',()=>press('clock-undo'),[140,280]);
+ await action('repeat gears',()=>press('clock-redo'),[140,280,850]);
+ const clockClosed=new Promise(resolve=>by('clock-room').addEventListener('close',resolve,{once:true}));
+ press('clock-close');await clockClosed;
  await action('bindings',()=>press('binding-open'),[210]);
  await action('clock cover',()=>press('binding-01'),[195]);
  await action('bound volume',()=>press('.exchange'),[245,248,280]);
@@ -89,7 +96,7 @@ TRACE = r"""async mode=>{
  await action('locate ink',()=>press('lens-next'),[140]);
  await action('fit stamp',()=>press('.lens-report button'),[110]);
  await action('ink trial',()=>press('try-print'),[195]);
- await action('first print',()=>press('trial-press'),[265,240,395,860,1010,195]);
+ await action('first print',()=>press('trial-press'),[265,240,395,860,1010,195,485]);
  await action('poster reveal',()=>press('poster-win'),[520]);
  press('exhibit-close');
  await action('street',()=>press('next'),[910,215]);
@@ -114,20 +121,20 @@ TRACE = r"""async mode=>{
    for(let i=0; i<4&&!by('inspect').innerText.includes('», '+angle+'°');i++)press('rotate');
  };
  ink('frame');press('press');ink('corners',270);
- await action('garden press',()=>press('press'),[670,890,265]);
+ await action('garden press',()=>press('press'),[670,890,265,970]);
  await action('observatory',()=>jump(17),[630,215]);
  ink('water');press('press');ink('pier');press('press');ink('boat',270);
- await action('night sky',()=>press('press'),[415,265]);
+ await action('night sky',()=>press('press'),[415,265,840]);
  await action('gulls',()=>jump(25),[1060,215]);
  ink('buoy');press('press');ink('mist',270);press('press');ink('pier');
- await action('boat and lighthouse',()=>press('press'),[1300,880]);
+ await action('boat and lighthouse',()=>press('press'),[1300,880,1210]);
  await action('signal',()=>jump(33),[710,215]);
  ink('left',90);press('press');ink('right');press('press');ink('split');
- await action('locomotive',()=>press('press'),[1290,1280]);
+ await action('locomotive',()=>press('press'),[1290,1280,485]);
  await action('ridge',()=>jump(441),[1090,215]);
  for(const k of ['a','b','spare','ridge']) {ink(k);press('press')}
  ink('blue');
- await action('cable car',()=>press('press'),[1430]);
+ await action('cable car',()=>press('press'),[1430,1320]);
  await action('map',()=>press('routes-open'),[265,185,170]);
  press('route-close');
  await action('gallery',()=>press('folio-open'),[210]);

@@ -117,7 +117,9 @@
         <path d="M182 129V58h38v71zM178 60l10-14 13-37 12 37 11 14zM197 13V5h15l-5 4 6 4z"/>
         <path fill="var(--far)" d="M202 25v31h14zM183 64h6v62h-6z"/>
         <circle cx="202" cy="76" r="10" fill="var(--paper)"/>
-        <path fill="none" stroke="currentColor" stroke-width="1.8" d="M202 69v7l5 3"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M202 76l5 3"/>
+        <path class="minute-hand" style="transform-origin:202px 76px" fill="none" stroke="currentColor" stroke-width="1.8" d="M202 76v-7"/>
+        <circle fill="var(--sun)" cx="202" cy="76" r="1.7"/>
         <path fill="url(#panes)" d="M189 98h28v28h-28z"/>
         <path d="m215 84 22-18 19 17v42h-41zM116 122V88h21V71h6v16h17l15 13v41z"/>
         <path fill="var(--far)" d="M119 98h35v29h-35zM219 86h17v36h-17z"/>
@@ -156,6 +158,10 @@
         </defs>
         <use href="#hill"/>
         <circle cx="188" cy="68" r="56" fill="url(#horizon)"/>
+        <g class="pollen" fill="#fff6ab" stroke="#894a19" stroke-width=".6">
+          <circle cx="127" cy="69" r="2"/><circle cx="122" cy="57" r="1.3"/><circle cx="152" cy="42" r="1.8"/>
+          <circle cx="114" cy="46" r="1.7"/><circle cx="141" cy="51" r="1.4"/>
+        </g>
         <g class="butterflies" fill="var(--sun)" stroke="currentColor" stroke-width="1">
           <path d="M72 67Q50 63 60 43Q75 46 72 67Q80 46 90 55Q93 71 72 67Z"/>
           <path d="M378 33Q366 22 371 18Q379 18 378 33Q391 19 392 28Q391 34 378 33Z"/>
@@ -199,7 +205,7 @@
         <g fill="var(--paper)">
           <g class="glints"><use href="#light" x="190" y="65"/><use href="#light" x="306" y="34"/><use href="#light" x="422" y="87"/></g>
           <path d="M178 85h3v3h-3zM202 47h3v3h-3zM272 15h3v3h-3zM283 77h3v3h-3zM386 59h3v3h-3zM370 47h3v3h-3zM413 109h4v4h-4z"/>
-          <path fill="none" stroke="#ffd697" stroke-width=".9" opacity=".65" d="M341 38l29 9 16 12 17-7 19 35"/>
+          <path fill="none" stroke="#ffd697" class="star-trail" pathLength="1" stroke-width="1.2" opacity=".65" d="M341 38l29 9 16 12 17-7 19 35"/>
           <path d="M339 36h4v4h-4zM401 50h4v4h-4Z"/>
           <path class="meteor" d="M297 55 337 31 302 56Z"/>
           <circle cx="298" cy="56" r="2"/>
@@ -238,7 +244,7 @@
         <path fill="var(--window,var(--paper))" d="M69 115h12v-11H69zM94 115h6v-10h-6zm13 0h6v-10h-6z"/>
         <path fill="#3b8390" d="M36 124h400l36 40H0Z"/>
         <path d="M28 132h99v2H28zm58 4h69v2H86zm176-8h101v3H262zm-2 15h107v4H260zm-50 7h71v2h-71z"/>
-        <path fill="#ffdb95" d="M178 127h83v2h-83zm21 6h52v3h-52zm-15 6h42v2h-42zm18 5h31v2h-31zm-23 9h62v2h-62z"/>
+        <path class="reflections" fill="#ffdb95" d="M178 127h83v2h-83zm21 6h52v3h-52zm-15 6h42v2h-42zm18 5h31v2h-31zm-23 9h62v2h-62z"/>
         <path fill="#f5f4dc" d="M46 146h31v2H46zm27 8h54v2H73zm21-13h26v2H94zm181-6h11v2h-11zm17 0h43v2h-43zm-50 22h26v2h-26z"/>
         <g class="gulls"><use href="#bird" x="111" y="38"/><use href="#bird" transform="translate(142 29) scale(.78)"/>
           <use href="#bird" transform="translate(164 49) scale(.57)"/></g>
@@ -296,6 +302,10 @@
           <path fill="#fff5d9" d="M147 80h8v13h-8zm11 0h9v13h-9zm12 0h9v13h-9zm12 0h9v13h-9zm-37 17h48v2h-48z"/>
           <path d="M147 70h44v4h-44z"/>
         </g>
+        <g class="snowdrift" fill="#fffbea">
+          <path d="M257 48h9v2h-9zM261 44h1v10h-1zM324 69h7v1h-7zM327 66h1v7h-1z"/>
+          <circle cx="243" cy="58" r="1.8"/><circle cx="294" cy="72" r="2.2"/><circle cx="314" cy="88" r="1.9"/><circle cx="278" cy="57" r="1.4"/>
+        </g>
         <path d="M0 162q85-78 170-20l68 22Z"/>
         <path fill="var(--sheet)" d="M15 151q65-53 145-16l-75-10Z"/>
         <path d="M233 163q95-47 191-36l48 37Z"/>
@@ -329,7 +339,9 @@
         <path fill="url(#shading)" d="M45 143v-42l44-26v26l38-26v26l42-26v68Zm292-13V93h42v42Z"/>
         <path d="M33 130V81h72v49Zm-7-50 40-26 47 26Z"/>
         <circle cx="68" cy="80" r="13" stroke="currentColor" stroke-width="3" fill="var(--paper)"/>
-        <path stroke="currentColor" stroke-width="2" fill="none" d="M68 70v10l7 4"/>
+        <path stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" d="M68 80l7 4"/>
+        <path class="minute-hand" style="transform-origin:68px 80px" fill="none" stroke="currentColor" stroke-width="1.8" d="M68 80v-10"/>
+        <circle fill="var(--sun)" cx="68" cy="80" r="1.7"/>
         <path fill="url(#panes)" d="M42 96h53v24H42Z"/>
         <path d="M270 129V55h50v78Zm-4-75 7-24h44l7 24Zm7-29h44v4h-44Zm19 0v-9h6v9Z"/>
         <path fill="var(--far)" d="M275 60h40v70h-40Z"/>
@@ -479,6 +491,91 @@
         <div id="print-strip" role="group" aria-label="Соседние афиши"></div>
         <label id="shelf">Перейти к серии<select id="print-select"></select></label>
       </div>
+    </div>
+  </dialog>
+  <dialog id="clock-room" aria-labelledby="clock-heading">
+    <div class="clock-top">
+      <div><h2 id="clock-heading">Часовая мастерская</h2><span id="clock-score"></span></div>
+      <svg class="clock-sky" viewBox="0 0 348 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="clock-dawn" x2="0" y2="1">
+            <stop stop-color="#558d9a"/><stop offset="1" stop-color="#ffc588"/>
+          </linearGradient>
+          <linearGradient id="clock-metal" x2=".12" y2="1">
+            <stop stop-color="#fff1a1"/><stop offset=".45" stop-color="#cb843e"/><stop offset=".6" stop-color="#ffdc81"/><stop offset="1" stop-color="#a84e2b"/>
+          </linearGradient>
+          <path id="clock-star" d="M0-6 1-1 6 0 1 1 0 6-1 1-6 0-1-1Z"/>
+          <path id="clock-roof" d="M0 95V67H3L16 53 29 67H32V95ZM6 71V78H10V71ZM14 71V78H18V71ZM22 71V78H26V71ZM14 84V95H18V84Z" fill-rule="evenodd"/>
+          <g id="clock-cog" fill="url(#clock-metal)">
+            <path fill-rule="evenodd" d="M-3-24H3L4-20 8-18 12-21 17-17 15-13 18-9 23-9 24-3 20 0 20 3 24 6 22 11 17 10 14 14 16 19 11 22 7 18 3 20 2 24H-4L-5 20-9 18-13 21-18 17-15 12-18 9-23 9-24 4-20 1-20-3-24-6-22-11-17-10-14-14-16-18-11-22-7-18-4-20ZM0-14A14 14 0 1 0 .01-14Z"/>
+            <path d="M-2-15H2V15H-2ZM-15-2H15V2H-15Z"/>
+            <circle r="6" fill="#f7cd80" stroke="#8c4b26" stroke-width="2"/>
+          </g>
+        </defs>
+        <path fill="url(#clock-dawn)" d="M4 95Q14 50 60 51Q83 10 121 30Q174-28 228 30Q266 10 289 51Q337 50 344 95Z"/>
+        <g fill="#fff2ae">
+          <circle cx="247" cy="47" r="18"/>
+          <use href="#clock-star" x="64" y="42"/><use href="#clock-star" x="105" y="17"/>
+          <use href="#clock-star" x="277" y="39"/><use href="#clock-star" x="220" y="16"/>
+          <path d="M80 47q8-10 18-6 9-16 22 0l9 6zM210 54h72v2h-72Z"/>
+        </g>
+        <path fill="#476373" d="M15 95 42 61 61 75 98 48 118 60 171 31 211 56 222 39 274 73 303 55 333 95Z"/>
+        <g fill="#172e3d">
+          <use href="#clock-roof" x="42"/><use href="#clock-roof" x="73" y="-7"/>
+          <use href="#clock-roof" x="241" y="-5"/><use href="#clock-roof" x="269"/>
+          <path d="M0 96 38 79H102V52L133 41 174 6 211 41 245 52V79H309L348 96Z"/>
+        </g>
+        <g transform="translate(113 78)"><g id="clock-brass-left"><use href="#clock-cog"/></g></g>
+        <g transform="translate(235 78)"><g id="clock-brass-right"><use href="#clock-cog"/></g></g>
+        <g transform="translate(174 56)">
+          <circle r="41" fill="#132938" stroke="url(#clock-metal)" stroke-width="5"/>
+          <circle r="33" fill="#f5d89d" stroke="#974833" stroke-width="2"/>
+          <circle r="27" fill="none" stroke="#513a34" pathLength="60" stroke-width="4" stroke-dasharray=".3 .7"/>
+          <path fill="none" stroke="#503b39" stroke-width="2" d="M0 24v6M0-24v-6M24 0h6M-24 0h-6"/>
+          <path fill="#172e3d" d="M-3 3-14-14 3-3Z"/>
+          <g id="clock-hand"><path fill="#a03921" d="M0-25 3-4 1 8H-1L-3-4Z"/></g>
+          <circle r="3" fill="url(#clock-metal)" stroke="#552c2b"/>
+        </g>
+      </svg>
+      <button id="clock-sound" aria-label="Звук" aria-pressed="false"></button>
+      <button id="clock-close" title="Закрыть" aria-label="Закрыть часовую мастерскую">×</button>
+    </div>
+    <div class="clock-page">
+      <div class="clock-line">
+        <button id="clock-prev" aria-label="Предыдущая задача">←</button>
+        <select id="clock-list" aria-label="Все задачи часовой мастерской"></select>
+        <button id="clock-forward" aria-label="Следующая задача">→</button>
+      </div>
+      <div class="clock-main">
+        <div>
+          <div class="clock-bed">
+            <figure><div id="clock-goal"></div><figcaption>Образец</figcaption></figure>
+            <figure><div id="clock-sheet"></div><figcaption>Ваш оттиск</figcaption></figure>
+          </div>
+          <div class="clock-line clock-strip">
+            <span id="clock-steps"></span><span id="clock-min"></span><span id="clock-best"></span>
+          </div>
+        </div>
+        <div class="clock-actions">
+          <small id="clock-act"></small>
+          <h3 id="clock-title" tabindex="-1"></h3>
+          <p id="clock-rule"></p>
+          <div id="clock-wheels" role="group" aria-label="Колёса"></div>
+          <div id="clock-live" role="status" aria-atomic="true"></div>
+          <div class="clock-line clock-buttons">
+            <button id="clock-undo" aria-label="Отменить ход" title="Отменить ход">↶</button>
+            <button id="clock-redo" aria-label="Повторить ход" title="Повторить ход">↷</button>
+            <button id="clock-reset">Сначала</button>
+            <button id="clock-hint">Подсказка</button>
+            <button id="clock-next" hidden></button>
+          </div>
+        </div>
+      </div>
+      <div class="clock-bottom">
+        <details id="clock-stack"><summary>Слои оттиска</summary><ol id="clock-layers"></ol></details>
+        <button id="clock-order"></button>
+      </div>
+      <div id="clock-warning" role="status"></div>
     </div>
   </dialog>
   <dialog id="binding" aria-labelledby="binding-title">
@@ -776,6 +873,7 @@
     <progress id="progress" aria-label="Принятые заказы"></progress>
     <div class="medal-bar">
       <span id="master-total"></span>
+      <button id="clock-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="13" r="9"/><path d="M10 1h4m-2 0v3M6 6 4 4m14 2 2-2m-8 4v5l4 2"/></svg>Часовая мастерская</button>
       <button id="poster-open" aria-haspopup="dialog">Коллекция афиш →</button>
       <button id="master-find">Найти цель мастера →</button>
     </div>

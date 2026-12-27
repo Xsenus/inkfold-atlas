@@ -844,3 +844,26 @@ test('a newer gesture supersedes late audio, missing or denied Web Audio is opti
   await sound.play('select');
   assert.equal(played.length, 1);
 });
+
+test('clock detents alternate by ink, respect the effects level and reuse buffers', async t => {
+  const {sound,played,contexts}=fixture('mono');
+  const reset=repeatNoise(t);
+  sound.setMix(0,1);
+  await sound.play('detent');
+  assert.equal(contexts.length,0);
+  sound.setMix(1,1);
+  for(const ink of 'BOKBOKBOK'){
+    reset(731);
+    await sound.play('detent',ink);
+  }
+  assert.equal(new Set(played).size,6);
+  for(let i=0;i<3;i++)assert.equal(played[i],played[i+6]);
+  const prints=played.slice(0,6).map(b=>{
+    const p=b.getChannelData(0);
+    assert.deepEqual([b.numberOfChannels,b.sampleRate,b.length],[1,24000,2880]);
+    assert.ok(p.every(v=>Math.abs(v)<.16)&&p[0]===0&&p.at(-1)===0);
+    assert.ok(p.slice(73*24,92*24).some(v=>Math.abs(v)>.04));
+    return p.join();
+  });
+  assert.equal(new Set(prints).size,6);
+});

@@ -7,6 +7,8 @@ import {mountGlass} from './glass.js';
 import './exhibit.css';
 import './lens.css';
 import './bindery.css';
+import './clockwork.css';
+import {mountClock} from './clockwork-view.js';
 import './hand-roll.css';
 import {mountBinding} from './bindery.js';
 import {mountRoller} from './hand-roll.js';
@@ -318,15 +320,17 @@ export function startGame(catalog:Campaign){
 
   const folio=mountFolio(safeStore,tab,sound,motion,updatePortal);
   const glass=mountGlass(safeStore,tab,sound,motion,updatePortal);
+  const clock=mountClock(catalog,safeStore,tab,sound,motion,updatePortal,
+    (entry,entered)=>openLevel(entry,undefined,entered));
   const binding=mountBinding(catalog,safeStore,tab,sound,motion,updatePortal);
   const roller=mountRoller(sheet,sound,motion,()=>{
     if(!selected||btn('press').disabled)return null;
     return {level:level(),before:cells,move:{id:selected,turn}};
   },move=>printMove(move,false,undefined,true));
   function resumePuzzle(){
-    if(!binding.resume()&&!glass.resume())folio.resume();
+    if(!clock.resume()&&!binding.resume()&&!glass.resume())folio.resume();
   }
-  function playing(){return binding.playing()||glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
+  function playing(){return clock.playing()||binding.playing()||glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
   function updatePortal(){
     if(__INKFOLD_YANDEX__)portal?.update(playing());
   }
@@ -337,9 +341,10 @@ export function startGame(catalog:Campaign){
     (el('trip').hidden?document.querySelector('.order')!:el('trip')).scrollIntoView({block:'start',behavior:'instant'});
   }
 
-  let pending:{entry:Order,route?:number}|undefined;
-  function openLevel(entry:Order,route?:number){
+  let pending:{entry:Order,route?:number,entered?:()=>void}|undefined;
+  function openLevel(entry:Order,route?:number,entered?:()=>void){
     if(s.levelId===entry.level.id){
+      entered?.();
       if(studio.active)switchMode();
       if(hint){hint=null;message=''}
       journey.select(route);
@@ -348,7 +353,7 @@ export function startGame(catalog:Campaign){
       return;
     }
     if(s.moves.length&&!won(order().level,s.moves)){
-      pending={entry,route};
+      pending={entry,route,entered};
       setText('switch-title','Перейти от заказа № '+(order().index+1)+' к № '+(entry.index+1)+'?');
       setText('switch-info',state.writable&&!writesBlocked()
         ?'Незаконченный лист можно будет открыть через «Восстановить черновик».'
@@ -357,9 +362,9 @@ export function startGame(catalog:Campaign){
       updatePortal();
       return;
     }
-    changeOrder(entry,route);
+    changeOrder(entry,route,entered);
   }
-  function changeOrder(entry:Order,route?:number){
+  function changeOrder(entry:Order,route?:number,entered?:()=>void){
     const previous={levelId:s.levelId,moves:s.moves,held:s.held};
     const archive=s.moves.length&&!won(order().level,s.moves)&&state.writable&&!writesBlocked();
     if(archive&&!archiveDraft(levels,s,entry.level.id)){
@@ -383,6 +388,8 @@ export function startGame(catalog:Campaign){
       parked.delete(catalog.get(previous.levelId)!.level);
     }
     if(switchOrder.open)switchOrder.close();
+    // Keep the clock and its focus intact if the player stays or archival fails.
+    entered?.();
     setText('draft-status','');
     journey.select(route);
     album.select(entry);
@@ -395,8 +402,9 @@ export function startGame(catalog:Campaign){
     void sound.play(archive?'shelve':'page');
   }
   btn('stay').onclick=()=>switchOrder.close();
-  btn('leave').onclick=()=>{if(pending)changeOrder(pending.entry,pending.route)};
+  btn('leave').onclick=()=>{if(pending)changeOrder(pending.entry,pending.route,pending.entered)};
   switchOrder.onclose=()=>{
+    if(switchOrder.open)return;
     pending=undefined;
     btn('leave').disabled=false;
     updatePortal();

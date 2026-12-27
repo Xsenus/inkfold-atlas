@@ -7,7 +7,7 @@ const lengths = {
   slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
   lift: 88, settle: 138, reveal: 960,
   binding: 560, leaf: 105, swap: 260, bound: 590, // The cover closes after the last swap.
-  grip: 82, roller: 72,
+  grip: 82, roller: 72, detent: 120,
   poster: 735, proof: 185, peel: 265, collect: 135,
   glass: 250, align: 445, illuminate: 1135,
 };
@@ -15,9 +15,9 @@ type Cue = keyof typeof lengths;
 type Direction = 'left' | 'right' | 'up' | 'down';
 const colored = new Set<Cue>([
   'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
-  'leaf', 'swap', 'grip', 'roller',
+  'leaf', 'swap', 'grip', 'roller', 'detent',
 ]);
-const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2};
+const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2, detent: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer, channel = 0) {
@@ -129,6 +129,16 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       strike(variation ? 18 : 12, 70, latch, variation ? .123 : .15);
       strike(variation ? 34 : 27, 32, latch * 2.54, variation ? .044 : .065);
       if (variation) strike(6, 76, bed * 1.72, .076);
+      break;
+    case 'detent':
+      // Two pawls pick up the next tooth. A felt stop damps the axle.
+      rub(0, 86, grain * .72, .085 * touch);
+      for (const t of variation ? [7, 33] : [4, 39]) {
+        rub(t, 14, .58, .065);
+        strike(t, 21, latch * 1.37, .047);
+      }
+      flex(55, 59, 412, bed, .075);
+      strike(73, 46, latch * .86, .094);
       break;
     case 'rotate':
       rub(0, 110, grain, touch * (variation ? .137 : .15));

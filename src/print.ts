@@ -211,6 +211,23 @@ export function workshopMotion(sheet: HTMLElement) {
       if (success) {
         // One short illustration in the visible panorama. No ambient render loop.
         const scene=document.body.dataset.edition;
+        if(scene==='0'||scene==='5')run(document.querySelector(scene==='0'?'.town .minute-hand':'.depot .minute-hand'),[
+          {transform:'rotate(-60deg)'},{transform:'rotate(5deg)',offset:.83},{transform:'none'}
+        ],485,265);
+        if(scene==='1')run(document.querySelector('.pollen'),[
+          {transform:'translate(-8px,18px)',opacity:0},{transform:'translate(5px,9px)',opacity:1,offset:.55},{transform:'none'}
+        ],970,220);
+        if(scene==='2')run(document.querySelector('.star-trail'),[
+          {strokeDasharray:'1 1',strokeDashoffset:'1',opacity:1},
+          {strokeDasharray:'1 1',strokeDashoffset:'0',opacity:.65}
+        ],840,235);
+        if(scene==='3')run(document.querySelector('.reflections'),[
+          {transform:'translateX(-7px)',opacity:.7},{transform:'translateX(5px)',opacity:1},
+          {transform:'translateX(-3px)',opacity:.68},{transform:'none',opacity:1}
+        ],1210,180);
+        if(scene==='4')run(document.querySelector('.snowdrift'),[
+          {transform:'translate(11px,-25px)',opacity:0},{transform:'translate(-4px,-14px)',opacity:.92},{transform:'none'}
+        ],1320,220);
         if(scene==='0')run(document.querySelector('.aerostat'),[
           {transform:'translate(0,14px)'},{transform:'translate(2px,-3px)',offset:.77},{transform:'none'}
         ],1010,135);
