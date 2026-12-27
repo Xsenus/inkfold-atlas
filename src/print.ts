@@ -359,6 +359,29 @@ export function workshopMotion(sheet: HTMLElement) {
         {transform:'rotate(-5deg)'}
       ], 195, 245);
     },
+    trace(mark:HTMLElement,detail:HTMLElement,open:boolean){
+      cancel();
+      if(open){
+        run(mark,[{opacity:.5,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],205);
+        for(const [i,row] of Array.from(detail.children).entries()){
+          run(row,[{transform:'translateX(9px)',opacity:.45},{transform:'none',opacity:1}],174,24*i);
+        }
+      }else{
+        run(mark,[{transform:'scale(.94)'},{transform:'scale(1.035)',offset:.62},{transform:'none'}],166);
+        run(detail,[{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],152);
+      }
+    },
+    rewind(count:number){
+      cancel();
+      run(sheet,[
+        {transform:'perspective(500px) rotateX(-11deg) translateY(-6px)',opacity:.72},
+        {transform:'perspective(500px) rotateX(2deg) translateY(1px)',opacity:1,offset:.68},
+        {transform:'none'}
+      ],305+20*count);
+      run(document.getElementById('redo'),[
+        {transform:'translateY(-3px)',opacity:.5},{transform:'none',opacity:1}
+      ],172,100);
+    },
     compare() {
       cancel();
       const [target,proof]=document.querySelectorAll('#enlarged .grid');

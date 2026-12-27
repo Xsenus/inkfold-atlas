@@ -125,7 +125,13 @@ TRACE = r"""async mode=>{
  press('p-tower');press('press');press('p-square');press('press');
  await action('proof',()=>press('compare'),[175]);
  await action('peel',()=>press('.playbar + #layers button:first-child'),[140]);
- press('close-proof');press('poster-win');
+ await action('inspect overprints',()=>press('trace-open'),[205,174]);
+ await action('inspect cell',()=>press('.trace-mat button:nth-child(5)'),[166,152]);
+ await action('choose layer',()=>press('.trace-notes button:first-child'),[166,152]);
+ await action('lift two layers',()=>press('trace-cut'),[345,172]);
+ if(!by('press').getClientRects().length||by('redo').hidden||by('proof').open)throw Error('lift');
+ press('redo');press('redo');
+ press('poster-win');
  await action('previous poster',()=>press('prev-print'),[215]);
  await action('next poster',()=>press('next-print'),[215]);
  press('exhibit-close');

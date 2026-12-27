@@ -1022,3 +1022,100 @@ test('only three mixed impressions are retained and pause discards pending work'
   assert.equal(active.size,0);
   assert.equal(buses.size,0);
 });
+
+test('a finger on the registration rail alternates independently for each pigment', async t => {
+  const reset = repeatNoise(t);
+  const {sound,played} = fixture();
+  for (const ink of 'BOKBBKOOK') {
+    reset(321);
+    await sound.play('trace',ink);
+  }
+  const taps = new Set(played);
+  assert.equal(taps.size,6);
+  assert.equal(played[0],played[4]);
+  assert.equal(played[1],played[7]);
+  assert.equal(played[2],played[8]);
+  const voices = new Set();
+  for (const b of taps) {
+    assert.deepEqual([b.numberOfChannels,b.sampleRate,b.length],[1,24000,96*24]);
+    const p = b.getChannelData(0);
+    assert.ok(p.every(x=>Math.abs(x)<.20));
+    assert.equal(p[0],0);
+    assert.equal(p.at(-1),0);
+    const rms = Math.sqrt(p.reduce((s,x)=>s+x*x,0)/p.length);
+    assert.ok(rms>.011 && rms<.022);
+    voices.add(p.slice(5*24,25*24).join());
+  }
+  assert.equal(voices.size,6);
+  assert.equal([...taps].reduce((s,b)=>s+b.length*4,0),55296);
+});
+
+test('rewinding a stack runs right to left and preserves the entire peel in mono', async t => {
+  const reset = repeatNoise(t);
+  const energy = p => p.reduce((s,x)=>s+x*x,0);
+  const average = new Map(), timbres = new Set();
+  for (const mode of ['stereo','mono','rejectStereo']) {
+    const {sound,played} = fixture(mode);
+    for (const ink of 'BOK') {
+      reset(913);
+      await sound.play('rewind',ink);
+      const b = played.at(-1);
+      assert.deepEqual([b.numberOfChannels,b.sampleRate,b.length],[mode==='stereo'?2:1,24000,462*24]);
+      for (let c=0; c<b.numberOfChannels; c++) {
+        const p = b.getChannelData(c);
+        assert.ok(p.every(x=>Math.abs(x)<.25));
+        assert.equal(p[0],0);
+        assert.equal(p.at(-1),0);
+        const rms = Math.sqrt(energy(p)/p.length);
+        assert.ok(rms>.017 && rms<.036);
+      }
+      const left = b.getChannelData(0);
+      if (mode==='stereo') {
+        const right = b.getChannelData(1);
+        assert.ok(energy(right.slice(0,75*24))>1.8*energy(left.slice(0,75*24)));
+        assert.ok(energy(left.slice(319*24))>2*energy(right.slice(319*24)));
+        assert.ok(left.every((x,i)=>x*right[i]>=0));
+        average.set(ink,left.map((x,i)=>(x+right[i])/2));
+        timbres.add(left.slice(348*24,415*24).join());
+      } else {
+        const mix = average.get(ink);
+        assert.ok(left.every((x,i)=>Math.abs(x-mix[i])<1e-6));
+      }
+      await sound.play('rewind',ink,'left');
+      assert.equal(played.at(-1),b);
+    }
+    const clips = new Set(played);
+    assert.equal(clips.size,3);
+    assert.equal([...clips].reduce((s,b)=>s+b.length*b.numberOfChannels*4,0),mode==='stereo'?266112:133056);
+  }
+  assert.equal(timbres.size,3);
+});
+
+test('rapid history browsing shares the effects bus and cancels on mute or platform pause', async () => {
+  const {sound,active,contexts,played,buses} = fixture();
+  sound.setMix(0,1);
+  await sound.play('trace');
+  await sound.play('rewind');
+  assert.equal(contexts.length,0);
+  sound.setMix(.35,1);
+  for (const cue of ['trace','trace','rewind','trace','rewind']) await sound.play(cue,'O');
+  assert.equal(played.length,5);
+  assert.equal(active.size,3);
+  assert.equal(buses.size,1);
+  assert.ok([...active].every(s=>s.output.gain.value===.35));
+  const pending = sound.play('rewind','K');
+  sound.setMix(0,1);
+  await pending;
+  assert.ok([...active].every(s=>s.end===contexts[0].currentTime+.04));
+  sound.setMix(1,1);
+  const tap = sound.play('trace','B');
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await tap;
+  document.hidden = true;
+  await sound.play('rewind','B');
+  assert.equal(played.length,5);
+  assert.equal(contexts[0].state,'closed');
+  assert.equal(contexts.length,1);
+  assert.equal(active.size,0);
+  assert.equal(buses.size,0);
+});

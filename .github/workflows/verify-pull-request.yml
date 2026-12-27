@@ -58,6 +58,9 @@ jobs:
       - name: Check light table, projected inks and layer budgets
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_light_table.py --channel chrome --report evidence --thumbnails
+      - name: Follow ink through the stack and play the practice lessons
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python -Bu scripts/smoke_trace.py --channel chrome --report evidence --thumbnails
       - name: Play every stop on both route maps
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_routes.py --channel chrome

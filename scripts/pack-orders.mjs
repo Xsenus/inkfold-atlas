@@ -71,10 +71,10 @@ function checkBlock(rows){
 }
 
 // A whole chunk shares a plate dictionary. Sixteen frequent names have a
-// short code. The common [0] pose takes one bit, others retain authored order.
+// short code. Poses [0] and [0,2] take one and two bits respectively.
 function packBlocks(blocks){
   blocks.sort((a,b)=>Number(a[0][0].slice(3))-Number(b[0][0].slice(3)));
-  const counts=new Map(),poses=['0'];
+  const counts=new Map(),poses=['0','02'];
   for(const [,,,,plates] of blocks.flat())for(const [key,,,turns] of plates){
     counts.set(key,(counts.get(key)??0)+1);
     const label=turns.join('');
@@ -96,6 +96,16 @@ function packBlocks(blocks){
       put(n-2,2);
       put(plates.length,3);
       for(const ink of target)put('.BOK'.indexOf(ink),2);
+      // Most plates mark only the coloured cells of the target. For sheets
+      // with rotated plates or decoys, opt out separately for each mask.
+      const cells=[];
+      let occupied=0;
+      for(let i=0;i<target.length;i++)if(target[i]!=='.'){
+        cells.push(1<<i);
+        occupied|=1<<i;
+      }
+      const mixed=plates.some(([,,mask])=>mask&~occupied);
+      put(+mixed,1);
       for(const [key,ink,mask,turns] of plates){
         const k=keys.get(key);
         put(k>=16?1:0,1);
@@ -103,8 +113,12 @@ function packBlocks(blocks){
         put('BOK'.indexOf(ink),2);
         const pose=poses.indexOf(turns.join(''));
         put(pose?1:0,1);
-        if(pose)put(pose,poseBits);
-        put(mask,n*n);
+        if(pose)put(pose===1?0:1,1);
+        if(pose>1)put(pose,poseBits);
+        const full=!!(mask&~occupied);
+        if(mixed)put(+full,1);
+        if(full)put(mask,n*n);
+        else for(const cell of cells)put(mask&cell?1:0,1);
       }
     }
   }
@@ -141,7 +155,22 @@ export function packOrderModule(code,id,collect){
   }
   flush();
   if(!replacement.length)throw Error('empty campaign array in '+id);
-  const rewritten=code.slice(0,array.getStart(file))+'['+replacement.join(',')+']'+code.slice(array.getEnd());
+  let rewritten=code.slice(0,array.getStart(file))+'['+replacement.join(',')+']'+code.slice(array.getEnd());
+  // Only regular, literal ranges can be inferred. Preserve irregular literal
+  // chapter data unchanged instead of silently replacing authored boundaries.
+  if(collect&&arrays[0].name.text==='levels'){
+    const init=declarations.find(d=>ts.isIdentifier(d.name)&&d.name.text==='chapterDefinitions')?.initializer;
+    if(init&&ts.isAsExpression(init)&&init.getEnd()<array.getStart(file)&&ts.isArrayLiteralExpression(init.expression)){
+      const chapters=literal(init.expression),size=chapters[0]?.last;
+      if(Number.isSafeInteger(size)&&size>0&&chapters.every((c,i)=>
+          typeof c?.id==='string'&&typeof c.title==='string'&&Object.keys(c).length===4&&
+          c.first===i*size+1&&c.last===(i+1)*size)){
+        const names=chapters.map(({id,title})=>[id,title]);
+        const packed=JSON.stringify(names)+'.map(([id,title],i)=>({id,title,first:i*'+size+'+1,last:(i+1)*'+size+'}))';
+        rewritten=code.slice(0,init.getStart(file))+packed+rewritten.slice(init.getEnd());
+      }
+    }
+  }
   // Build only: the editable source remains unchanged and dev serves the readable objects.
   const decoder=collect?"decodeBlock":"decodeOrders";
   return {code:"import {"+decoder+"} from './decode-orders.js';\n"+rewritten,map:null};

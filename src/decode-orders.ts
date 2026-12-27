@@ -173,6 +173,7 @@ export function decodeBlock(first:number,count:number):Level[]{
   const table=blocks??=openBlocks();
   const {view,names}=table;
   const {idBits,poses,poseBits,history,offsets}=__INKFOLD_GEOMETRY__;
+  const cells=new Uint32Array(25);
   let cursor=offsets[first];
   function take(width:number){
     const start=cursor;
@@ -183,11 +184,27 @@ export function decodeBlock(first:number,count:number):Level[]{
   for(let index=first;index<first+count;index++){
     const n=2+take(2),length=take(3);
     const target=new Array<string>(n),plates=new Array<BitPlate>(length);
-    for(let y=0;y<n;y++)target[y]=targetRow(n,take(2*n));
+    // Reuse one table per block, mapping compact bits to target cells.
+    let used=0;
+    for(let y=0;y<n;y++){
+      const row=target[y]=targetRow(n,take(2*n));
+      for(let x=0;x<n;x++)if(row[x]!=='.')cells[used++]=1<<(y*n+x);
+    }
+    const mixed=take(1);
     for(let i=0;i<length;i++){
       const key=take(take(1)?idBits:4),ink='BOK'[take(2)] as Ink;
-      const turns=poses[take(1)?take(poseBits):0];
-      plates[i]={id:names[key],ink,mask:take(n*n),turns};
+      const turns=poses[take(1)?(take(1)?take(poseBits):1):0];
+      let mask=0;
+      if(mixed&&take(1))mask=take(n*n);
+      else if(used){
+        let bits=take(used);
+        while(bits){
+          const low=bits&-bits;
+          mask|=cells[31-Math.clz32(low)];
+          bits^=low;
+        }
+      }
+      plates[i]={id:names[key],ink,mask,turns};
     }
     orders.push(buildOrder(index,target,plates,history));
   }

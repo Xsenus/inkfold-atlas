@@ -8,7 +8,7 @@ const lengths = {
   lift: 88, settle: 138, reveal: 960,
   binding: 560, leaf: 105, swap: 260, bound: 590, // The cover closes after the last swap.
   grip: 82, roller: 72, detent: 120, shutter: 174, lantern: 840,
-  poster: 735, proof: 185, peel: 265, collect: 135,
+  poster: 735, proof: 185, peel: 265, collect: 135, trace: 96, rewind: 462,
   glass: 250, align: 445, illuminate: 1135,
 };
 type Cue = keyof typeof lengths;
@@ -17,9 +17,9 @@ type Impression = {base: AudioBuffer; contact: number; overprint: number; mix: A
 type Direction = 'left' | 'right' | 'up' | 'down';
 const colored = new Set<Cue>([
   'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
-  'leaf', 'swap', 'grip', 'roller', 'detent', 'shutter',
+  'leaf', 'swap', 'grip', 'roller', 'detent', 'shutter', 'trace', 'rewind',
 ]);
-const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2, detent: 2, shutter: 2, press: 2, undo: 2, hint: 2};
+const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2, detent: 2, shutter: 2, press: 2, undo: 2, hint: 2, trace: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer, channel = 0) {
@@ -121,7 +121,8 @@ function soundBuffer(ac: AudioContext, length: number, stereo: boolean, rate: nu
 
 function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction, sizeOrRow: number) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
-  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate' || cue === 'reveal' || cue === 'lantern', 24000);
+  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'rewind' ||
+    cue === 'illuminate' || cue === 'reveal' || cue === 'lantern', 24000);
   const {pcm, strike, rub, sweep, flex, pane} = instruments(buffer);
   const {latch, bed, grain, touch} = inks[ink];
   switch (cue) {
@@ -472,6 +473,34 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       strike(104, 79, bed * 1.81, .081);
       strike(114, 69, latch, .042);
       break;
+    case 'trace': {
+      // A fingertip stops on the wooden registration rail. The pad
+      // mutes the wood before the finger brushes off the paper edge.
+      const stop = variation ? 10 : 5;
+      rub(0, 34, grain * .78, .079 * touch);
+      strike(stop, 52, 202 + bed * 1.57, .094);
+      strike(stop + 2, 28, 693 + latch * .94, variation ? .034 : .048);
+      flex(stop, 68, 381, 146, .064);
+      rub(variation ? 42 : 34, 51, .29, .073);
+      break;
+    }
+    case 'rewind':
+      // The corner catches, fibres separate faster as tension builds,
+      // then several sheets spring free together and hit the far stop.
+      rub(0, 74, .26, .118);
+      flex(6, 146, 159, 331 + latch * .47, .138, .34);
+      for (const t of [19, 54, 78, 97, 111, 120])
+        rub(t, 19, .77, .081);
+      rub(84, 188, grain * .72, .143 * touch);
+      for (const t of [126, 154, 193, 245]) {
+        rub(t, 62, .53, .105);
+        flex(t, 114, 314 + latch * .48, 109 + bed, .076);
+      }
+      flex(189, 241, 513, 98, .136, .36);
+      rub(227, 196, .23, .145);
+      strike(319, 139, 127 + bed * .45, .123);
+      strike(348, 92, latch, .063);
+      break;
     case 'peel': {
       // Individual fibres release in quicker succession as the corner lifts.
       // Each layer owns just this short sound, never a timer for the next one.
@@ -529,9 +558,20 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       break;
   }
   // Leave headroom even when three impacts coincide.
-  for (let c = 0; c < (horizontal ? 1 : buffer.numberOfChannels); c++) {
+  for (let c = 0; c < (horizontal || cue === 'rewind' ? 1 : buffer.numberOfChannels); c++) {
     const data = buffer.getChannelData(c);
     for (let i = 0; i < data.length; i++) data[i] = .29 * Math.tanh(data[i] / .29);
+  }
+  if (cue === 'rewind') {
+    // The lift starts on the right. Keep a stationary mono fold-down
+    // equal to the mean of the two channels, including on WebViews.
+    const right = buffer.numberOfChannels === 2 ? buffer.getChannelData(1) : undefined;
+    for (let i = 0; i < pcm.length; i++) {
+      const t = Math.min(1, i / (319 * 24));
+      const pan = .18 * (1 - 2 * t * t * (3 - 2 * t));
+      if (right) right[i] = pcm[i] * (.8 + pan);
+      pcm[i] *= right ? .8 - pan : .8;
+    }
   }
   if (horizontal && buffer.numberOfChannels === 2) {
     // Pan through the centre, slowing down at the stop. Keep both channels in phase.

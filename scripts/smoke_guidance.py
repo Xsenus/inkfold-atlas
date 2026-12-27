@@ -118,6 +118,14 @@ run = r"""({names, last, animate, roller}) => {
       goals++;
     }
     check(el('next').hidden === (id === 'IA-1000'), 'unexpected next control');
+    if(!roller){
+      click('compare');
+      click('trace-open');
+      check(sheet('trace-board')===sheet('target'),'trace pixels');
+      check(el('trace-rows').childElementCount===layers,'trace height');
+      check(!el('trace-cut').hidden&&!el('trace-area').hidden,'missing stack');
+      click('close-proof');
+    }
     if (id !== last) click('next');
     presses += layers;
   }

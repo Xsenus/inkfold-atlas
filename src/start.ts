@@ -14,6 +14,10 @@ import {mountShadow} from './shadow-view.js';
 import {mountClock} from './clockwork-view.js';
 import './hand-roll.css';
 import './light-table.css';
+import './trace.css';
+import {practiceDesk} from './practice.js';
+import {prepareTrace} from './trace-view.js';
+import {liftLayers} from './ink-trail.js';
 import {lightTable} from './light-table.js';
 import {mountBinding} from './bindery.js';
 import {mountRoller} from './hand-roll.js';
@@ -198,6 +202,7 @@ export function startGame(catalog:Campaign){
   function awards(){
     setText('master-total','★ Знаки мастера · '+mastery.count());
     album.awards();
+    practice.score();
   }
   let currentSection='';
   function renderTrip(on:boolean){
@@ -313,6 +318,7 @@ export function startGame(catalog:Campaign){
     btn('hint').disabled=on;
     setText('hint-label',hint&&!hint.undo&&!hint.move?'Показать ход':'Подсказка');
     const tripLabel=renderTrip(on);
+    practice.show(order(),!!a,!!journey.current());
     el('medal').hidden=!(on&&challenge&&stack.length===min);
     btn('restart').hidden=!on;
     el('stamp').hidden=!on;
@@ -530,7 +536,7 @@ export function startGame(catalog:Campaign){
     if(firstWin)s.album[s.levelId]=next.map(m=>({...m}));
     // Commit the move and album synchronously; no animation callback owns game state.
     record(next);
-    if(firstWin)album.complete(order());
+    if(firstWin){album.complete(order());practice.score()}
     if(!a&&ok)mastery.earn(level(),next);
     const medal=!a&&ok&&!hadMedal&&mastery.has(level());
     if(medal)awards();
@@ -590,20 +596,27 @@ export function startGame(catalog:Campaign){
     motion.pose(btn('p-'+p.id),((turn-old+4)%4)*90);
     void sound.play('rotate',p.ink);
   };
-  btn('undo').onclick=()=>{
-    const stack=moves(),m=stack.at(-1);
-    if(!m||stack.length<=fixed())return;
-    redos.push(m);
-    record(stack.slice(0,-1));
+  function lift(index:number,fromProof=false){
+    const stack=moves(),split=liftLayers(stack,fixed(),index);
+    if(!split)return;
+    const m=stack[index];
+    redos.push(...split.redo);
+    record(split.keep);
     selected=m.id;
     turn=m.turn;
     hint=null;
-    message='Последний слой снят.';
+    message=split.redo.length===1?'Последний слой снят.':'Снято слоёв — '+split.redo.length+'. Можно вернуть их по одному.';
     render();
-    motion.undo();
-    void sound.play('undo');
+    if(fromProof){
+      motion.rewind(split.redo.length);
+      void sound.play('rewind',level().plates.find(p=>p.id===m.id)!.ink);
+    }else{
+      motion.undo();
+      void sound.play('undo');
+    }
     focusTool(btn('press'));
-  };
+  }
+  btn('undo').onclick=()=>lift(moves().length-1);
   function restart(){
     if(!won(level(),moves()))return;
     redos.length=0;
@@ -643,6 +656,13 @@ export function startGame(catalog:Campaign){
       motion.layer(sheet,back);
       void sound.play('peel');
     },studio.active?undefined:s.album[s.levelId]);
+    const stack=moves(),current=level();
+    prepareTrace(current,stack,fixed(),motion,sound,stopReplay,index=>{
+      if(!compare.open||compare.inert||document.body.inert||moves()!==stack||level()!==current)return;
+      stopReplay();
+      compare.close();
+      lift(index,true);
+    });
     motion.compare();
     void sound.play('compare');
     updatePortal();
@@ -729,6 +749,11 @@ export function startGame(catalog:Campaign){
     message='Черновик восстановлен. Можно продолжить печать.';
     draftDialog.close();render();focusOrder();motion.page();void sound.play('restore');
   };
+  const practice=practiceDesk(catalog,(entry,star)=>star?mastery.has(entry.level):Object.hasOwn(s.album,entry.level.id),
+    (entry,enter)=>openLevel(entry,undefined,enter),card=>{
+      motion.trace(card,el('practice-list'),true);
+      void sound.play('page');
+    });
   const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel,()=>void sound.play('page'),o=>mastery.has(o.level));
   awards();
   chooseFirst();

@@ -66,6 +66,10 @@ PLAY = """([index, animate, chapters])=>{
   check(!!document.querySelector('#enlarged>div:last-child .grid').getAnimations().length===animate,'layer');
   id('layers').lastChild.click();
   check(history()===target,'proof');
+  click('trace-open');
+  check(cells('trace-board')===target,'trace pixels');
+  check(id('trace-rows').querySelectorAll('button:disabled').length===fixed.length,'base exposed');
+  check(id('trace-rows').querySelectorAll('button:enabled').length===count,'missing trace steps');
   click('close-proof');
   for(let n=0;n<count;n++)click('undo');
   check(id('undo').disabled && cells('sheet')===base && ink()===limit,'undo floor');

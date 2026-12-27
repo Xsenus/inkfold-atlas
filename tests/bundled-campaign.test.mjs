@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {build,normalizePath} from 'vite';
-import {levels} from '../.test-build/levels.js';
+import {levels,chapterDefinitions} from '../.test-build/levels.js';
 import {compactCampaign} from '../scripts/pack-orders.mjs';
 
 async function bundle(fixture){
@@ -28,7 +28,8 @@ async function bundle(fixture){
 }
 
 test('one offline Vite module restores all authored fields, including lazy text and plate labels',async()=>{
-  const {levels:bundled}=await bundle();
+  const {levels:bundled,chapterDefinitions:chapters}=await bundle();
+  assert.deepEqual(chapters,chapterDefinitions);
   // Open distant orders first, then compare every string and all gameplay data.
   for(const index of [999,8,7,263,264,519,520,775,776]){
     assert.deepEqual(structuredClone(bundled[index]),levels[index],levels[index].id);
@@ -138,4 +139,16 @@ test('restoration packing rejects expressions rather than serialising or running
   assert.throws(()=>pack('other()'),/expected literal job/);
   assert.throws(()=>pack('job(1,2,3,4,5,6,plate(unknown()))'),/not an authored literal/);
   assert.throws(()=>pack('job(1,2,3,4,5,6,...custom)'),/expected literal plate/);
+});
+
+test('compact and full masks can alternate in a sheet, including blank and full targets',async()=>{
+  const targets=['.....','....B','BBBBB'];
+  const orders=targets.map((row,i)=>({
+    ...levels[0],id:'IA-000'+(i+1),target:Array(5).fill(row),
+    plates:['....#','#...#','....#'].map((line,j)=>({
+      ...levels[0].plates[0],id:'p'+j,mask:Array(5).fill(line),turns:[[0],[0,2],[2,0]][j]
+    }))
+  }));
+  const {fixtureOrders}=await bundle(orders);
+  assert.deepEqual(fixtureOrders,orders);
 });
