@@ -19,6 +19,14 @@ def check(browser,args,width):
     page.route('**/*',lambda r:r.fulfill(path=args.dist.resolve()/(urlsplit(r.request.url).path[1:] or 'index.html'))
                if r.request.url.startswith(ORIGIN) else r.abort())
     page.add_init_script('('+PROBE+')()')
+    page.add_init_script("""(()=>{
+      window.trace=[];
+      for(const type of ['pointerdown','pointerup','click'])document.addEventListener(type,e=>{
+        trace.push([type,e.target.closest('button')?.id,e.clientY,scrollY,e.pointerId]);
+        if(trace.length>10)trace.shift();
+      },true);
+    })()""")
+
     page.goto(ORIGIN)
     find=page.locator
     cdp=page.context.new_cdp_session(page)
@@ -28,10 +36,18 @@ def check(browser,args,width):
     def play(*ids):
         for key in ids:
             b=find('#'+key)
-            if touch:
-                b.tap()
-            else:
-                b.press('Enter')
+            try:
+                if touch:
+                    b.evaluate("b=>b.scrollIntoView({block:'center',behavior:'instant'})")
+                    wait()
+                    b.tap()
+                else:
+                    b.press('Enter')
+                if key=='undo':
+                    expect(find('#redo')).to_be_visible()
+            except Exception:
+                print(width,key,state()[2:],errors,page.evaluate('trace'),flush=True)
+                raise
 
     def state():
         return page.evaluate("""()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage),
@@ -153,6 +169,19 @@ def check(browser,args,width):
             assert after[2]==before[2] and after[1]!=before[1]
         else:
             assert after[2]==before[2]+1,(before[2],after[2])
+    # Simulate OS coalescing: the last move is outside, only the up is inside.
+    start,drop,left=position('tower')
+    pointer('Start',start)
+    pointer('Move',(start[0],start[1]-28))
+    expect(ghost).to_be_visible()
+    expect(proof).to_be_hidden()
+    find('#p-tower').evaluate("""(button,[x,y])=>{
+        const id=trace.findLast(row=>row[0]==='pointerdown')[4];
+        button.dispatchEvent(new PointerEvent('pointerup',{pointerId:id,clientX:x,clientY:y,bubbles:true}));
+    }""",drop)
+    pointer('End')
+    expect(find('#p-tower')).to_be_disabled()
+    play('undo')
     stamp('tower')
     stamp('square')
     expect(find('#next')).to_be_visible()
@@ -182,7 +211,7 @@ def check(browser,args,width):
     play('undo')
     expect(find('#undo')).to_be_disabled()
     assert not errors,errors
-    print(width,'plate handling, 8 cancels, 4 prints, angles, undo, fixed base, sound and reload passed',flush=True)
+    print(width,'plate handling, 8 cancels, 4 prints, coalesced release, angles, undo, fixed base, sound and reload passed',flush=True)
     page.close()
 
 

@@ -120,7 +120,8 @@ export function carryPlates(rack:HTMLElement,sheet:HTMLElement,
     const f=flight,{plate,turn}=g.state;
     const hit=onSheet(x,y,f.rect);
     if(up){
-      const allow=hit&&f.on&&document.elementFromPoint(x,y)?.closest('#sheet')===sheet;
+      // A quick release may reach the sheet between two sampled moves.
+      const allow=hit&&document.elementFromPoint(x,y)?.closest('#sheet')===sheet;
       cancel();
       if(allow)commit({id:plate.id,turn});
       else void sound.play('withdraw',plate.ink);
