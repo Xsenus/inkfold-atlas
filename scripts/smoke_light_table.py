@@ -48,8 +48,8 @@ def check(browser, width, args):
             # Small review images for clients that can only inspect a CI log.
             # Only the bundled game in a fresh, local browser context is captured.
             if preview and args.thumbnails:
-                data=area.screenshot(type='jpeg',quality=45)
-                if len(data)<70000:
+                data=area.screenshot(type='jpeg',quality=22 if name=='islands' else 45)
+                if len(data)<100000:
                     encoded=base64.b64encode(data).decode('ascii')
                     print('::group::JPEG preview '+filename)
                     for i in range(0,len(encoded),4000):
@@ -62,10 +62,15 @@ def check(browser, width, args):
     expect(report).to_be_hidden()
     play('album-IA-0003')
     before=snapshot()
+    description=find('#sheet .grid').first.get_attribute('aria-label')
+    details=find('#light-cells')
     play('light-switch')
+    expect(details).to_contain_text('Бумага будет закрашена — строка 2, столбец 2.')
+    expect(find('#sheet .grid').first).to_have_attribute('aria-label',description)
     expect(report).to_have_attribute('data-outcome','blocked')
     expect(report).to_contain_text('Ряд 2, столбец 2')
     expect(find('.test-ink[data-change=stain]')).to_have_count(1)
+    assert 'Бумага будет закрашена' in report.aria_snapshot()
     view('paper','.bench')
     play('rotate','rotate','rotate')
     expect(report).to_have_attribute('data-outcome','final')
@@ -74,12 +79,15 @@ def check(browser, width, args):
     play('light-switch')
     expect(report).to_be_hidden()
     expect(find('.test-ink')).to_have_count(0)
+    expect(details).to_be_empty()
     play('album-IA-0002','p-square','light-switch')
     expect(report).to_have_attribute('data-outcome','blocked')
     expect(report).to_contain_text('отмена')
     play('p-tower')
     expect(report).to_have_attribute('data-outcome','open')
     expect(find('.test-ink[data-change=cover]')).to_have_count(1)
+    expect(details).to_contain_text('Исправятся — строка 1, столбец 2; строка 3, столбец 2.')
+    assert 'Нужно будет перекрыть — строка 2, столбец 2.' in report.aria_snapshot()
     before=snapshot()
     roller=find('#roll-handle')
     roller.press('ArrowDown')
@@ -95,6 +103,7 @@ def check(browser, width, args):
     expect(report).to_have_attribute('data-outcome','final')
     play('redo')
     expect(find('#light-count')).to_have_text('9 из 9')
+    expect(details).to_be_empty()
     expect(find('.test-ink')).to_have_count(0)
     play('studio-open','restore-4','p-b')
     expect(report).to_have_attribute('data-outcome','blocked')

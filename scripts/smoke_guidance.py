@@ -72,6 +72,21 @@ run = r"""({names, last, animate, roller}) => {
         check(el('light-report').dataset.outcome!=='blocked','reachable hint rejected');
         check(el('sheet').querySelectorAll('.test-ink').length>0,'missing light projection');
         check(before===sheet('sheet'),'projection used ink');
+        const speech=read('light-cells');
+        const side=Math.sqrt(before.length);
+        for(const [change,label] of Object.entries({right:'Исправятся',cover:'Нужно будет перекрыть',
+          same:'Без изменения цвета',stain:'Бумага будет закрашена'})){
+          const rows=[];
+          const fields=el('sheet').querySelectorAll('.cell');
+          for(let row=0;row<side;row++){
+            const columns=[];
+            for(let col=0;col<side;col++){
+              if(fields[row*side+col].querySelector('.test-ink')?.dataset.change===change)columns.push(col+1);
+            }
+            if(columns.length)rows.push('строка '+(row+1)+', '+(columns.length===1?'столбец ':'столбцы ')+columns.join(', '));
+          }
+          check(rows.length?speech.includes(label+' — '+rows.join('; ')+'.'):!speech.includes(label),'spoken mark '+change);
+        }
       }
       if(roller){
         const handle=el('roll-handle');
