@@ -178,6 +178,12 @@ TRACE = r"""async mode=>{
  const finish=new Promise(resolve=>by('glass').addEventListener('close',resolve,{once:true}));
  press('glass-close');await finish;
  await action('return',()=>jump(3),[910,215]);
+ await action('direct angle',()=>press('angle-3'),[145,110]);
+ if(normal){
+    const pose=logs.find(x=>x.element.closest('#plates'));
+    if(!pose||pose.a.effect.getKeyframes()[0].transform!=='rotate(90deg)')throw Error('long arc');
+ }
+ await action('angle home',()=>press('angle-0'),[145,110]);
  await action('turn',()=>press('rotate'),[145]);
  press('try-print');
  await action('trial turn',()=>press('trial-turn'),[145]);

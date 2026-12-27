@@ -208,7 +208,7 @@ function textPage(rows){
     source=new Uint8Array(json.length);
     for(let i=0;i<source.length;i++)source[i]=index.get(json[i]);
   }
-  return [alphabet,encode85(deflateRawSync(source,{level:9})),85];
+  return [alphabet,encode85(deflateRawSync(source,{level:9})),85,Buffer.byteLength(source)];
 }
 
 // Keep the editable job(...) and plate(...) calls in development. In the
@@ -273,6 +273,23 @@ function packRoutes(code,id){
   return {code:"import {decodeRoutes} from './decode-orders.js';\n"+rewritten,map:null};
 }
 
+// The press has a small, separately authored set of instructions. Keep
+// the first series readable without inflating the longer list at startup.
+function packBriefs(code,id){
+  const file=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true);
+  const list=file.statements.flatMap(s=>ts.isVariableStatement(s)?[...s.declarationList.declarations]:[]);
+  const init=list.find(d=>ts.isIdentifier(d.name)&&d.name.text==='prompts')?.initializer;
+  if(file.parseDiagnostics.length||!init||!ts.isObjectLiteralExpression(init))throw Error('expected press instructions');
+  const early={},later={};
+  for(const [key,value] of Object.entries(literal(init))){
+    if(!/^IA-\d{4}$/.test(key)||typeof value!=='string')throw Error('invalid press instruction');
+    (Number(key.slice(3))<=8?early:later)[key]=value;
+  }
+  const table='readBriefs('+JSON.stringify(early)+','+JSON.stringify(textPage(later))+')';
+  const output=code.slice(0,init.getStart(file))+table+code.slice(init.getEnd());
+  return {code:"import {readBriefs} from './decode-orders.js';\n"+output,map:null};
+}
+
 export function compactCampaign(){
   return {
     name:'inkfold-compact-campaign',apply:'build',enforce:'pre',
@@ -280,6 +297,7 @@ export function compactCampaign(){
       const path=id.replaceAll('\\','/');
       if(path.endsWith('/src/restoration.ts'))return packRestorations(code,id);
       if(path.endsWith('/src/routes.ts'))return packRoutes(code,id);
+      if(path.endsWith('/src/guidance.ts'))return packBriefs(code,id);
       // Keep rows in Rollup's module metadata until chunk assembly. The
       // result depends on the included modules, never transform completion order.
       const text=[],blocks=[];

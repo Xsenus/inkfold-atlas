@@ -393,6 +393,7 @@
             На просвет
           </button>
         </figcaption></figure>
+        <div id="carry-note" hidden aria-hidden="true"></div>
       </div>
       <div id="light-live" role="status" aria-live="polite" aria-atomic="true">
         <div id="light-report" hidden>
@@ -404,7 +405,18 @@
     </div>
     <div class="tools">
       <div class="caption"><h3>Пластины</h3><span id="pose"></span></div>
+      <p id="carry-help">
+        <svg aria-hidden="true" viewBox="0 0 36 24">
+          <g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none">
+            <path d="M1 9H14V22H1ZM22 2H35V15H22Z"/>
+            <path d="M6 6Q9-2 22 7M15 7H22L21 1"/>
+          </g>
+          <path fill="currentColor" d="M4 12H7V15H4ZM8 16H11V19H8ZM25 5H28V8H25ZM29 9H32V12H29Z"/>
+        </svg>
+        Нажмите на пластину или перетащите её рисунок на правый лист для печати.
+      </p>
       <div id="plates"></div>
+      <div id="angles" role="group" aria-label="Угол пластины" hidden></div>
       <div class="actions">
         <button id="rotate" aria-describedby="inspect"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg>Повернуть</button>
         <button id="press" aria-describedby="inspect" class="primary">

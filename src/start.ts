@@ -15,6 +15,9 @@ import {mountClock} from './clockwork-view.js';
 import './hand-roll.css';
 import './light-table.css';
 import './trace.css';
+import './carry.css';
+import {rotationArc,stencil} from './plate.js';
+import {angleRack,carryPlates} from './carry.js';
 import {practiceDesk} from './practice.js';
 import {prepareTrace} from './trace-view.js';
 import {liftLayers} from './ink-trail.js';
@@ -145,6 +148,13 @@ export function startGame(catalog:Campaign){
   let target:Cell[]=[];
   const plates=el('plates'),sheet=el('sheet');
   const table=lightTable();
+  const displayAngles=angleRack(setAngle);
+  const cancelCarry=carryPlates(plates,sheet,motion,sound,id=>{
+    const l=level();
+    const plate=l.plates.find(p=>p.id===id);
+    if(!plate||moves().some(m=>m.id===id))return;
+    return {plate,level:l,before:cells,turn:selected===id?turn:plate.turns[0]};
+  },move=>printMove(move,false));
   btn('light-switch').onclick=()=>{
     const lit=table.toggle();
     render();
@@ -186,6 +196,7 @@ export function startGame(catalog:Campaign){
       });
       b.id='p-'+plate.id;
       b.className='plate';
+      b.setAttribute('aria-describedby','carry-help');
       const label=document.createElement('span');
       label.className='plate-name';
       label.textContent=plate.title;
@@ -230,6 +241,7 @@ export function startGame(catalog:Campaign){
     return trip.done?'Маршрут пройден! ':'Остановка пройдена. ';
   }
   function render(){
+    cancelCarry();
     const l=level(),n=l.target.length;
     if(mounted!==l)mountOrder(l);
     const a=studio.active,stack=moves(),base=fixed();
@@ -301,13 +313,14 @@ export function startGame(catalog:Campaign){
       b.setAttribute('aria-pressed',String(p===plate));
       b.classList.toggle('suggested',hint?.move?.id===plate.id);
       if(poseMap.get(plate.id)!==angle){
-        const points=coverage(plate.mask,angle);
-        const shape=miniature(n,Array.from({length:n*n},(_,i)=>points.includes(i)?plate.ink:'.'));
+        const shape=miniature(n,stencil(plate,angle));
         b.querySelector('.miniature')?.remove();
         b.prepend(shape);
         poseMap.set(plate.id,angle);
       }
     });
+    displayAngles(p,turn);
+    el('carry-help').hidden=on||left===0;
     btn('rotate').disabled=!p||p.turns.length<2;
     btn('press').disabled=!p;
     btn('try-print').hidden=!p;
@@ -593,16 +606,20 @@ export function startGame(catalog:Campaign){
     if(above<0)window.scrollBy({top:Math.floor(above),behavior:'instant'});
     else if(below>0)window.scrollBy({top:Math.ceil(below),behavior:'instant'});
   }
-  btn('rotate').onclick=()=>{
+  function setAngle(angle:Turn){
     const p=level().plates.find(p=>p.id===selected);
-    if(!p)return;
+    if(!p||angle===turn||btn('rotate').disabled||!p.turns.includes(angle))return;
     const old=turn;
-    turn=p.turns[(p.turns.indexOf(turn)+1)%p.turns.length];
+    turn=angle;
     hint=null;
     message=previewLabel(p,turn,coverage(p.mask,turn));
     render();
-    motion.pose(btn('p-'+p.id),((turn-old+4)%4)*90);
+    motion.pose(btn('p-'+p.id),rotationArc(old,turn));
     void sound.play('rotate',p.ink);
+  }
+  btn('rotate').onclick=()=>{
+    const p=level().plates.find(p=>p.id===selected);
+    if(p)setAngle(p.turns[(p.turns.indexOf(turn)+1)%p.turns.length]);
   };
   function lift(index:number,fromProof=false){
     const stack=moves(),split=liftLayers(stack,fixed(),index);
@@ -773,6 +790,7 @@ export function startGame(catalog:Campaign){
     glass.cancel();
     binding.cancel();
     roller.cancel();
+    cancelCarry();
     stopReplay();
     sound.silence();
     motion.cancel();

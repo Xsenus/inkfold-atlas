@@ -6,7 +6,7 @@
     "noEmit": false
   },
   "include": [
-    "src/core.ts", "src/ink-trail.ts", "src/lessons.ts",
+    "src/core.ts", "src/plate.ts", "src/ink-trail.ts", "src/lessons.ts",
     "src/decode-orders.ts",
     "src/campaign.ts",
     "src/levels.ts",

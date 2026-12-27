@@ -61,6 +61,16 @@ run = r"""({names, last, animate, roller}) => {
       check(suggested && turn && before === sheet('sheet'), 'unusable hint');
       click(suggested.id);
       motion('.plate[aria-pressed=true] .miniature');
+      if(!roller&&!el('angles').hidden){
+        const exact='angle-'+(Number(turn)/90);
+        check(el(exact),'missing permitted angle');
+        if(el(exact).getAttribute('aria-pressed')!=='true'){
+          click(exact);
+          motion('#'+exact+' .miniature');
+        }
+        check(el(exact).getAttribute('aria-pressed')==='true','wrong tray position');
+        check(read('inspect').includes('», '+turn+'°'),'direct turn');
+      }
       for (let i=0; i<4 && !read('inspect').includes('», '+turn+'°'); i++) {
         click('rotate');
         motion('.plate[aria-pressed=true] .miniature');

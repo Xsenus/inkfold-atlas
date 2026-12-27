@@ -23,6 +23,19 @@ jobs:
       - run: npm run build:release
       - run: python3 -B -m unittest discover -s qa -p test_release_kit.py
       - run: git diff --exit-code --stat
+      - name: Test the release plate handles with a mouse and touch
+        run: |
+          python3 -m venv "$RUNNER_TEMP/inkfold-press"
+          "$RUNNER_TEMP/inkfold-press/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/inkfold-press/bin/python" -Bu scripts/smoke_carry.py --dist release-dist --channel chrome --report controls --thumbnails
+      - name: Save the transfer previews
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: press-controls
+          path: controls/
+          retention-days: 7
+          if-no-files-found: ignore
 
   play:
     name: Play campaign and workshops

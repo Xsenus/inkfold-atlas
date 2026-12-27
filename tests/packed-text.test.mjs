@@ -7,7 +7,7 @@ import {build,normalizePath} from 'vite';
 import ts from 'typescript';
 import {compactCampaign,encode85} from '../scripts/pack-orders.mjs';
 import {offlinePage} from '../scripts/offline-page.mjs';
-import {decode85,decodePage,decodeRoutes} from '../.test-build/decode-orders.js';
+import {readBriefs,decode85,decodePage,decodeRoutes} from '../.test-build/decode-orders.js';
 import {routes} from '../.test-build/routes.js';
 
 test('compact text uses an inline-safe alphabet and preserves partial and unsigned words',()=>{
@@ -29,6 +29,13 @@ test('compact text uses an inline-safe alphabet and preserves partial and unsign
     assert.deepEqual(decode85(text),bytes);
   }
   assert.equal(digits.size,85);
+  // Reject an illegal character in any digit, including the final partial group.
+  for(const ch of ['/',String.fromCharCode(127),'Я','☁']){
+    for(let i=0;i<9;i++){
+      const bad='0'.repeat(i)+ch+'0'.repeat(8-i);
+      assert.throws(()=>decode85(bad),/base85/);
+    }
+  }
   for(const bad of ['0','000001','0<','0/','0☁','~~~~~'])assert.throws(()=>decode85(bad),/base85/);
 });
 
@@ -37,6 +44,10 @@ test('legacy base64 and compact utf8 pages decode to the same Unicode data',()=>
   const bytes=deflateRawSync(JSON.stringify(rows));
   assert.deepEqual(decodePage(['',bytes.toString('base64')]),rows);
   assert.deepEqual(decodePage(['',encode85(bytes),85]),rows);
+  const size=Buffer.byteLength(JSON.stringify(rows));
+  assert.deepEqual(decodePage(['',encode85(bytes),85,size]),rows);
+  for(const hint of [size-1,size+1])
+    assert.throws(()=>decodePage(['',encode85(bytes),85,hint]),/page size/);
 });
 
 const entry=normalizePath(fileURLToPath(new URL('../src/routes.ts',import.meta.url)));
@@ -54,6 +65,8 @@ function pack(source){
 test('every route, stop, tip and mastery flag survives, with only pin titles needed on startup',()=>{
   const [titles,page]=pack(readFileSync(entry,'utf8'));
   assert.equal(page[2],85);
+  assert.equal(page[3],JSON.stringify(routes.map(({intro,stops})=>[intro,stops])).length);
+  assert.deepEqual(decodePage(page.slice(0,3)),decodePage(page));
   assert.deepEqual(titles,routes.map(route=>route.title));
   const delayed=decodeRoutes(titles,['','0',85]);
   assert.deepEqual(delayed.map(route=>route.title),titles);
@@ -92,4 +105,23 @@ test('Vite can inline the route data into the offline HTML without extra chunks'
     '<script type="module" crossorigin src="./assets/a.js"></script>';
   const files=new Map([['favicon.svg','<svg/>'],['assets/a.css','body{}'],['assets/a.js',chunk.code]]);
   assert.ok(offlinePage(html,files).includes(chunk.code));
+});
+
+test('press descriptions match all campaign IDs without loading later prompts on the first page',async()=>{
+  const path=normalizePath(fileURLToPath(new URL('../src/guidance.ts',import.meta.url)));
+  const {code}=compactCampaign().transform(readFileSync(path,'utf8'),path);
+  const file=ts.createSourceFile(path,code,ts.ScriptTarget.Latest,true);
+  assert.equal(file.parseDiagnostics.length,0);
+  const call=file.statements.flatMap(s=>ts.isVariableStatement(s)?[...s.declarationList.declarations]:[])
+    .find(d=>d.name.getText(file)==='prompts').initializer;
+  assert.equal(call.expression.getText(file),'readBriefs');
+  const [first,page]=call.arguments.map(arg=>JSON.parse(arg.getText(file)));
+  const early=readBriefs(first,['','?',85]);
+  assert.equal(early['IA-0001'],first['IA-0001']);
+  assert.equal(early['IA-0008'],first['IA-0008']);
+  assert.throws(()=>early['IA-0009']);
+  const prompts=readBriefs(first,page);
+  const {workshopBrief}=await import('../.test-build/guidance.js');
+  const {levels}=await import('../.test-build/levels.js');
+  for(const l of levels)assert.equal(prompts[l.id]??l.brief,workshopBrief(l),l.id);
 });

@@ -2,7 +2,7 @@ import {inks, type Cell} from './core.js';
 
 // Each proof gets one tiny SVG. The same frame is used for the plate selector
 // and the album, so unstamped margins are never cropped away.
-export function miniature(n: number, cells: Cell[]) {
+export function miniature(n: number, cells: readonly Cell[]) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', '0 0 ' + 10*n + ' ' + 10*n);
@@ -224,12 +224,25 @@ export function workshopMotion(sheet: HTMLElement) {
         ],350,195);
       }
     },
+    register(proof:HTMLElement){
+      cancel();
+      run(proof,[{transform:'scale(1.045)',opacity:.64},{transform:'scale(.993)',offset:.7},{transform:'none',opacity:1}],138);
+      for(const cell of proof.querySelectorAll('.new-ink')){
+        run(cell,[{opacity:.5},{opacity:1}],99,32);
+      }
+    },
     pose(plate: HTMLElement, degrees: number) {
       cancel();
       run(plate.querySelector('.miniature'), [
-        {transform: degrees ? 'rotate(-'+degrees+'deg)' : 'translateY(3px) scale(.94)'},
+        {transform: degrees ? 'rotate('+(-degrees)+'deg)' : 'translateY(3px) scale(.94)'},
         {transform:'none'}
       ], degrees ? 145 : 110);
+      if(degrees){
+        // Land the new detent on the same beat as the spring in the ratchet.
+        run(document.querySelector('#angles button[aria-pressed=true] .miniature'),[
+          {transform:'translateY(-3px)'},{transform:'translateY(1px)',offset:94/145},{transform:'none'}
+        ],145);
+      }
       for (const spot of sheet.querySelectorAll('.preview'))
         run(spot, [{opacity:.6}, {opacity:1}], 110);
     },

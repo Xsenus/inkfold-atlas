@@ -1119,3 +1119,96 @@ test('rapid history browsing shares the effects bus and cancels on mute or platf
   assert.equal(active.size,0);
   assert.equal(buses.size,0);
 });
+
+test('lifting, registering and returning a plate use nine short ink-specific clips', async t => {
+  const reset = repeatNoise(t);
+  const {sound,played,active} = fixture('rejectStereo');
+  const gestures = [['pickup',109],['register',99],['withdraw',140]];
+  const levels = new Map();
+  for (const [cue,ms] of gestures) {
+    const timbres = new Set();
+    for (const ink of 'BOK') {
+      reset(461);
+      await sound.play(cue,ink);
+      const b = played.at(-1), p = b.getChannelData(0);
+      assert.deepEqual([b.numberOfChannels,b.sampleRate,b.length],[1,24000,ms*24]);
+      assert.ok(p.every(x=>Math.abs(x)<.20));
+      assert.equal(p[0],0);
+      assert.equal(p.at(-1),0);
+      const rms = Math.sqrt(p.reduce((s,x)=>s+x*x,0)/p.length);
+      assert.ok(rms>.011 && rms<.033);
+      levels.set(cue+ink,rms);
+      timbres.add(p.slice(8*24,48*24).join());
+      assert.ok(![...active].at(-1).loop);
+    }
+    assert.equal(timbres.size,3);
+  }
+  for (const ink of 'BOK') {
+    assert.ok(levels.get('withdraw'+ink)<levels.get('pickup'+ink));
+    assert.ok(levels.get('withdraw'+ink)<levels.get('register'+ink));
+  }
+  for (const [cue] of gestures) for (const ink of 'BOK') await sound.play(cue,ink,'left',5);
+  assert.equal(played.length,18);
+  assert.ok(played.slice(9).every((b,i)=>b===played[i]));
+  const cache = new Set(played);
+  assert.equal(cache.size,9);
+  assert.equal([...cache].reduce((s,b)=>s+b.length*4,0),100224);
+  assert.equal(active.size,3);
+});
+
+test('the guide pins seat in sequence and both ratchet takes lock at 94 ms', async t => {
+  // Silence the noise driving the paper and pawl to isolate rigid contacts.
+  const random = Math.random;
+  t.after(()=>{Math.random=random;});
+  Math.random = () => .5;
+  const {sound,played} = fixture();
+  const peak = (p,start,end) => p.slice(start*24,end*24).reduce((v,x)=>Math.max(v,Math.abs(x)),0);
+  for (const ink of 'BOK') {
+    await sound.play('register',ink);
+    const pins = played.at(-1).getChannelData(0);
+    assert.equal(peak(pins,0,5),0);
+    assert.ok(peak(pins,5,12)>.05);
+    assert.ok(peak(pins,24,28)>.03);
+    assert.ok(peak(pins,28,45)>.07);
+    for (const teeth of [[0,38,69],[0,30,66]]) {
+      await sound.play('rotate',ink);
+      const p = played.at(-1).getChannelData(0);
+      assert.equal(p.length,145*24);
+      for (const [i,at] of teeth.entries()) {
+        const tooth = peak(p,at,at+24);
+        assert.ok(tooth>.022 && tooth<.08);
+        assert.equal(peak(p,at+24,teeth[i+1]??94),0);
+      }
+      assert.ok(peak(p,94,101)>.085);
+    }
+  }
+});
+
+test('a plate drag shares the press bus and cannot resume after mute or pause', async () => {
+  const {sound,played,contexts,active,buses} = fixture();
+  sound.setMix(0,1);
+  await sound.play('pickup','B');
+  assert.equal(contexts.length,0);
+  sound.setMix(.27,1);
+  await sound.play('pickup','O');
+  await sound.play('register','O');
+  await sound.print('press','O',6,2);
+  assert.equal(played.length,3);
+  assert.equal(active.size,3);
+  assert.equal(buses.size,1);
+  assert.ok([...active].every(node=>node.output.gain.value===.27));
+  const release = sound.play('withdraw','K');
+  sound.setMix(0,1);
+  await release;
+  assert.ok([...active].every(node=>node.end===contexts[0].currentTime+.04));
+  sound.setMix(1,1);
+  const snap = sound.play('register','B');
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await snap;
+  document.hidden = true;
+  await sound.play('withdraw','K');
+  assert.equal(played.length,3);
+  assert.equal(contexts[0].state,'closed');
+  assert.equal(active.size,0);
+  assert.equal(buses.size,0);
+});

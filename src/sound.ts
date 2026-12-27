@@ -5,6 +5,7 @@ const lengths = {
   select: 90, rotate: 145, press: 310, win: 780, undo: 235, hint: 165, page: 325, toggle: 115,
   compare: 315, restore: 455, shelve: 365, map: 540, master: 900, journey: 1090,
   slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
+  pickup: 109, register: 99, withdraw: 140,
   lift: 88, settle: 138, reveal: 960,
   binding: 560, leaf: 105, swap: 260, bound: 590, // The cover closes after the last swap.
   grip: 82, roller: 72, detent: 120, shutter: 174, lantern: 840,
@@ -17,7 +18,7 @@ type Impression = {base: AudioBuffer; contact: number; overprint: number; mix: A
 type Direction = 'left' | 'right' | 'up' | 'down';
 const colored = new Set<Cue>([
   'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
-  'leaf', 'swap', 'grip', 'roller', 'detent', 'shutter', 'trace', 'rewind',
+  'pickup', 'register', 'withdraw', 'leaf', 'swap', 'grip', 'roller', 'detent', 'shutter', 'trace', 'rewind',
 ]);
 const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2, detent: 2, shutter: 2, press: 2, undo: 2, hint: 2, trace: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
@@ -133,6 +134,34 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       strike(variation ? 34 : 27, 32, latch * 2.54, variation ? .044 : .065);
       if (variation) strike(6, 76, bed * 1.72, .076);
       break;
+    case 'pickup':
+      // A finger works under the lip. The far corner leaves the tacky pad
+      // later than the near one. Nothing sustains while the plate is held.
+      rub(0, 46, grain, .086 * touch);
+      strike(4, 52, bed * 2.16, .073);
+      flex(9, 94, 151, 296 + latch * .45, .091, .36);
+      rub(29, 64, grain * .51, .067 * touch);
+      if (ink === 'B') flex(39, 54, 184, 663, .067, .32);
+      if (ink === 'O') for (const t of [17, 28, 36, 63]) rub(t, 13, .72, .055);
+      if (ink === 'K') strike(22, 84, 137, .060);
+      strike(61, 46, latch, .052);
+      break;
+    case 'register':
+      // Two guide pins find their holes, then the bed takes the weight.
+      rub(0, 44, grain, .083 * touch);
+      strike(5, 39, 449 + latch, .087);
+      strike(24, 34, 641 + latch, .061);
+      strike(28, 69, bed * 1.64, .119);
+      flex(28, 63, 326, 121, .082);
+      rub(32, 44, .22, .076);
+      break;
+    case 'withdraw':
+      // The lifted edge relaxes as the plate glides back onto felt.
+      rub(0, 119, grain * .48, .098 * touch);
+      flex(4, 111, 326 + latch * .34, 115, .087);
+      rub(56, 79, .14, .092);
+      strike(72, 66, bed * 1.65, .078);
+      break;
     case 'shutter':
       // A small spring frees the coloured slide. Two leaves meet the stop.
       strike(0, 45, latch * 1.24, .078);
@@ -169,8 +198,13 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       break;
     case 'rotate':
       rub(0, 110, grain, touch * (variation ? .137 : .15));
-      for (const t of variation ? [0, 30, 66] : [0, 38, 69])
-        strike(t, 24, latch * 2.03, variation ? .063 : .08);
+      // A lighter tooth impact leaves room for the pawl to flex. Each
+      // spring return finishes before the original stop at 94 ms.
+      for (const t of variation ? [0, 30, 66] : [0, 38, 69]) {
+        strike(t, 24, latch * 2.03, variation ? .047 : .062);
+        rub(t + 1, 12, .39, .056 * touch);
+        flex(t + 4, 20, 352 + latch * .35, bed * 1.46, variation ? .074 : .055);
+      }
       strike(94, 51, latch * 1.21, variation ? .133 : .16);
       if (variation) strike(101, 44, bed * 2.68, .085);
       break;

@@ -12,7 +12,7 @@ type Geometry={
   history:Partial<Record<number,[revision:number,migrations?:ReplayMigration[]]>>;
   data:string;
 };
-type TextPage=[alphabet:string,encoded:string,radix?:85];
+type TextPage=[alphabet:string,encoded:string,radix?:85,size?:number];
 
 // The build plugin puts the text table into the same chunk as the order data.
 // The opening series can be drawn without inflating any later series.
@@ -26,39 +26,53 @@ function unbase64(encoded:string){
   return data;
 }
 
-// Only reached on demand. For a short group fill missing digits with 84
-// and read just the high bytes, reversing the build-time zero padding.
+// Pad a partial group with the largest digit and keep just the high bytes.
+// Invalid ASCII yields NaN and non-ASCII yields undefined, so either makes
+// the whole word fail its range check without branching on each digit.
 export function decode85(encoded:string){
   const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#%()*+,-.:;=?@[]^_{|}~';
-  const digit=new Int16Array(128).fill(-1);
+  const digit=new Float32Array(128).fill(NaN);
   for(let i=0;i<alphabet.length;i++)digit[alphabet.charCodeAt(i)]=i;
   if(encoded.length%5===1)throw Error('Truncated base85 group');
-  const bytes=new Uint8Array(Math.floor(encoded.length*4/5));
-  let cursor=0;
-  for(let i=0;i<encoded.length;i+=5){
-    const width=Math.min(5,encoded.length-i);
-    let word=0;
-    for(let j=0;j<5;j++){
-      const value=j<width?digit[encoded.charCodeAt(i+j)]:84;
-      if(!(value>=0))throw Error('Invalid base85 digit');
-      word=word*85+value;
-    }
-    if(word>0xffffffff)throw Error('Invalid base85 word');
-    for(let j=1;j<width;j++)bytes[cursor++]=word>>>(32-8*j);
+  const padded=encoded.padEnd(Math.ceil(encoded.length/5)*5,'~');
+  const bytes=new Uint8Array(padded.length/5*4);
+  const view=new DataView(bytes.buffer);
+  for(let i=0,j=0;i<padded.length;i+=5,j+=4){
+    const word=(((digit[padded.charCodeAt(i)]*85+digit[padded.charCodeAt(i+1)])*85+
+      digit[padded.charCodeAt(i+2)])*85+digit[padded.charCodeAt(i+3)])*85+digit[padded.charCodeAt(i+4)];
+    if(!(word<=0xffffffff))throw Error('Invalid base85 word');
+    view.setUint32(j,word);
   }
-  return bytes;
+  return bytes.subarray(0,Math.floor(encoded.length*4/5));
 }
 
-export function decodePage([alphabet,encoded,radix]:TextPage):unknown{
-  const raw=inflateSync(radix===85?decode85(encoded):unbase64(encoded));
+export function decodePage([alphabet,encoded,radix,size]:TextPage):unknown{
+  const bytes=radix===85?decode85(encoded):unbase64(encoded);
+  // One extra byte detects undersized metadata even when inflateSync
+  // truncates to the supplied buffer. Older pages have no size hint.
+  const raw=size===undefined?inflateSync(bytes):inflateSync(bytes,{out:new Uint8Array(size+1)});
+  if(size!==undefined&&raw.length!==size)throw Error('Incorrect text page size');
   if(!alphabet)return JSON.parse(new TextDecoder().decode(raw));
-  const utf16=new Uint8Array(raw.length*2);
-  for(let i=0;i<raw.length;i++){
-    const code=alphabet.charCodeAt(raw[i]);
-    utf16[i*2]=code;
-    utf16[i*2+1]=code>>>8;
-  }
-  return JSON.parse(new TextDecoder('utf-16le').decode(utf16));
+
+  // Keep UTF-16 code units (including surrogate pairs) in native byte order.
+  const table=new Uint16Array(alphabet.length);
+  for(let i=0;i<alphabet.length;i++)table[i]=alphabet.charCodeAt(i);
+  const utf16=new Uint16Array(raw.length);
+  for(let i=0;i<raw.length;i++)utf16[i]=table[raw[i]];
+  const little=new Uint8Array(Uint16Array.of(1).buffer)[0];
+  return JSON.parse(new TextDecoder(little?'utf-16le':'utf-16be').decode(utf16));
+}
+
+// Only workshopBrief reads this private index, by campaign ID. Orders
+// without a custom prompt simply fall through to their catalog brief.
+export function readBriefs(first:Record<string,string>,rest:TextPage){
+  let later:Record<string,string>|undefined;
+  return new Proxy(first,{
+    get(table,key){
+      if(typeof key!=='string'||!key.startsWith('IA-')||key<='IA-0008')return Reflect.get(table,key);
+      return (later??=decodePage(rest) as Record<string,string>)[key];
+    }
+  });
 }
 
 // Reading a route title during map setup must not inflate a single tip.
