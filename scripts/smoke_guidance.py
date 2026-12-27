@@ -140,6 +140,27 @@ def verify_alternative(browser, url, width):
     assert 'Цель мастера выполнена' in page.locator('#inspect').inner_text()
     page.reload()
     assert 'Цель мастера выполнена' in page.locator('#inspect').inner_text()
+    # Compare the two-plate first proof with a one-plate master solution.
+    before = page.evaluate('JSON.stringify(localStorage)')
+    play('compare', 'first-print')
+    pair = page.locator('#enlarged')
+    assert '2/2' in pair.inner_text() and '1/1' in pair.inner_text()
+    assert pair.locator('.clue').count() == 0
+    assert page.locator('#layers button').count() == 3
+    page.locator('#layers button').nth(1).click()
+    assert pair.locator('.clue').count() > 0
+    assert pair.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    play('first-print')
+    assert page.locator('#layers button').count() == 2
+    assert 'Образец заказа' in pair.inner_text()
+    play('close-proof')
+    assert page.evaluate('JSON.stringify(localStorage)') == before
+    play('restart', 'compare', 'first-print')
+    assert 'чистый лист' in pair.inner_text() and '2/2' in pair.inner_text()
+    play('play-layers','first-print')
+    assert page.locator('#play-layers').get_attribute('aria-pressed') == 'false'
+    assert not page.locator('#sequence').is_visible()
+    play('close-proof')
     assert not page.locator('#warning').inner_text()
     assert not errors, errors
     page.close()

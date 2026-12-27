@@ -171,3 +171,17 @@
   .city {filter:drop-shadow(0 3px 2px #25161d22)}
   .city .sun-disc {filter:drop-shadow(0 0 5px #ffab5666)}
 }
+
+#press-machine {width:1.48rem;height:1.48rem;overflow:visible}
+#press-spindle {transform-origin:16px 3px}
+#medal-glint {transform-origin:31px 10px}
+#stamp {border-radius:5px;position:relative}
+#stamp::before,#stamp::after {content:"✦";font-size:.78em;margin:0 .2rem}
+@media (forced-colors:none) {
+  #press:enabled{background:linear-gradient(169deg,#c24b2e,#a1321d 65%);box-shadow:inset 0 1px 0 #ffa778,0 3px #742612}
+  #press:hover:enabled {background:linear-gradient(150deg,#ae3620,#842518)}
+  #press:active:enabled {box-shadow:inset 0 2px 6px #4c171b}
+  #press:enabled #press-head {color:#ffe3a5}
+  #medal svg {filter:drop-shadow(0 2px 1px #43140945)}
+}
+@media(max-width:525px){#press-machine{width:1.2rem;height:1.2rem}}

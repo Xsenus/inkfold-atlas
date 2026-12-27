@@ -8,6 +8,9 @@ import './exhibit.css';
 import './lens.css';
 import './bindery.css';
 import './clockwork.css';
+import './shadow.css';
+import './album-search.css';
+import {mountShadow} from './shadow-view.js';
 import {mountClock} from './clockwork-view.js';
 import './hand-roll.css';
 import {mountBinding} from './bindery.js';
@@ -322,15 +325,16 @@ export function startGame(catalog:Campaign){
   const glass=mountGlass(safeStore,tab,sound,motion,updatePortal);
   const clock=mountClock(catalog,safeStore,tab,sound,motion,updatePortal,
     (entry,entered)=>openLevel(entry,undefined,entered));
+  const theatre=mountShadow(safeStore,tab,sound,motion,updatePortal);
   const binding=mountBinding(catalog,safeStore,tab,sound,motion,updatePortal);
   const roller=mountRoller(sheet,sound,motion,()=>{
     if(!selected||btn('press').disabled)return null;
     return {level:level(),before:cells,move:{id:selected,turn}};
   },move=>printMove(move,false,undefined,true));
   function resumePuzzle(){
-    if(!clock.resume()&&!binding.resume()&&!glass.resume())folio.resume();
+    if(!theatre.resume()&&!clock.resume()&&!binding.resume()&&!glass.resume())folio.resume();
   }
-  function playing(){return clock.playing()||binding.playing()||glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
+  function playing(){return theatre.playing()||clock.playing()||binding.playing()||glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
   function updatePortal(){
     if(__INKFOLD_YANDEX__)portal?.update(playing());
   }
@@ -625,7 +629,7 @@ export function startGame(catalog:Campaign){
     stopReplay=showProof(compare,level(),moves(),fixed(),(sheet,back)=>{
       motion.layer(sheet,back);
       void sound.play('peel');
-    });
+    },studio.active?undefined:s.album[s.levelId]);
     motion.compare();
     void sound.play('compare');
     updatePortal();

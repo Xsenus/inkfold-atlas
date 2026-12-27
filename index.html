@@ -391,7 +391,12 @@
       <div class="actions">
         <button id="rotate" aria-describedby="inspect"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg>Повернуть</button>
         <button id="press" aria-describedby="inspect" class="primary">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 17v4m14-4v4M4 13h16v3H4zM10 12V8L8 5a4 4 0 0 1 8 0l-2 3v4"/></svg>Опустить пресс</button>
+          <svg class="icon" id="press-machine" aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M3 29H29M6 28V9H26V28M4 9V6H28V9ZM10 26H22"/>
+            <g id="press-head"><path d="M14 6V15H18V6M9 16H23V20H9Z" fill="currentColor"/>
+              <g id="press-spindle"><path d="M8 3H24"/><circle cx="7" cy="3" r="1.3"/><circle cx="25" cy="3" r="1.3"/></g>
+            </g>
+          </svg>Опустить пресс</button>
       </div>
       <div class="actions secondary">
         <button id="undo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10q7 0 7 7v2"/></svg>Отменить ход</button>
@@ -402,7 +407,10 @@
           <path d="M11 23 4 46l10-4 5 6 4-24 4 24 5-6 9 4-7-24" fill="#ab3e25"/>
           <path d="M22 0l6 4 8 1 2 7 5 7-4 6-2 8-8 1-7 4-7-4-8-1-2-8-4-6 5-7 2-7 8-1Z" fill="#e9b14c" stroke="#70431d"/>
           <circle cx="22" cy="19" r="13" fill="#ffe6a1" stroke="#70431d"/>
+          <circle cx="22" cy="19" r="15" stroke="#733404" fill="none" stroke-dasharray="1 3"/>
+          <path fill="none" stroke="#ffdc86" stroke-width="1.5" d="M14 32L10 42M30 32L34 42"/>
           <path fill="#804322" d="m22 8 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+          <path id="medal-glint" d="M31 3L32 9L38 10L32 11L31 17L30 11L24 10L30 9Z" fill="#fffde0"/>
         </svg>Знак мастера</span>
         <span id="stamp" hidden>Принято</span>
         <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p>
@@ -490,6 +498,83 @@
         <a id="save-print" download>Скачать афишу · SVG</a>
         <div id="print-strip" role="group" aria-label="Соседние афиши"></div>
         <label id="shelf">Перейти к серии<select id="print-select"></select></label>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="shadow-room" aria-labelledby="shadow-heading">
+    <div class="shadow-marquee">
+      <div><h2 id="shadow-heading">Театр теней</h2><span id="shadow-score"></span></div>
+      <button id="shadow-sound" aria-label="Звук"></button>
+      <button id="shadow-close" aria-label="Закрыть театр">Закрыть</button>
+    </div>
+    <div class="shadow-desk">
+      <div class="shadow-controls">
+        <button id="shadow-prev" aria-label="Предыдущая сцена">←</button>
+        <select id="shadow-list" aria-label="Сцена и техника освещения"></select>
+        <button id="shadow-forward" aria-label="Следующая сцена">→</button>
+      </div>
+      <div class="shadow-layout">
+        <div class="shadow-stage">
+          <svg class="shadow-sky" viewBox="0 0 480 122" aria-hidden="true">
+            <defs>
+              <radialGradient id="shadow-halo"><stop stop-color="#fff6bb"/><stop offset=".42" stop-color="#ffa97a" stop-opacity=".65"/><stop offset="1" stop-color="#f27363" stop-opacity="0"/></radialGradient>
+              <linearGradient id="shadow-fold"><stop stop-color="#431831"/><stop offset=".42" stop-color="#bd4952"/><stop offset=".66" stop-color="#7a263c"/><stop offset="1" stop-color="#491c36"/></linearGradient>
+              <path id="shadow-star" d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z"/>
+              <g id="shadow-velvet">
+                <path fill="#9d3543" d="M0 0H188Q175 19 147 25Q118 29 106 43Q82 71 58 79L37 81L28 122H0Z"/>
+                <path fill="url(#shadow-fold)" d="M0 0H46Q46 34 30 79L26 122H0Z"/>
+                <path fill="url(#shadow-fold)" d="M40 0H98Q76 55 32 80L17 122H7L24 78Q36 40 40 0Z"/>
+                <path fill="url(#shadow-fold)" d="M91 0H143Q98 58 38 76Q82 35 91 0Z"/>
+                <path d="M0 77Q68 98 110 31Q147 39 188 0M4 83Q73 100 112 37Q148 46 194 0" fill="none" stroke="#e7b071" stroke-width="2"/>
+                <path stroke="#fbd899" fill="none" d="M109 35V57M106 60L109 55L112 60ZM29 82Q46 96 27 105"/>
+              </g>
+              <g id="shadow-light">
+                <path stroke="#d4916a" d="M0 0V37"/>
+                <circle cy="50" r="40" fill="url(#shadow-halo)"/>
+                <path d="M0 32L11 41L7 58L0 62L-7 58L-11 41Z" fill="#ffe595" stroke="#b66836" stroke-width="2"/>
+                <path d="M0 32L4 41L3 58L0 62L-3 58L-4 41ZM-12 41H12M-8 58H8M0 62V74" fill="none" stroke="#c37346"/>
+              </g>
+            </defs>
+            <circle cx="240" cy="54" r="106" fill="url(#shadow-halo)"/>
+            <circle cx="240" cy="54" r="37" fill="#ffdc96"/>
+            <g id="shadow-twinkle" fill="#fff0ac">
+              <use href="#shadow-star" x="81" y="80"/><use href="#shadow-star" x="181" y="43"/>
+              <use href="#shadow-star" x="299" y="20"/><use href="#shadow-star" x="361" y="63"/>
+              <use href="#shadow-star" x="194" y="18"/><use href="#shadow-star" x="397" y="83"/>
+            </g>
+            <g id="shadow-bird">
+              <g id="shadow-wing"><path fill="#582540" d="M240 58Q221 26 191 34L205 40L199 43L216 47L211 49L233 61Z"/></g>
+              <path fill="#291932" d="M261 47L250 47Q248 40 239 46L230 56Q216 63 198 58L209 67L200 75Q240 69 245 54L250 49Z"/>
+              <circle cx="245" cy="46" r="1.6" fill="#ffde99"/>
+              <path fill="#331b37" d="M243 56Q232 65 225 83L233 78L233 85Q245 70 243 56Z"/>
+            </g>
+            <g id="shadow-west"><use href="#shadow-light" x="145" y="14"/></g>
+            <g id="shadow-east"><use href="#shadow-light" x="335" y="6"/></g>
+            <path fill="#a35556" d="M0 118L60 91L77 101L127 71L159 96L191 78L226 108L305 75L328 85L378 70L480 116V122H0Z"/>
+            <path fill="#401e39" d="M0 112Q45 89 114 106V94H121V75L129 64L137 75V97L156 100Q201 90 243 109Q310 86 357 98V91L365 84L374 91V103Q415 95 480 115V122H0Z"/>
+            <path fill="#ffcd80" d="M125 76H132V81H125ZM126 86H131V95H126ZM363 93H368V99H363Z"/>
+            <use href="#shadow-velvet"/><use href="#shadow-velvet" transform="translate(480 0) scale(-1 1)"/>
+          </svg>
+          <div class="shadow-stands">
+            <figure><div id="shadow-goal"></div><figcaption>Эскиз</figcaption></figure>
+            <figure><div id="shadow-sheet"></div><figcaption>На сцене</figcaption></figure>
+          </div>
+          <p id="shadow-line" aria-live="polite"></p>
+        </div>
+        <div class="shadow-rack">
+          <small id="shadow-chapter"></small>
+          <h3 id="shadow-title" tabindex="-1"></h3>
+          <p id="shadow-rule"></p>
+          <div id="shadow-lamps" role="group" aria-label="Заслонки"></div>
+          <div class="shadow-record"><span id="shadow-steps"></span><span id="shadow-min"></span><span id="shadow-best"></span></div>
+          <p id="shadow-live" role="status"></p>
+          <div class="shadow-keys">
+            <button id="shadow-undo">Отмена</button><button id="shadow-redo">Повтор</button>
+            <button id="shadow-reset">Сначала</button><button class="primary" id="shadow-hint">Подсказка</button>
+            <button class="primary" id="shadow-next" hidden>Дальше →</button>
+          </div>
+          <p id="shadow-warning" role="alert"></p>
+        </div>
       </div>
     </div>
   </dialog>
@@ -834,6 +919,7 @@
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="more" d="M10 7v6"/></svg>
       </button>
     </div>
+    <button id="first-print" aria-pressed="false" hidden>Сравнить с первым оттиском</button>
     <div id="enlarged"></div>
     <div id="sequence" hidden>
       <div class="playbar"><p id="layer-description" aria-live="polite"></p>
@@ -873,6 +959,7 @@
     <progress id="progress" aria-label="Принятые заказы"></progress>
     <div class="medal-bar">
       <span id="master-total"></span>
+      <button id="shadow-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 9 12 4 20 9 17 19H7ZM3 9H21M12 4V1M12 19V23M11 9V19M14 9V19"/></svg>Театр теней</button>
       <button id="clock-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="13" r="9"/><path d="M10 1h4m-2 0v3M6 6 4 4m14 2 2-2m-8 4v5l4 2"/></svg>Часовая мастерская</button>
       <button id="poster-open" aria-haspopup="dialog">Коллекция афиш →</button>
       <button id="master-find">Найти цель мастера →</button>

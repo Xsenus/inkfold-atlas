@@ -53,17 +53,17 @@ function repeatNoise(t) {
 test('gestures have bounded non-silent mono samples and reuse a small cache', async () => {
   const {sound, played, active, contexts} = fixture();
   const cues = ['select','select','rotate','rotate','press','win','undo','hint','page','page','page','toggle'];
-  for (const cue of [...cues, ...cues]) {
+  for (const cue of [...cues, ...cues, ...cues]) {
     await sound.play(cue);
     assert.equal(active.size, 1);
     [...active][0].onended();
     assert.equal(active.size, 0);
   }
   assert.equal(contexts.length, 1);
-  assert.equal(new Set(played).size, cues.length);
+  assert.equal(new Set(played).size, cues.length + 3);
   let bytes = 0;
   for (const [i, buffer] of played.slice(0, cues.length).entries()) {
-    assert.equal(played[i + cues.length], buffer);
+    assert.equal(played[i + 2 * cues.length], buffer);
     const pcm = buffer.getChannelData(0);
     bytes += pcm.byteLength;
     assert.equal(buffer.channels, 1);
@@ -78,16 +78,16 @@ test('gestures have bounded non-silent mono samples and reuse a small cache', as
 test('ink-specific sounds, comparison and archive occupy a bounded, reusable cache', async () => {
   const {sound, played} = fixture();
   const playAll = async () => {
-    for (const cue of ['select', 'rotate', 'press', 'win', 'master', 'journey', 'select', 'rotate']) {
+    for (const cue of ['select', 'rotate', 'press', 'win', 'master', 'journey', 'select', 'rotate', 'press']) {
       for (const ink of ['B', 'O', 'K']) await sound.play(cue, ink);
     }
-    for (const cue of ['undo','hint','toggle','compare','shelve','restore','map','page','page','page'])
+    for (const cue of ['undo','hint','undo','hint','toggle','compare','shelve','restore','map','page','page','page'])
       await sound.play(cue);
   };
   await playAll();
   const unique = new Set(played);
-  assert.equal(unique.size, 34);
-  assert.equal(played.reduce((bytes, b) => bytes + b.length * 4, 0), 1326240);
+  assert.equal(unique.size, 39);
+  assert.equal(played.reduce((bytes, b) => bytes + b.length * 4, 0), 1453920);
   for (const b of unique) {
     const pcm = b.getChannelData(0);
     assert.ok(pcm.every(v => Math.abs(v) <= .29));
@@ -95,12 +95,12 @@ test('ink-specific sounds, comparison and archive occupy a bounded, reusable cac
     assert.ok(Math.abs(pcm[0]) < .001 && Math.abs(pcm.at(-1)) < .001);
   }
   // Compare isolated resonances after the noisy attack, not random friction.
-  for (const [cue, ms] of [48, 112, 185, 185, 185, 185, 48, 112].entries()) {
+  for (const [cue, ms] of [48, 112, 185, 185, 185, 185, 48, 112, 185].entries()) {
     const timbres = played.slice(3*cue, 3*cue+3).map(b => b.getChannelData(0).slice(ms*24, ms*24+30).join());
     assert.equal(new Set(timbres).size, 3);
   }
   await playAll();
-  assert.equal(played.length, 68);
+  assert.equal(played.length, 78);
   assert.ok(played.every(b => unique.has(b)));
 });
 
@@ -866,4 +866,56 @@ test('clock detents alternate by ink, respect the effects level and reuse buffer
     return p.join();
   });
   assert.equal(new Set(prints).size,6);
+});
+
+test('the shutters and press keep independent takes with a fixed impact time', async t => {
+  const reset=repeatNoise(t);
+  const {sound,played}=fixture();
+  for(const cue of ['shutter','press','undo','hint']){
+    const colors=cue==='shutter'||cue==='press'?'BOK':'B';
+    const n=colors.length;
+    for(const ink of colors.repeat(3)){
+      reset(731);
+      await sound.play(cue,ink);
+    }
+    const clips=played.slice(-3*n);
+    const voices=new Set();
+    for(let i=0;i<2*n;i++){
+      const b=clips[i], p=b.getChannelData(0);
+      assert.equal(b.numberOfChannels,1);
+      assert.ok(p.every(x=>Math.abs(x)<.29));
+      voices.add(p.join());
+      if(i<n)assert.equal(clips[i+2*n],b);
+      if(cue==='shutter'){
+        assert.equal(b.length,174*24);
+        assert.ok(p.slice(97*24,105*24).some(x=>Math.abs(x)>.06));
+      }
+      if(cue==='press'&&i>=n)
+        assert.deepEqual(p.slice(185*24,192*24),clips[i-n].getChannelData(0).slice(185*24,192*24));
+    }
+    assert.equal(voices.size,2*n);
+  }
+});
+
+test('the lantern opens once in stereo or mono and stops on mute or pause', async () => {
+  for(const mode of ['stereo','rejectStereo']){
+    const {sound,contexts,active,played}=fixture(mode);
+    sound.setMix(0,1);
+    await sound.play('shutter');
+    assert.equal(contexts.length,0);
+    sound.setMix(1,1);
+    await sound.play('lantern');
+    const b=played[0], left=b.getChannelData(0);
+    assert.deepEqual([b.length,b.numberOfChannels],[840*24,mode==='stereo'?2:1]);
+    if(mode==='stereo')assert.ok(left.some((x,i)=>Math.abs(x-b.getChannelData(1)[i])>.02));
+    assert.ok(left.slice(705*24).some(x=>Math.abs(x)>.005));
+    sound.setMix(0,1);
+    assert.equal([...active][0].end,contexts[0].currentTime+.04);
+    sound.setMix(1,1);
+    const pending=sound.play('lantern');
+    window.dispatchEvent(new Event('xsen-channel-pause'));
+    await pending;
+    assert.equal(played.length,1);
+    assert.equal(active.size,0);
+  }
 });

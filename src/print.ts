@@ -80,6 +80,40 @@ export function workshopMotion(sheet: HTMLElement) {
         {transform:'rotate('+to+'deg)'}
       ],280,0,'cubic-bezier(.21,.78,.47,1)');
     },
+    // Shadows settle as individual paper shutters. Leave the painted scene
+    // underneath each keyframe, so pause or reduced motion can cancel safely.
+    project(board:HTMLElement,changed:number,won:boolean){
+      cancel();
+      for(let i=0;i<25;i++){
+        if(!(changed&(1<<i)))continue;
+        run(board.children[i],[
+          {transform:'scaleY(.12)',opacity:.35},
+          {transform:'scaleY(1.06)',offset:.74},
+          {transform:'none',opacity:1}
+        ],173,10*(i%5)+6*Math.floor(i/5));
+      }
+      for(const side of ['west','east']){
+        const direction=side==='west'?1:-1;
+        run(document.getElementById('shadow-'+side),[0,1,-.43,.16,0].map(v=>({
+          transform:'rotate('+(v*direction*(won?11:5))+'deg)'
+        })),won?1000:530,0,'ease-in-out');
+      }
+      if(!won)return;
+      run(document.getElementById('shadow-bird'),[
+        {transform:'translate(-114px,22px) rotate(-9deg)',opacity:0},
+        {transform:'translate(-62px,-6px) rotate(4deg)',opacity:1,offset:.42},
+        {transform:'none'}
+      ],1120,55);
+      run(document.getElementById('shadow-wing'),[1,-.7,1,-.5,1,-.2,1].map(y=>({
+        transform:'scaleY('+y+')'
+      })),1060,60,'ease-in-out');
+      run(document.getElementById('shadow-twinkle'),[
+        {opacity:.3},{opacity:1},{opacity:.5},{opacity:1}
+      ],930);
+      run(document.getElementById('shadow-line'),[
+        {opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}
+      ],360,160);
+    },
     illuminate(board:HTMLElement){
       run(board.querySelector('.rose-flash'),[
         {opacity:0,transform:'scale(.1)'},{opacity:.58,offset:.36},
@@ -180,6 +214,17 @@ export function workshopMotion(sheet: HTMLElement) {
         {transform:'none'}, {offset:.6, transform:'translateY(3px) scale(.975)'},
         {offset:.92, transform:'translateY(-1px) scale(1.005)'}, {transform:'none'}
       ], 265);
+      if(!manual){
+        // Match the lever contact to the press sample at 160 ms.
+        run(document.getElementById('press-head'),[
+          {transform:'none'},{transform:'translateY(5px)',offset:.5},
+          {transform:'translateY(5px)',offset:.61},{transform:'none'}
+        ],320,0,'linear');
+        run(document.getElementById('press-spindle'),[
+          {transform:'scaleX(1)'},{transform:'scaleX(.09)',offset:.24},
+          {transform:'scaleX(1)',offset:.5},{transform:'scaleX(.09)',offset:.8},{transform:'scaleX(1)'}
+        ],320,0,'linear');
+      }
       const pass=!manual&&run(sheet.querySelector('.brayer'), [
         {transform:'translateY(0)',opacity:0}, {opacity:1,offset:.09},
         {opacity:1,offset:.91}, {transform:'translateY(900%)',opacity:0}
@@ -273,6 +318,10 @@ export function workshopMotion(sheet: HTMLElement) {
         if(scene==='2')document.querySelectorAll('.glints use').forEach((star,i)=>
           run(star,[{opacity:1},{opacity:.12},{opacity:1}],415,195+i*100));
       }
+      if(success)run(document.querySelector('#medal:not([hidden]) #medal-glint'),[
+        {opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.6)',offset:.45},
+        {opacity:1,transform:'none'}
+      ],425,515);
       if(success)run(document.querySelector('#medal:not([hidden]) svg'),[
         {transform:'translateY(-12px) rotate(-20deg) scale(.6)',opacity:0},
         {transform:'translateY(2px) rotate(8deg)',opacity:1,offset:.65},

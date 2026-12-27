@@ -77,6 +77,18 @@ TRACE = r"""async mode=>{
    if(checks[label].finished!==spans.length) throw Error(label+' incomplete');
    if(state().coats||logs.some(x=>x.a.playState==='running'))throw Error('leak after '+label);
  }
+ await action('stage',()=>press('shadow-open'),[210]);
+ press('shadow-hint');
+ await action('spotlights and wings',()=>press('.shadow-tip'),[173,1000,1120,1060,930,360]);
+ await action('rewind stage',()=>press('shadow-undo'),[173,530]);
+ await action('encore',()=>press('shadow-redo'),[173,1000,1120,1060,930,360]);
+ if(normal){
+    press('shadow-undo');
+    window.dispatchEvent(new Event('xsen-channel-pause'));
+    if(logs.some(x=>x.a.playState==='running'))throw Error('stage pause');
+ }
+ const stageClosed=new Promise(resolve=>by('shadow-room').addEventListener('close',resolve,{once:true}));
+ press('shadow-close');await stageClosed;
  await action('clock gallery',()=>press('clock-open'),[210]);
  press('clock-hint');
  await action('clockwork',()=>press('.clock-tip'),[140,280,850]);
@@ -96,7 +108,7 @@ TRACE = r"""async mode=>{
  await action('locate ink',()=>press('lens-next'),[140]);
  await action('fit stamp',()=>press('.lens-report button'),[110]);
  await action('ink trial',()=>press('try-print'),[195]);
- await action('first print',()=>press('trial-press'),[265,240,395,860,1010,195,485]);
+ await action('first print',()=>press('trial-press'),[265,240,395,860,1010,195,485,320]);
  await action('poster reveal',()=>press('poster-win'),[520]);
  press('exhibit-close');
  await action('street',()=>press('next'),[910,215]);
@@ -106,7 +118,7 @@ TRACE = r"""async mode=>{
  },[140,190,395]);
  if(state().coats||logs.some(x=>x.element.classList.contains('brayer')))throw Error('double roll');
  await action('manual undo',()=>press('undo'),[215]);
- await action('press',()=>press('press'),[240,265,395]);
+ await action('press',()=>press('press'),[240,265,395,320]);
  await action('undo',()=>press('undo'),[215]);
  press('p-tower');press('press');press('p-square');press('press');
  await action('proof',()=>press('compare'),[175]);

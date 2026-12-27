@@ -58,12 +58,21 @@ jobs:
       - name: Check the clock prints at 320 and 1280 pixels
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_clockwork.py --channel chrome --report evidence
+      - name: Play the shadow theatre at 320 and 1280 pixels
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python -Bu scripts/smoke_shadow.py --channel chrome --report evidence
       - name: Motion, sound and accessible controls
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: |
           python -Bu scripts/smoke_motion.py --channel chrome --report evidence/animation.json
           python -Bu scripts/smoke_soundscape.py --channel chrome
           python -Bu scripts/smoke_hand_roll.py --channel chrome
+      - name: Search the album, handle failed saves and recover a draft
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python -Bu scripts/smoke_album_search.py --channel chrome
+      - name: Check album bounds with 1000 synthetic orders
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: SMOKE_CHANNEL=chrome python -Bu scripts/smoke_scale.py
       - name: Play the special collections
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: |

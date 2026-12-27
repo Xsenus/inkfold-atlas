@@ -7,7 +7,7 @@ const lengths = {
   slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
   lift: 88, settle: 138, reveal: 960,
   binding: 560, leaf: 105, swap: 260, bound: 590, // The cover closes after the last swap.
-  grip: 82, roller: 72, detent: 120,
+  grip: 82, roller: 72, detent: 120, shutter: 174, lantern: 840,
   poster: 735, proof: 185, peel: 265, collect: 135,
   glass: 250, align: 445, illuminate: 1135,
 };
@@ -15,9 +15,9 @@ type Cue = keyof typeof lengths;
 type Direction = 'left' | 'right' | 'up' | 'down';
 const colored = new Set<Cue>([
   'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
-  'leaf', 'swap', 'grip', 'roller', 'detent',
+  'leaf', 'swap', 'grip', 'roller', 'detent', 'shutter',
 ]);
-const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2, detent: 2};
+const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2, detent: 2, shutter: 2, press: 2, undo: 2, hint: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer, channel = 0) {
@@ -119,7 +119,7 @@ function soundBuffer(ac: AudioContext, length: number, stereo: boolean, rate: nu
 
 function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction, sizeOrRow: number) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
-  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate' || cue === 'reveal', 24000);
+  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate' || cue === 'reveal' || cue === 'lantern', 24000);
   const {pcm, strike, rub, sweep, flex, pane} = instruments(buffer);
   const {latch, bed, grain, touch} = inks[ink];
   switch (cue) {
@@ -129,6 +129,30 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       strike(variation ? 18 : 12, 70, latch, variation ? .123 : .15);
       strike(variation ? 34 : 27, 32, latch * 2.54, variation ? .044 : .065);
       if (variation) strike(6, 76, bed * 1.72, .076);
+      break;
+    case 'shutter':
+      // A small spring frees the coloured slide. Two leaves meet the stop.
+      strike(0, 45, latch * 1.24, .078);
+      rub(6, 108, grain * .7, touch * .096);
+      flex(9, 106, 137, 348 + latch * .3, .077, .38);
+      for (const t of variation ? [23, 62] : [16, 48]) rub(t, 23, .55, .082);
+      strike(97, 73, bed * 1.85, .117);
+      pane(variation ? 111 : 105, 62, 589 + latch, .034);
+      break;
+    case 'lantern':
+      // The main iris opens, a draught lifts the paper and the lens settles.
+      strike(0, 64, 356, .114);
+      flex(4, 194, 146, 435, .098, .38);
+      for (const t of [22, 62, 91, 114, 133, 149]) rub(t, 42, .43, .089);
+      strike(155, 193, 142, .137);
+      rub(72, 744, .091, .176);
+      flex(202, 412, 429, 123, .124);
+      strike(462, 286, 164, .101);
+      if (buffer.numberOfChannels === 2) buffer.getChannelData(1).set(pcm);
+      pane(163, 198, 932, .048, -.18);
+      pane(182, 245, 823, .052, .18);
+      pane(475, 355, 581, .062, -.16);
+      pane(489, 262, 1217, .036, .23);
       break;
     case 'detent':
       // Two pawls pick up the next tooth. A felt stop damps the axle.
@@ -353,7 +377,12 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
     case 'win':
     case 'master':
     case 'journey':
-      strike(0, 67, 367, .11);
+      strike(0, 67, 367, variation ? .082 : .11);
+      if (variation) {
+        // The second stroke takes up a little play before the roller bites.
+        strike(12, 63, latch * .74, .084);
+        flex(31, 115, bed * 1.87, bed, .069);
+      }
       // Keep the press timing fixed. The pigments respond differently
       // both under the rolling cylinder and as the paper separates.
       if (ink === 'B') {
@@ -375,7 +404,7 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       rub(137, 44, grain, .21 * touch);
       strike(160, 148, bed, .21);
       strike(166, 93, 275, .12);
-      strike(244, 61, latch, .09);
+      strike(variation ? 236 : 244, 61, latch, .09);
       if (cue !== 'press') {
         rub(231, 160, .53, .09);
         strike(270, 500, 652, .092);
@@ -405,8 +434,8 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       break;
     case 'undo':
       rub(0, 164, .7, .14);
-      for (const t of [18, 63, 97, 120, 137, 152]) rub(t, 18, .94, .18);
-      strike(166, 67, 302, .106);
+      for (const t of variation ? [9, 56, 88, 114, 134, 149] : [18, 63, 97, 120, 137, 152]) rub(t, 18, .94, .18);
+      strike(166, 67, variation ? 254 : 302, .106);
       break;
     case 'page':
       rub(0, 155 + variation * 16, .75, .14);
@@ -489,8 +518,8 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       break;
     case 'hint':
       rub(0, 60, .57, .12);
-      strike(28, 74, 964, .081);
-      strike(85, 80, 964, .052);
+      strike(variation ? 16 : 28, 74, 964, variation ? .063 : .081);
+      strike(85, 80, 964, variation ? .074 : .052);
       break;
     case 'toggle':
       strike(0, 70, 588, .119);
