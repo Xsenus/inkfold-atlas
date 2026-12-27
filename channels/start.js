@@ -5,13 +5,25 @@
   const bridge=window.vkBridge
   let timer
   try{
-    let hidden=false
+    let hidden=false, previous=null
     const visibility=()=>{
       const paused=hidden||document.hidden
+      if(paused&&!document.body.inert)previous=document.activeElement
       document.body.inert=paused
+      // showModal() escapes ancestor inertness. Keep the user's selection on pause.
+      for(const dialog of document.querySelectorAll('dialog[open]'))dialog.inert=paused
       // A native bridge may hide the game while the document is still visible.
       if(paused)window.dispatchEvent(new Event('xsen-channel-pause'))
+      else if(previous){
+        if(previous.isConnected)previous.focus({preventScroll:true})
+        previous=null
+      }
     }
+    // Also block Escape/back and queued activations during a native pause.
+    function preventWhilePaused(event){
+      if(document.body.inert){event.preventDefault();event.stopImmediatePropagation()}
+    }
+    for(const name of ['click','keydown','submit','cancel'])document.body.addEventListener(name,preventWhilePaused,true)
     bridge.subscribe(({detail})=>{
       if(detail.type==='VKWebAppViewHide')hidden=true
       else if(detail.type==='VKWebAppViewRestore')hidden=false

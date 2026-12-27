@@ -139,13 +139,28 @@ def controls_ready_and_pause(frame,_):
     assert read_save(frame)==before
 
 
-def solved_reload_and_replay(frame,_):
+def solved_reload_and_replay(frame,page):
     expect_last(frame,"start")
     frame.locator("#press").press("Enter")
     expect_last(frame,"stop")
     done=read_save(frame)
     assert done and state(frame)==["init","ready","start","stop"]
-    emit(frame,PAUSE);emit(frame,RESUME)
+    frame.locator("#compare").click()
+    proof,close=frame.locator("#proof"),frame.locator("#close-proof")
+    expect(close).to_be_focused()
+    emit(frame,PAUSE);disabled(frame)
+    expect(proof).to_have_attribute("inert","")
+    close.dispatch_event("click")
+    page.keyboard.press("Escape")
+    expect(proof).to_be_visible()
+    hidden(frame,True);emit(frame,RESUME)
+    expect(proof).to_have_attribute("inert","")
+    hidden(frame,False);playable(frame)
+    expect(proof).not_to_have_attribute("inert","")
+    expect(close).to_be_focused()
+    close.click()
+    expect(proof).to_be_hidden()
+    assert read_save(frame)==done
     assert state(frame)==["init","ready","start","stop"]
     # Real iframe navigation preserves origin and reloads the same saved order.
     frame.goto(frame.url)
@@ -214,13 +229,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist",type=Path,required=True)
     parser.add_argument("--report",type=Path,required=True)
+    parser.add_argument("--channel",choices=("msedge","chromium"),default="msedge")
     args=parser.parse_args()
     files={p.relative_to(args.dist).as_posix():p.read_bytes() for p in args.dist.rglob("*") if p.is_file()}
     assert len(files)==4 and "index.html" in files and "sdk.js" not in files
     assert b"<main inert>" in files["index.html"]
     hashes={f:hashlib.sha256(data).hexdigest() for f,data in sorted(files.items())}
     with host(files) as origin,sync_playwright() as p:
-        browser=p.chromium.launch(channel="msedge",headless=True,args=[
+        browser=p.chromium.launch(channel=args.channel,headless=True,args=[
           "--mute-audio","--disable-background-networking","--disable-component-update",
           "--disable-sync","--no-first-run","--no-proxy-server",
           "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
@@ -238,7 +254,7 @@ def main():
                     result={"mock_mode":mode,"scenario":flow.__name__,"result":"fail","error":str(error)[:900]}
                 results.append(result)
                 print(mode,flow.__name__,result["result"],flush=True)
-            proof={"browser":browser.version,"distribution_sha256":hashes,"results":results,
+            proof={"browser_channel":args.channel,"browser":browser.version,"distribution_sha256":hashes,"results":results,
                    "scope":"synthetic loopback iframe; no live Yandex session or SDK",
                    "note":"visibility and BFCache events are synthesized; iframe reload is real"}
         finally:browser.close()

@@ -12,24 +12,127 @@
     <a href="#workspace">К печатному станку</a><a href="#album-title">К альбому заказов</a>
   </nav>
   <header class="mast">
-    <div class="imprint"><span class="seal" aria-hidden="true">А<span>о</span></span><span>Типография <b>«Атлас»</b></span></div>
-    <div class="toggles" role="group" aria-label="Настройки игры"><button id="pattern" aria-pressed="true">Узоры</button><button id="sound" aria-pressed="false">Звук</button></div>
+    <div class="imprint">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#244e69" d="M2 18 24 30 46 18V30L24 43 2 31Z"/>
+        <path fill="#c54e30" d="M1 14 24 2 47 14 24 26Z"/>
+        <path d="m10 25 14 8 14-8m-23-11 9-5 9 5-9 5Z" stroke="var(--paper)" stroke-width="2.5" fill="none"/>
+      </svg>
+      <h1>Атлас <em>оттисков</em></h1>
+    </div>
+    <div class="toggles" role="group" aria-label="Настройки игры">
+      <button id="pattern" aria-pressed="true" title="Узоры на краске">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11 11 3M3 17 17 3M7 21 21 7M13 21 21 13"/></svg>
+        <span>Узоры</span></button>
+      <button id="sound" aria-pressed="false" title="Звуки мастерской">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="sound-on" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path class="sound-off" d="m17 10 5 5m-5 0 5-5"/></svg>
+        <span>Звук</span></button>
+    </div>
   </header>
-  <section class="intro"><p class="kicker" id="series"></p><h1>Атлас <em>оттисков</em></h1><p>Соберите плакат слоями: выберите пластину, сравните пунктир с образцом и опустите пресс.</p></section>
-  <section class="order" aria-labelledby="title"><p class="kicker" id="issue"></p><h2 id="title"></h2><p id="brief" class="brief"></p></section>
+  <section class="order" aria-labelledby="title">
+    <div class="commission">
+      <p class="kicker"><span id="issue"></span><span id="series"></span></p>
+      <h2 id="title"></h2><p id="brief" class="brief"></p>
+    </div>
+    <svg class="city" viewBox="0 0 472 164" aria-hidden="true">
+      <defs>
+        <pattern id="shading" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+          <path d="M0 0V4" stroke="currentColor" stroke-width="2"/>
+        </pattern>
+        <pattern id="panes" width="11" height="16" patternUnits="userSpaceOnUse">
+          <path fill="var(--paper)" d="M2 3h4v8H2z"/>
+        </pattern>
+        <pattern id="masonry" width="14" height="7" patternUnits="userSpaceOnUse">
+          <path stroke="var(--paper)" stroke-width=".6" d="M0 0h14M7 0v4M0 4h14M1 4v3"/>
+        </pattern>
+        <path id="bird" fill="currentColor" d="M0 1q7-2 12 3Q14-1 24-2 15 1 12 8 8 3 0 1"/>
+        <g id="tree">
+          <path d="M-2 0v-14C-19-12-13-38 0-54c13 16 18 42 2 40V0Z"/>
+          <path d="M0-5v-32M0-22l7-9M0-18l-7-9" fill="none" stroke="var(--paper)" stroke-width="1.4"/>
+        </g>
+        <g id="tram">
+          <path d="m6 0 5-5h57l6 5zM24-4l15-11 14 11m-32-11h35" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path fill="var(--sun)" d="M0 0h79v24H0z"/>
+          <path fill="var(--paper)" d="M3 3h73v10H3zM0 16h79v1H0z"/>
+          <path stroke="var(--sun)" stroke-width="2" d="M11 3v12m9 0V3m10 0v12m10 0V3m10 0v12m10 0V3m9 0v12"/>
+          <path fill="currentColor" d="M4 24h71v3H4zM-1-2h82v3H-1z"/>
+        </g>
+      </defs>
+      <circle cx="311" cy="74" r="60" fill="var(--sun)"/>
+      <circle cx="311" cy="74" r="60" fill="url(#shading)" opacity=".17"/>
+      <g stroke="var(--paper)" stroke-width="3"><path d="M229 69h64m-76 6h72m58-23h45m-38 6h44"/></g>
+      <g fill="currentColor">
+        <use href="#bird" x="113" y="41"/><use href="#bird" transform="translate(150 31) scale(.7)"/><use href="#bird" transform="translate(166 44) scale(.55)"/>
+        <path fill="var(--far)" d="M28 136 40 119h18v-8l14-10 14 10v-10h17V84h6v16h14l13 9 8-19h16l6-19 9 20h30v26l30-26h20V79h8l4-19 5 19h4v15h20V82l16 9 24-22 13 10V57l8-8 8 8v27l19-11 14 9h34v65H28Z"/>
+        <path fill="url(#shading)" d="M26 146 66 117h25V96l18-9 23 12v42l37-58h25l20 13h54v45h62V89l36-12 20 23h27v46Z"/>
+        <path d="M182 129V58h38v71zM178 60l10-14 13-37 12 37 11 14zM197 13V5h15l-5 4 6 4z"/>
+        <path fill="var(--far)" d="M202 25v31h14zM183 64h6v62h-6z"/>
+        <circle cx="202" cy="76" r="10" fill="var(--paper)"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.8" d="M202 69v7l5 3"/>
+        <path fill="url(#panes)" d="M189 98h28v28h-28z"/>
+        <path d="m215 84 22-18 19 17v42h-41zM116 122V88h21V71h6v16h17l15 13v41z"/>
+        <path fill="var(--far)" d="M119 98h35v29h-35zM219 86h17v36h-17z"/>
+        <path fill="url(#panes)" d="M119 98h35v29h-35zM218 81h35v41h-35z"/>
+        <path d="m352 83 12-27h42l13 26v55h-67zM378 56V37h9v19zM414 129V64l13-20 13 20v65z"/>
+        <path fill="var(--far)" d="M353 85h49v55h-49z"/>
+        <path fill="url(#panes)" d="M355 84h47v56h-47zM418 71h20v60h-20z"/>
+        <path d="M21 136h106v28H93c-1-22-35-22-41 0H0l22-14zM119 121h291v43h-29c-4-41-65-41-71 0h-20c-6-41-66-41-72 0h-21c-7-41-66-41-71 0h-7z"/>
+        <path fill="url(#masonry)" d="M121 126h285v7H121Z"/>
+        <path stroke="var(--paper)" stroke-width="2" d="M117 126h286"/>
+        <path stroke="currentColor" stroke-width="1.5" fill="none" d="M243 76q64 8 135 0m-24-4v49m-97-49v49"/>
+        <use href="#tram" x="267" y="94"/>
+        <use href="#tree" x="94" y="145"/><use href="#tree" transform="translate(65 143) scale(.6)"/>
+        <use href="#tree" transform="translate(405 154) scale(1.45)"/>
+        <use href="#tree" transform="translate(447 151) scale(1.18)"/>
+        <path d="M382 143q38-16 75-3l15 24h-90Z"/>
+        <path d="M0 161h479v3H0zm46-5h37v2H46zm111-4h42v2h-42zm-20 5h37v2h-37zm95-1h34v2h-34zm89-3h45v2h-45zm22 4h35v2h-35z"/>
+      </g>
+    </svg>
+  </section>
   <section class="workspace" id="workspace" tabindex="-1" aria-label="Печатный станок">
     <div class="bench">
       <div class="caption"><h3>Печатный станок</h3><span id="counter"></span></div>
-      <div class="comparison"><figure class="ticket"><div class="paper-sheet" id="target"></div><figcaption>Образец заказа</figcaption></figure>
-        <figure><div class="paper-sheet" id="sheet"></div><figcaption>Ваш оттиск</figcaption></figure></div>
+      <div class="comparison">
+        <figure class="ticket"><div class="paper-sheet" id="target"></div><figcaption>Образец заказа</figcaption></figure>
+        <figure><div class="paper-sheet" id="sheet"></div><figcaption>Ваш оттиск</figcaption></figure>
+      </div>
       <p id="inspect"></p>
     </div>
-    <div class="tools"><h3 class="caption">Печатные пластины</h3><div id="plates"></div>
-      <div class="actions"><button id="rotate" aria-describedby="inspect"><span aria-hidden="true">↻</span> Повернуть</button><button id="press" aria-describedby="inspect" class="primary">Опустить пресс</button></div>
-      <div class="actions secondary"><button id="undo"><span aria-hidden="true">↶</span> Отменить ход</button><button id="hint">Подсказка</button></div>
-      <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p><button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
+    <div class="tools">
+      <div class="caption"><h3>Пластины</h3><span id="pose"></span></div>
+      <div id="plates"></div>
+      <div class="actions">
+        <button id="rotate" aria-describedby="inspect"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg>Повернуть</button>
+        <button id="press" aria-describedby="inspect" class="primary">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 17v4m14-4v4M4 13h16v3H4zM10 12V8L8 5a4 4 0 0 1 8 0l-2 3v4"/></svg>Опустить пресс</button>
+      </div>
+      <div class="actions secondary">
+        <button id="undo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10q7 0 7 7v2"/></svg>Отменить ход</button>
+        <button id="hint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4"/></svg><span id="hint-label">Подсказка</span></button>
+      </div>
+      <div class="response">
+        <span id="stamp" hidden>Принято</span>
+        <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p>
+        <button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="aux">
+        <button id="compare">Сравнить листы</button>
+        <button id="restart" hidden>С начала</button>
+        <a href="#album-title">К альбому ↓</a>
+      </div>
     </div>
   </section>
+  <dialog id="proof" aria-labelledby="proof-title">
+    <div class="caption"><h2 id="proof-title">Сравнение</h2>
+      <button id="close-proof" autofocus>К станку</button></div>
+    <p id="differences"></p>
+    <div id="enlarged"></div>
+  </dialog>
+  <dialog id="switch-order" aria-labelledby="switch-title">
+    <h2 id="switch-title">Перейти к другому заказу?</h2>
+    <p id="switch-info"></p>
+    <div class="actions"><button id="stay" autofocus>Остаться</button><button id="leave" class="primary">Перейти</button></div>
+  </dialog>
   <p id="warning" role="status"></p>
   <div class="draft-offers"><button type="button" id="draft-open" hidden>Восстановить черновик</button><button type="button" id="draft-backup-open" hidden>Резервные черновики</button><p id="draft-status" role="status"></p></div>
 <dialog id="draft-dialog" class="draft-dialog" aria-labelledby="draft-title">
@@ -41,7 +144,9 @@
   <p id="draft-detail" role="status"></p><p id="draft-error" role="status"></p>
   <div class="actions"><button type="button" id="draft-cancel">Отмена</button><button type="button" class="primary" id="draft-apply" disabled>Восстановить выбранный черновик</button></div>
 </dialog>
-  <section class="archive"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><p>Выберите серию и лист. Галочка отмечает принятый отпечаток.</p><nav id="album" aria-label="Альбом заказов"></nav></section>
+  <section class="archive"><div class="album-head"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><span id="total"></span></div>
+    <progress id="progress" aria-label="Принятые заказы"></progress>
+    <nav id="album" aria-label="Альбом заказов"></nav></section>
   <footer><span id="series-footer"></span> · Атлас оттисков</footer>
 </main><script type="module" src="/src/main.ts"></script></body>
 </html>

@@ -9,7 +9,7 @@
     "build:yandex-preview": "tsc --noEmit && vite build --mode yandex-preview --outDir yandex-preview-dist",
     "build:release": "npm run check:release && npm run build -- --outDir release-dist",
     "test": "tsc -p tsconfig.engine.json && node --test tests/*.test.mjs",
-    "check:release": "npm test && node scripts/release.mjs --release",
+    "check:release": "npm test && node scripts/release.mjs --release && node scripts/audit-guidance.mjs",
     "check:manifest": "npm test && node scripts/release.mjs",
     "build:channels": "npm run build:release && node channels/package.mjs",
     "check:channels": "python -B qa/channels.py"

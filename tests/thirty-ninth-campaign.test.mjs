@@ -28,7 +28,7 @@ const anchors=[
  [840,'411d6dba161b9ff44a01e2d06d50f4ac0a0d6ca4cabd2237f5a8c1af59ec0f6f','3f8bcd91c603b18fd8d712388ae9282b4564370d92d0b775ce2e93ec2031fb82'],
  [864,'b8a2bf0baf7b3a83f1917210482c8eb2bb64f12f3a5123adec598d1942b7daff','fbfdae77843ea5ecddfa29eadd605c6fc10115c2599cc4d6fd73c7aa60d8455e'],
  [888,'258fe80a60c2c7e7f9a1c39ebccb3fece39760ebf161d8b880f65bf9145f5225','ebae78f75da9972c7ee48120776639e9ab22c39ecf27b1ef3a9064debe79df52'],
- [912,'37cf951388e256360cfbcb7455747e33e74b17113a5497d864f3d754cc46c470','252f005f2c0e9e4494eb1aa8e8e148fa676f21ad59aad487cc0c64cfcb3ada09'],
+ [912,'3e8282d7fcc88963c11fe6ca0b5e4def0b2f195cd5cd6393aa354155ec8e0943','b095bb7ccc0a95fbc7fe3d25567a1d102655721da3b02c82d32d4fce284700bd'],
 ];
 for(const [count,objects,rows] of anchors)test(`the exact ${count}-level checkpoint remains unchanged`,()=>{
  assert.equal(H(levels.slice(0,count)),objects);

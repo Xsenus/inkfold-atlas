@@ -166,9 +166,10 @@ def run(page,ctx,origin,path,i,j,out):
         finally:other.close()
     else:
         item=level(page,[2,4,6,7,8][i]);recipe=item["verifiedRecipe"];assert len(recipe)>=2
-        print_move(page,recipe[0]);old=slots(page);other=page.locator("#album-IA-0001");events=[]
-        def cancel(dialog):events.append(dialog.type);dialog.dismiss()
-        page.once("dialog",cancel);other.click();assert events==["confirm"] and slots(page)==old
+        print_move(page,recipe[0]);old=slots(page);other=page.locator("#album-IA-0001")
+        other.click();expect(page.locator("#switch-order")).to_be_visible()
+        page.locator("#stay").click();expect(page.locator("#switch-order")).to_be_hidden()
+        assert slots(page)==old
         expect(page.locator("#title")).to_have_text(item["name"]);page.reload()
         expect(undo).to_be_enabled();expect(page.locator("#title")).to_have_text(item["name"])
     common(page)

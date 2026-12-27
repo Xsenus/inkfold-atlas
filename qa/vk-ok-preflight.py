@@ -233,6 +233,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist",type=Path,required=True)
     parser.add_argument("--report",type=Path,required=True)
+    parser.add_argument("--channel",choices=("msedge","chromium"),default="msedge")
     args=parser.parse_args()
     files={p.relative_to(args.dist).as_posix():p.read_bytes() for p in args.dist.rglob("*") if p.is_file()}
     assert set(files)=={"index.html","favicon.svg",*[n for n in files if n.startswith("assets/") and n.endswith((".js",".css"))]}
@@ -242,7 +243,7 @@ def main():
         games={"vk":vk,"ok":ok}
         assert len(set(games.values()))==2
         with serve(page_html(games),frame_shell=True) as shell,sync_playwright() as p:
-            browser=p.chromium.launch(channel="msedge",headless=True,args=[
+            browser=p.chromium.launch(channel=args.channel,headless=True,args=[
                 "--mute-audio","--disable-background-networking","--disable-component-update","--disable-sync",
                 "--no-first-run","--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
             results=[]
@@ -256,7 +257,7 @@ def main():
                     except Exception as error:
                         result={"profile":profile,"scenario":scenario,"result":"fail","error":str(error)[:850]}
                     results.append(result);print(profile,scenario,result["result"],flush=True)
-                report={"browser":browser.version,"distribution_sha256":hashes,"results":results,
+                report={"browser":browser.version,"browser_channel":args.channel,"distribution_sha256":hashes,"results":results,
                         "scope":"loopback-only inert fixture; no actual VK or OK SDK, identity, or native client",
                         "note":"each channel uses its own origin. Browser visibility and Bridge mobile events are synthetic."}
             finally:browser.close()

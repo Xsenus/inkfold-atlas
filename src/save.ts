@@ -20,13 +20,25 @@ const V1_IDS = new Set(['IA-0001','IA-0002','IA-0003','IA-0004','IA-0005']);
 export function fresh(catalog:Level[]):Session {
   return {levelId:catalog[0].id,moves:[],album:{},muted:true,patterns:true,held:[]};
 }
+// One synchronous read or write can inspect the same receipt in both slots,
+// the live album and its new V2 encoding. Never trust a previous operation's
+// results: both the level definitions and the live recipes are mutable.
+function inspection(catalog:Level[]){
+  return {catalog,all:new Map(catalog.map(l=>[l.id,l])),proofs:new Map<Level,Move[]>()};
+}
+type Inspection=ReturnType<typeof inspection>;
 const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const validId=(v:unknown):v is string=>typeof v==='string'&&/^IA-\d{4}$/.test(v);
-function recipe(l:Level,v:unknown):v is Move[] {
-  if(!Array.isArray(v)||v.length>l.plates.length||v.some(m=>!object(m)||typeof m.id!=='string'||!Number.isInteger(m.turn)))return false;
-  try{replay(l,v);return true;}catch{return false;}
+function recipe(l:Level,v:unknown,proofs?:ReadonlyMap<Level,Move[]>):v is Move[] {
+  if(!Array.isArray(v)||v.length>l.plates.length)return false;
+  for(const m of v)if(!object(m)||typeof m.id!=='string'||!Number.isInteger(m.turn))return false;
+  try{
+    // won() already replays the transcript and rejects illegal moves.
+    if(proofs)return sameRecipe(proofs.get(l),v)||won(l,v);
+    replay(l,v);return true;
+  }catch{return false;}
 }
-function restore(l:Level|undefined,record:unknown,complete:boolean):Move[]|null {
+function restore(l:Level|undefined,record:unknown,proofs?:Map<Level,Move[]>):Move[]|null {
   if(!l||!object(record))return null;
   let moves=record.moves;
   if(record.revision!==l.revision){
@@ -34,7 +46,10 @@ function restore(l:Level|undefined,record:unknown,complete:boolean):Move[]|null 
     if(!map||!Array.isArray(moves)||moves.some(m=>!object(m)||typeof m.id!=='string'||!Object.hasOwn(map,m.id)))return null;
     moves=moves.map(m=>({id:map[m.id],turn:m.turn}));
   }
-  return recipe(l,moves)&&(!complete||won(l,moves))?moves:null;
+  if(!recipe(l,moves,proofs))return null;
+  // Only ever cache private values decoded from JSON, never live arrays.
+  proofs?.set(l,moves);
+  return moves;
 }
 const isHeld=(v:unknown):v is Held=>object(v)&&(v.kind==='current'||v.kind==='album'||v.kind==='raw')&&validId(v.id)&&Object.hasOwn(v,'value');
 const heldKey=(h:Held)=>JSON.stringify([h.kind,h.id,h.value]);
@@ -54,37 +69,45 @@ function historicalProofs(s:Session|null,all:ReadonlyMap<string,Level>):Progress
 }
 function combineProgress(preferred:Progress,other:readonly (Progress|null)[],
   all:ReadonlyMap<string,Level>):Progress {
-  const result:Progress={album:{...preferred.album},held:[...preferred.held]};
+  // Usually the live album already contains every proof in both slots.
+  // Copy it only when a missing proof must be added during reconciliation.
+  let album=preferred.album;
+  const held=[...preferred.held];
   for(const source of other){
     if(!source)continue;
-    result.held.push(...source.held);
-    for(const [id,moves] of Object.entries(source.album)){
-      const l=all.get(id);
-      if(l)addProof(result,id,moves,{kind:'album',id,value:{revision:l.revision,moves}});
+    held.push(...source.held);
+    for(const id of Object.keys(source.album)){
+      const moves=source.album[id],shown=album[id];
+      if(!shown){
+        if(album===preferred.album)album={...album};
+        album[id]=moves;
+      }else if(!sameRecipe(shown,moves)){
+        const l=all.get(id)!; // Sources come from read(), which validates their level IDs.
+        held.push({kind:'album',id,value:{revision:l.revision,moves}});
+      }
     }
   }
-  result.held=uniqueHeld(result.held);
-  return result;
+  return {album,held:uniqueHeld(held)};
 }
 // Never overwrite an envelope that might belong to a newer version or is too large to inspect.
 class ProtectedPersistence extends Error {}
-function read(raw:string,catalog:Level[]):ReadResult {
+function read(raw:string,{catalog,all,proofs}:Inspection):ReadResult {
   if(raw.length>MAX_LENGTH)throw new ProtectedPersistence('size');
   const obj:unknown=JSON.parse(raw);
   if(!object(obj)||(obj.schema!==1&&obj.schema!==SCHEMA))throw new ProtectedPersistence('unknown schema');
   if(!object(obj.data))throw Error('session envelope');
   const data=obj.data, legacy=obj.schema===1;
   if(typeof data.muted!=='boolean'||typeof data.patterns!=='boolean')throw Error('session');
-  const all=new Map(catalog.map(l=>[l.id,l]));
   const s=fresh(catalog);s.muted=data.muted;s.patterns=data.patterns;
   const legacyRecord=(id:string,moves:unknown)=>({revision:V1_IDS.has(id)?1:null,moves});
   const anchor=validId(data.levelId)?data.levelId:s.levelId;
   const keepRaw=(field:string,value:unknown)=>s.held.push({kind:'raw',id:anchor,value:{field,value:value??null}});
   if(!object(data.album))keepRaw('album',data.album);
-  for(const [id,value] of Object.entries(object(data.album)?data.album:{})){
+  else for(const id of Object.keys(data.album)){
+    const value=data.album[id];
     if(!validId(id)){keepRaw('album entry',{id,value});continue;}
     const record=legacy?legacyRecord(id,value):value;
-    const moves=restore(all.get(id),record,true);
+    const moves=restore(all.get(id),record,proofs);
     if(moves)s.album[id]=moves;else s.held.push({kind:'album',id,value:record});
   }
   if(!legacy){
@@ -93,14 +116,14 @@ function read(raw:string,catalog:Level[]):ReadResult {
       if(!isHeld(h)){keepRaw('held entry',h);continue;}
       // A recovered proof can occupy a vacant album slot. A different winning recipe
       // for an occupied slot remains in its original archive record.
-      const moves=h.kind==='album'?restore(all.get(h.id),h.value,true):null;
+      const moves=h.kind==='album'?restore(all.get(h.id),h.value,proofs):null;
       if(moves)addProof(s,h.id,moves,h);else s.held.push(h);
     }
   }
   let interrupted=false;
   if(validId(data.levelId)){
     const record=legacy?legacyRecord(data.levelId,data.moves):data.current;
-    const l=all.get(data.levelId), inFlight=restore(l,record,false);
+    const l=all.get(data.levelId), inFlight=restore(l,record);
     if(l)s.levelId=l.id;
     if(l&&inFlight){
       s.moves=inFlight;
@@ -120,13 +143,14 @@ function read(raw:string,catalog:Level[]):ReadResult {
 
 export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:string;writable:boolean}{
   let damaged=false,protectedSlot=false,denied=false;
+  const check=inspection(catalog),{all}=check;
   const bytes:[string|null,string|null]=[null,null];
   const slots=SLOTS.map((k,i)=>{
     let raw:string|null;
     try{raw=store.getItem(k);}catch{denied=true;return null;}
     bytes[i]=raw;
     if(raw===null)return null;
-    try{return read(raw,catalog);}catch(err){damaged=true;protectedSlot||=err instanceof ProtectedPersistence;return null;}
+    try{return read(raw,check);}catch(err){damaged=true;protectedSlot||=err instanceof ProtectedPersistence;return null;}
   });
   const [primary,backup]=slots, result=primary??backup;
   if(!result){
@@ -138,20 +162,22 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
   observed.set(s,denied?null:bytes);
   if(!primary)warnings.push('Открыта запасная копия.');
   else if(backup){
-    const all=new Map(catalog.map(l=>[l.id,l]));
     const progress=combineProgress(s,[historicalProofs(backup.session,all)],all);
     s.album=progress.album;s.held=progress.held;
     if(result.interrupted&&s.moves.length===0&&s.album[s.levelId])s.moves=s.album[s.levelId].map(m=>({...m}));
   }
   if(result.interrupted)warnings.push('Незавершённый заказ из старого сохранения не открыт; его данные сохранены отдельно.');
-  if(s.held.length)warnings.push('Есть записи прошлой версии или неподтверждённые оттиски. Они сохранены отдельно; остальные заказы доступны.');
+  const unrecognized=s.held.some(h=>h.kind==='album'
+    ?!restore(all.get(h.id),h.value,check.proofs)
+    :!draftMoves(all.get(h.id),h));
+  if(unrecognized)warnings.push('Есть записи прошлой версии или неподтверждённые оттиски. Они сохранены отдельно. Остальные заказы доступны.');
   if(protectedSlot||denied)warnings.push('Перезапись отключена, чтобы не потерять данные из другого сохранения.');
   return {s,warning:warnings.join(' '),writable:!protectedSlot&&!denied};
 }
 
-function readForWrite(raw:string|null,catalog:Level[]):Session|null {
+function readForWrite(raw:string|null,check:Inspection):Session|null {
   if(raw===null)return null;
-  try{return read(raw,catalog).session;}
+  try{return read(raw,check).session;}
   catch(err){if(err instanceof ProtectedPersistence)throw err;return null;}
 }
 
@@ -164,9 +190,7 @@ function sameRecipe(a:readonly Move[]|undefined,b:readonly Move[]):boolean {
 }
 // Замена запасной копии не должна убрать единственный полный оттиск или архив.
 function coversProofs(candidate:Session,backup:Session):boolean {
-  for(const [id,moves] of Object.entries(backup.album)){
-    if(!sameRecipe(candidate.album[id],moves))return false;
-  }
+  for(const id of Object.keys(backup.album))if(!sameRecipe(candidate.album[id],backup.album[id]))return false;
   const entries=new Set(candidate.held.map(heldKey));
   return backup.held.every(h=>entries.has(heldKey(h)));
 }
@@ -174,17 +198,16 @@ function coversDraft(candidate:Session,backup:Session):boolean {
   return !backup.moves.length||
     (candidate.levelId===backup.levelId&&includesPrefix(candidate.moves,backup.moves));
 }
-function albumRecords(entries:Session['album'],all:ReadonlyMap<string,Level>):Record<string,{revision:number;moves:Move[]}>{
+function albumRecords(entries:Session['album'],{all,proofs}:Inspection):Record<string,{revision:number;moves:Move[]}>{
   const album:Record<string,{revision:number;moves:Move[]}>={};
-  for(const [id,moves] of Object.entries(entries)){
-    const l=all.get(id);
-    if(!l||!recipe(l,moves)||!won(l,moves))throw Error('invalid album');
+  for(const id of Object.keys(entries)){
+    const l=all.get(id),moves=entries[id];
+    if(!l||!recipe(l,moves,proofs))throw Error('invalid album');
     album[id]={revision:l.revision,moves};
   }
   return album;
 }
-function rotatedBackup(old:string,primary:Session,raw:string|null,backup:Session|null,
-  all:ReadonlyMap<string,Level>,catalog:Level[]):string|null {
+function rotatedBackup(old:string,primary:Session,raw:string|null,backup:Session|null,check:Inspection):string|null {
   if(!backup)return old;
   if(!coversProofs(primary,backup))return null;
   if(coversDraft(primary,backup))return old;
@@ -196,11 +219,11 @@ function rotatedBackup(old:string,primary:Session,raw:string|null,backup:Session
   if(!object(envelope)||envelope.schema!==SCHEMA||!object(envelope.data)||
     !object(envelope.data.album)||!Array.isArray(envelope.data.held)||
     !envelope.data.held.every(isHeld))return null;
-  const album={...albumRecords(primary.album,all),...envelope.data.album};
+  const album={...albumRecords(primary.album,check),...envelope.data.album};
   const keys=new Set(envelope.data.held.map(heldKey));
   const held=[...envelope.data.held,...primary.held.filter(h=>!keys.has(heldKey(h)))];
   const data={...envelope.data,album,held};
-  const enriched=JSON.stringify({...envelope,data});read(enriched,catalog);
+  const enriched=JSON.stringify({...envelope,data});read(enriched,check);
   return enriched;
 }
 
@@ -219,14 +242,14 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
     if(expected===null)return idle;
     const old=store.getItem(SLOTS[0]), backup=store.getItem(SLOTS[1]);
     if(expected&&(expected[0]!==old||expected[1]!==backup))return conflict;
-    const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
-    if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return idle;
-    const primaryData=readForWrite(old,catalog), backupData=readForWrite(backup,catalog);
+    const check=inspection(catalog),{all}=check;
+    if(s.held.some(h=>!isHeld(h)))return idle;
+    const primaryData=readForWrite(old,check), backupData=backup===old?primaryData:readForWrite(backup,check);
     if(!primaryData&&!backupData&&(old!==null||backup!==null))return idle;
-    const progress=combineProgress(s,[primaryData,historicalProofs(backupData,all)],all);
-    const album=albumRecords(progress.album,all);
-    const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:progress.held};
-    const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
+    const progress=combineProgress(s,[primaryData,backup===old?null:historicalProofs(backupData,all)],all);
+    const encoded=encodeSession(check,{...s,...progress});
+    if(!encoded)return idle;
+    const {raw}=encoded;
     if(store.getItem(SLOTS[1])!==backup||store.getItem(SLOTS[0])!==old)return conflict;
     observed.set(s,[old,backup]);
 
@@ -235,10 +258,16 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
     try{store.setItem(SLOTS[0],raw);}catch{writeThrew=true;}
     const primary=readback(store,SLOTS[0],old,raw);
     const outcome:SaveOutcome={primary,backup:'skipped'};
-    if(primary==='confirmed')observed.set(s,[raw,backup]);
+    if(primary==='confirmed'){
+      observed.set(s,[raw,backup]);
+      // A second winning order of the same plates is a new receipt on read.
+      // Keep the live archive in sync before the draft chooser compares it
+      // with the confirmed bytes. Never publish a failed write to the chooser.
+      if(encoded.held.length>progress.held.length)s.held=encoded.held;
+    }
     if(primary!=='confirmed'||writeThrew||old===null||old===backup||!primaryData)return outcome;
     try{
-      const next=rotatedBackup(old,primaryData,backup,backupData,all,catalog);
+      const next=rotatedBackup(old,primaryData,backup,backupData,check);
       if(next===null||next===backup||store.getItem(SLOTS[1])!==backup)return outcome;
       if(store.getItem(SLOTS[0])!==raw)return {primary:'uncertain',backup:'skipped'};
       try{store.setItem(SLOTS[1],next);}catch{/* Проверяем фактические байты и после отказа. */}
@@ -253,18 +282,13 @@ export function saveSession(store:Store,catalog:Level[],s:Session):boolean{
   return writeSession(store,catalog,s).primary==='confirmed';
 }
 
-function encodeSession(catalog:Level[],s:Session):string|null {
-  const all=new Map(catalog.map(l=>[l.id,l])), l=all.get(s.levelId);
+function encodeSession(check:Inspection,s:Session):{raw:string;held:Held[]}|null {
+  const l=check.all.get(s.levelId);
   if(!l||!recipe(l,s.moves)||s.held.some(h=>!isHeld(h)))return null;
-  const album:Record<string,{revision:number;moves:Move[]}>={};
-  for(const [id,moves] of Object.entries(s.album)){
-    const ll=all.get(id);
-    if(!ll||!recipe(ll,moves)||!won(ll,moves))return null;
-    album[id]={revision:ll.revision,moves};
-  }
+  const album=albumRecords(s.album,check);
   const data={levelId:s.levelId,current:{revision:l.revision,moves:s.moves},album,muted:s.muted,patterns:s.patterns,held:s.held};
-  const raw=JSON.stringify({schema:SCHEMA,data});read(raw,catalog);
-  return raw;
+  const raw=JSON.stringify({schema:SCHEMA,data});
+  return {raw,held:read(raw,check).session.held};
 }
 
 export type SlotSnapshot=readonly [string|null,string|null];
@@ -280,10 +304,35 @@ function draftMoves(l:Level|undefined,h:Held):Move[]|null {
   if(m.some((_,i)=>won(l,m.slice(0,i+1))))return null;
   return m.map(({id,turn})=>({id,turn}));
 }
-// Only the chooser compares the transcript semantically. The raw records and
+function appendDraft(level:Level,moves:Move[],held:Held[]):boolean {
+  const record:Held={kind:'current',id:level.id,value:{revision:level.revision,moves}};
+  if(!draftMoves(level,record))return false;
+  for(const h of held){
+    if(h.id!==level.id)continue;
+    const previous=draftMoves(level,h);
+    if(previous&&sameRecipe(previous,moves))return true;
+  }
+  // Preserve field order and keep the stored draft independent from the live sheet.
+  held.push({...record,value:{revision:level.revision,moves:moves.map(m=>({...m}))}});
+  return true;
+}
+// Stage a copy for a confirmed order change. writeSession remains the only
+// autosave, with its ordinary conflict detection and readback of both slots.
+export function archiveDraft(catalog:Level[],s:Session,nextId=s.levelId):boolean {
+  try{
+    const check=inspection(catalog),current=check.all.get(s.levelId),held=[...s.held];
+    if(!current||!appendDraft(current,s.moves,held))return false;
+    const moves=nextId===s.levelId?s.moves:s.album[nextId]??[];
+    if(encodeSession(check,{...s,levelId:nextId,moves,held})===null)return false;
+    if(held.length!==s.held.length)s.held=held;
+    return true;
+  }catch{return false;}
+}
+// The chooser compares the transcript semantically. The raw records and
 // storage snapshots still retain their original field order and stay exact.
 const draftKey=(id:string,moves:Move[]):string=>JSON.stringify([id,moves.map(({id,turn})=>[id,turn])]);
 function distinctDrafts(catalog:Level[],held:Held[],seen:Set<string>):DraftChoice[]{
+  if(!held.length)return [];
   const all=new Map(catalog.map(l=>[l.id,l]));
   return held.flatMap((h,index)=>{
     const moves=draftMoves(all.get(h.id),h);
@@ -319,8 +368,9 @@ function historicSource(catalog:Level[],slots:SlotSnapshot):Session|null {
   if(slots[0]===null||slots[1]===null)return null;
   try{
     // If primary is unusable, loadSession already reads backup as the workspace, not as an extra archive.
-    read(slots[0],catalog);
-    return read(slots[1],catalog).session;
+    const check=inspection(catalog);
+    read(slots[0],check);
+    return read(slots[1],check).session;
   }catch{return null;}
 }
 function choicesFor(catalog:Level[],s:Session,scope:DraftOrigin,slots:SlotSnapshot):DraftChoice[]{
@@ -360,19 +410,9 @@ export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
     const held=selection.origin==='primary'?s.held.filter((_,i)=>i!==index):[...s.held];
     const current=catalog.find(l=>l.id===s.levelId);
     if(!current||!recipe(current,s.moves))return {status:'blocked'};
-    if(s.moves.length&&!won(current,s.moves)){
-      const fallback={kind:'current' as const,id:current.id,value:{revision:current.revision,moves:s.moves}};
-      if(!draftMoves(current,fallback))return {status:'blocked'};
-      const key=draftKey(current.id,s.moves);
-      const alreadyHeld=held.some(h=>{
-        if(h.id!==current.id)return false;
-        const archived=draftMoves(current,h);
-        return archived!==null&&draftKey(h.id,archived)===key;
-      });
-      if(key!==draftKey(selected.id,moves)&&!alreadyHeld)held.push(fallback);
-    }
+    if(s.moves.length&&!won(current,s.moves)&&!appendDraft(current,s.moves,held))return {status:'blocked'};
     next={...s,levelId:selected.id,moves,held:uniqueHeld(held)};
-    try{intended=encodeSession(catalog,next);}
+    try{intended=encodeSession(inspection(catalog),next)?.raw??null;}
     catch(err){return {status:err instanceof ProtectedPersistence?'too-large':'blocked'};}
     if(intended===null)return {status:'blocked'};
   }catch{return {status:'blocked'};}

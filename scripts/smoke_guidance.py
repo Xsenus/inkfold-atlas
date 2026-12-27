@@ -1,0 +1,151 @@
+"""Exercise undo and restart, then replay orders using the on-screen hints."""
+import argparse
+import json
+import os
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--dist', type=Path, default=ROOT / 'dist')
+parser.add_argument('--channel', default=os.environ.get('SMOKE_CHANNEL', 'msedge'))
+parser.add_argument('--count', type=int, default=1000, help='play this many orders, starting at 1')
+args = parser.parse_args()
+DIST = args.dist.resolve()
+assert (DIST / 'index.html').is_file(), 'Run npm run build first'
+orders = json.loads((ROOT / 'docs/campaign-manifest.json').read_text(encoding='utf-8'))
+assert len(orders) == 1000 and 1 <= args.count <= len(orders)
+orders = orders[:args.count]
+
+# No game imports, internal state injection, recipe or localStorage seeding.
+run = r"""({names, last}) => {
+  const el = id => document.getElementById(id);
+  const read = id => el(id).textContent;
+  function check(condition, label) {
+    if (!condition) throw Error(read('issue') + ': ' + label + ' — ' + read('live'));
+  }
+  function click(id) {
+    check(el(id) && !el(id).disabled && !el(id).hidden, id);
+    el(id).click();
+  }
+  const sheet = id => Array.from(el(id).querySelectorAll('.cell'), c => c.textContent).join('');
+  let presses = 0, goals = 0;
+  for (const {id,name} of names) {
+    check(read('title') === name, 'order');
+    check(el('hint').disabled === false, 'order already complete');
+    const goal = read('pose').match(/Цель мастера.*?(\d+)/);
+    let layers = 0;
+    while (!el('hint').disabled) {
+      check(layers < 6, 'too many moves');
+      const before = sheet('sheet');
+      click('hint');
+      check(read('hint-label') === 'Показать ход', 'no optional hint');
+      const clue = Array.from(el('sheet').querySelectorAll('.cell')).findIndex(c => c.classList.contains('clue'));
+      check(clue >= 0 && el('target').querySelectorAll('.cell')[clue].classList.contains('clue'), 'no cell clue');
+      check(before[clue] !== sheet('target')[clue], 'wrong clue');
+      check(document.documentElement.scrollWidth <= innerWidth, 'hint overflow');
+      click('hint');
+      const suggested = el('plates').querySelector('.suggested');
+      const turn = read('live').match(/\((\d+)°\)/)?.[1];
+      check(suggested && turn && before === sheet('sheet'), 'unusable hint');
+      click(suggested.id);
+      for (let i=0; i<4 && !read('inspect').includes('», '+turn+'°'); i++) click('rotate');
+      check(read('inspect').includes('», '+turn+'°'), 'unreachable turn');
+      click('press');
+      layers++;
+      check(sheet('sheet')[clue] === sheet('target')[clue] && !read('warning'), 'print/save');
+    }
+    check(read('album-'+id).startsWith('✓') && sheet('sheet') === sheet('target'), 'wrong proof');
+    if (goal) {
+      check(layers === Number(goal[1]) && read('inspect').includes('Цель мастера'), 'minimum not met');
+      goals++;
+    }
+    check(el('next').hidden === (id === 'IA-1000'), 'unexpected next control');
+    if (id !== last) click('next');
+    presses += layers;
+  }
+  return {presses, goals};
+}"""
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def verify_alternative(browser, url, width):
+    # Separate profiles keep this regression out of the campaign totals.
+    touch = width < 500
+    page = browser.new_page(viewport={'width': width, 'height': 844}, has_touch=touch)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(url)
+
+    def play(*controls):
+        for control in controls:
+            button = page.locator('#' + control)
+            if touch:
+                button.tap()
+            else:
+                button.press('Enter')
+
+    play('album-IA-0002', 'p-square', 'press', 'p-tower', 'press', 'hint')
+    assert 'Снимите 2 слоя.' in page.locator('#live').inner_text()
+    assert page.locator('#undo.suggested').count() == 1
+    play('undo', 'hint')
+    assert 'последний слой' in page.locator('#live').inner_text()
+    play('undo', 'hint', 'hint')
+    assert page.locator('#p-tower.suggested').count() == 1
+
+    jump = page.locator('#album-series-number')
+    jump.fill('31')
+    jump.press('Enter')
+    play('album-IA-0248', 'p-part-a', 'press', 'p-part-b', 'rotate', 'press')
+    assert 'в альбом' in page.locator('#inspect').inner_text()
+    play('restart', 'hint', 'hint')
+    assert '180°' in page.locator('#live').inner_text()
+    play('p-whole', 'rotate', 'press')
+    assert 'Цель мастера выполнена' in page.locator('#inspect').inner_text()
+    page.reload()
+    assert 'Цель мастера выполнена' in page.locator('#inspect').inner_text()
+    assert not page.locator('#warning').inner_text()
+    assert not errors, errors
+    page.close()
+
+
+with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) as server:
+    Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(channel=None if args.channel == 'bundled' else args.channel, headless=True)
+            page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            url = f'http://127.0.0.1:{server.server_port}/'
+            for width in (390, 1440):
+                verify_alternative(browser, url, width)
+            page.on('request', lambda req: errors.append(req.url) if not req.url.startswith(url) else None)
+            page.goto(url)
+            presses = goals = 0
+            for i in range(0, len(orders), 10):
+                rows = [{'id': r['id'], 'name': r['name']} for r in orders[i:i + 10]]
+                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id']})
+                presses += counts['presses']
+                goals += counts['goals']
+                if i % 100 == 90 and len(rows) == 10:
+                    print('Verified', i + 10, 'orders', presses, 'presses', goals, 'goals', flush=True)
+            page.reload()
+            assert page.locator('#title').inner_text() == orders[-1]['name']
+            assert page.locator('#progress').evaluate('el => el.value') == len(orders)
+            if len(orders) == 1000:
+                assert goals == 691, goals
+                assert presses == 4174, presses
+            assert not errors, errors
+            print(f'{len(orders)} orders restored, {presses} presses, {goals} optional goals')
+            browser.close()
+    finally:
+        server.shutdown()
