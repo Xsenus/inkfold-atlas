@@ -38,7 +38,7 @@ try:
             use=lambda selector:page.locator(selector).tap() if width<500 else page.locator(selector).press('Enter')
             order='#album-'+ident
             assert not page.locator(order).inner_text().startswith('✓')
-            assert page.locator('#counter').inner_text().startswith('0 /')
+            assert page.locator('#counter').inner_text().startswith('Слои: 0 из ')
             assert 'сохранены отдельно' in page.locator('#warning').inner_text()
             use('#p-imitation');use('#press')
             assert page.locator('#sheet .cell').nth(12).inner_text()=='≋'

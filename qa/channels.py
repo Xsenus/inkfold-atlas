@@ -4,8 +4,13 @@ from hashlib import sha256
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright, expect
+import argparse
 import json
 import re
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--channel",choices=("msedge","chromium"),default="msedge")
+args=parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "channel-dist"
@@ -55,10 +60,10 @@ def interact(frame,channel):
     key=prefix+GAME["storage"][0]
     expect(frame.locator("body")).not_to_have_attribute("inert","")
     data=frame.locator("body").evaluate("(_,key)=>localStorage.getItem(key)", key)
-    assert data and json.loads(data)
+    assert data and "IA-0001" in json.loads(data)["data"]["album"]
     return key
 
-def check_bridge_pause(page,frame,post,key):
+def check_bridge_pause(page,frame,post,key,draft):
     body=frame.locator("body")
     assert body.evaluate("() => !document.hidden")
     snapshot=lambda:body.evaluate("(_,key)=>localStorage.getItem(key)",key)
@@ -80,11 +85,37 @@ def check_bridge_pause(page,frame,post,key):
     }""")
     frame.locator("#sound").click()
     expect(frame.locator("#sound")).to_have_attribute("aria-pressed","true")
+    if draft:
+        # Archive a real unfinished order, then pause during its recovery.
+        frame.locator("#album-IA-0004").click()
+        frame.locator("#press").click()
+        frame.locator("#album-IA-0001").click()
+        frame.locator("#leave").click()
+        frame.locator("#draft-open").click()
+        frame.locator("#draft-select").select_option("0")
+        dialog,action=frame.locator("#draft-dialog"),frame.locator("#draft-apply")
+    else:
+        frame.locator("#compare").click()
+        dialog,action=frame.locator("#proof"),frame.locator("#close-proof")
+    expect(action).to_be_enabled()
+    action.focus()
     before=snapshot()
     hide()
     hide()
+    expect(dialog).to_have_attribute("inert","")
+    action.dispatch_event("click")
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_visible()
     assert body.evaluate("() => lastAudio.state === 'closed'"), "VK hide left the sound context open"
     restore()
+    expect(dialog).not_to_have_attribute("inert","")
+    expect(action).to_be_focused()
+    if draft:
+        expect(frame.locator("#draft-select")).to_have_value("0")
+        frame.locator("#draft-cancel").click()
+    else:
+        action.click()
+    expect(dialog).to_be_hidden()
     assert snapshot()==before
     # A fresh context must be usable on the next gesture. Keep the user's sound setting.
     frame.locator("#undo").click()
@@ -152,7 +183,7 @@ def run(browser,channel,mode):
                 post({"type":"VKWebAppInitResult","data":{"request_id":request,"result":True}})
                 expect(frame.locator("#channel-status")).to_have_count(0)
                 key=interact(frame,channel)
-                check_bridge_pause(page,frame,post,key)
+                check_bridge_pause(page,frame,post,key,draft=mode=="mobile")
                 messages=page.evaluate("mobileCalls" if mode=="mobile" else "calls")
                 assert len(messages)==1
         assert not unexpected and not errors,(unexpected,errors)
@@ -162,13 +193,14 @@ def run(browser,channel,mode):
         ctx.close()
 
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="msedge",headless=True,args=["--disable-background-networking"])
+    browser=pw.chromium.launch(channel=args.channel,headless=True,args=["--disable-background-networking"])
     try:
         results=[run(browser,app,case) for app in ("vk","ok") for case in ("web","mobile","rejected")]
         results.append(run(browser,"android","extracted-web-assets"))
         report={"mode":"offline SDK host stubs and APK asset test, not a device or portal run",
-                "bridgePause":"audio shutdown, sound preference and local save",
-                "edge":browser.version,"artifacts":RECEIPT["artifacts"],"results":results}
+                "bridgePause":"audio shutdown, modal focus, draft choice, sound preference and local save",
+                "browser_channel":args.channel,"browser":browser.version,
+                "artifacts":RECEIPT["artifacts"],"results":results}
         (OUT/"verification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     finally:
         browser.close()

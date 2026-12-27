@@ -23,6 +23,12 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
       if(active instanceof HTMLElement&&main.contains(active))previous=active;
     }
     main.inert=true;
+    // Modal dialogs escape ancestor inertness. A terminal error must also
+    // release their focus trap so the restart link remains reachable.
+    for(const dialog of main.querySelectorAll<HTMLDialogElement>('dialog[open]')){
+      if(recover)dialog.close();
+      else dialog.inert=true;
+    }
     text.textContent=message;
     restart.hidden=!recover;
     status.hidden=false;
@@ -50,6 +56,7 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
     const interactive=!(paused||pageHidden||document.hidden);
     try{
       if(interactive){
+        if(main.inert)for(const dialog of main.querySelectorAll<HTMLDialogElement>('dialog[open]'))dialog.inert=false;
         main.inert=false;
         status.hidden=true;
         if(previous?.isConnected)previous.focus({preventScroll:true});
@@ -89,7 +96,7 @@ export function installYandexPreview(initiallyPlaying:boolean, silence:()=>void)
   function show(){pageHidden=false;sync()}
   // inert blocks real focus/pointer input; this also stops dispatched click/submit on a suspended game.
   function preventWhileBlocked(event:Event){if(main.inert){event.preventDefault();event.stopImmediatePropagation()}}
-  for(const name of ['click','keydown','submit'])main.addEventListener(name,preventWhileBlocked,true);
+  for(const name of ['click','keydown','submit','cancel'])main.addEventListener(name,preventWhileBlocked,true);
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pagehide',hide);
   window.addEventListener('pageshow',show);

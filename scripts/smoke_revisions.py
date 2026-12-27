@@ -38,7 +38,7 @@ try:
                 page.goto(url)
                 use=lambda sel:page.locator(sel).tap() if width<500 else page.locator(sel).press('Enter')
                 assert not page.locator('#album-'+ident).inner_text().startswith('✓')
-                assert page.locator('#counter').inner_text().startswith('0 /')
+                assert page.locator('#counter').inner_text().startswith('Слои: 0 из ')
                 assert 'сохранены отдельно' in page.locator('#warning').inner_text()
                 recipe=manifest[ident]['verifiedRecipe'] if width<500 else [{'id':part,'turn':t} for part,t in alternate[ident]]
                 for move in recipe:

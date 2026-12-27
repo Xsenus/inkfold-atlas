@@ -84,7 +84,7 @@ try:
                     assert '», 0°' in page.locator('#inspect').inner_text()
                 if order['id']=='IA-0069':
                     lay({'id':'outside','turn':0},order['id'])
-                    assert page.locator('#counter').inner_text().startswith('1 /')
+                    assert page.locator('#counter').inner_text().startswith('Слои: 1 из ')
                     assert not page.locator('#next').is_visible()
                     use('#undo')
                 if order['id']=='IA-0088':

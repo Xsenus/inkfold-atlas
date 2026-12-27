@@ -1,0 +1,106 @@
+import {inks, type Cell} from './core.js';
+
+// Each proof gets one tiny SVG. The same frame is used for the plate selector
+// and the album, so unstamped margins are never cropped away.
+export function miniature(n: number, cells: Cell[]) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + 10*n + ' ' + 10*n);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('miniature');
+  const paths = new Map<Cell, string>();
+  cells.forEach((c, i) => {
+    const shape = 'M' + (i%n*10+.4) + ' ' + (Math.floor(i/n)*10+.4) + 'h9.2v9.2h-9.2Z';
+    paths.set(c, (paths.get(c) ?? '') + shape);
+  });
+  for (const [c, d] of paths) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    path.classList.add(inks[c].cls);
+    svg.append(path);
+  }
+  return svg;
+}
+
+export function grid(title: string, data: Cell[], n: number) {
+  const g = document.createElement('div');
+  g.className = 'grid';
+  g.style.setProperty('--n', String(n));
+  g.setAttribute('role', 'img');
+  const rows = Array.from({length:n}, (_, i) =>
+    'Строка ' + (i+1) + ': ' + data.slice(i*n,(i+1)*n).map(c => inks[c].label).join(', '));
+  g.setAttribute('aria-label', title + '. ' + rows.join('. '));
+  for (const c of data) {
+    const u = document.createElement('span');
+    u.className = 'cell ' + inks[c].cls;
+    u.textContent = inks[c].symbol;
+    u.setAttribute('aria-hidden', 'true');
+    g.append(u);
+  }
+  return g;
+}
+
+export function workshopMotion(sheet: HTMLElement) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const active = new Set<Animation>();
+
+  function cancel() {
+    for (const a of active) a.cancel();
+    active.clear();
+  }
+  function run(el: Element | null, frames: Keyframe[], duration: number, delay = 0) {
+    if (motion.matches || !el?.animate || document.hidden) return;
+    const a = el.animate(frames, {duration, delay, fill:'backwards', easing:'ease-out'});
+    active.add(a);
+    a.onfinish = a.oncancel = () => active.delete(a);
+  }
+  motion.addEventListener?.('change', cancel);
+  document.addEventListener('visibilitychange', cancel);
+  window.addEventListener('pagehide', cancel);
+  window.addEventListener('xsen-channel-pause', cancel);
+  return {
+    cancel,
+    pose(plate: HTMLElement, degrees: number) {
+      cancel();
+      run(plate.querySelector('.miniature'), [
+        {transform: degrees ? 'rotate(-'+degrees+'deg)' : 'translateY(3px) scale(.94)'},
+        {transform:'none'}
+      ], degrees ? 145 : 110);
+      for (const spot of sheet.querySelectorAll('.preview'))
+        run(spot, [{opacity:.6}, {opacity:1}], 110);
+    },
+    print(indices: number[], success: boolean) {
+      cancel();
+      // Only inked cells develop. Layout, save and keyboard focus are already final.
+      run(sheet, [
+        {transform:'none'}, {offset:.6, transform:'translateY(3px) scale(.975)'},
+        {offset:.92, transform:'translateY(-1px) scale(1.005)'}, {transform:'none'}
+      ], 265);
+      run(sheet.querySelector('.brayer'), [
+        {transform:'translateY(0)',opacity:0}, {opacity:1,offset:.15},
+        {opacity:1,offset:.8}, {transform:'translateY(900%)',opacity:0}
+      ],235,45);
+      const n=Math.sqrt(sheet.querySelectorAll('.cell').length);
+      for (const index of indices) {
+        run(sheet.querySelector('.grid')!.children[index], [
+          {opacity:.32}, {opacity:1}
+        ], 125, 55+Math.floor(index/n)*210/n);
+      }
+      if (success) run(document.getElementById('stamp'), [
+        {transform:'rotate(-12deg) scale(1.32)', opacity:0},
+        {transform:'rotate(-5deg) scale(.94)', opacity:1, offset:.65},
+        {transform:'rotate(-5deg)'}
+      ], 195, 245);
+    },
+    undo() {
+      cancel();
+      run(sheet, [{transform:'perspective(540px) rotateX(-7deg) translateY(-5px)'}, {transform:'none'}], 215);
+    },
+    page() {
+      cancel();
+      run(document.querySelector('.comparison'), [
+        {opacity:.6,clipPath:'inset(0 0 14% 0)'},{opacity:1,clipPath:'inset(0)'}
+      ],215);
+    }
+  };
+}

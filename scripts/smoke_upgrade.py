@@ -49,7 +49,7 @@ try:
                     raise AssertionError(('expected turn was missing',move))
                 use('#press')
             assert page.locator('#title').inner_text()==active['name']
-            assert page.locator('#counter').inner_text().startswith(f'{stopped} /')
+            assert page.locator('#counter').inner_text().startswith(f'Слои: {stopped} из ')
             assert page.locator('#album-series-title').inner_text().endswith('7/8')
             assert page.locator('#warning').inner_text()==''
             for move in recipe[stopped:]: lay(move)
