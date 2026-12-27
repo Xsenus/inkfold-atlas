@@ -114,16 +114,21 @@ def exercise(browser, dist, width, touch):
 
         # Cross atan2's seam deliberately in both directions.
         start = 174 if degrees > 0 else -174
-        a, b = point(start), point(start+degrees)
+        a = point(start)
+        # Follow the arc, including long gestures that wrap beyond half a turn.
+        count = math.ceil(abs(degrees)/40)
+        arc = [point(start+degrees*(i+1)/count) for i in range(count)]
         previous = page.evaluate(GEOMETRY)[ring]
         lost = page.evaluate('lost')
         if touch:
             finger('touchStart', a)
-            finger('touchMove', b)
+            for b in arc:
+                finger('touchMove', b)
         else:
             page.mouse.move(**a)
             page.mouse.down()
-            page.mouse.move(**b, steps=3)
+            for b in arc:
+                page.mouse.move(**b, steps=3)
         if abs(degrees) > 10:
             page.wait_for_function("""() => document.querySelector('#rose').hasPointerCapture(window.pointer)""")
             page.wait_for_function("([index,prev]) => { const m=("+GEOMETRY+")()[index]; "
@@ -150,6 +155,14 @@ def exercise(browser, dist, width, touch):
     audio(115)
     click('#rose-2')
     audio(620)
+    board(0, 6, [1,5])
+    # A complete sweep still advances by only one sector, in its original direction.
+    for i, (degrees,loc) in enumerate([(245,[2,5]),(-245,[1,5]),(407,[2,5]),(-407,[1,5])],1):
+        drag(0, 2, degrees)
+        board(i, 6, loc)
+        audio(250)
+    click('#glass-reset')
+    audio(455)
     board(0, 6, [1,5])
     drag(0, 2, 3)
     board(0, 6, [1,5])
@@ -241,7 +254,7 @@ def exercise(browser, dist, width, touch):
     expect(find('#sound')).to_have_attribute('aria-pressed','true')
     assert not errors, errors
     page.close()
-    print(width, 'touch' if touch else 'mouse', 'ring geometry, cancellation, arrows, audio, mute and reload passed')
+    print(width, 'touch' if touch else 'mouse', 'ring geometry, long drags, cancellation, arrows, audio, mute and reload passed')
 
 
 if __name__ == '__main__':

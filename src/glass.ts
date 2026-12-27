@@ -25,7 +25,7 @@ export function mountGlass(storage:Store,tab:Store,sound:ReturnType<typeof creat
   let game:ReturnType<typeof createGlassBook>;
   let page=0,ring=0,warning='';
   let tracks:SVGElement[]=[];
-  let drag:{id:number;angle:number;delta:number;cx:number;cy:number}|undefined;
+  let drag:{id:number;angle:number;sweep:number;delta:number;cx:number;cy:number}|undefined;
   const playing=()=>dialog.open&&!player.hidden&&!game.solved;
   const canPlay=()=>playing()&&!dialog.inert&&!document.body.inert&&!document.hidden;
   function remember(value:string){
@@ -234,16 +234,22 @@ export function mountGlass(storage:Store,tab:Store,sound:ReturnType<typeof creat
     motion.cancel();
     select(Math.floor((radius-hub)*tracks.length/(rim-hub)));
     rose.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,angle:Math.atan2(dy,dx),delta:0,cx,cy};
+    drag={id:e.pointerId,angle:Math.atan2(dy,dx),sweep:0,delta:0,cx,cy};
   };
   function trace(e:PointerEvent){
     if(!drag||drag.id!==e.pointerId)return;
-    const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;
-    if(Math.hypot(dx,dy)<rose.clientWidth*.09){cancel();return}
-    const a=Math.atan2(dy,dx)-drag.angle;
-    const diff=Math.atan2(Math.sin(a),Math.cos(a))*180/Math.PI;
+    // Integrate the arc between consecutive samples. Clamp only the visible
+    // rotation so reversing a long swipe retraces the entire gesture.
+    const samples=e.getCoalescedEvents?.()??[];
+    for(const point of samples.length?samples:[e]){
+      const dx=point.clientX-drag.cx,dy=point.clientY-drag.cy;
+      if(Math.hypot(dx,dy)<rose.clientWidth*.09){cancel();return}
+      const angle=Math.atan2(dy,dx),change=angle-drag.angle;
+      drag.sweep+=Math.atan2(Math.sin(change),Math.cos(change))*180/Math.PI;
+      drag.angle=angle;
+    }
     const step=increment();
-    drag.delta=Math.max(-step,Math.min(step,diff));
+    drag.delta=Math.max(-step,Math.min(step,drag.sweep));
     position(drag.delta);
   }
   rose.onpointermove=trace;
