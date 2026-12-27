@@ -198,7 +198,7 @@ export function encode85(bytes){
 const license=readFileSync(new URL('../LICENSE',import.meta.resolve('fflate')),'utf8');
 // Index UTF-16 code units, including both halves of a surrogate pair. For a
 // larger alphabet, use ordinary UTF-8 instead of narrowing or rejecting text.
-function textPage(rows){
+function textPage(rows,withWords=false){
   const json=JSON.stringify(rows);
   const chars=[...new Set(json.split(''))];
   let source=json,alphabet='';
@@ -208,7 +208,42 @@ function textPage(rows){
     source=new Uint8Array(json.length);
     for(let i=0;i<source.length;i++)source[i]=index.get(json[i]);
   }
-  return [alphabet,encode85(deflateRawSync(source,{level:9})),85,Buffer.byteLength(source)];
+  const bytes=deflateRawSync(source,{level:9});
+  if(withWords&&alphabet&&alphabet.length<256){
+    const words=wordStream(json,source,alphabet);
+    const compact=deflateRawSync(words,{level:9});
+    if(words[0]&&compact.length+8<bytes.length)return [alphabet,encode85(compact),85,words.length,json.length];
+  }
+  return [alphabet,encode85(bytes),85,Buffer.byteLength(source)];
+}
+
+// Use spare byte codes for recurring words before DEFLATE. A leading
+// space is part of the word. The dictionary contains literal indices only,
+// never references to other words, and belongs to this one lazy page.
+function wordStream(json,source,alphabet){
+  const pattern=/ ?[А-Яа-яЁё]+/g,counts=new Map();
+  for(const [word] of json.matchAll(pattern)){
+    if(word.length>1&&word.length<256)counts.set(word,(counts.get(word)??0)+1);
+  }
+  const benefit=w=>counts.get(w)*(w.length-1);
+  const words=[...counts.keys()].filter(w=>counts.get(w)>2)
+    .sort((a,b)=>benefit(b)-benefit(a)).slice(0,256-alphabet.length);
+  const codes=new Map(),bytes=[words.length];
+  for(const word of words){
+    codes.set(word,alphabet.length+codes.size);
+    bytes.push(word.length);
+    for(const c of word)bytes.push(alphabet.indexOf(c));
+  }
+  let offset=0;
+  for(const {0:word,index} of json.matchAll(pattern)){
+    const code=codes.get(word);
+    if(code===undefined)continue;
+    while(offset<index)bytes.push(source[offset++]);
+    bytes.push(code);
+    offset=index+word.length;
+  }
+  while(offset<source.length)bytes.push(source[offset++]);
+  return Uint8Array.from(bytes);
 }
 
 // Keep the editable job(...) and plate(...) calls in development. In the
@@ -260,17 +295,23 @@ function routePayload(rows){
   return [titles,data];
 }
 
-function packRoutes(code,id){
+function packWalks(code,id,name){
   const file=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true);
-  if(file.parseDiagnostics.length)throw Error('cannot parse route source');
+  if(file.parseDiagnostics.length)throw Error('cannot parse '+name);
   const declarations=file.statements.flatMap(s=>ts.isVariableStatement(s)?[...s.declarationList.declarations]:[]);
-  const array=declarations.find(d=>ts.isIdentifier(d.name)&&d.name.text==='routes')?.initializer;
+  const init=declarations.find(d=>ts.isIdentifier(d.name)&&d.name.text===name)?.initializer;
+  const practice=name==='readLessons';
+  // Keep the practice factory lazy. The press does not need its tips on startup.
+  const array=practice?(init&&ts.isArrowFunction(init)?init.body:null):init;
   if(!array||!ts.isArrayLiteralExpression(array)||!array.elements.length)
-    throw Error('expected authored routes');
-  const [titles,rows]=routePayload(literal(array,true));
-  const expression='decodeRoutes('+JSON.stringify(titles)+','+JSON.stringify(textPage(rows))+')';
+    throw Error('expected authored '+name);
+  const values=literal(array,true);
+  const decoder=practice?'decodePage':'decodeRoutes';
+  const [titles,rows]=practice?[null,values]:routePayload(values);
+  const args=practice?[textPage(rows)]:[titles,textPage(rows)];
+  const expression=decoder+'('+args.map(x=>JSON.stringify(x)).join(',')+')';
   const rewritten=code.slice(0,array.getStart(file))+expression+code.slice(array.getEnd());
-  return {code:"import {decodeRoutes} from './decode-orders.js';\n"+rewritten,map:null};
+  return {code:"import {"+decoder+"} from './decode-orders.js';\n"+rewritten,map:null};
 }
 
 // The press has a small, separately authored set of instructions. Keep
@@ -296,7 +337,8 @@ export function compactCampaign(){
     transform(code,id){
       const path=id.replaceAll('\\','/');
       if(path.endsWith('/src/restoration.ts'))return packRestorations(code,id);
-      if(path.endsWith('/src/routes.ts'))return packRoutes(code,id);
+      if(path.endsWith('/src/routes.ts'))return packWalks(code,id,'routes');
+      if(path.endsWith('/src/lessons.ts'))return packWalks(code,id,'readLessons');
       if(path.endsWith('/src/guidance.ts'))return packBriefs(code,id);
       // Keep rows in Rollup's module metadata until chunk assembly. The
       // result depends on the included modules, never transform completion order.
@@ -324,7 +366,7 @@ export function compactCampaign(){
       const copy=text.map(([,title,brief,note,plates])=>[title,brief,note,...plates]);
       const data={first:copy.slice(0,8),size:256,pages:[]};
       for(let i=data.first.length;i<copy.length;i+=data.size){
-        data.pages.push(textPage(copy.slice(i,i+data.size)));
+        data.pages.push(textPage(copy.slice(i,i+data.size),true));
       }
       const shapes=packBlocks(modules.flatMap(m=>m.blocks));
       return {code:'const __INKFOLD_GEOMETRY__='+JSON.stringify(shapes)+',__INKFOLD_TEXT__='+JSON.stringify(data)+';\n'+code,map:null};

@@ -1,5 +1,6 @@
 """Exercise undo and restart, then replay orders using the on-screen hints."""
 import argparse
+from check_postage import check_postage
 import json
 import os
 from functools import partial
@@ -41,6 +42,7 @@ run = r"""({names, last, animate, roller}) => {
   const sheet = id => Array.from(el(id).querySelectorAll('.cell'), c => c.textContent).join('');
   if(!roller&&el('light-switch').getAttribute('aria-pressed')!=='true')click('light-switch');
   let presses = 0, goals = 0;
+  const stamps=[];
   for (const {id,name} of names) {
     check(read('title') === name, 'order');
     check(el('hint').disabled === false, 'order already complete');
@@ -123,6 +125,7 @@ run = r"""({names, last, animate, roller}) => {
     check(read('album-'+id).startsWith('✓') && sheet('sheet') === sheet('target'), 'wrong proof');
     motion(['.streetcar', '.petals', '.glints use', '.sailboat', '.cable-car', '.locomotive'][document.body.dataset.edition]);
     motion(goal ? '#medal svg' : '#stamp');
+    motion('#post-proof');
     if (goal) {
       check(layers === Number(goal[1]) && read('inspect').includes('Цель мастера'), 'minimum not met');
       goals++;
@@ -136,10 +139,11 @@ run = r"""({names, last, animate, roller}) => {
       check(!el('trace-cut').hidden&&!el('trace-area').hidden,'missing stack');
       click('close-proof');
     }
+    if(!roller)stamps.push({name,cells:sheet('sheet')});
     if (id !== last) click('next');
     presses += layers;
   }
-  return {presses, goals};
+  return {presses, goals, stamps};
 }"""
 
 
@@ -223,10 +227,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
             page.on('request', lambda req: errors.append(req.url) if not req.url.startswith(url) else None)
             page.goto(url)
             print('Manual roller' if args.roller else 'Press', 'motion' if args.motion else 'reduced')
+            stamps = []
             presses = goals = 0
             for i in range(0, len(orders), 10):
                 rows = [{'id': r['id'], 'name': r['name']} for r in orders[i:i + 10]]
                 counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id'], 'animate': args.motion, 'roller': args.roller})
+                stamps.extend(counts['stamps'])
                 presses += counts['presses']
                 goals += counts['goals']
                 if i % 100 == 90 and len(rows) == 10:
@@ -238,6 +244,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
                 assert page.locator('#master-total').inner_text().endswith('691')
                 assert goals == 691, goals
                 assert presses == 4174, presses
+                if not args.roller:
+                    check_postage(page,stamps)
             assert not errors, errors
             print(f'{len(orders)} orders restored, {presses} presses, {goals} optional goals')
             browser.close()

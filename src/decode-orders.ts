@@ -12,7 +12,7 @@ type Geometry={
   history:Partial<Record<number,[revision:number,migrations?:ReplayMigration[]]>>;
   data:string;
 };
-type TextPage=[alphabet:string,encoded:string,radix?:85,size?:number];
+type TextPage=[alphabet:string,encoded:string,radix?:85,size?:number,expanded?:number];
 
 // The build plugin puts the text table into the same chunk as the order data.
 // The opening series can be drawn without inflating any later series.
@@ -46,7 +46,9 @@ export function decode85(encoded:string){
   return bytes.subarray(0,Math.floor(encoded.length*4/5));
 }
 
-export function decodePage([alphabet,encoded,radix,size]:TextPage):unknown{
+export function decodePage([alphabet,encoded,radix,size,expanded]:TextPage):unknown{
+  if(expanded!==undefined&&(!alphabet||alphabet.length>=256||size===undefined||
+    !Number.isSafeInteger(expanded)||expanded<1))throw Error('Invalid word page');
   const bytes=radix===85?decode85(encoded):unbase64(encoded);
   // One extra byte detects undersized metadata even when inflateSync
   // truncates to the supplied buffer. Older pages have no size hint.
@@ -57,8 +59,37 @@ export function decodePage([alphabet,encoded,radix,size]:TextPage):unknown{
   // Keep UTF-16 code units (including surrogate pairs) in native byte order.
   const table=new Uint16Array(alphabet.length);
   for(let i=0;i<alphabet.length;i++)table[i]=alphabet.charCodeAt(i);
-  const utf16=new Uint16Array(raw.length);
-  for(let i=0;i<raw.length;i++)utf16[i]=table[raw[i]];
+  let utf16:Uint16Array;
+  if(expanded===undefined){
+    utf16=new Uint16Array(raw.length);
+    for(let i=0;i<raw.length;i++)utf16[i]=table[raw[i]];
+  }else{
+    // Each word starts with one byte giving its number of code units.
+    const offsets=new Uint16Array(256);
+    if(!raw[0]||raw[0]+table.length>256)throw Error('Invalid word count');
+    let i=1,out=0,longest=1;
+    for(let n=0;n<raw[0];n++){
+      offsets[table.length+n]=i;
+      const length=raw[i++];
+      if(!(length>=2&&i+length<=raw.length))throw Error('Invalid word length');
+      longest=Math.max(longest,length);
+      for(let j=0;j<length;j++)if(raw[i++]>=table.length)throw Error('Invalid word letter');
+    }
+    const tokens=raw.length-i;
+    if(expanded<tokens||expanded>tokens*longest)throw Error('Invalid word page size');
+    utf16=new Uint16Array(expanded);
+    while(i<raw.length){
+      const code=raw[i++];
+      if(code<table.length)utf16[out++]=table[code];
+      else{
+        const start=offsets[code];
+        if(!start)throw Error('Invalid word reference');
+        const end=start+raw[start];
+        for(let j=start+1;j<=end;j++)utf16[out++]=table[raw[j]];
+      }
+    }
+    if(out!==expanded)throw Error('Incorrect expanded page size');
+  }
   const little=new Uint8Array(Uint16Array.of(1).buffer)[0];
   return JSON.parse(new TextDecoder(little?'utf-16le':'utf-16be').decode(utf16));
 }

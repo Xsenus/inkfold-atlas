@@ -125,3 +125,33 @@ test('press descriptions match all campaign IDs without loading later prompts on
   const {levels}=await import('../.test-build/levels.js');
   for(const l of levels)assert.equal(prompts[l.id]??l.brief,workshopBrief(l),l.id);
 });
+
+test('a word page accepts the last byte code, preserves UTF-16 pairs and rejects nested tokens',()=>{
+  const page=(bytes,size,alphabet='["а]')=>[alphabet,encode85(deflateRawSync(Uint8Array.from(bytes))),85,bytes.length,size];
+  const valid=[1,2,2,2,0,1,4,1,3];
+  assert.deepEqual(decodePage(page(valid,6)),['аа']);
+  const wide='["а]'+Array.from({length:251},(_,i)=>String.fromCharCode(0x4e00+i)).join('');
+  assert.deepEqual(decodePage(page([1,2,2,2,0,1,255,1,3],6,wide)),['аа']);
+  assert.deepEqual(decodePage(page([1,2,2,3,0,1,5,1,4],6,'["🌒]')),['🌒']);
+  assert.deepEqual(decodePage(page([1,255,...Array(255).fill(2),0,1,4,1,3],259)),['а'.repeat(255)]);
+  for(const invalid of [
+    page([0,0,3],2),page([253],2),page([1,1,2,0,3],2),page([1,2,2],2),
+    page([1,2,4,2,0,1,4,1,3],6),page([1,2,2,2,0,1,5,1,3],6),
+    ...[0,-1,5,7,6.5,Number.MAX_SAFE_INTEGER].map(size=>page(valid,size))
+  ])assert.throws(()=>decodePage(invalid),/word|page size/);
+});
+
+test('a compiled practice book opens on demand and retains every lesson and medal rule',async()=>{
+  const path=entry.replace('routes.ts','lessons.ts');
+  const {code}=compactCampaign().transform(readFileSync(path,'utf8'),path);
+  const file=ts.createSourceFile(path,code,ts.ScriptTarget.Latest,true);
+  assert.equal(file.parseDiagnostics.length,0);
+  const init=file.statements.flatMap(s=>ts.isVariableStatement(s)?[...s.declarationList.declarations]:[])
+    .find(d=>d.name.getText(file)==='readLessons').initializer;
+  assert.ok(ts.isArrowFunction(init));
+  assert.equal(init.body.expression.getText(file),'decodePage');
+  const page=JSON.parse(init.body.arguments[0].getText(file));
+  const {readLessons}=await import('../.test-build/lessons.js');
+  assert.deepEqual(decodePage(page),readLessons());
+  assert.throws(()=>compactCampaign().transform('export const readLessons=()=>[dynamic()]',path),/literal/);
+});

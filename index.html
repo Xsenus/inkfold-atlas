@@ -443,7 +443,10 @@
         </svg>Знак мастера</span>
         <span id="stamp" hidden>Принято</span>
         <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p>
-        <button id="poster-win" aria-haspopup="dialog" hidden>Посмотреть афишу →</button>
+        <div class="keepsakes">
+          <button id="poster-win" aria-haspopup="dialog" hidden>Афиша</button>
+          <button id="post-win" aria-haspopup="dialog" hidden><span id="post-proof"></span>Марка</button>
+        </div>
         <button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
       </div>
       <div class="aux">
@@ -507,6 +510,204 @@
       <div><h3>Как читать образец</h3><p id="trial-tactic"></p></div>
     </div>
   </dialog>
+  <dialog id="post" aria-labelledby="post-heading">
+    <div class="caption">
+      <h2 id="post-heading">Почтовые марки</h2>
+      <button id="post-close" autofocus>К станку</button>
+    </div>
+    <div class="post-layout">
+      <div id="post-board">
+        <div id="post-paper">
+          <img id="post-picture" alt="" width="720" height="480">
+          <img id="post-ink" alt="" width="720" height="480">
+          <div id="post-empty" hidden></div>
+        </div>
+      </div>
+      <div class="post-book">
+        <div class="post-nav">
+          <button id="post-prev" aria-label="Предыдущая серия">←</button>
+          <select id="post-series" aria-label="Серия марок"></select>
+          <button id="post-next" aria-label="Следующая серия">→</button>
+        </div>
+        <div class="post-line"><span id="post-count"></span><span id="post-number"></span></div>
+        <div id="post-list" role="group" aria-label="Марки серии"></div>
+        <div role="status" aria-atomic="true">
+          <h3 id="post-title"></h3>
+          <p id="post-note"></p>
+        </div>
+        <div class="post-actions">
+          <button id="post-seal" aria-pressed="true">Штемпель</button>
+          <button id="post-save" class="primary">Скачать PNG</button>
+        </div>
+        <button id="post-go"></button>
+      </div>
+    </div>
+  </dialog>
+  <!-- Kept inert until the album opens. The two plates are also the PNG sources. -->
+  <template id="post-art">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 720 480">
+      <defs>
+        <mask id="edge">
+          <rect width="720" height="480" fill="white"/>
+          <path d="M0 0H720V480H0Z" fill="none" stroke="black" stroke-width="15" stroke-dasharray=".01 19.99" stroke-linecap="round"/>
+        </mask>
+        <clipPath id="picture"><path d="M35 35H685V365H35Z"/></clipPath>
+        <linearGradient id="airy" x2="0" y2="1">
+          <stop data-sky="" stop-color="#4195ae"/><stop offset="1" stop-color="#ffdfa2"/>
+        </linearGradient>
+        <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#501c13"/></pattern>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+          <path d="M-1 1L1-1M0 7L7 0M6 8L8 6" fill="none" stroke="#fff5d1" stroke-width="1.5"/>
+        </pattern>
+        <path id="cloudlet" d="M0 0Q9-17 30-14Q41-38 66-22Q80-20 83-10Q104-13 114 0ZM21 5H98V7H21ZM3 5H15V7H3Z"/>
+        <path id="swift" d="M0 0Q15-2 22 6Q30-6 48-4Q32-2 23 13Q13 2 0 0"/>
+        <path id="spruce" d="M0 0 10-24H5L15-46H11L22-77 34-46H30L39-24H35L45 0Z"/>
+      </defs>
+      <g mask="url(#edge)" fill="#fff3ce">
+        <rect width="720" height="480"/>
+        <g data-plate="" fill="#123a41">
+          <path fill="none" stroke="currentColor" stroke-width="4" d="M24 24H696V456H24Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.5" d="M30 30H690V450H30Z"/>
+          <g clip-path="url(#picture)">
+            <path fill="url(#airy)" d="M35 35H685V365H35Z"/>
+            <g data-orb="">
+              <circle cx="464" cy="166" r="108" fill="#ffb136"/>
+              <circle cx="464" cy="166" r="108" fill="url(#hatch)" opacity=".45"/>
+              <circle cx="464" cy="166" r="118" fill="none" stroke="#fff1b6" stroke-width="2"/>
+            </g>
+            <g fill="#fff1c5" opacity=".85">
+              <use href="#cloudlet" transform="translate(190 117) scale(.77)"/>
+              <use href="#cloudlet" transform="translate(522 99) scale(1.25)"/>
+            </g>
+            <g data-view=""></g>
+            <path fill="url(#dots)" opacity=".2" d="M35 35H685V365H35Z"/>
+          </g>
+          <g data-mosaic="" transform="translate(61 61)">
+            <rect x="-9" y="-9" width="118" height="118" fill="#fff4d5" stroke="currentColor" stroke-width="3"/>
+            <rect width="100" height="100" stroke="#c5ad85" fill="#cfb993"/>
+          </g>
+          <g font-family="Georgia, serif" font-weight="bold">
+            <text x="54" y="421" font-size="39" data-title="" lengthAdjust="spacingAndGlyphs"></text>
+            <text data-code="" x="663" y="421" text-anchor="end" font-size="37"></text>
+          </g>
+          <path d="M536 381V435" fill="none" stroke="currentColor" stroke-width="2"/>
+        </g>
+      </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 720 480">
+      <g transform="translate(603 198) rotate(-15)" fill="none" stroke="#191a30" stroke-width="4" opacity=".84">
+        <circle r="81"/><circle r="72" stroke-width="2"/><circle r="47" stroke-width="2"/>
+        <path d="M-70-16H70V16H-70Z" fill="#fff3ce"/>
+        <path d="M-90 0Q-123-15-154 0T-218 0M-90 12Q-123-3-154 12T-218 12M-90-12Q-123-27-154-12T-218-12M-92 24Q-123 9-154 24T-218 24" stroke-width="3"/>
+        <path d="M-6-31H6M-26-31H-15M15-31H26M-25 30H25" stroke-width="5"/>
+        <g font-family="sans-serif" text-anchor="middle" font-weight="bold" fill="#191a30" stroke="none">
+          <text data-place="" y="7" font-size="20" textLength="125" lengthAdjust="spacingAndGlyphs"></text>
+          <text y="-51" font-size="16" letter-spacing="3">АТЛАС</text>
+          <text y="64" font-size="17" data-id=""></text>
+        </g>
+      </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <!-- Clock tower, slate roofs and a tram on the viaduct. -->
+      <g>
+        <path fill="#538287" d="M30 253V209L94 183 120 202V173H147V226L207 179 243 204V185H271V238L320 206 435 223 468 192 520 210 583 133 649 215 690 184V341H30Z"/>
+        <path fill="url(#hatch)" d="M30 235 86 197 167 233 211 192 290 257H30ZM482 262 588 157 702 247V271Z"/>
+        <path d="M20 287V251L78 211 128 246 172 213 224 257V300H286V165L275 171 319 66 361 169 351 165V305H475V241L525 207 583 249V267L634 233 691 270V352H20Z"/>
+        <path fill="#c84a26" d="M274 170 319 66 363 170ZM48 226 78 203 139 243 130 250 78 213ZM475 245 525 199 583 245 526 216Z"/>
+        <path d="M317 78V45H360L346 52 360 60H321V78Z"/>
+        <g fill="#ffe9ae">
+          <circle cx="319" cy="191" r="24"/><path d="M298 233h8v25h-8zm17 0h8v25h-8zm17 0h8v25h-8zM66 244h12v19H66zm24 0h12v19H90zm79 0h14v19h-14zM505 237h10v20h-10zm21 0h10v20h-10z"/>
+        </g>
+        <path d="M317 171H321V189L335 198 333 202 317 193Z"/>
+        <use href="#swift" x="395" y="90"/><use href="#swift" transform="translate(444 70) scale(.6)"/>
+        <path stroke="#192f39" stroke-width="3" d="M32 174 688 219M412 249 438 202 457 246" fill="none"/>
+        <path fill="#ca4122" stroke="#182f33" stroke-width="5" d="M361 233H500L511 251V298H354V249Z"/>
+        <path fill="#ffecbc" d="M362 246H503V271H362ZM356 279H508V285H356Z"/>
+        <path d="M380 246v25m22-25v25m22-25v25m22-25v25m22-25v25m22-25v25" stroke="#a73f2b" stroke-width="4"/>
+        <path d="M22 296H700V379H22Z"/>
+        <path fill="#fbd290" d="M52 370a63 53 0 0 1 126 0Zm160 0a63 53 0 0 1 126 0Zm160 0a63 53 0 0 1 126 0Zm160 0a63 53 0 0 1 126 0ZM30 301h660v5H30Z"/>
+      </g>
+      <!-- The glasshouse. -->
+      <g>
+        <path fill="#468074" d="M25 333Q103 111 216 267Q366 174 494 246Q627 95 705 247V369H25Z"/>
+        <path fill="#ffdb86" stroke="currentColor" stroke-width="8" d="M181 354V267H235Q243 147 363 133Q484 148 489 267H552V354Z"/>
+        <path fill="#68aaa0" stroke="currentColor" stroke-width="6" d="M255 342V267Q273 160 363 133Q451 163 470 267V342ZM363 103 379 133H347Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="6" d="M363 136V320M307 350Q289 163 363 135Q435 163 417 350M235 227H489M188 270H549M222 300H506"/>
+        <path d="M27 235Q86 196 171 320Q160 254 89 181Q180 177 206 336Q221 286 279 256L266 333Q333 292 389 320Q420 254 490 242L464 320Q533 210 695 192V380H27Z"/>
+        <defs><g id="flower">
+          <path d="M0 0Q-47 53-36 132" fill="none" stroke="#ffdea5" stroke-width="5"/>
+          <path d="M0 0Q-59-10-44-41Q-17-52 0-7Q-22-66 17-63Q49-49 7-4Q57-50 64-9Q57 17 10 6Q67 15 39 43Q23 56 3 13Q-3 64-33 46Q-54 18-5 7Q-62 28-56 1Q-53-22 0 0" fill="#e25329"/>
+          <circle r="18" fill="#ffbd32"/><circle r="10" fill="currentColor"/>
+        </g></defs>
+        <use href="#flower" transform="translate(168 251) scale(1.13)"/><use href="#flower" transform="translate(543 261) scale(.95)"/><use href="#flower" transform="translate(466 310) scale(.67)"/>
+        <path fill="#ffde78" d="M165 340Q101 340 77 295 126 286 165 340M533 340Q571 270 623 303 607 334 533 340M180 326Q205 280 234 294Q211 325 180 326Z"/>
+        <path d="M243 124Q185 50 220 54Q246 58 249 113Q276 56 294 93Q303 123 250 128Q272 155 253 157L243 130Q218 153 211 139Q206 128 243 124Z"/>
+      </g>
+      <!-- The dome and the orrery. -->
+      <g>
+        <path fill="#22385f" d="M35 35H685V365H35Z" opacity=".81"/>
+        <circle cx="257" cy="126" r="47" fill="#ffd273"/>
+        <ellipse cx="257" cy="126" rx="87" ry="14" transform="rotate(-22 257 126)" fill="none" stroke="#ffefd0" stroke-width="6"/>
+        <path fill="#ffead6" d="M505 90l5 15 16 5-16 5-5 15-6-15-15-5 15-5ZM383 52l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM581 57l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM185 203l4 13 12 4-12 4-4 13-4-13-12-4 12-4Z"/>
+        <g fill="#fbce73"><circle cx="349" cy="109" r="3"/><circle cx="452" cy="87" r="4"/><circle cx="214" cy="61" r="4"/><circle cx="168" cy="186" r="3"/><circle cx="601" cy="131" r="4"/></g>
+        <path fill="#697eab" d="M17 225 98 194 217 273 274 219 339 254 554 237 626 187 719 237V368H17Z"/>
+        <path fill="url(#hatch)" d="M17 225 98 194 217 273 274 219 339 254 554 237 626 187 719 237V368H17Z"/>
+        <path fill="#ffcc71" stroke="currentColor" stroke-width="7" d="M272 332V266a115 115 0 0 1 230 0V332Z"/>
+        <path d="M277 267Q300 141 392 154Q333 169 339 266Z"/>
+        <path d="M356 271Q319 186 448 158L471 177Q381 197 384 266Z"/>
+        <path fill="#d65438" stroke="currentColor" stroke-width="6" d="M353 210 446 108 467 125 384 234Z"/>
+        <path fill="#fff0cb" d="M434 107 450 91 487 120 469 139Z"/>
+        <path d="M29 262 116 283 157 244 228 293 263 274V259H514V302L579 251 690 285V371H29Z"/>
+        <path fill="#ffdb77" d="M264 270H513V274H264ZM292 292h12v24h-12zm26 0h12v24h-12zm146 0h12v24h-12zm-23 0h12v24h-12zM372 320v-16a15 15 0 0 1 30 0v16Z"/>
+      </g>
+      <!-- Harbour light and the returning cutter. -->
+      <g>
+        <path fill="#367b8a" d="M30 241 141 187 230 264 386 220 550 249 687 199V384H30Z"/>
+        <path fill="#ffdc8a" d="M187 271H648V275H187ZM278 298H589V302H278ZM321 318H491V322H321ZM400 334H463V338H400Z"/>
+        <path opacity=".85" fill="#fffabb" d="M250 115 60 174 245 132 651 173 662 105Z"/>
+        <path fill="#fff1c9" stroke="currentColor" stroke-width="5" d="M208 270 225 139H266L288 270Z"/>
+        <path fill="#c34128" d="M222 159H267L272 194H218ZM214 222H278L283 249H210Z"/>
+        <path d="M206 150V138H221V110H211L245 81L280 110H269V138H284V150ZM238 163h12v17h-12zm0 55v-16h12v16ZM27 283 139 242 204 254 247 236 335 272 378 313 256 333 188 310 146 344 27 339Z"/>
+        <path fill="#ffb338" d="M229 115H261V137H229Z"/>
+        <path d="M373 278H539L516 308H401ZM462 147H468V279H462Z"/>
+        <path fill="#fff2c7" d="M452 150Q399 210 393 268H452Z"/>
+        <path fill="#d94724" d="M475 173 542 268H475ZM464 145 416 132 465 124Z"/>
+        <use href="#swift" x="304" y="94"/><use href="#swift" transform="translate(361 71) scale(.7)"/>
+        <path d="M17 355Q91 310 181 351Q266 303 359 355Q432 322 499 348Q590 317 704 339V380H17Z"/>
+      </g>
+      <!-- A cable car on the pass. -->
+      <g>
+        <path fill="#306686" d="M13 296 177 117 242 215 387 60 565 236 612 158 712 279V381H13Z"/>
+        <path fill="#fff2cd" d="M113 187 177 117 242 215 182 169 178 200 149 161ZM265 191 387 60 546 217 458 166 440 193 391 136 378 161 359 141 303 206 308 171Z"/>
+        <path fill="url(#hatch)" d="M153 327 387 60 326 211 351 193 287 341ZM495 290 611 158 551 295Z"/>
+        <path fill="#77a8ad" d="M26 256 212 194 361 298 538 227 691 177V367H26Z"/>
+        <path d="M26 262 261 336 473 285 682 259 701 382H20Z"/>
+        <path d="M0 246 695 52M226 184 254 215H233V225" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path fill="#c63823" stroke="currentColor" stroke-width="4" d="M178 238 193 219H280L300 238V292L277 312H202L178 292Z"/>
+        <path fill="#ffecb6" d="M187 239H226V275H187ZM233 239H256V275H233ZM263 239H290V275H263ZM184 283H293V287H184Z"/>
+        <use href="#spruce" transform="translate(53 342) scale(1.55)"/><use href="#spruce" x="121" y="330"/>
+        <use href="#spruce" transform="translate(556 344) scale(1.5)"/><use href="#spruce" transform="translate(607 370) scale(2.45)"/>
+        <use href="#spruce" x="504" y="323"/><use href="#spruce" x="473" y="328"/>
+      </g>
+      <!-- Express at the foot of the hill. -->
+      <g>
+        <path fill="#55848a" d="M24 230Q134 202 206 239Q306 121 413 225Q521 146 701 213V337H24Z"/>
+        <path fill="url(#hatch)" d="M36 236Q184 173 238 241Q334 188 476 245L701 178V304H36Z"/>
+        <path fill="#fff5d8" d="M221 185Q195 138 248 123Q207 69 286 72Q312 38 375 60Q422 50 466 90Q377 70 362 101Q340 132 301 113Q283 148 254 143Q230 144 235 185Z"/>
+        <path d="M28 320H694V377H28ZM128 307 171 261H187V217H213V184H199V165H257V184H243V216H295V193H332V216H364V160H355V148H462V159H447V266H482V186H690V293H475V280H182L162 308Z"/>
+        <path fill="#ffc86b" d="M374 169H401V211H374ZM410 169H438V211H410Z"/>
+        <path fill="#dc502a" d="M173 259H456V273H173ZM187 222H352V230H187ZM361 153H459V162H361ZM484 241H690V275H484Z"/>
+        <path stroke="#ffdb8b" stroke-width="30" stroke-dasharray="27 10" d="M496 214H688"/>
+        <g fill="#ffc667" stroke="currentColor" stroke-width="7">
+          <circle cx="207" cy="300" r="20"/><circle cx="277" cy="281" r="38"/><circle cx="362" cy="281" r="38"/><circle cx="428" cy="299" r="20"/>
+          <circle cx="518" cy="299" r="20"/><circle cx="629" cy="299" r="20"/>
+        </g>
+        <path stroke="currentColor" stroke-width="9" d="M187 302 277 286H362L432 302" fill="none"/>
+        <path stroke="#ffdead" stroke-width="6" d="M20 331H690M20 360H690"/>
+        <path stroke="#ffdead" stroke-width="22" stroke-dasharray="9 41" d="M20 346H690"/>
+      </g>
+    </svg>
+  </template>
   <dialog id="exhibit" aria-labelledby="exhibit-title">
     <div class="caption"><h2 id="exhibit-title">Афиши</h2>
       <span id="print-position"></span>
@@ -1108,11 +1309,12 @@
       <span id="master-total"></span>
       <button id="shadow-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 9 12 4 20 9 17 19H7ZM3 9H21M12 4V1M12 19V23M11 9V19M14 9V19"/></svg>Театр теней</button>
       <button id="clock-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="13" r="9"/><path d="M10 1h4m-2 0v3M6 6 4 4m14 2 2-2m-8 4v5l4 2"/></svg>Часовая мастерская</button>
+      <button id="post-open" aria-haspopup="dialog">Почтовые марки</button>
       <button id="poster-open" aria-haspopup="dialog">Коллекция афиш →</button>
       <button id="master-find">Найти цель мастера →</button>
     </div>
     <details id="practice">
-      <summary>Практикум · 15 заказов</summary>
+      <summary>Практикум · 30 заказов</summary>
       <div id="practice-tabs" role="group" aria-label="Тема практикума">
         <button id="practice-1" aria-controls="practice-list">
           <svg aria-hidden="true" viewBox="0 0 100 62">
@@ -1145,6 +1347,55 @@
             <circle cx="50" cy="24" r="15" fill="#ffe7ab" stroke="#ad6037"/>
             <path d="m50 11 4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#be502c"/>
             <path fill="#fff1be" d="m17 10 2 7 7 2-7 2-2 7-2-7-7-2 7-2Zm65 8 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+          </svg><span></span>
+        </button>
+        <button id="practice-4" aria-controls="practice-list">
+          <svg aria-hidden="true" viewBox="0 0 100 62">
+            <g stroke="#352b20" stroke-width="1.8" transform="rotate(-8 43 32)">
+              <rect x="13" y="10" width="59" height="46" rx="3" fill="#c77c3f"/>
+              <rect x="13" y="6" width="59" height="46" rx="3" fill="#fff2ca"/>
+              <path fill="#296888" stroke="none" d="M19 12h36v8H27v16h-8Zm12 12h8v8h-8Zm0 14h16v8H31Z"/>
+              <path fill="#b64426" stroke="none" d="M19 38h8v8h-8Zm39-26h8v8h-8Z"/>
+            </g>
+            <path d="m74 38 15 15" stroke="#352b20" stroke-width="11" stroke-linecap="round"/>
+            <path d="m74 38 15 15" stroke="#df8951" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="62" cy="27" r="18" fill="#f7b953" stroke="#352b20" stroke-width="2"/>
+            <circle cx="62" cy="27" r="13" fill="#fffae9" stroke="#966324"/>
+            <path d="M52 25q1-7 9-8" fill="none" stroke="#a2d4cd" stroke-width="3" stroke-linecap="round"/>
+          </svg><span></span>
+        </button>
+        <button id="practice-5" aria-controls="practice-list">
+          <svg aria-hidden="true" viewBox="0 0 100 62">
+            <g stroke="#392924" stroke-width="1.8" stroke-linejoin="round">
+              <path fill="#fff2ca" d="m5 32 47-9 41 25-49 11Z"/>
+              <path fill="#e4864b" d="m8 35 44-8 35 21-43 9Z" opacity=".26" stroke="none"/>
+              <g fill="#23838d" stroke="#115673">
+                <ellipse cx="33" cy="40" rx="12" ry="7"/>
+                <ellipse cx="49" cy="44" rx="12" ry="7"/>
+              </g>
+              <path fill="#135469" stroke="none" d="M38 41q4-6 7-1l-3 4Z"/>
+              <g transform="rotate(16 65 25)">
+                <path d="M47 30h36v6H47Z" fill="#55a79e"/>
+                <path d="M63 24Q62 17 57 14C47 1 81-2 74 13Q68 19 68 24Z" fill="#df7242"/>
+                <path d="M45 31v-5q0-4 5-4h30q5 0 5 4v5Z" fill="#ffc966"/>
+                <path d="M61 8q2-3 8-2M50 26h16" stroke="#ffedb4" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+          </svg><span></span>
+        </button>
+        <button id="practice-6" aria-controls="practice-list">
+          <svg aria-hidden="true" viewBox="0 0 100 62">
+            <g fill="none" stroke-width="4" stroke-linejoin="round">
+              <path d="M15 13h22q7 0 12 6l10 12h10" stroke="#81d8ce"/>
+              <path d="M15 49h22q7 0 12-6l10-12h10" stroke="#ffcb69"/>
+            </g>
+            <g stroke="#392924" stroke-width="2" stroke-linejoin="round">
+              <path fill="#fff2ca" d="M6 4h20v18H6ZM6 40h20v18H6Z"/>
+              <path fill="#146f80" stroke="none" d="M10 8h5v5h7v5H10Z"/>
+              <path fill="#bd4626" stroke="none" d="M10 44h12v10h-5v-5h-7Z"/>
+              <circle cx="77" cy="31" r="19" fill="#ffc768"/>
+              <path d="m77 17 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#b13e23" stroke="#913925"/>
+            </g>
           </svg><span></span>
         </button>
       </div>

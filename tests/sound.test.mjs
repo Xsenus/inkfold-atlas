@@ -1212,3 +1212,104 @@ test('a plate drag shares the press bus and cannot resume after mute or pause', 
   assert.equal(active.size,0);
   assert.equal(buses.size,0);
 });
+
+test('the full and pocket stamps share a firm impact but touch at 320 and 65 ms', async t => {
+  const {sound, played} = fixture();
+  const random = Math.random;
+  t.after(()=>{Math.random=random;});
+  // Leave only rigid contacts. Silence before the hit must be exact.
+  Math.random = () => .5;
+  for (const [cue,ms,hit] of [['postmark',760,320],['seal',214,65]]) {
+    await sound.play(cue);
+    const b = played.at(-1), pcm = b.getChannelData(0);
+    assert.deepEqual([b.numberOfChannels,b.sampleRate,b.length],[1,24000,ms*24]);
+    assert.ok(pcm.slice(0,hit*24+1).every(x=>x===0));
+    assert.ok(pcm[hit*24+1] > 0);
+    assert.ok(pcm.slice(hit*24,(hit+14)*24).some(x=>Math.abs(x)>.15));
+    assert.equal(pcm.at(-1),0);
+  }
+  await sound.play('perforate');
+  const paper = played.at(-1).getChannelData(0);
+  const snaps = [];
+  for (let i=0; i<paper.length; i++) {
+    if (Math.abs(paper[i])>.01) {
+      snaps.push(Math.floor(i/24));
+      i+=14*24;
+    }
+  }
+  assert.equal(snaps.length,14);
+  assert.equal(snaps[0],24);
+  assert.equal(snaps.at(-1),309);
+  assert.ok(snaps[1]-snaps[0]>snaps[8]-snaps[7]);
+});
+
+test('the stamp sheet rustles, tears left to right and folds down to mono without losing a tooth', async t => {
+  const reset = repeatNoise(t);
+  const rms = p => Math.sqrt(p.reduce((s,x)=>s+x*x,0)/p.length);
+  let mono;
+  for (const output of ['stereo','mono','rejectStereo']) {
+    const {sound,played} = fixture(output);
+    for (const cue of ['postmark','perforate','seal']) {
+      reset(582);
+      await sound.play(cue);
+    }
+    const [mark,tear,seal] = played;
+    const channels = output==='stereo'?2:1;
+    assert.deepEqual([tear.numberOfChannels,tear.sampleRate,tear.length],[channels,24000,360*24]);
+    for (const b of played) for (let i=0; i<b.numberOfChannels; i++) {
+      const p = b.getChannelData(i);
+      assert.ok(p.every(x=>Math.abs(x)<.24));
+      assert.equal(p[0],0);
+      assert.equal(p.at(-1),0);
+      assert.ok(rms(p)>.016 && rms(p)<.045);
+    }
+    const paper = mark.getChannelData(0), tap = seal.getChannelData(0);
+    assert.ok(rms(paper.slice(0,170*24))>.012);
+    const tail = rms(paper.slice(590*24));
+    assert.ok(tail>.002 && tail<.012);
+    assert.ok(rms(paper.slice(320*24,361*24))>4*tail);
+    assert.ok(rms(tap.slice(65*24,92*24))>2*rms(tap.slice(0,60*24)));
+    const left = tear.getChannelData(0);
+    if (channels===2) {
+      const right = tear.getChannelData(1);
+      assert.ok(rms(left.slice(0,75*24))>1.35*rms(right.slice(0,75*24)));
+      assert.ok(rms(right.slice(280*24))>1.35*rms(left.slice(280*24)));
+      assert.ok(left.every((x,i)=>x*right[i]>=0));
+      mono = left.map((x,i)=>(x+right[i])/2);
+    } else assert.ok(left.every((x,i)=>Math.abs(x-mono[i])<1e-6));
+  }
+});
+
+test('stamp sounds reuse three impression slots and respect the instrument mix and pause', async () => {
+  const {sound,played,contexts,active,buses} = fixture();
+  const cues = ['postmark','perforate','seal'];
+  sound.setMix(0,1);
+  for (const cue of cues) await sound.play(cue);
+  assert.equal(contexts.length,0);
+  sound.setMix(.32,1);
+  for (const ink of ['B','K']) for (const cue of cues) await sound.play(cue,ink);
+  assert.equal(played.length,6);
+  assert.ok(played.slice(3).every((b,i)=>b===played[i]));
+  assert.equal(played.slice(0,3).reduce((s,b)=>s+b.length*b.numberOfChannels*4,0),162624);
+  assert.equal(active.size,3);
+  assert.equal(buses.size,1);
+  assert.ok([...active].every(source=>source.output.gain.value===.32 && !source.loop));
+  // The new effects cannot grow beyond the existing three mixed impressions.
+  for (const n of [1,2,3]) await sound.print('journey','B',n,0);
+  for (const cue of cues) await sound.play(cue);
+  assert.ok(played.slice(-3).every((b,i)=>b!==played[i]));
+  const pending = sound.play('postmark');
+  sound.setMix(0,1);
+  await pending;
+  assert.ok([...active].every(s=>s.end===contexts[0].currentTime+.04));
+  sound.setMix(1,1);
+  const tear = sound.play('perforate');
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await tear;
+  document.hidden = true;
+  await sound.play('seal');
+  assert.equal(played.length,12);
+  assert.equal(active.size,0);
+  assert.equal(buses.size,0);
+  assert.equal(contexts[0].state,'closed');
+});

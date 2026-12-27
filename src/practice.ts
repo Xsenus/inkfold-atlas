@@ -1,4 +1,4 @@
-import {lessons} from './lessons.js';
+import {readLessons} from './lessons.js';
 import {miniature} from './print.js';
 import type {Cell} from './core.js';
 import type {Campaign,Order} from './campaign.js';
@@ -11,8 +11,10 @@ export function practiceDesk(catalog:Campaign,done:(entry:Order,star:boolean)=>b
   const tabs=Array.from(el('tabs').children),list=el('list');
   const current=el('now'),next=el('next');
   let page=0,active=-1,index=-1;
-  const entry=(group:number,i:number)=>catalog.orders[lessons[group].stops[i].order-1];
-  const complete=(group:number,i:number)=>done(entry(group,i),group===2);
+  let bookData:ReturnType<typeof readLessons>|undefined;
+  const topic=(i:number)=>(bookData??=readLessons())[i];
+  const entry=(group:number,i:number)=>catalog.orders[topic(group).stops[i].order-1];
+  const complete=(group:number,i:number)=>done(entry(group,i),topic(group).star);
   const cards:HTMLElement[]=[];
   function go(group:number,i:number){
     visit(entry(group,i),()=>{active=group;index=i});
@@ -20,7 +22,7 @@ export function practiceDesk(catalog:Campaign,done:(entry:Order,star:boolean)=>b
   function score(){
     if(!book.open)return;
     for(const [k,t] of tabs.entries()){
-      const lesson=lessons[k];
+      const lesson=topic(k);
       const progress=lesson.stops.filter((_,i)=>complete(k,i)).length;
       t.querySelector('span')!.textContent=lesson.title+' · '+progress+'/'+lesson.stops.length;
     }
@@ -33,7 +35,7 @@ export function practiceDesk(catalog:Campaign,done:(entry:Order,star:boolean)=>b
   function draw(k:number,animate:boolean){
     page=k;
     tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===k)));
-    const lesson=lessons[k];
+    const lesson=topic(k);
     el('intro').textContent=lesson.intro;
     cards.length=0;
     for(const [i,stop] of lesson.stops.entries()){
@@ -63,16 +65,18 @@ export function practiceDesk(catalog:Campaign,done:(entry:Order,star:boolean)=>b
     book.scrollIntoView({block:'start',behavior:'instant'});
   };
   next.onclick=()=>{
-    if(active>=0&&index+1<lessons[active].stops.length&&complete(active,index))go(active,index+1);
+    if(active>=0&&index+1<topic(active).stops.length&&complete(active,index))go(active,index+1);
   };
   function show(order:Order,studio:boolean,route:boolean){
     if(active>=0&&(entry(active,index)!==order||route))active=-1;
     current.hidden=studio||active<0;
     if(current.hidden)return;
-    const lesson=lessons[active];
-    const text=lesson.title+' · '+(index+1)+' из '+lesson.stops.length+'. '+lesson.stops[index].tip;
+    const lesson=topic(active);
+    const passed=complete(active,index);
+    const goal=lesson.star?(passed?'★ Знак получен. ':'★ Нужен минимум. '):'';
+    const text=lesson.title+' · '+(index+1)+' из '+lesson.stops.length+'. '+goal+lesson.stops[index].tip;
     if(el('tip').textContent!==text)el('tip').textContent=text;
-    next.hidden=index===lesson.stops.length-1||!complete(active,index);
+    next.hidden=index===lesson.stops.length-1||!passed;
   }
   return {show,score,passed:()=>active>=0&&complete(active,index)};
 }

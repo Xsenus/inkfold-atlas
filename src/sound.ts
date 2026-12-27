@@ -10,11 +10,13 @@ const lengths = {
   binding: 560, leaf: 105, swap: 260, bound: 590, // The cover closes after the last swap.
   grip: 82, roller: 72, detent: 120, shutter: 174, lantern: 840,
   poster: 735, proof: 185, peel: 265, collect: 135, trace: 96, rewind: 462,
+  postmark: 760, perforate: 360, seal: 214,
   glass: 250, align: 445, illuminate: 1135,
 };
 type Cue = keyof typeof lengths;
 type PrintCue = 'press' | 'win' | 'master' | 'journey';
-type Impression = {base: AudioBuffer; contact: number; overprint: number; mix: AudioBuffer};
+type StampCue = 'postmark' | 'perforate' | 'seal';
+type RecentClip = {base: AudioBuffer | StampCue; contact: number; overprint: number; mix: AudioBuffer};
 type Direction = 'left' | 'right' | 'up' | 'down';
 const colored = new Set<Cue>([
   'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
@@ -122,7 +124,8 @@ function soundBuffer(ac: AudioContext, length: number, stereo: boolean, rate: nu
 
 function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction, sizeOrRow: number) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
-  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'rewind' ||
+  const paperPan = cue === 'rewind' || cue === 'perforate';
+  const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || paperPan ||
     cue === 'illuminate' || cue === 'reveal' || cue === 'lantern', 24000);
   const {pcm, strike, rub, sweep, flex, pane} = instruments(buffer);
   const {latch, bed, grain, touch} = inks[ink];
@@ -228,8 +231,10 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       // A tacky corner breaks free and the thin printed leaf curls up.
       rub(0, 76, grain, .09 * touch);
       flex(5, 96, 173, 215 + latch * .62, .098 * touch);
-      for (const t of [16, 34, 46]) rub(t, 16, .71, .058);
+      for (const t of [16, 34, 46]) rub(t, 16, .71, .051);
       strike(52, 51, latch * 1.23, .069);
+      // The free edge brushes the thumb on its way past.
+      rub(57, 45, .34, .063);
       break;
     case 'swap': {
       // Two sheets brush past each other. The leading sheet curls towards
@@ -507,6 +512,52 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       strike(104, 79, bed * 1.81, .081);
       strike(114, 69, latch, .042);
       break;
+    case 'postmark':
+      // A loose sheet slides under the die. Leave a moment of stillness
+      // before the rubber face compresses against the wooden counter.
+      rub(0, 157, .51, .117);
+      flex(6, 202, 516, 184, .126);
+      rub(79, 151, .28, .132);
+      for (const t of [52, 87, 133]) rub(t, 29, .69, .059);
+      flex(193, 116, 149, 374, .086);
+      rub(214, 93, .18, .095);
+      strike(320, 189, 128, .182);
+      strike(324, 104, 293, .092);
+      rub(320, 41, .27, .126);
+      flex(322, 106, 268, 84, .124);
+      rub(347, 88, .11, .127);
+      // The ink briefly holds the rim. A spring lifts the handle and
+      // the far end of the sheet flutters back onto the desk.
+      flex(415, 128, 117, 412, .114, .33);
+      rub(431, 64, .37, .074);
+      strike(499, 85, 442, .054);
+      rub(527, 218, .16, .076);
+      flex(544, 207, 281, 92, .061);
+      break;
+    case 'seal':
+      // The stamp is already in the hand, with a shorter, firmer stroke.
+      rub(0, 59, .24, .092);
+      flex(2, 57, 157, 358, .081);
+      strike(65, 137, 146, .207);
+      strike(69, 69, 321, .101);
+      rub(65, 34, .28, .122);
+      flex(67, 78, 296, 103, .12);
+      flex(133, 77, 142, 472, .097, .36);
+      rub(151, 50, .41, .064);
+      break;
+    case 'perforate':
+      // Individual paper bridges snap faster as the edge comes free.
+      // Take up the remaining tension more slowly at the last corner.
+      flex(0, 142, 137, 482, .095);
+      rub(11, 312, .19, .112);
+      for (const t of [24, 56, 82, 105, 126, 143, 161, 178, 194, 211, 231, 253, 280, 309]) {
+        rub(t, 14, .78, .108);
+        flex(t + 1, 21, 594, 174, .094, .33);
+        strike(t, 15, 382, .068);
+      }
+      flex(276, 81, 411, 137, .126);
+      rub(290, 60, .41, .091);
+      break;
     case 'trace': {
       // A fingertip stops on the wooden registration rail. The pad
       // mutes the wood before the finger brushes off the paper edge.
@@ -592,17 +643,19 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       break;
   }
   // Leave headroom even when three impacts coincide.
-  for (let c = 0; c < (horizontal || cue === 'rewind' ? 1 : buffer.numberOfChannels); c++) {
+  for (let c = 0; c < (horizontal || paperPan ? 1 : buffer.numberOfChannels); c++) {
     const data = buffer.getChannelData(c);
     for (let i = 0; i < data.length; i++) data[i] = .29 * Math.tanh(data[i] / .29);
   }
-  if (cue === 'rewind') {
-    // The lift starts on the right. Keep a stationary mono fold-down
-    // equal to the mean of the two channels, including on WebViews.
+  if (paperPan) {
+    // Peeling a stack starts on the right, tearing a stamp on the left.
+    // Mono keeps the mean of the two channels, including on WebViews.
+    const span = (cue === 'perforate' ? 309 : 319) * 24;
+    const side = cue === 'perforate' ? -.19 : .18;
     const right = buffer.numberOfChannels === 2 ? buffer.getChannelData(1) : undefined;
     for (let i = 0; i < pcm.length; i++) {
-      const t = Math.min(1, i / (319 * 24));
-      const pan = .18 * (1 - 2 * t * t * (3 - 2 * t));
+      const t = Math.min(1, i / span);
+      const pan = side * (1 - 2 * t * t * (3 - 2 * t));
       if (right) right[i] = pcm[i] * (.8 + pan);
       pcm[i] *= right ? .8 - pan : .8;
     }
@@ -906,9 +959,9 @@ export function createWorkshopSound(blocked: () => boolean) {
   let background: ReturnType<typeof startRoom> | undefined;
   const cache = new Map<string, AudioBuffer>();
   const voices = new Set<AudioBufferSourceNode>();
-  // Reuse the last few impressions without multiplying the gesture cache
-  // by every possible combination of covered and re-inked cells.
-  const recent: Impression[] = [];
+  // Stamps share the three most recent impression slots. Even the
+  // stereo tear occupies less space than a single journey impression.
+  const recent: RecentClip[] = [];
   const quiet = () => leaving || document.hidden || document.body.inert || blocked();
 
   function release(source: AudioBufferSourceNode) {
@@ -977,14 +1030,18 @@ export function createWorkshopSound(blocked: () => boolean) {
     return perform(cue, ink, direction, sizeOrRow, 0, 0);
   }
 
-  function mixImpression(ac: AudioContext, base: AudioBuffer, ink: Ink, contact: number, overprint: number) {
+  function recentClip(base: AudioBuffer | StampCue, create: () => AudioBuffer, contact = 0, overprint = 0) {
     const hit = recent.find(item => item.base === base && item.contact === contact && item.overprint === overprint);
     if (hit) return hit.mix;
+    const mix = create();
+    if (recent.length === 3) recent.shift();
+    recent.push({base, contact, overprint, mix});
+    return mix;
+  }
+
+  function mixImpression(ac: AudioContext, base: AudioBuffer, ink: Ink, contact: number, overprint: number) {
     try {
-      const mix = impression(ac, base, ink, contact, overprint);
-      if (recent.length === 3) recent.shift();
-      recent.push({base, contact, overprint, mix});
-      return mix;
+      return recentClip(base, () => impression(ac, base, ink, contact, overprint), contact, overprint);
     } catch {
       // A low-memory WebView may still play the original press.
       return base;
@@ -1019,7 +1076,9 @@ export function createWorkshopSound(blocked: () => boolean) {
         variation = nextTake.get(key) ?? 0;
         nextTake.set(key, (variation + 1) % count);
       }
-      const buffers = gesture(ac, cache, cue, ink, direction, variation, sizeOrRow);
+      const buffers = cue === 'postmark' || cue === 'perforate' || cue === 'seal'
+        ? [recentClip(cue, () => render(ac, cue, 0, 'B', 'right', 3))]
+        : gesture(ac, cache, cue, ink, direction, variation, sizeOrRow);
       if (contact) buffers[0] = mixImpression(ac, buffers[0], ink, contact, overprint);
       // Keep a burst of rapid keyboard repeats below full scale.
       while (voices.size + buffers.length > 3) {

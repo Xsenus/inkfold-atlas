@@ -96,3 +96,73 @@ test('equal-length suffixes with different receipts require independent validati
   store.bytes[1]=left;
   assert.equal(writeSession(store,levels,s).primary,'conflict');
 });
+
+test('the writer reuses only private JSON and checks both mutable recipes and geometry on every press',()=>{
+  const last=orders.at(-1),all=album(orders),catalog=levels.slice();
+  const level=catalog[0]=structuredClone(levels[0]);
+  const store=memory(slot(last,[],all),slot(last,last.verifiedRecipe.slice(0,1),all));
+  const {s}=loadSession(store,catalog);
+  const press=n=>{
+    s.moves=last.verifiedRecipe.slice(0,n);
+    return writeSession(store,catalog,s);
+  };
+  assert.equal(press(1).primary,'confirmed');
+  const parser=JSON.parse,sizes=[];
+  try{
+    JSON.parse=(raw,...args)=>{sizes.push(raw.length);return parser(raw,...args);};
+    assert.equal(press(2).primary,'confirmed');
+  }finally{JSON.parse=parser;}
+  assert.ok(sizes.every(n=>n<4096),'reparsed the complete primary album');
+  const before=store.bytes.slice();
+  const moves=s.album[first.id];
+  moves[0].id='removed';
+  assert.equal(press(3).primary,'unchanged');
+  assert.deepEqual(store.bytes,before);
+  moves[0].id=first.verifiedRecipe[0].id;
+  level.plates[0].mask[0]='..';
+  assert.equal(press(3).primary,'unchanged');
+  assert.deepEqual(store.bytes,before);
+  level.plates[0].mask[0]=levels[0].plates[0].mask[0];
+  delete s.album[first.id];
+  assert.equal(press(3).primary,'confirmed');
+  assert.deepEqual(JSON.parse(store.bytes[0]),JSON.parse(slot(last,s.moves,all)));
+});
+
+test('cached primary data stays independent from promoted archive records',()=>{
+  const draft={kind:'current',id:second.id,value:entry(second,second.verifiedRecipe.slice(0,1))};
+  const all=album(orders),initial=slot(fourth,[],all,[draft]),store=memory(initial,initial);
+  const {s}=loadSession(store,levels);
+  assert.equal(writeSession(store,levels,s).primary,'confirmed');
+  s.moves=fourth.verifiedRecipe.slice().reverse();
+  assert.equal(writeSession(store,levels,s).primary,'confirmed');
+  assert.equal(s.held.length,2);
+  s.held[0].value.moves[0].id='modified';
+  s.held.length=0;
+  s.moves=[];
+  assert.equal(writeSession(store,levels,s).primary,'confirmed');
+  const saved=JSON.parse(store.bytes[0]).data;
+  assert.deepEqual(saved.held,[draft,{kind:'album',id:fourth.id,value:entry(fourth,fourth.verifiedRecipe.slice().reverse())}]);
+  assert.deepEqual(saved.album,all);
+});
+
+test('after a warm write, denied storage and a concurrent edit never rotate away progress',()=>{
+  const all=album(orders),last=orders.at(-1);
+  const store=memory(slot(last,[],all),slot(last,[],all));
+  const {s}=loadSession(store,levels);
+  s.moves=last.verifiedRecipe.slice(0,1);
+  assert.equal(writeSession(store,levels,s).primary,'confirmed');
+  const before=store.bytes.slice(),attempts=[];
+  const denied={...store,setItem(k){attempts.push(k);throw Error('quota');}};
+  s.moves=last.verifiedRecipe.slice(0,2);
+  assert.deepEqual(writeSession(denied,levels,s),{primary:'unchanged',backup:'skipped'});
+  assert.deepEqual(attempts,[SLOTS[0]]);
+  assert.deepEqual(store.bytes,before);
+  assert.equal(writeSession(store,levels,s).primary,'confirmed');
+  assert.equal(store.bytes[0],slot(last,s.moves,all));
+  assert.equal(store.bytes[1],before[0]);
+  const other=slot(last,s.moves,{...all,[fourth.id]:entry(fourth,fourth.verifiedRecipe.slice().reverse())});
+  assert.equal(other.length,store.bytes[0].length);
+  store.bytes[0]=other;
+  assert.deepEqual(writeSession(store,levels,s),{primary:'conflict',backup:'skipped'});
+  assert.deepEqual(store.bytes,[other,before[0]]);
+});

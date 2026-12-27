@@ -12,6 +12,10 @@ export type SaveOutcome={primary:Readback|'conflict';backup:Readback|'skipped'};
 type Snapshot=readonly [string|null,string|null];
 // Only sessions loaded from storage have an initial observed version. Keep it out of V2 JSON.
 const observed=new WeakMap<Session,Snapshot|null>();
+// Keep at most one private, canonical JSON parse per live writer. Never
+// retain values returned by loadSession, or results of a recipe check.
+type Parsed={raw:string;value:unknown};
+const parsedPrimary=new WeakMap<Session,Parsed>();
 
 const SCHEMA=2, MAX_LENGTH=450000;
 export const SLOTS=['inkfold.v1.primary','inkfold.v1.backup'] as const;
@@ -23,11 +27,14 @@ export function fresh(catalog:Level[]):Session {
 // One synchronous read or write can inspect the same receipt in both slots,
 // the live album and its new V2 encoding. Never trust a previous operation's
 // results: both the level definitions and the live recipes are mutable.
-type SharedProgress=Pick<Session,'album'|'held'|'muted'|'patterns'>&{suffix:string;canonical:()=>boolean};
-function inspection(catalog:Level[]){
+type SharedProgress=Pick<Session,'album'|'held'|'muted'|'patterns'>&{
+  suffix:string;canonical:()=>boolean;body:Record<string,unknown>;
+};
+function inspection(catalog:Level[],previous?:Parsed){
   const all=new Map<string,Level>();
   for(const level of catalog)all.set(level.id,level);
-  return {catalog,all,proofs:new Map<Level,Move[]>(),shared:undefined as SharedProgress|undefined};
+  return {catalog,all,previous,prepared:undefined as Parsed|undefined,
+    proofs:new Map<Level,Move[]>(),shared:undefined as SharedProgress|undefined};
 }
 type Inspection=ReturnType<typeof inspection>;
 const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -125,10 +132,10 @@ function remember(raw:string,data:Record<string,unknown>,s:Session,check:Inspect
     const start=header(data);
     if(!raw.startsWith(start))return;
     const suffix=raw.slice(start.length);
-    const {album,muted,patterns,held}=data;
-    let checked:boolean|undefined;
-    const canonical=()=>checked??=suffix===','+JSON.stringify({album,muted,patterns,held}).slice(1)+'}';
-    check.shared={suffix,canonical,album:s.album,held:[...s.held],muted:s.muted,patterns:s.patterns};
+    const {album,muted,patterns,held}=data,body={album,muted,patterns,held};
+    let checked:boolean|undefined=check.previous?.raw===raw?true:undefined;
+    const canonical=()=>checked??=suffix===','+JSON.stringify(body).slice(1)+'}';
+    check.shared={suffix,canonical,body,album:s.album,held:[...s.held],muted:s.muted,patterns:s.patterns};
   }catch{ /* A deeply nested, opaque extension need not be serializable. */ }
 }
 function matchingHeader(raw:string,shared?:SharedProgress){
@@ -143,7 +150,9 @@ function read(raw:string,check:Inspection,rememberFirst=false):ReadResult {
   const {catalog,all,proofs,shared}=check;
   if(raw.length>MAX_LENGTH)throw new ProtectedPersistence('size');
   const current=matchingHeader(raw,shared);
-  const obj:unknown=current??JSON.parse(raw);
+  // Exact bytes can spare parsing. Run restore() again even for a hit:
+  // the same level id and revision may have a changed target or masks.
+  const obj:unknown=current??(check.previous?.raw===raw?check.previous.value:JSON.parse(raw));
   if(!object(obj)||(obj.schema!==1&&obj.schema!==SCHEMA))throw new ProtectedPersistence('unknown schema');
   if(!object(obj.data))throw Error('session envelope');
   const data=obj.data, legacy=obj.schema===1;
@@ -152,6 +161,9 @@ function read(raw:string,check:Inspection,rememberFirst=false):ReadResult {
   const anchor=validId(data.levelId)?data.levelId:s.levelId;
   const keepRaw=(field:string,value:unknown)=>s.held.push({kind:'raw',id:anchor,value:{field,value:value??null}});
   if(current&&shared){
+    // Both parts just matched the canonical V2 encoding. Keep only the
+    // parsed fields, not a merged album or validated receipts.
+    check.prepared={raw,value:{schema:SCHEMA,data:{...data,...shared.body}}};
     s.muted=shared.muted;s.patterns=shared.patterns;
     s.album=shared.album;s.held=[...shared.held];
   }else{
@@ -312,7 +324,7 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
     if(expected===null)return idle;
     const old=store.getItem(SLOTS[0]), backup=store.getItem(SLOTS[1]);
     if(expected&&(expected[0]!==old||expected[1]!==backup))return conflict;
-    const check=inspection(catalog),{all}=check;
+    const check=inspection(catalog,parsedPrimary.get(s)),{all}=check;
     if(s.held.some(h=>!isHeld(h)))return idle;
     const primaryData=readForWrite(old,check,true), backupData=backup===old?primaryData:readForWrite(backup,check);
     if(!primaryData&&!backupData&&(old!==null||backup!==null))return idle;
@@ -333,7 +345,13 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
       // A second winning order of the same plates is a new receipt on read.
       // Keep the live archive in sync before the draft chooser compares it
       // with the confirmed bytes. Never publish a failed write to the chooser.
-      if(encoded.held.length>progress.held.length)s.held=encoded.held;
+      // A newly recovered archive may expose a private record to callers.
+      // In that case drop the parsed data before transferring ownership.
+      if(encoded.held.length>progress.held.length){
+        parsedPrimary.delete(s);
+        s.held=encoded.held;
+      }else if(check.prepared?.raw===raw)parsedPrimary.set(s,check.prepared);
+      else parsedPrimary.delete(s);
     }
     if(primary!=='confirmed'||writeThrew||old===null||old===backup||!primaryData)return outcome;
     try{
@@ -508,6 +526,7 @@ export function confirmHeldDraft(store:Store,catalog:Level[],s:Session,
     if(primary===intended){
       // The caller may either adopt the result or update its existing session in place.
       const snapshot:Snapshot=[primary,selection.slots[1]];
+      parsedPrimary.delete(s);
       observed.set(s,snapshot);observed.set(next!,snapshot);
       return {status:'restored',s:next!};
     }

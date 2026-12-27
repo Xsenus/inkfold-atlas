@@ -224,6 +224,39 @@ export function workshopMotion(sheet: HTMLElement) {
         ],350,195);
       }
     },
+    post(action:'strike'|'seal'|'page'|'lift'|'tear'){
+      cancel();
+      const paper=document.getElementById('post-paper');
+      if(action==='tear'){
+        run(paper,[
+          {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',transform:'rotate(-2deg)'},
+          {clipPath:'polygon(0 4%,100% 0,100% 100%,0 100%)',transform:'rotate(.6deg) translateY(-2%)',offset:.34},
+          {clipPath:'polygon(0 0,100% 4%,100% 100%,0 100%)',transform:'rotate(-3.2deg) translateY(-1%)',offset:.74},
+          {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',transform:'rotate(-2deg)'}
+        ],360,0,'linear');
+        return;
+      }
+      if(action==='page'||action==='strike'){
+        run(paper,[
+          {transform:'translate(-12%,7%) rotate(-9deg)',opacity:.2},
+          {transform:'translate(1%,0) rotate(-1deg)',offset:.76,opacity:1},
+          {transform:'rotate(-2deg)'}
+        ],255);
+      }
+      if(action==='strike'||action==='seal'){
+        // The ink appears at impact. Cancelling leaves the final print in place.
+        const contact=action==='strike'?320:65;
+        run(document.getElementById('post-ink'),[
+          {transform:'scale(1.07)',opacity:0},{transform:'scale(.97)',opacity:.95,offset:.2},
+          {transform:'none',opacity:1}
+        ],150,contact);
+        run(document.getElementById('post-board'),[
+          {transform:'translateY(0)'},{transform:'translateY(2px)',offset:.19},{transform:'translateY(0)'}
+        ],125,contact);
+      }else if(action==='lift'){
+        run(paper,[{transform:'rotate(-2deg) translateY(1%)'},{transform:'rotate(-2deg)'}],105);
+      }
+    },
     register(proof:HTMLElement){
       cancel();
       run(proof,[{transform:'scale(1.045)',opacity:.64},{transform:'scale(.993)',offset:.7},{transform:'none',opacity:1}],138);
@@ -297,6 +330,11 @@ export function workshopMotion(sheet: HTMLElement) {
         {color:'#ffdf89'},{color:'#fffaea'}
       ],395,100);
       if (success) {
+        run(document.getElementById('post-proof'),[
+          {transform:'translateY(-9px) rotate(11deg)',opacity:0},
+          {transform:'translateY(2px) rotate(-8deg)',opacity:1,offset:.71},
+          {transform:'rotate(-4deg)'}
+        ],285,280);
         // One short illustration in the visible panorama. No ambient render loop.
         const scene=document.body.dataset.edition;
         if(scene==='0'||scene==='5')run(document.querySelector(scene==='0'?'.town .minute-hand':'.depot .minute-hand'),[

@@ -16,6 +16,8 @@ import './hand-roll.css';
 import './light-table.css';
 import './trace.css';
 import './carry.css';
+import './postage.css';
+import {mountPostage} from './postage.js';
 import {rotationArc,stencil} from './plate.js';
 import {angleRack,carryPlates} from './carry.js';
 import {practiceDesk} from './practice.js';
@@ -178,6 +180,7 @@ export function startGame(catalog:Campaign){
     setText('issue',a?'Реставрация '+(a.index+1)+' из '+studio.orders().length:'Заказ '+String(order().index+1).padStart(2,'0')+' из '+levels.length);
     setText('title',l.title);
     setText('brief',a?a.order.brief:workshopBrief(l));
+    btn('post-win').hidden=true;
     setText('stamp',a?'Восстановлено':'Принято');
     btn('back-to-order').hidden=!a;
     setText('to-studio',a?'Все реставрации':'Реставрация');
@@ -324,7 +327,8 @@ export function startGame(catalog:Campaign){
     btn('rotate').disabled=!p||p.turns.length<2;
     btn('press').disabled=!p;
     btn('try-print').hidden=!p;
-    btn('poster-win').hidden=!on;
+    if(on&&btn('post-win').hidden)el('post-proof').replaceChildren(miniature(n,target));
+    btn('post-win').hidden=btn('poster-win').hidden=!on;
     btn('undo').disabled=stack.length===base;
     btn('redo').hidden=!redos.length||on;
     btn('undo').classList.toggle('suggested',!!hint?.undo);
@@ -523,8 +527,10 @@ export function startGame(catalog:Campaign){
       if(stack===moves())printMove(move,false,prepare);
     });
   };
-  const posters=exhibition(catalog,studio,l=>Object.hasOwn(s.album,l.id),sound,motion,updatePortal,
-    !__INKFOLD_YANDEX__&&!document.documentElement.hasAttribute('data-channel'));
+  const downloads=!__INKFOLD_YANDEX__&&!document.documentElement.hasAttribute('data-channel');
+  const accepted=(l:Level)=>Object.hasOwn(s.album,l.id);
+  mountPostage(catalog,studio,accepted,sound,motion,order,openLevel,switchMode,updatePortal,downloads);
+  const posters=exhibition(catalog,studio,accepted,sound,motion,updatePortal,downloads);
   btn('poster-win').onclick=btn('poster-open').onclick=()=>posters(level());
   preferences(sound,motion,safeStore,updatePortal);
   btn('press').onclick=e=>{

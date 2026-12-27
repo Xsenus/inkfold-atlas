@@ -1,5 +1,6 @@
 """Play every restoration using only the built UI, including dead ends and undo."""
 import argparse
+from check_postage import check_postage
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -83,7 +84,7 @@ PLAY = """([index, animate, chapters])=>{
     check(id('print-position').textContent===index+' из '+index,'poster count');
     click('exhibit-close');
   }
-  return count;
+  return [count,{name:id('title').textContent,cells:cells('sheet')}];
 }"""
 
 
@@ -126,9 +127,11 @@ def run(browser, width, animate, dist):
     play("undo","to-studio","restore-4","p-b","press","hint")
     expect(page.locator("#live")).to_contain_text("Запаса не хватит")
     play("undo","to-studio","restore-1")
-    presses = []
+    presses,stamps = [],[]
     for i in range(1,49):
-        presses.append(page.evaluate(PLAY,[i,animate,CHAPTERS]))
+        total,sheet=page.evaluate(PLAY,[i,animate,CHAPTERS])
+        presses.append(total)
+        stamps.append(sheet)
         if i in (32,40):
             page.reload()
             expect(page.locator("#stamp")).to_be_visible()
@@ -140,6 +143,7 @@ def run(browser, width, animate, dist):
     page.reload()
     expect(page.locator("#stamp")).to_be_visible()
     expect(page.locator("#next")).to_be_hidden()
+    check_postage(page,stamps,restored=True)
     play("studio-open")
     expect(page.locator("#studio-progress")).to_have_text("Восстановлено 48 из 48")
     expect(page.locator("#studio-next")).to_be_disabled()

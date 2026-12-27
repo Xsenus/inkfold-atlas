@@ -68,6 +68,9 @@ jobs:
           path: offline-dist/inkfold-atlas.html
           if-no-files-found: error
           retention-days: 7
+      - name: Download and inspect postage stamps in the offline edition
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python -Bu scripts/smoke_postage.py --channel chrome --report evidence
       - name: Check light table, projected inks and layer budgets
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_light_table.py --channel chrome --report evidence --thumbnails
@@ -86,6 +89,7 @@ jobs:
       - name: Motion, sound and accessible controls
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: |
+          SMOKE_CHANNEL=chrome python -Bu scripts/smoke_victory_focus.py
           python -Bu scripts/smoke_motion.py --channel chrome --report evidence/animation.json
           python -Bu scripts/smoke_soundscape.py --channel chrome
           python -Bu scripts/smoke_hand_roll.py --channel chrome

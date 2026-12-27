@@ -1,12 +1,17 @@
-"""Play the three lessons and inspect a layered sheet on the actual press."""
+"""Play the six lessons and inspect a layered sheet on the actual press."""
 import argparse
 import base64
+import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 ORIGIN='http://localhost/'
-WALKS=[[3,206,14,84,100],[2,15,16,32,48],[248,139,717,911,365]]
+WALKS=[[3,206,14,84,100],[2,15,16,32,48],[248,139,717,911,365],
+       [276,25,82,62,748],[251,889,279,266,416],[243,66,463,615,588]]
+MINIMUM=[[1,2,3,4,5],[2,3,4,5,6],[1,2,3,4,5],
+         [2,3,4,5,6],[2,3,4,5,6],[2,3,4,5,5]]
+TITLES=['Повороты','Порядок слоёв','Знак мастера','Белые поля','Двойной след','Два пути']
 SOLVE=r"""()=>{
   const get=id=>document.getElementById(id),click=id=>get(id).click();
   let count=0;
@@ -124,23 +129,57 @@ def check(browser,width,args):
     find=page.locator
     find('#practice summary').click()
     expect(find('#lesson-3')).to_be_visible()
+    expect(find('#practice summary')).to_contain_text('30 заказов')
+    expect(find('#practice-tabs button')).to_have_count(6)
     picture('practice')
     total=0
     for group,walk in enumerate(WALKS):
         tab='practice-'+str(group+1)
-        play(tab,'lesson-'+str(walk[0]))
+        if group==3:
+            page.reload()
+            if not find('#practice').evaluate('e=>e.open'):
+                find('#practice summary').click()
+            for prior in range(1,4):
+                expect(find('#practice-'+str(prior))).to_contain_text('5/5')
+            expect(find('#master-total')).to_have_text('★ Знаки мастера · 5')
+        play(tab)
+        expect(find('#'+tab)).to_have_attribute('aria-pressed','true')
+        expect(find('#'+tab)).to_have_text(TITLES[group]+' · 0/5')
+        expect(find('#practice-list button')).to_have_count(5)
+        for order in walk:
+            expect(find('#lesson-'+str(order))).to_be_visible()
+        assert find('#practice').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(width,tab)
+        assert find('#practice button').evaluate_all('a=>a.every(e=>e.scrollWidth<=e.clientWidth+1)'),(width,tab)
+        play('lesson-'+str(walk[0]))
         for index,order in enumerate(walk):
             expect(find('#issue')).to_have_text(f'Заказ {order:02d} из 1000')
             expect(find('#practice-tip')).to_be_visible()
-            if order==248:
+            expect(find('#practice-tip')).to_contain_text(TITLES[group]+f' · {index+1} из 5.')
+            if group in (2,5):
+                expect(find('#practice-tip')).to_contain_text('★ Нужен минимум.')
+            if order==276:
+                play('p-red','try-print')
+                expect(find('#trial-after [data-change=spoiled]')).to_have_count(2)
+                play('trial-turn')
+                expect(find('#trial-after [data-change=spoiled]')).to_have_count(0)
+                play('trial-close')
+                expect(find('#undo')).to_be_disabled()
+            if order in (248,243):
                 # A correct long answer earns the album entry, but the lesson
                 # remains on this stop until the player earns the medal.
-                play('p-part-a','press','p-part-b','rotate','press')
+                if order==248:
+                    play('p-part-a','press','p-part-b','rotate','press')
+                else:
+                    play('p-tip','press','p-notch','press','p-line','press')
+                expect(find('#'+tab)).to_contain_text('0/5')
                 expect(find('#practice-next')).to_be_hidden()
                 expect(find('#restart')).to_be_focused()
                 page.keyboard.press('Enter')
             count=page.evaluate(SOLVE)
-            assert count==1+index+int(group==1),(order,count)
+            assert count==MINIMUM[group][index],(order,count)
+            if group in (2,5):
+                expect(find('#practice-tip')).to_contain_text('★ Знак получен.')
+            expect(find('#'+tab)).to_contain_text(f'{index+1}/5')
             total+=count
             if index<4:
                 expect(find('#practice-next')).to_be_focused()
@@ -148,16 +187,39 @@ def check(browser,width,args):
             else:
                 expect(find('#practice-return')).to_be_focused()
         play('practice-return')
+        expect(find('#'+tab)).to_be_focused()
+        expect(find('#practice-list .passed')).to_have_count(5)
         expect(find('#'+tab)).to_contain_text('5/5')
-    assert total==50
+    assert total==109
+    expect(find('#master-total')).to_have_text('★ Знаки мастера · 13')
     page.reload()
     if not find('#practice').evaluate('e=>e.open'):
         find('#practice summary').click()
-    expect(find('#practice-tabs span')).to_have_count(3)
-    for group in range(1,4):
+    expect(find('#practice-tabs span')).to_have_count(6)
+    expect(find('#master-total')).to_have_text('★ Знаки мастера · 13')
+    for group in range(1,7):
         expect(find('#practice-'+str(group))).to_contain_text('5/5')
+    # An ordinary order may use a longer path even if a medal is available.
+    fresh=browser.new_page(viewport={'width':width,'height':850},reduced_motion='reduce')
+    fresh.set_default_timeout(5500)
+    fresh.on('pageerror',lambda e:errors.append(str(e)))
+    fresh.route('**/*',serve)
+    fresh.goto(ORIGIN)
+    fresh.locator('#practice summary').click()
+    for key in ('practice-5','lesson-251','p-mark','press','p-a','press','p-b','press'):
+        fresh.locator('#'+key).click()
+    expect(fresh.locator('#practice-next')).to_be_focused()
+    expect(fresh.locator('#practice-5')).to_contain_text('1/5')
+    expect(fresh.locator('#master-total')).to_contain_text('· 0')
+    fresh.locator('#compare').click()
+    fresh.locator('#trace-open').click()
+    joint=fresh.locator('#trace-board button').nth(3)
+    expect(joint).to_have_attribute('data-count','2')
+    joint.click()
+    expect(fresh.locator('#trace-rows .touches')).to_have_count(2)
+    fresh.close()
     assert not errors,errors
-    print(width,'ink trail, archive, fixed base, layered redo, 15 lessons and 50 presses passed',flush=True)
+    print(width,'ink trail, archive, fixed base, layered redo, 30 lessons, 109 optimal presses and 13 medals passed',flush=True)
     page.close()
 
 
@@ -171,7 +233,8 @@ if __name__=='__main__':
     if args.report:
         args.report.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(channel=args.channel)
+        binary=shutil.which('chromium') if args.channel=='chromium' else None
+        browser=pw.chromium.launch(**({'executable_path':binary} if binary else {'channel':args.channel}))
         for width in (320,768,1280):
             check(browser,width,args)
         browser.close()

@@ -64,6 +64,11 @@ def interact(frame,channel):
     frame.locator("#poster").evaluate("img=>img.decode()")
     expect(frame.locator("#save-print")).to_be_hidden()
     frame.locator("#exhibit-close").click()
+    frame.locator("#post-win").click()
+    expect(frame.locator("#post-picture")).to_be_visible()
+    frame.locator("#post-picture").evaluate("img=>img.decode()")
+    expect(frame.locator("#post-save")).to_be_hidden()
+    frame.locator("#post-close").click()
     prefix="" if channel=="android" else channel+"."
     key=prefix+GAME["storage"][0]
     expect(frame.locator("body")).not_to_have_attribute("inert","")
