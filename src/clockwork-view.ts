@@ -62,7 +62,7 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
       let icon:SVGSVGElement|HTMLSpanElement;
       if(plate){
         const pixels:Cell[]=Array(n*n).fill('.');
-        for(const cell of coverage(plate.mask,turn))pixels[cell]=plate.ink;
+        for(const cell of coverage(plate.mask,plate.turns[board[i]]))pixels[cell]=plate.ink;
         icon=miniature(n,pixels);
       }else{
         icon=document.createElement('span');
