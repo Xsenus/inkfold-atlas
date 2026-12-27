@@ -5,10 +5,12 @@ const lengths = {
   select: 90, rotate: 145, press: 310, win: 780, undo: 235, hint: 165, page: 325, toggle: 115,
   compare: 315, restore: 455, shelve: 365, map: 540, master: 900, journey: 1090,
   slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
+  poster: 735, proof: 185, peel: 265, collect: 135,
 };
 type Cue = keyof typeof lengths;
 type Direction = 'left' | 'right' | 'up' | 'down';
-const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey', 'slide']);
+const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'proof']);
+const variants = {page: 3, peel: 3, collect: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer) {
@@ -50,7 +52,22 @@ function instruments(buffer: AudioBuffer) {
       pcm[start + i] += volume * Math.sin(Math.PI * x) * Math.sin(phase);
     }
   }
-  return {pcm, strike, rub, sweep};
+
+  // Paper flexing under tension. Friction excites a damped bending mode whose
+  // resonance falls as more of the sheet clears the rollers or rises as it curls.
+  function flex(at: number, ms: number, from: number, to: number, volume: number) {
+    const start = samples(at), count = samples(ms);
+    let displacement = 0, velocity = 0;
+    for (let i = 0; i < count; i++) {
+      const x = i / count;
+      const step = radians * (to + (from - to) * (1 - x) ** 2);
+      const force = Math.random() * 2 - 1;
+      displacement += step * velocity;
+      velocity += step * (force - displacement - .55 * velocity);
+      pcm[start + i] += volume * velocity * Math.sin(Math.PI * x);
+    }
+  }
+  return {pcm, strike, rub, sweep, flex};
 }
 
 // Blue has a wet suction sound, vermilion is granular and black rolls on heavy felt.
@@ -70,7 +87,7 @@ function gestureBuffer(ac: AudioContext, length: number, stereo: boolean) {
 function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
   const buffer = gestureBuffer(context, lengths[cue] * 24, horizontal);
-  const {pcm, strike, rub, sweep} = instruments(buffer);
+  const {pcm, strike, rub, sweep, flex} = instruments(buffer);
   const {latch, bed, grain} = inks[ink];
   switch (cue) {
     case 'select':
@@ -181,6 +198,52 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       rub(0, 155 + variation * 16, .75, .14);
       rub(82 + variation * 24, 189, .33, .23);
       strike(221 + variation * 10, 84, 183, .086);
+      break;
+    case 'poster':
+      // The feed catch releases. Rubber rollers slow, the broad sheet bows
+      // out, then one edge and the opposite corner settle on the delivery tray.
+      strike(0, 85, 408, .107);
+      strike(19, 116, 186, .116);
+      rub(16, 374, .13, .207);
+      for (const t of [32, 76, 121, 169, 220, 279, 353]) {
+        strike(t, 48, 112, .047);
+        rub(t, 31, .38, .066);
+      }
+      flex(102, 447, 472, 94, .231);
+      rub(218, 305, .54, .099);
+      rub(386, 109, .82, .093);
+      strike(509, 213, 122, .158);
+      strike(516, 128, 277, .079);
+      flex(514, 215, 238, 131, .15);
+      strike(613, 107, 318, .073);
+      break;
+    case 'proof':
+      // A transparent overlay skims cloth and seats against a padded stop.
+      rub(0, 144, .12, .163);
+      rub(7, 92, grain, .092);
+      if (ink === 'B') flex(13, 89, 586, 224, .113);
+      if (ink === 'O') for (const t of [14, 25, 44, 53, 74]) rub(t, 12, .86, .073);
+      if (ink === 'K') flex(0, 118, 214, 98, .185);
+      strike(104, 79, bed * 1.81, .081);
+      strike(114, 69, latch, .042);
+      break;
+    case 'peel': {
+      // Individual fibres release in quicker succession as the corner lifts.
+      // Each layer owns just this short sound, never a timer for the next one.
+      const grip = variation * 9;
+      flex(0, 162 + grip, 185, 571 + 61 * variation, .103);
+      rub(14, 148 + grip, .59, .081);
+      for (const t of [26, 57, 83, 106, 123, 134, 142]) rub(t + grip, 13, .91, .068);
+      strike(156 + grip, 61, 463 + 38 * variation, .063);
+      rub(152 + grip, 92, .27, .113);
+      break;
+    }
+    case 'collect':
+      // Two stiff cards flick past the thumb and land against the stack.
+      rub(0, 59, .72, .092);
+      flex(7, 88, 648, 274 + 87 * variation, .12);
+      rub(36 + 9 * variation, 61, .38, .139);
+      strike(73 + 5 * variation, 56, 236 + 39 * variation, .084);
       break;
     case 'map':
       // Two folds open in opposite directions and a weighted corner lands.
@@ -393,7 +456,8 @@ export function createWorkshopSound(blocked: () => boolean) {
   let context: AudioContext | undefined;
   let effectsBus: GainNode | undefined;
   let effects = 1, atmosphere = 1, muteVersion = 0;
-  let page = 0, leaving = false, request = 0;
+  const nextTake = {page: 0, peel: 0, collect: 0};
+  let leaving = false, request = 0;
   let room: Room | undefined;
   let background: ReturnType<typeof startRoom> | undefined;
   const cache = new Map<string, AudioBuffer>();
@@ -474,7 +538,11 @@ export function createWorkshopSound(blocked: () => boolean) {
         ensureRoom(ac);
         return;
       }
-      const variation = cue === 'page' ? page++ % 3 : 0;
+      let variation = 0;
+      if (cue === 'page' || cue === 'peel' || cue === 'collect') {
+        variation = nextTake[cue];
+        nextTake[cue] = (variation + 1) % variants[cue];
+      }
       const buffers = gesture(ac, cache, cue, ink, direction, variation);
       // Keep a burst of rapid keyboard repeats below full scale.
       while (voices.size + buffers.length > 3) {

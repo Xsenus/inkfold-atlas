@@ -95,6 +95,92 @@ test('ink-specific sounds, comparison and archive occupy a bounded, reusable cac
   assert.ok(played.every(b => unique.has(b)));
 });
 
+test('poster delivery, proofs and loose sheets have bounded levels and reuse nine short clips', async () => {
+  const {sound, played} = fixture();
+  const run = async () => {
+    await sound.play('poster');
+    for (const ink of ['B', 'O', 'K']) await sound.play('proof', ink);
+    for (let i = 0; i < 3; i++) await sound.play('peel');
+    for (let i = 0; i < 2; i++) await sound.play('collect');
+  };
+  await run();
+  const clips = [...played];
+  assert.equal(new Set(clips).size, 9);
+  assert.deepEqual(clips.map(b => b.length / 24), [735, 185, 185, 185, 265, 265, 265, 135, 135]);
+  let bytes = 0;
+  for (const buffer of clips) {
+    assert.equal(buffer.numberOfChannels, 1);
+    assert.equal(buffer.sampleRate, 24000);
+    const pcm = buffer.getChannelData(0);
+    bytes += pcm.byteLength;
+    const rms = Math.sqrt(pcm.reduce((s, v) => s + v*v, 0) / pcm.length);
+    assert.ok(rms > .01 && rms < .05);
+    assert.ok(pcm.every(v => Math.abs(v) <= .29));
+    assert.equal(pcm[0], 0);
+    assert.equal(pcm.at(-1), 0);
+  }
+  assert.equal(bytes, 226080);
+  // The padded stop lasts beyond the cloth scrape. Compare only that deterministic tail.
+  const stops = clips.slice(1, 4).map(b => b.getChannelData(0).slice(146*24, 151*24).join());
+  assert.equal(new Set(stops).size, 3);
+  await run();
+  assert.equal(played.length, 18);
+  assert.ok(clips.every((b, i) => played[i+9] === b));
+});
+
+test('manual browsing cannot advance the peel cycle or pile up a layer replay', async () => {
+  const {sound, played, active, contexts} = fixture();
+  const layers = [], cards = [];
+  for (let i = 0; i < 6; i++) {
+    await sound.play('peel');
+    layers.push(played.at(-1));
+    const [source] = active;
+    assert.equal(active.size, 1);
+    assert.ok(source.buffer.duration < .3);
+    const before = played.length;
+    source.onended();
+    contexts[0].currentTime += .9;
+    assert.equal(played.length, before);
+    assert.equal(active.size, 0);
+    if (i % 2 === 0) {
+      await sound.play('collect');
+      cards.push(played.at(-1));
+      [...active][0].onended();
+    }
+  }
+  assert.equal(new Set(layers).size, 3);
+  assert.ok(layers.slice(3).every((b, i) => b === layers[i]));
+  assert.notEqual(cards[0], cards[1]);
+  assert.equal(cards[0], cards[2]);
+});
+
+test('rapid poster gestures leave headroom alongside the room and stop on a platform pause', async () => {
+  const {sound, active, buses, contexts, played} = fixture();
+  sound.setAmbience(true, 0);
+  for (const cue of ['poster', 'proof', 'collect', 'peel', 'proof', 'poster']) await sound.play(cue);
+  assert.equal(active.size, 5);
+  // Sum the absolute peaks per source, allowing even worst-case coincident attacks.
+  let bound = 0;
+  for (const {buffer} of active) {
+    let peak = 0;
+    for (let i = 0; i < buffer.numberOfChannels; i++) {
+      for (const value of buffer.getChannelData(i)) peak = Math.max(peak, Math.abs(value));
+    }
+    bound += peak;
+  }
+  assert.ok(bound < 1);
+  const count = played.length, pending = sound.play('peel');
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await pending;
+  assert.equal(contexts[0].state, 'closed');
+  assert.equal(active.size, 0);
+  assert.equal(buses.size, 0);
+  sound.setMix(0, 0);
+  await sound.play('poster');
+  assert.equal(contexts.length, 1);
+  assert.equal(played.length, count);
+});
+
 test('awards preserve the same ink and contact timing, with distinct finishing sounds', async () => {
   const {sound, played} = fixture();
   for (const ink of ['B', 'O', 'K']) {

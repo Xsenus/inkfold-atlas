@@ -62,7 +62,7 @@
           <path d="M0 0V4" stroke="currentColor" stroke-width="2"/>
         </pattern>
         <pattern id="panes" width="11" height="16" patternUnits="userSpaceOnUse">
-          <path fill="var(--paper)" d="M2 3h4v8H2z"/>
+          <path fill="var(--window,var(--paper))" d="M2 3h4v8H2z"/>
         </pattern>
         <pattern id="masonry" width="14" height="7" patternUnits="userSpaceOnUse">
           <path stroke="var(--paper)" stroke-width=".6" d="M0 0h14M7 0v4M0 4h14M1 4v3"/>
@@ -81,11 +81,13 @@
         </g>
       </defs>
       <g class="scene town">
+      <g class="sun-disc">
       <circle cx="311" cy="74" r="60" fill="var(--sun)"/>
       <circle cx="311" cy="74" r="60" fill="url(#shading)" opacity=".17"/>
+      </g>
       <g stroke="var(--paper)" stroke-width="3"><path d="M229 69h64m-76 6h72m58-23h45m-38 6h44"/></g>
       <g fill="currentColor">
-        <use href="#bird" x="113" y="41"/><use href="#bird" transform="translate(150 31) scale(.7)"/><use href="#bird" transform="translate(166 44) scale(.55)"/>
+        <g class="flock"><use href="#bird" x="113" y="41"/><use href="#bird" transform="translate(150 31) scale(.7)"/><use href="#bird" transform="translate(166 44) scale(.55)"/></g>
         <path fill="var(--far)" d="M28 136 40 119h18v-8l14-10 14 10v-10h17V84h6v16h14l13 9 8-19h16l6-19 9 20h30v26l30-26h20V79h8l4-19 5 19h4v15h20V82l16 9 24-22 13 10V57l8-8 8 8v27l19-11 14 9h34v65H28Z"/>
         <path fill="url(#shading)" d="M26 146 66 117h25V96l18-9 23 12v42l37-58h25l20 13h54v45h62V89l36-12 20 23h27v46Z"/>
         <path d="M182 129V58h38v71zM178 60l10-14 13-37 12 37 11 14zM197 13V5h15l-5 4 6 4z"/>
@@ -142,7 +144,7 @@
           <path d="M235 59q6-30 30-40M306 59q-5-30-30-40M270 19v41m-20-1q3-23 17-40m25 40q-3-23-19-40M192 59h155v92H192zM185 65h169M117 94h297m-292 21h289M119 135h292M208 60v90m21-90v90m83-90v90m20-90v90M152 69v81m18-81v81m200-81v81m18-81v81"/>
           <path d="M259 19V8h24v11M272 8V1M215 43h111M270 59l-40 29h81z"/>
         </g>
-        <use href="#palm" transform="translate(163 152) scale(.68)"/>
+        <g class="fronds"><use href="#palm" transform="translate(163 152) scale(.68)"/></g>
         <use href="#palm" transform="translate(361 152) scale(.78)"/>
         <path d="M106 144h316v12H106zm134 0v-25a31 31 0 0 1 62 0v25Z"/>
         <path fill="var(--paper)" d="M248 144v-25a23 23 0 0 1 46 0v25Z"/>
@@ -167,7 +169,7 @@
         <g fill="var(--paper)">
           <g class="glints"><use href="#light" x="190" y="65"/><use href="#light" x="306" y="34"/><use href="#light" x="422" y="87"/></g>
           <path d="M178 85h3v3h-3zM202 47h3v3h-3zM272 15h3v3h-3zM283 77h3v3h-3zM386 59h3v3h-3zM370 47h3v3h-3zM413 109h4v4h-4z"/>
-          <path d="M297 55 337 31 302 56Z"/>
+          <path class="meteor" d="M297 55 337 31 302 56Z"/>
           <circle cx="298" cy="56" r="2"/>
         </g>
         <path fill="var(--far)" d="m67 139 64-40 14 9 49-28 35 28 15-5 25 18 32-24 41 17 44-42 76 66v24H67Z"/>
@@ -191,7 +193,7 @@
   </section>
   <section class="workspace" id="workspace" tabindex="-1" aria-label="Печатный станок">
     <div class="bench">
-      <div class="caption"><h3>Печатный станок</h3><span id="counter"></span></div>
+      <div class="caption"><h3>Печатный станок</h3><span id="accuracy" role="img"></span><span id="counter"></span></div>
       <div class="comparison">
         <figure class="ticket"><div class="paper-sheet" id="target"></div><figcaption>Образец заказа</figcaption></figure>
         <figure><div class="paper-sheet" id="sheet"></div><figcaption>Ваш оттиск</figcaption></figure>
@@ -219,9 +221,11 @@
         </svg>Знак мастера</span>
         <span id="stamp" hidden>Принято</span>
         <p class="status" role="status" id="live" aria-live="polite" aria-atomic="true"></p>
+        <button id="poster-win" aria-haspopup="dialog" hidden>Посмотреть афишу →</button>
         <button id="next" hidden>Следующий заказ <span aria-hidden="true">→</span></button>
       </div>
       <div class="aux">
+        <button id="try-print" aria-haspopup="dialog">Проба</button>
         <button id="compare">Сравнить листы</button>
         <button id="redo" hidden>Вернуть слой</button>
         <button id="restart" hidden>С начала</button>
@@ -230,6 +234,50 @@
       </div>
     </div>
   </section>
+  <dialog id="trial" aria-labelledby="trial-title">
+    <div class="caption">
+      <h2 id="trial-title">Проба краски</h2>
+      <button id="trial-close" autofocus>К станку</button>
+    </div>
+    <div class="trial-pose"><div id="trial-mini"></div><b id="trial-name"></b>
+      <button id="trial-turn" aria-label="Повернуть пластину на пробе">↻ Повернуть</button>
+    </div>
+    <div class="trial-pair">
+      <figure><div id="trial-before"></div><figcaption>На станке</figcaption></figure>
+      <figure><div id="trial-after"></div><figcaption>После печати</figcaption></figure>
+    </div>
+    <div id="trial-key"><span><b>✓</b> Исправится</span><span><b>!</b> Испортится</span></div>
+    <p id="trial-summary" role="status"></p>
+    <div class="trial-actions"><span>Проба не расходует слой.</span>
+      <button class="primary" id="trial-press">Напечатать</button>
+    </div>
+    <div id="trial-guide"><div id="trial-goal"></div>
+      <div><h3>Как читать образец</h3><p id="trial-tactic"></p></div>
+    </div>
+  </dialog>
+  <dialog id="exhibit" aria-labelledby="exhibit-title">
+    <div class="caption"><h2 id="exhibit-title">Афиши</h2>
+      <span id="print-position"></span>
+      <button id="exhibit-close" autofocus>К станку</button></div>
+    <div class="exhibit-layout">
+      <div id="print-room"><img id="poster" width="720" height="960" alt=""></div>
+      <div class="exhibit-card">
+        <div class="print-nav">
+          <button id="prev-print" aria-label="Предыдущая афиша">←</button>
+          <span id="print-number"></span>
+          <button id="next-print" aria-label="Следующая афиша">→</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="print-title"></h3>
+          <p id="print-series"></p>
+        </div>
+        <p id="exhibit-info"></p>
+        <a id="save-print" download>Скачать афишу · SVG</a>
+        <div id="print-strip" role="group" aria-label="Соседние афиши"></div>
+        <label id="shelf">Перейти к серии<select id="print-select"></select></label>
+      </div>
+    </div>
+  </dialog>
   <dialog id="folio" aria-labelledby="folio-title">
     <div class="folio-head">
       <button id="folio-back" aria-label="Все гравюры" hidden>
@@ -377,7 +425,8 @@
     </div>
     <div id="enlarged"></div>
     <div id="sequence" hidden>
-      <p id="layer-description" aria-live="polite"></p>
+      <div class="playbar"><p id="layer-description" aria-live="polite"></p>
+        <button id="play-layers" aria-pressed="false">▷ По слоям</button></div>
       <div id="layers" role="group" aria-label="Показать лист после выбранного слоя"></div>
     </div>
   </dialog>
@@ -413,6 +462,7 @@
     <progress id="progress" aria-label="Принятые заказы"></progress>
     <div class="medal-bar">
       <span id="master-total"></span>
+      <button id="poster-open" aria-haspopup="dialog">Коллекция афиш →</button>
       <button id="master-find">Найти цель мастера →</button>
     </div>
     <nav id="album" aria-label="Альбом заказов"></nav></section>

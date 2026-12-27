@@ -1,4 +1,4 @@
-import {coverage, inks, replay, type Cell, type Level, type Move} from './core.js';
+import {coverage, inks, type Cell, type Level, type Move} from './core.js';
 
 export type Guidance = {
   message: string;
@@ -12,14 +12,19 @@ type Placement = {move: Move; plate: number; footprint: number; wrong: number};
 type Step = {placement: Placement; layers: number; cell: number};
 
 function placements(level: Level, target: string): Placement[] {
-  return level.plates.flatMap((p, index) => p.turns.map(turn => {
-    let footprint = 0, wrong = 0;
-    for (const i of coverage(p.mask, turn)) {
-      footprint |= 1 << i;
-      if (p.ink !== target[i]) wrong |= 1 << i;
+  const options: Placement[] = [];
+  for (let i=0; i<level.plates.length; i++) {
+    const p = level.plates[i];
+    for (const turn of p.turns) {
+      let footprint = 0, wrong = 0;
+      for (const index of coverage(p.mask, turn)) {
+        footprint |= 1 << index;
+        if (p.ink !== target[index]) wrong |= 1 << index;
+      }
+      options.push({move: {id: p.id, turn}, plate: 1 << i, footprint, wrong});
     }
-    return {move: {id: p.id, turn}, plate: 1 << index, footprint, wrong};
-  }));
+  }
+  return options;
 }
 
 // Build a continuation from the top layer back. Only a later layer can hide a
@@ -63,12 +68,17 @@ export function minimumLayers(level: Level): number | null {
   const cached = minima.get(level);
   if (cached !== undefined) return cached;
   const target = level.target.join('');
-  let missing = 0;
-  for (let i = 0; i < target.length; i++) if (target[i] !== '.') missing |= 1 << i;
+  const missing = blankDifferences(target);
   const plan = continuation(placements(level, target), 0, missing);
   if (!plan) return null;
   minima.set(level, plan.layers);
   return plan.layers;
+}
+
+function blankDifferences(target: string) {
+  let missing = 0;
+  for (let i=0; i<target.length; i++) if (target[i] !== '.') missing |= 1 << i;
+  return missing;
 }
 
 function firstBit(mask: number) {
@@ -89,17 +99,27 @@ export function guide(level: Level, moves: readonly Move[], reveal = false, sele
   const compare = (cell: number) =>
     'Сравните строку ' + (1 + Math.floor(cell / n)) + ', столбец ' + (1 + cell % n) +
     '. В образце: ' + inks[target[cell] as Cell].label + '.';
+  // A pressed plate replaces the mismatches inside its footprint and leaves
+  // everything else intact. At most seven prefix states are needed for undo.
+  const differences = [blankDifferences(target)], taken = [0];
+  for (let i=0; i<moves.length; i++) {
+    const move = moves[i];
+    const index = level.plates.findIndex(p => p.id === move.id);
+    const p = options.find(q => q.plate === (1 << index) && q.move.turn === move.turn);
+    if (index < 0 || !p || taken[i] & p.plate) throw new Error('illegal move');
+    differences.push((differences[i] & ~p.footprint) | p.wrong);
+    taken.push(taken[i] | p.plate);
+  }
   let blocked = 0, overBudget = false;
   // Find the longest playable prefix, including an alternative route or repair.
   for (let undo = 0; undo <= moves.length; undo++) {
-    const path = moves.slice(0, moves.length - undo);
-    const missing = replay(level, path).reduce((mask, c, i) => c === target[i] ? mask : mask | (1 << i), 0);
+    const length = moves.length - undo;
+    const missing = differences[length], used = taken[length];
     if (!missing && !undo) return null;
-    const used = path.reduce((bits, m) => bits | (1 << level.plates.findIndex(p => p.id === m.id)), 0);
     const step = missing ? continuation(options, used, missing, selected) : undefined;
     // A route can require a master proof. Keep the longest prefix from
     // which the goal is still reachable, even after the limit was exceeded.
-    if (step && path.length + step.layers > goal) {
+    if (step && length + step.layers > goal) {
       if (!undo) {
         blocked = step.cell;
         overBudget = true;

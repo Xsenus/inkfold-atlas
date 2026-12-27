@@ -13,7 +13,15 @@ export function showProof(dialog:HTMLDialogElement,level:Level,moves:Move[],fixe
   const left=document.createElement('div'),right=document.createElement('div');
   left.append(goal,'Образец заказа');
   pair.replaceChildren(left,right);
-  const layers=node('layers');
+  const layers=node('layers'),play=node('play-layers') as HTMLButtonElement;
+  let timer:number|undefined;
+  function stop(){
+    clearTimeout(timer);
+    timer=undefined;
+    play.setAttribute('aria-pressed','false');
+    play.textContent='▷ По слоям';
+  }
+  stop();
   node('sequence').hidden=moves.length===fixed;
   let current=moves.length;
   function show(step:number){
@@ -50,10 +58,26 @@ export function showProof(dialog:HTMLDialogElement,level:Level,moves:Move[],fixe
     }else b.textContent=label;
     b.setAttribute('aria-label',label);
     b.title=label;
-    b.onclick=()=>show(i);
+    b.onclick=()=>{stop();show(i)};
     layers.append(b);
   }
+  // No automatic movement until the player requests a replay. One pending
+  // frame at most. Closing, platform pause and a manual seek all stop it.
+  function advance(){
+    if(!dialog.open||dialog.inert||document.hidden||document.body.inert){stop();return}
+    show(current+1);
+    if(current===moves.length)stop();
+    else timer=window.setTimeout(advance,900);
+  }
+  play.onclick=()=>{
+    if(timer!==undefined){stop();return}
+    if(current===moves.length)show(fixed);
+    play.setAttribute('aria-pressed','true');
+    play.textContent='Ⅱ Пауза';
+    timer=window.setTimeout(advance,900);
+  };
   show(moves.length);
   dialog.showModal();
   dialog.scrollTop=0;
+  return stop;
 }

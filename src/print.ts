@@ -76,6 +76,18 @@ export function workshopMotion(sheet: HTMLElement) {
         {opacity:.15,transform:'translateY(12px) rotate(-1deg)'},{opacity:1,transform:'none'}
       ],210,22*i));
     },
+    poster(print:HTMLElement,opening:boolean,back:boolean){
+      cancel();
+      if(opening)run(print,[
+        {clipPath:'inset(0 0 94% 0)',transform:'translateY(-7px)'},
+        {clipPath:'inset(0)',transform:'translateY(4px)',offset:.85},
+        {clipPath:'inset(0)',transform:'none'}
+      ],520);
+      else run(print,[
+        {opacity:.4,transform:'perspective(720px) rotateY('+(back?'-':'')+'17deg) translateX('+(back?'-':'')+'8%)'},
+        {opacity:1,transform:'none'}
+      ],215);
+    },
     hang(board:HTMLElement){
       cancel();
       run(board,[{opacity:.5,transform:'scale(.98)'},{opacity:1,transform:'none'}],195);
@@ -147,6 +159,9 @@ export function workshopMotion(sheet: HTMLElement) {
             {boxShadow:'inset 0 0 0 0 transparent'}],150,delay);
         }
       }
+      run(document.getElementById('accuracy'),[
+        {color:'#ffdf89'},{color:'#fffaea'}
+      ],395,100);
       if (success) {
         // One short illustration in the visible panorama. No ambient render loop.
         const scene=document.body.dataset.edition;
@@ -186,6 +201,18 @@ export function workshopMotion(sheet: HTMLElement) {
     },
     page() {
       cancel();
+      const scene=document.body.dataset.edition;
+      if(scene==='0')run(document.querySelector('.flock'),[
+        {transform:'translate(-62px,15px)',opacity:0},{opacity:1,offset:.4},
+        {transform:'translate(-20px,-4px)',offset:.68},{transform:'none'}
+      ],910);
+      if(scene==='1')run(document.querySelector('.fronds'),[
+        {transform:'skewX(-5deg)'},{transform:'skewX(3deg)',offset:.5},{transform:'none'}
+      ],820);
+      if(scene==='2')run(document.querySelector('.meteor'),[
+        {transform:'translate(64px,-39px)',opacity:0},{opacity:1,offset:.3},
+        {transform:'none',opacity:1}
+      ],630);
       run(document.querySelector('.comparison'), [
         {opacity:.6,clipPath:'inset(0 0 14% 0)'},{opacity:1,clipPath:'inset(0)'}
       ],215);

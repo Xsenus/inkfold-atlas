@@ -1,6 +1,8 @@
 import './style.css';
 import './atlas.css';
 import './folio.css';
+import './exhibit.css';
+import {trialView,exhibition} from './exhibit.js';
 import {mountFolio} from './folio.js';
 import {installYandexPreview} from './yandex-preview.js';
 
@@ -128,6 +130,9 @@ export function startGame(catalog:Campaign){
     const series=a?restorationChapters[idx]:catalog.chapters[idx].definition.title;
     document.title=l.title+' · Атлас оттисков';
     document.body.dataset.edition=String(idx%3);
+    const stage=a?a.index%8:order().indexInChapter;
+    document.body.dataset.light=String(Math.floor(stage/2));
+    document.body.style.setProperty('--sun-shift',String((stage-3)*8)+'px');
     document.body.classList.toggle('restoring',!!a);
     setText('series',(a?'Глава ':'Серия ')+String(idx+1).padStart(2,'0')+' · '+series);
     setText('series-footer', (a?'Реставрация':'Серия')+' «'+series+'»');
@@ -218,7 +223,15 @@ export function startGame(catalog:Campaign){
       roller.setAttribute('aria-hidden','true');
       sheet.replaceChildren(g,roller);
     }
-    const on=cells.every((c,i)=>c===target[i]);
+    const matches=cells.reduce((sum,c,i)=>sum+Number(c===target[i]),0);
+    const on=matches===target.length;
+    const statusMark=el('accuracy'),ratio='Совпало '+matches+'/'+target.length;
+    if(statusMark.textContent!==ratio){
+      statusMark.textContent=ratio;
+      statusMark.style.setProperty('--fill',String(matches/target.length));
+      statusMark.title='Совпадает клеток — '+matches+' из '+target.length;
+      statusMark.setAttribute('aria-label',statusMark.title);
+    }
     const p=on||!left?undefined:l.plates.find(p=>p.id===selected&&!stack.some(m=>m.id===p.id));
     document.body.classList.toggle('soft-pattern',!s.patterns);
     document.body.classList.toggle('accepted',on);
@@ -272,6 +285,8 @@ export function startGame(catalog:Campaign){
     });
     btn('rotate').disabled=!p||p.turns.length<2;
     btn('press').disabled=!p;
+    btn('try-print').hidden=!p;
+    btn('poster-win').hidden=!on;
     btn('undo').disabled=stack.length===base;
     btn('redo').hidden=!redos.length||on;
     btn('undo').classList.toggle('suggested',!!hint?.undo);
@@ -426,6 +441,14 @@ export function startGame(catalog:Campaign){
     }
     setText('master-total','★ Собраны все знаки мастера!');
   };
+  const trial=trialView(sound,motion,updatePortal);
+  btn('try-print').onclick=()=>{
+    if(!selected||btn('press').disabled)return;
+    trial(level(),cells,{id:selected,turn},studio.active?.order.fixed??[],move=>printMove(move,false));
+  };
+  const posters=exhibition(catalog,studio,l=>Object.hasOwn(s.album,l.id),sound,motion,updatePortal,
+    !__INKFOLD_YANDEX__&&!document.documentElement.hasAttribute('data-channel'));
+  btn('poster-win').onclick=btn('poster-open').onclick=()=>posters(level());
   preferences(sound,motion,safeStore,updatePortal);
   btn('press').onclick=e=>{
     if(e.detail<=1&&selected)printMove({id:selected,turn},false);
@@ -538,17 +561,25 @@ export function startGame(catalog:Campaign){
     void sound.play('hint');
     el('live').scrollIntoView({block:'nearest',behavior:'instant'});
   };
+  let stopReplay=()=>{};
+  window.addEventListener('xsen-channel-pause',()=>stopReplay());
+  window.addEventListener('pagehide',()=>stopReplay());
+  document.addEventListener('visibilitychange',()=>stopReplay());
   btn('compare').onclick=()=>{
-    showProof(compare,level(),moves(),fixed(),(sheet,back)=>{
+    stopReplay();
+    stopReplay=showProof(compare,level(),moves(),fixed(),(sheet,back)=>{
       motion.layer(sheet,back);
-      void sound.play(back?'undo':'page');
+      void sound.play('peel');
     });
     motion.compare();
     void sound.play('compare');
     updatePortal();
   };
   btn('close-proof').onclick=()=>compare.close();
-  compare.onclose=updatePortal;
+  compare.onclose=()=>{
+    if(!compare.open)stopReplay();
+    updatePortal();
+  };
   btn('next').onclick=()=>{
     if(studio.active){
       const next=studio.active.index+1;
@@ -634,6 +665,7 @@ export function startGame(catalog:Campaign){
   // has enabled input, including after a reload in the middle of a puzzle.
   if(__INKFOLD_YANDEX__)portal=installYandexPreview(playing(),()=>{
     folio.cancel();
+    stopReplay();
     sound.silence();
     motion.cancel();
   },folio.resume);

@@ -28,33 +28,68 @@ export function validate(level: Level): void {
   }
 }
 
-// Rotation takes place inside the plate's fixed square frame, not its cropped artwork.
-export function coverage(mask: readonly string[], turn: Turn, dx = 0, dy = 0): number[] {
+// Work in the original scan order, rotating inside the fixed square frame.
+// A replay can stamp the cells directly instead of allocating one index list
+// per layer. A preview still owns its returned list, including for empty masks.
+function stamp(mask:readonly string[],turn:Turn,dx:number,dy:number,
+    cells:(number|Cell)[], plate?:Plate){
   if (!Number.isInteger(dx) || !Number.isInteger(dy) || ![0,1,2,3].includes(turn)) throw new RangeError('invalid transform');
-  const n = mask.length, cells: number[] = [];
-  for (let y=0;y<n;y++) for (let x=0;x<n;x++) if (mask[y][x] === '#') {
-    let a=x, b=y;
-    for (let i=0;i<turn;i++) [a,b]=[n-1-b,a];
-    a+=dx; b+=dy;
-    if (a<0 || a>=n || b<0 || b>=n) throw new RangeError('plate outside sheet');
-    cells.push(b*n+a);
+  const n=mask.length;
+  for(let y=0;y<n;y++){
+    const row=mask[y];
+    for(let x=0;x<n;x++)if(row[x]==='#'){
+      let a=x,b=y;
+      if(turn===1){a=n-1-y;b=x;}
+      else if(turn===2){a=n-1-x;b=n-1-y;}
+      else if(turn===3){a=y;b=n-1-x;}
+      a+=dx;b+=dy;
+      if(a<0||a>=n||b<0||b>=n)throw new RangeError('plate outside sheet');
+      const index=b*n+a;
+      if(plate)cells[index]=plate.ink;
+      else cells.push(index);
+    }
   }
-  return cells;
+}
+
+export function coverage(mask: readonly string[], turn: Turn, dx = 0, dy = 0): number[] {
+  const indices:number[]=[];
+  stamp(mask,turn,dx,dy,indices);
+  return indices;
 }
 
 export function replay(level: Level, moves: readonly Move[]): Cell[] {
   const result: Cell[] = Array(level.target.length ** 2).fill('.');
-  const seen = new Set<string>();
+  // Six plates fit in one word. Keep the public replay function usable on
+  // larger, unvalidated orders without aliasing plates 0 and 32.
+  let used=0;
+  let extra:Set<string>|undefined;
   for (const m of moves) {
-    const p = level.plates.find(p => p.id === m.id);
-    if (!p || seen.has(p.id) || !p.turns.includes(m.turn)) throw new Error('illegal move');
-    seen.add(p.id);
-    for (const idx of coverage(p.mask,m.turn)) result[idx]=p.ink;
+    const plates=level.plates;
+    let i=0;
+    while(i<plates.length && plates[i].id!==m.id)i++;
+    const p=plates[i],flag=1<<i;
+    if (!p || (i<32?used&flag:extra?.has(p.id)) || !p.turns.includes(m.turn)) throw new Error('illegal move');
+    if(i<32)used|=flag;
+    else (extra??=new Set()).add(p.id);
+    stamp(p.mask,m.turn,0,0,result,p);
   }
   return result;
 }
+
+// Completed album sheets are verified on each save. Avoid creating two
+// joined strings for a matching sheet, while keeping join semantics on
+// unusual unvalidated input (e.g. multi-character ink).
+function sameCells(cells: Cell[], target: string[]): boolean {
+  let i=0;
+  for (const row of target) {
+    if (typeof row !== 'string') return false;
+    for (let x=0;x<row.length;x++) if (cells[i++] !== row[x]) return false;
+  }
+  return i === cells.length;
+}
 export function won(level: Level, moves: readonly Move[]): boolean {
-  return replay(level,moves).join('') === level.target.join('');
+  const cells=replay(level,moves),target=level.target;
+  return sameCells(cells,target) || cells.join('') === target.join('');
 }
 export const inks: Record<Cell,{label:string; symbol:string; cls:string}> = {
   '.':{label:'бумага',symbol:'·',cls:'paper'}, B:{label:'синяя полоса',symbol:'≋',cls:'blue'},
