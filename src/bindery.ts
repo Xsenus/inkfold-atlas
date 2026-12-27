@@ -101,7 +101,7 @@ export function mountBinding(catalog:Campaign,storage:Store,tab:Store,
     stack.querySelector('.guided')?.classList.remove('guided');
     mark([]);
   }
-  function inspect(i:number,keyboard:boolean){
+  function inspect(i:number,playSound:boolean){
     if(!allowed())return;
     cancel();
     if(Math.abs(selection-i)===1&&selection>=0){
@@ -117,7 +117,7 @@ export function mountBinding(catalog:Campaign,storage:Store,tab:Store,
     mark(points);
     const n=game.puzzle.level.target.length;
     text('live','«'+p.title+'» · '+points.map(j=>Math.floor(j/n+1)+'×'+(j%n+1)).join(', ')+'. Выберите соседний слой.');
-    if(keyboard)void sound.play('leaf',p.ink);
+    if(playSound)void sound.play('leaf',p.ink);
   }
   function hint(){
     if(!allowed())return;
@@ -145,7 +145,11 @@ export function mountBinding(catalog:Campaign,storage:Store,tab:Store,
     mark.textContent=ink.symbol;
     mark.className='swatch '+ink.cls;
     const picture=miniature(n,Array.from({length:n*n},(_,j)=>indices.includes(j)?p.ink:'.'));
-    slot.replaceChildren(rank,picture,label,mark);
+    const grip=document.createElement('span');
+    grip.className='bind-grip';
+    grip.append(rank,picture);
+    label.className='bind-title';
+    slot.replaceChildren(grip,label,mark);
     slot.setAttribute('aria-label','Слой '+(i+1)+', '+p.title+', '+ink.label);
     slot.setAttribute('aria-pressed','false');
   }
@@ -217,7 +221,8 @@ export function mountBinding(catalog:Campaign,storage:Store,tab:Store,
   function layer(i:number){
     const slot=document.createElement('button');
     slot.className='leaf';
-    slot.onclick=e=>{if(!e.detail||!ignoreClick)inspect(i,!e.detail)};
+    let grabbed=false;
+    slot.onclick=e=>{if(!e.detail||!ignoreClick)inspect(i,!e.detail||!grabbed)};
     slot.onkeydown=e=>{
       if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
       e.preventDefault();
@@ -226,9 +231,14 @@ export function mountBinding(catalog:Campaign,storage:Store,tab:Store,
     };
     slot.onpointerdown=e=>{
       if(drag||!allowed()||e.button!==0||!e.isPrimary)return;
-      motion.cancel();
       ignoreClick=false;
+      grabbed=false;
+      // A touch on the label belongs to native scrolling. Its click, if the
+      // browser recognises a tap instead, still inspects or selects a pair.
+      if(e.pointerType==='touch'&&!(e.target instanceof Element&&e.target.closest('.bind-grip')))return;
+      motion.cancel();
       try{slot.setPointerCapture(e.pointerId)}catch{return}
+      grabbed=true;
       drag={id:e.pointerId,start:e.clientY,dy:0,slot:i,step:slots[0].offsetTop-slots[1].offsetTop};
       slot.classList.add('lifted');
       void sound.play('leaf',plate(i).ink);

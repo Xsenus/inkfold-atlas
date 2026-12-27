@@ -29,7 +29,7 @@ PLAY_ALL = """({minimums,animate})=>{
     for(let k=0;k<min;k++){
       for(const leaf of leaves){
         const box=leaf.getBoundingClientRect();
-        const label=leaf.querySelector('span').getBoundingClientRect();
+        const label=leaf.querySelector('.bind-title').getBoundingClientRect();
         verify(label.height<=box.height,'label '+leaf.innerText);
       }
       const old=read('proof');
@@ -113,7 +113,7 @@ def exercise(browser, dist, width):
     click('reset')
     p.evaluate("document.querySelector('#binding-stack').scrollIntoView({block:'center'})")
     p.wait_for_timeout(290)
-    box=first.bounding_box()
+    box=first.locator('.bind-grip').bounding_box()
     x,y=box['x']+box['width']/2,box['y']+box['height']/2
     cdp=p.context.new_cdp_session(p)
 
@@ -137,6 +137,42 @@ def exercise(browser, dist, width):
         drag('End')
         assert q('#binding-next').is_visible()==(stop=='finish'),stop
         assert not q('#binding-stack .lifted, #binding-stack .receiving').count()
+    if touch:
+        click('back')
+        for _ in range(3):
+            click('more')
+        click('24')
+        p.wait_for_timeout(350)
+        def snapshot():
+            return p.evaluate('''()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage),
+              document.querySelector('#binding-steps').textContent,
+              [...document.querySelectorAll('.bind-title')].map(el=>el.textContent)]''')
+        before=snapshot()
+        rect=leaves.nth(2).locator('.bind-title').bounding_box()
+        x,y=rect['x']+rect['width']/2,rect['y']+rect['height']/2
+        assert 0<y<568
+        drag('Start')
+        for offset in [22,46,82,112,145]:
+            drag('Move',-offset)
+        drag('End')
+        p.wait_for_function("document.querySelector('#binding').scrollTop>60")
+        p.wait_for_timeout(520)
+        assert snapshot()==before
+        grip=leaves.nth(4).locator('.bind-grip')
+        grip.scroll_into_view_if_needed()
+        p.wait_for_timeout(220)
+        rect=grip.bounding_box()
+        x,y=rect['x']+rect['width']/2,rect['y']+rect['height']/2
+        drag('Start')
+        drag('Move',-36)
+        drag('End')
+        assert q('#binding-steps').inner_text()=='Ходы 1'
+        click('reset')
+        click('back')
+        for _ in range(3):
+            click('prev')
+        click('01')
+        print('320 native scroll over label, storage unchanged, grip exchanged one pair')
     click('close')
     click('open')
     assert p.evaluate('document.activeElement.closest("dialog")?.id')=='binding'

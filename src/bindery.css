@@ -87,15 +87,19 @@
   border-radius:5px;background:linear-gradient(90deg,#aa8951 17px,#8e6b44 19px,transparent 20px);
 }
 #binding-stack .leaf {
-  display:grid;grid-template-columns:1.3rem auto minmax(0,1fr) auto;gap:.7rem;position:relative;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7rem;position:relative;
   height:calc(var(--pitch) - 6px);margin:3px 0 3px 10px;padding:0 .6rem 0 1.12rem;
   background:linear-gradient(90deg,#dac492 0,#fff9e6 11%,#fffbee);border:1px solid #b29b70;border-radius:3px;
-  box-shadow:0 2px 0 #d3be93,0 3px 4px #47250921;text-align:left;touch-action:none;user-select:none;cursor:grab;
+  box-shadow:0 2px 0 #d3be93,0 3px 4px #47250921;text-align:left;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;
 }
 #binding-stack .leaf:disabled {color:var(--ink);cursor:default;}
 #binding-stack .leaf::before {
   content:'';position:absolute;top:calc(50% - 4px);left:-13px;width:22px;height:8px;background:linear-gradient(#5d462c,#fff0a4 33%,#cd933d 65%,#564026);
   border-radius:8px;box-shadow:1px 1px 2px #402918aa;
+}
+#binding-stack .bind-grip {
+  display:grid;grid-template-columns:1.3rem auto;gap:inherit;min-height:44px;
+  place-items:center;align-self:center;touch-action:none;
 }
 #binding-stack .leaf small {font:italic 1.15em var(--serif);color:#73532b;text-align:center;}
 #binding-stack .miniature {width:calc(var(--pitch) - 19px);height:auto;outline:1px solid #b9ae97;}
@@ -188,10 +192,10 @@
 }
 /* Long plate labels can occupy three lines between the spine and ink key. */
 @media(max-width:900px) {
-  #binding-stack .leaf span:not(.swatch) {font-size:.805rem;line-height:1.05;}
+  #binding-stack .leaf .bind-title {font-size:.805rem;line-height:1.05;}
 }
 @media(max-width:400px) {
-  #binding-stack .leaf span:not(.swatch) {font-size:.765rem;}
+  #binding-stack .leaf .bind-title {font-size:.765rem;}
 }
 /* The ribbon fits the gutter between the two captions, clear of the cells. */
 #binding-ribbon,#binding-cards button[data-seal]::after {
