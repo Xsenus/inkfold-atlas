@@ -52,43 +52,64 @@ function literal(node){
   throw Error('campaign expression is not an authored literal');
 }
 
-// Each source block is self-contained. Only this production representation
-// uses byte offsets. The standalone packOrder tuple stays human-readable.
-function encodeGeometry(rows){
-  const ids=[...new Set(rows.flatMap(row=>row[4].map(plate=>plate[0])))];
-  if(ids.length>65536)throw Error('campaign plate dictionary overflow');
-  const keys=new Map(ids.map((id,i)=>[id,i]));
-  const poses=[],data=[],history={};
-  for(const [id,revision,n,target,plates,...migration] of rows){
-    if(!/^IA-\d{4}$/.test(id)||!plates.length||plates.length>6||/[^.BOK]/.test(target))
+// Validate the source values before any bit packing can narrow them.
+function checkBlock(rows){
+  const first=Number(String(rows[0][0]).slice(3));
+  rows.forEach(([id,,,target,plates],index)=>{
+    if(!/^IA-\d{4}$/.test(id)||id!=='IA-'+String(first+index).padStart(4,'0')||
+       !plates.length||plates.length>6||/[^.BOK]/.test(target))
       throw Error('invalid campaign geometry');
-    const index=Number(id.slice(3));
-    if(revision!==1||migration.length)history[index]=[revision,...migration];
-    // Little-endian ordinal, side and plate count, then two bits per cell.
-    // The fifth column alone needs the high byte of a target row.
-    data.push(index,index>>>8,n<<4|plates.length);
-    for(let y=0;y<n;y++){
-      let bits=0;
-      for(let x=0;x<n;x++)bits|='.BOK'.indexOf(target[y*n+x])<<(2*x);
-      data.push(bits);
-      if(n===5)data.push(bits>>>8);
+    for(const [key,ink,,turns] of plates){
+      if(typeof key!=='string'||!/^[a-z][a-z0-9-]*$/.test(key)||!['B','O','K'].includes(ink)||
+         !Array.isArray(turns)||!turns.every(t=>[0,1,2,3].includes(t))||
+         !turns.length||new Set(turns).size!==turns.length)throw Error('invalid campaign ink or turns');
     }
-    for(const [key,ink,bits,turns] of plates){
-      if(!['B','O','K'].includes(ink)||!Array.isArray(turns)||!turns.every(t=>[0,1,2,3].includes(t))
-        ||!turns.length||new Set(turns).size!==turns.length)throw Error('invalid campaign ink or turns');
-      const num=keys.get(key);
-      // A pose is one of 64 nonempty ordered subsets of four turns.
-      // This leaves two bits for the ink, without sorting authored rotations.
-      const label=turns.join('');
-      let angle=poses.indexOf(label);
-      if(angle<0)angle=poses.push(label)-1;
-      if(angle>63)throw Error('campaign pose dictionary overflow');
-      data.push(num);
-      if(ids.length>256)data.push(num>>>8);
-      data.push(angle*4+'BOK'.indexOf(ink),bits,bits>>>8,bits>>>16,bits>>>24);
+  });
+  return first;
+}
+
+// A whole chunk shares a plate dictionary. Sixteen frequent names have a
+// short code. The common [0] pose takes one bit, others retain authored order.
+function packBlocks(blocks){
+  blocks.sort((a,b)=>Number(a[0][0].slice(3))-Number(b[0][0].slice(3)));
+  const counts=new Map(),poses=['0'];
+  for(const [,,,,plates] of blocks.flat())for(const [key,,,turns] of plates){
+    counts.set(key,(counts.get(key)??0)+1);
+    const label=turns.join('');
+    if(!poses.includes(label))poses.push(label);
+  }
+  if(counts.size>65536||poses.length>64)throw Error('campaign dictionary overflow');
+  const ids=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a));
+  const keys=new Map(ids.map((id,i)=>[id,i]));
+  const idBits=Math.ceil(Math.log2(ids.length)),poseBits=Math.ceil(Math.log2(poses.length));
+  const history={},offsets={},data=[];
+  let cursor=0;
+  function put(value,width){
+    for(let j=0;j<width;j++,cursor++)data[cursor>>>3]|=((value>>>j)&1)<<(cursor&7);
+  }
+  for(const block of blocks){
+    offsets[Number(block[0][0].slice(3))]=cursor;
+    for(const [id,revision,n,target,plates,...migration] of block){
+      if(revision!==1||migration.length)history[Number(id.slice(3))]=[revision,...migration];
+      put(n-2,2);
+      put(plates.length,3);
+      for(const ink of target)put('.BOK'.indexOf(ink),2);
+      for(const [key,ink,mask,turns] of plates){
+        const k=keys.get(key);
+        put(k>=16?1:0,1);
+        put(k,k<16?4:idBits);
+        put('BOK'.indexOf(ink),2);
+        const pose=poses.indexOf(turns.join(''));
+        put(pose?1:0,1);
+        if(pose)put(pose,poseBits);
+        put(mask,n*n);
+      }
     }
   }
-  return {ids,poses:poses.map(s=>Array.from(s,Number)),history,data:Buffer.from(data).toString('base64')};
+  // The decoder reads up to 25 bits from any bit position with one Uint32.
+  data.push(0,0,0);
+  return {ids:ids.join(' '),idBits,poses:poses.map(p=>Array.from(p,Number)),poseBits,history,offsets,
+    data:Buffer.from(data).toString('base64')};
 }
 
 export function packOrderModule(code,id,collect){
@@ -104,8 +125,10 @@ export function packOrderModule(code,id,collect){
   let packed=[], replacement=[];
   function flush(){
     if(!packed.length)return;
-    const payload=collect?encodeGeometry(packed.map(collect)):packed;
-    replacement.push('...decodeOrders('+JSON.stringify(JSON.stringify(payload))+')');
+    if(collect){
+      const block=collect(packed);
+      replacement.push('...decodeBlock('+checkBlock(block)+','+block.length+')');
+    }else replacement.push('...decodeOrders('+JSON.stringify(JSON.stringify(packed))+')');
     packed=[];
   }
   for(const node of items){
@@ -118,7 +141,8 @@ export function packOrderModule(code,id,collect){
   if(!replacement.length)throw Error('empty campaign array in '+id);
   const rewritten=code.slice(0,array.getStart(file))+'['+replacement.join(',')+']'+code.slice(array.getEnd());
   // Build only: the editable source remains unchanged and dev serves the readable objects.
-  return {code:"import {decodeOrders} from './decode-orders.js';\n"+rewritten,map:null};
+  const decoder=collect?"decodeBlock":"decodeOrders";
+  return {code:"import {"+decoder+"} from './decode-orders.js';\n"+rewritten,map:null};
 }
 
 const license=readFileSync(new URL('../LICENSE',import.meta.resolve('fflate')),'utf8');
@@ -141,30 +165,36 @@ export function compactCampaign(){
   return {
     name:'inkfold-compact-campaign',apply:'build',enforce:'pre',
     transform(code,id){
-      // Keep strings in Rollup's module metadata until chunk assembly. The
+      // Keep rows in Rollup's module metadata until chunk assembly. The
       // result depends on the included modules, never transform completion order.
-      const text=[];
-      const result=packOrderModule(code,id,([id,rev,title,brief,note,n,target,plates,...migration])=>{
-        text.push([id,title,brief,note,plates.map(p=>p[1])]);
-        return [id,rev,n,target,plates.map(([id,,...parts])=>[id,...parts]),...migration];
+      const text=[],blocks=[];
+      const result=packOrderModule(code,id,rows=>{
+        const block=rows.map(([id,rev,title,brief,note,n,target,plates,...migration])=>{
+          text.push([id,title,brief,note,plates.map(p=>p[1])]);
+          return [id,rev,n,target,plates.map(([id,,...parts])=>[id,...parts]),...migration];
+        });
+        blocks.push(block);
+        return block;
       });
-      if(result)return {...result,meta:{inkfold:text}};
+      if(result)return {...result,meta:{inkfold:{text,blocks}}};
     },
     renderChunk(code,chunk){
-      const text=Object.keys(chunk.modules).flatMap(id=>this.getModuleInfo(id).meta.inkfold??[]);
+      const modules=Object.keys(chunk.modules).map(id=>this.getModuleInfo(id).meta.inkfold).filter(Boolean);
+      const text=modules.flatMap(m=>m.text);
       if(!text.length)return;
       text.sort((a,b)=>a[0]===b[0]?0:a[0]<b[0]?-1:1);
       text.forEach(([id],i)=>{
         if(id!=='IA-'+String(i+1).padStart(4,'0'))throw Error('Invalid text index '+id);
       });
-      // Only copy is lazy. IDs, shapes and moves still pass through the normal
-      // campaign validator before the first press. No extra assets or imports.
+      // All geometry passes through the campaign validator before the first
+      // press. Text beyond the opening series stays on demand in this chunk.
       const copy=text.map(([,title,brief,note,plates])=>[title,brief,note,...plates]);
       const data={first:copy.slice(0,8),size:256,pages:[]};
       for(let i=data.first.length;i<copy.length;i+=data.size){
         data.pages.push(textPage(copy.slice(i,i+data.size)));
       }
-      return {code:'const __INKFOLD_TEXT__='+JSON.stringify(data)+';\n'+code,map:null};
+      const shapes=packBlocks(modules.flatMap(m=>m.blocks));
+      return {code:'const __INKFOLD_GEOMETRY__='+JSON.stringify(shapes)+',__INKFOLD_TEXT__='+JSON.stringify(data)+';\n'+code,map:null};
     },
     // Include the upstream MIT notice after minification, also in offline clients.
     generateBundle(_options,bundle){

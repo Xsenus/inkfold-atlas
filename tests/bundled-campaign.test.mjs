@@ -79,3 +79,34 @@ test('the byte encoder rejects invalid shapes before narrowing any values',()=>{
     invalid({...order,plates:[{...plate,...fields}]});
   }
 });
+
+test('chunk dictionaries are deterministic and block starts do not require aligned bytes',()=>{
+  const plugin=compactCampaign();
+  const modules=new Map();
+  // The opening order can end mid-byte. Offsets must be independent of module discovery order.
+  for(const [name,rows] of [['a',levels.slice(0,1)],['b',levels.slice(1,4)],['c',levels.slice(4,41)]]){
+    const id='/src/orders-'+name+'.ts';
+    const result=plugin.transform('export const fixtureOrders='+JSON.stringify(rows),id);
+    modules.set(id,result);
+  }
+  const render=ids=>plugin.renderChunk.call({getModuleInfo:id=>modules.get(id)},'',
+      {modules:Object.fromEntries(ids.map(id=>[id,{}]))}).code;
+  const ids=[...modules.keys()];
+  assert.equal(render(ids),render(ids.reverse()));
+});
+
+test('implicit ordinal packing rejects missing IDs and ambiguous dictionary delimiters before narrowing',()=>{
+  const plugin=compactCampaign();
+  const transform=rows=>plugin.transform('export const fixtureOrders='+JSON.stringify(rows),'/src/orders-boundaries.ts');
+  assert.throws(()=>transform([levels[0],levels[2]]),/invalid campaign geometry/);
+  assert.throws(()=>transform([levels[0],levels[0]]),/invalid campaign geometry/);
+  assert.throws(()=>transform([{...levels[0],id:'IA-0NaN'}]),/invalid campaign geometry/);
+  assert.throws(()=>transform([{...levels[0],plates:[{...levels[0].plates[0],id:'a b'}]}]),/invalid campaign/);
+});
+
+test('one order with one pose and a high corner bit can end at an unaligned bit',async()=>{
+  const level={...levels[0],target:['.....','.....','.....','.....','....B'],
+    plates:[{...levels[0].plates[0],mask:['.....','.....','.....','.....','....#']}]};
+  const {fixtureOrders}=await bundle([level]);
+  assert.deepEqual(fixtureOrders,[level]);
+});

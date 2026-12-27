@@ -1,0 +1,59 @@
+/* The rest is part of the bench. The two sheets never move when the press
+   is locked, when a plate is selected, or during an unfinished stroke. */
+.bench .comparison {padding-top:42px;}
+.comparison .roll-station:has(#roll-handle:not([hidden]))::after {display:none;}
+#roll-handle {
+  --metal:linear-gradient(#fff1bd 0%,#bd8041 35%,#8b5629 60%,#e9b76c 84%,#946236);
+  --rubber:var(--blue);
+  position:absolute;left:0;right:0;top:-37px;margin:auto;width:min(calc(100% - 6px),16.5rem);height:44px;
+  z-index:5;border-radius:8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  color:#ffdf99;outline-offset:2px;-webkit-tap-highlight-color:transparent;
+}
+#roll-handle[data-ink=O] {--rubber:var(--red);}
+#roll-handle[data-ink=K] {--rubber:var(--black);}
+#roll-handle:focus-visible:not(.by-pointer) {outline:2px dashed currentColor;}
+#roll-handle.rolling {cursor:grabbing;}
+#roll-handle span {position:absolute;display:block;pointer-events:none;}
+.roll-yoke {
+  inset:9px 2px 7px;
+  border:4px solid #bf904e;border-bottom:0;border-radius:7px 7px 0 0;
+  box-shadow:0 -1px #ffe0a1,0 -2px #472b1b,inset 0 1px #59351d,0 3px 4px #0b171885;
+}
+.roll-drum {
+  inset:24px 4px 1px;
+  border:1px solid #19202a;border-inline:7px solid #91632f;border-radius:4px;
+  background:linear-gradient(#090f1e88,#ffffff52 29%,#ffffff18 36%,transparent 44%,#0009 85%,#0f171b 99%),
+    repeating-linear-gradient(transparent 0 5px,#fff1 5px 6px) 0 var(--roll-groove,0px)/100% 6px,
+    var(--rubber);
+  box-shadow:inset 0 1px 0 #fff5,inset 0 -1px 0 #000a,0 3px 5px #06172070;
+}
+.roll-drum::before,.roll-drum::after {
+  content:'';position:absolute;inset-block:-1px;width:8px;
+  border:1px solid #65411e;border-radius:2px;background:var(--metal);
+}
+.roll-drum::before {left:-8px;}
+.roll-drum::after {right:-8px;}
+.roll-bearing {
+  width:10px;height:10px;top:28px;
+  border-radius:50%;border:1px solid #412811;background:radial-gradient(circle at 34% 35%,#ffeab3,#bb8848 64%,#583619);
+}
+.roll-bearing.left {left:0;}
+.roll-bearing.right {right:0;}
+.roll-bearing::after {content:'';position:absolute;top:4px;left:1px;right:1px;border-top:1px solid #523819;transform:rotate(var(--roll-spin,.3rad));}
+.roll-grip {
+  top:1px;left:50%;transform:translateX(-50%);
+  height:21px;min-width:min(87px,76%);padding:0 8px;border:1px solid #52341f;
+  border-radius:7px;color:#3b251a;
+  font:750 11px/19px system-ui,sans-serif;letter-spacing:.025em;white-space:nowrap;
+  background:linear-gradient(90deg,#ae6e2c 2px,#ffdc8b 4px,transparent 7px calc(100% - 7px),#ffdc8b calc(100% - 4px),#ae6e2c calc(100% - 2px)),
+    linear-gradient(#fae9ab,#ffe2a2 38%,#efbd70 72%,#b37439);
+  box-shadow:inset 0 1px #fffae8,0 2px 2px #06172099;
+}
+#roll-handle:is(:hover,:focus-visible) .roll-grip {filter:brightness(1.1);}
+#roll-handle.at-stop .roll-grip {background:#fff1ad;box-shadow:0 0 0 2px #593914,0 1px 6px #ffe38b;}
+.roll-impression {position:absolute;pointer-events:none;z-index:3;clip-path:inset(0 0 100%);}
+@media(forced-colors:active){
+  #roll-handle .roll-grip,.roll-drum,.roll-bearing {background:ButtonFace;color:ButtonText;border-color:ButtonText;}
+  .roll-yoke {border-color:ButtonText;}
+  #roll-handle:focus-visible {outline-color:Highlight;}
+}

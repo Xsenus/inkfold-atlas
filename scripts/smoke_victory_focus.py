@@ -76,7 +76,7 @@ try:
             for shortcut in ("#workspace", "#album-title"):
                 page.keyboard.press("Tab")
                 assert page.evaluate("document.activeElement.getAttribute('href')") == shortcut
-            for control in ("pattern", "sound", "mix-open", "orders-open", "routes-open", "studio-open", "folio-open", "glass-open", "lens-open", "p-stamp", "press"):
+            for control in ("pattern", "sound", "mix-open", "orders-open", "routes-open", "studio-open", "folio-open", "glass-open", "binding-open", "lens-open", "roll-handle", "p-stamp", "press"):
                 page.keyboard.press("Tab")
                 assert page.evaluate("document.activeElement.id") == control
             if mode in ("edge-only", "already-visible", "above"):

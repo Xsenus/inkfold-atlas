@@ -176,6 +176,56 @@ def engraving_reload_and_pause(frame,page):
     assert state(frame)==["init","ready","start","stop","start","stop","start"]
 
 
+def binding_reload_and_pause(frame,page):
+    expect_last(frame,"init")
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    handle=frame.locator("#roll-handle")
+    before=read_save(frame)
+    handle.press("End")
+    expect(handle).to_have_attribute("aria-valuenow","100")
+    emit(frame,PAUSE)
+    disabled(frame)
+    expect(frame.locator(".roll-impression")).to_have_count(0)
+    emit(frame,RESUME)
+    playable(frame)
+    expect(handle).to_be_focused()
+    page.keyboard.press("Enter")
+    assert read_save(frame)==before
+    frame.locator("#binding-open").click()
+    expect_last(frame,"stop")
+    frame.locator("#binding-03").click()
+    expect_last(frame,"start")
+    frame.locator("#binding-hint").click()
+    page.keyboard.press("Enter")
+    moves=frame.locator("#binding-steps")
+    expect(moves).to_have_text("Ходы 1")
+    frame.goto(frame.url)
+    expect_last(frame,"init")
+    disabled(frame)
+    expect(frame.locator("#binding")).to_be_hidden()
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    expect(moves).to_have_text("Ходы 1")
+    expect(frame.locator("#binding-name")).to_be_focused()
+    frame.locator("#binding-hint").click()
+    emit(frame,PAUSE)
+    disabled(frame)
+    expect(frame.locator("#binding")).to_have_attribute("inert","")
+    frame.locator("#binding .guided").evaluate("b=>b.click()")
+    expect(moves).to_have_text("Ходы 1")
+    emit(frame,RESUME)
+    playable(frame)
+    expect(frame.locator("#binding .guided")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect_last(frame,"stop")
+    expect(frame.locator("#binding-next")).to_be_visible()
+    frame.locator("#binding-undo").click()
+    expect_last(frame,"start")
+    assert state(frame)==["init","ready","start","stop","start","stop","start"]
+    assert read_save(frame)==before
+
+
 def glass_reload_and_pause(frame,page):
     expect_last(frame,"init")
     frame.evaluate("window.__probe12.finish()")
@@ -317,6 +367,7 @@ def main():
           "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
         try:
             cases=[("held",controls_ready_and_pause,"ru"),("ok",solved_reload_and_replay,"ru"),
+                   ("held",binding_reload_and_pause,"ru"),
                    ("held",glass_reload_and_pause,"ru"),("held",engraving_reload_and_pause,"ru"),
                    ("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
                    ("reject",failed_connection,"ru"),("missing",failed_connection,"ru"),

@@ -1,13 +1,17 @@
 export type Attempt = {path: string; at: number; boards: string[]};
 export type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
-// The two workshops use separate keys and rules. Both keep one move per
+// The workshops use separate keys and rules. All keep one move per
 // character and validate every draft and record by replay before trusting it.
+// Some pictures accept several different arrangements of their layers.
+type Goal = string | ((board: string) => boolean);
+const matches = (goal: Goal, board: string) => typeof goal === 'string' ? board === goal : goal(board);
+
 type Rules<P,M> = {
   puzzles: readonly P[];
   key: string;
   boardKey: (p: P) => string;
-  target: (p: P) => string;
+  target: (p: P) => Goal;
   moveAt: (letter: string) => M | undefined;
   encode: (p: P, m: M) => string | undefined;
   apply: (p: P, board: string, letter: string) => string;
@@ -31,14 +35,14 @@ export function createPuzzleBook<P extends {id:string},M>(storage: Store, tab: S
     const boards = [boardKey(p)], goal = target(p);
     for (const c of path) {
       const board = boards[boards.length-1], move = moveAt(c);
-      if (!move || !encode(p, move) || board === goal) return;
+      if (!move || !encode(p, move) || matches(goal, board)) return;
       boards.push(apply(p, board, c));
     }
     return boards;
   }
   function validProof(p: P, path: string) {
     const boards = replay(p, path);
-    return boards && boards[boards.length-1] === target(p);
+    return boards && matches(target(p), boards[boards.length-1]);
   }
 
   function decode(p: P, raw: string) {
@@ -95,13 +99,13 @@ export function createPuzzleBook<P extends {id:string},M>(storage: Store, tab: S
     if (saved?.pending) remember(p, saved.pending);
     // If persistent writes failed, a complete replay in this tab still proves
     // a win, including when the player has just undone the last move.
-    if (a.boards[a.path.length] === target(p)) remember(p, a.path);
+    if (matches(target(p), a.boards[a.path.length])) remember(p, a.path);
     attempts.set(p, a);
     return a;
   }
   function solved() {
     const p = puzzle(), a = attempt(p);
-    return a.boards[a.at] === target(p);
+    return matches(target(p), a.boards[a.at]);
   }
   // A later, slower win in another tab must not replace a better proof.
   // Recheck the actual record before every write. Never trust a stored score.

@@ -303,6 +303,106 @@ test('different roller textures precede equally loud impressions', async t => {
   assert.ok(orange > blue*1.5 && blue > black*1.1, [blue,orange,black].join());
 });
 
+test('each ink swaps sheets in both directions and shares one timed book closure', async t => {
+  const {sound, played, active} = fixture();
+  const reset = repeatNoise(t);
+  const brightness = a => {
+    const energy = data => data.reduce((s,v) => s+v*v,0);
+    return energy(a.map((v,i) => v-(a[i-1] ?? v))) / energy(a);
+  };
+  const edges = new Set(), leaves = new Set(), covers = new Set();
+  await sound.play('binding');
+  assert.equal(played[0].duration, .56);
+  for (const ink of ['B','O','K']) {
+    reset(125);
+    await sound.play('leaf', ink);
+    assert.equal(played.at(-1).duration, .105);
+    leaves.add(played.at(-1).getChannelData(0).slice(1200,1480).join());
+    for (const dir of ['up','down']) {
+      reset(121);
+      await sound.play('swap', ink, dir);
+      const move = played.at(-1), pcm = move.getChannelData(0);
+      assert.equal(move.duration, .26);
+      const attack = brightness(pcm.slice(18*24,88*24));
+      const release = brightness(pcm.slice(136*24,188*24));
+      assert.ok(dir === 'up' ? release > attack : attack > release);
+      edges.add(pcm.slice(214*24,222*24).join());
+      await sound.play('bound', ink, dir);
+      assert.equal(played.at(-2), move);
+      const [swap, cover] = [...active].slice(-2);
+      assert.equal(cover.time, swap.time + move.duration);
+      assert.equal(cover.buffer.duration, .59);
+      covers.add(cover.buffer);
+    }
+  }
+  assert.deepEqual([edges.size, leaves.size, covers.size], [6,3,1]);
+  const cache = new Set(played);
+  assert.equal(cache.size, 11);
+  assert.equal([...cache].reduce((s,b) => s+b.length*b.numberOfChannels*4,0), 290400);
+  for (const b of cache) {
+    const pcm = b.getChannelData(0);
+    assert.ok(pcm.every(v => Math.abs(v) <= .29));
+    assert.ok(pcm.some(v => Math.abs(v) > .05));
+    assert.ok(Math.abs(pcm.at(-1)) < .001 && pcm[0] === 0);
+  }
+});
+
+test('manual roller strokes are short, quiet and bounded to five rows per ink and direction', async t => {
+  const {sound, played, active} = fixture();
+  const reset = repeatNoise(t);
+  const strokes = new Set();
+  for (const ink of ['B','O','K']) {
+    await sound.play('grip', ink);
+    assert.equal(played.at(-1).duration, .082);
+    for (const dir of ['up','down']) {
+      for (let row=1; row<=5; row++) {
+        reset(120);
+        await sound.play('roller', ink, dir, row);
+        const b = played.at(-1), pcm = b.getChannelData(0);
+        const rms = Math.sqrt(pcm.reduce((sum,v) => sum+v*v,0)/pcm.length);
+        assert.equal(b.duration, .072);
+        assert.ok(rms > .006 && rms < .018);
+        assert.ok(pcm.every(v => Math.abs(v) < .1));
+        assert.ok(Math.abs(pcm.at(-1)) < .001 && pcm[0] === 0);
+        strokes.add(pcm.slice(0,840).join());
+        await sound.play('roller', ink, dir, row);
+        assert.equal(played.at(-1), b);
+      }
+    }
+  }
+  for (const row of [0, 6, 2.7, Infinity, NaN]) await sound.play('roller','K','down',row);
+  assert.equal(strokes.size, 30);
+  const cache = new Set(played);
+  assert.equal(cache.size, 33);
+  assert.equal([...cache].reduce((s,b) => s+b.length*b.numberOfChannels*4,0), 230976);
+  assert.equal(active.size, 3);
+  assert.ok([...active].every(s => !s.loop));
+  for (const s of [...active]) s.onended();
+  assert.equal(active.size, 0);
+});
+
+test('mute retires the scheduled cover, a pause during a stroke cannot replay it', async () => {
+  const {sound, played, active, contexts, buses} = fixture();
+  sound.setMix(.4, 0);
+  await sound.play('bound', 'O', 'up');
+  const [move, cover] = active;
+  assert.equal(move.output.gain.value, .4);
+  assert.equal(move.output, cover.output);
+  sound.setMix(0, 0);
+  assert.ok(move.end < cover.time && cover.end < cover.time);
+  for (const cue of ['binding','leaf','swap','bound','grip','roller']) await sound.play(cue);
+  assert.equal(played.length, 2);
+  sound.setMix(.3, 0);
+  await sound.play('grip','K');
+  const pending = sound.play('roller','K','down',5);
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await pending;
+  assert.equal(played.length, 3);
+  assert.equal(contexts[0].state, 'closed');
+  assert.equal(active.size, 0);
+  assert.equal(buses.size, 0);
+});
+
 test('a grip and its soft return each play once and reuse three ink textures', async () => {
   const {sound, active, played} = fixture();
   for (const cue of ['lift','settle']) {

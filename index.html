@@ -46,6 +46,8 @@
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM3 17l6-7 4 5 3-3 6 6"/><circle cx="16" cy="8" r="2"/></svg>Гравюры</button>
       <button id="glass-open" aria-haspopup="dialog">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2Q4 12 12 22Q20 12 12 2ZM2 12Q12 4 22 12Q12 20 2 12Z"/></svg>Витражи</button>
+      <button id="binding-open" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Переплёт</button>
     </nav>
   </header>
   <aside id="trip" hidden aria-label="Активный маршрут">
@@ -478,6 +480,51 @@
         <label id="shelf">Перейти к серии<select id="print-select"></select></label>
       </div>
     </div>
+  </dialog>
+  <dialog id="binding" aria-labelledby="binding-title">
+    <header class="bind-bar">
+      <button id="binding-back" hidden aria-label="К оглавлению" title="К оглавлению">←</button>
+      <h2 id="binding-title">Переплёт</h2>
+      <span id="binding-tally"></span>
+      <button id="binding-sound" aria-label="Звук" aria-pressed="false"></button>
+      <button id="binding-close" aria-label="Закрыть переплёт">×</button>
+    </header>
+    <section id="binding-list" aria-label="Оглавление">
+      <div class="bind-chapters">
+        <button id="binding-prev" aria-label="Предыдущая глава">‹</button>
+        <div><span id="binding-part"></span><h3 id="binding-chapter"></h3></div>
+        <button id="binding-more" aria-label="Следующая глава">›</button>
+      </div>
+      <p>Пластины уже отпечатаны. Меняйте соседние слои местами, пока оттиск не совпадёт с образцом.</p>
+      <div id="binding-cards"></div>
+    </section>
+    <section id="binding-play" aria-labelledby="binding-name" hidden>
+      <div class="bind-table">
+        <div id="binding-scene" aria-hidden="true"></div>
+        <div class="bind-spread">
+          <span id="binding-ribbon" aria-hidden="true" hidden></span>
+          <figure><figcaption>Образец</figcaption><div id="binding-goal"></div></figure>
+          <figure><figcaption>Оттиск</figcaption><div id="binding-proof"></div></figure>
+        </div>
+        <div class="bind-line"><span id="binding-score"></span><span id="binding-steps"></span><span id="binding-min"></span></div>
+      </div>
+      <div class="bind-desk">
+        <div class="bind-label"><span id="binding-number"></span><span id="binding-best"></span></div>
+        <h3 id="binding-name" tabindex="-1"></h3>
+        <p id="binding-brief"></p>
+        <div id="binding-stack" role="group" aria-label="Слои от верхнего к нижнему" aria-describedby="binding-help"></div>
+        <p id="binding-live" role="status"></p>
+        <div class="bind-tools">
+          <button id="binding-undo" title="Отменить обмен" aria-label="Отменить обмен">↶</button>
+          <button id="binding-redo" title="Повторить обмен" aria-label="Повторить обмен">↷</button>
+          <button id="binding-reset">Заново</button>
+          <button id="binding-hint">Подсказка</button>
+          <button id="binding-next" hidden></button>
+        </div>
+        <p id="binding-help">Уголки отмечают различия. Тяните слой к соседу или нажмите ⇅. На клавиатуре используйте ↑ и ↓.</p>
+      </div>
+    </section>
+    <p id="binding-notice" role="alert"></p>
   </dialog>
   <dialog id="glass" aria-labelledby="glass-title">
     <div class="glass-bar">

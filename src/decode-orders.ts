@@ -17,10 +17,15 @@ type TextPage=[alphabet:string,encoded:string];
 // The opening series can be drawn without inflating any later series.
 declare const __INKFOLD_TEXT__:{first:string[][];size:number;pages:TextPage[]};
 const decodedPages:string[][][]=[];
-function readPage([alphabet,encoded]:TextPage){
+function unbase64(encoded:string){
+  const bytes=Uint8Array as typeof Uint8Array&{fromBase64?:(s:string)=>Uint8Array};
+  if(bytes.fromBase64)return bytes.fromBase64(encoded);
   const binary=atob(encoded),data=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);
-  const raw=inflateSync(data);
+  return data;
+}
+function readPage([alphabet,encoded]:TextPage){
+  const raw=inflateSync(unbase64(encoded));
   if(!alphabet)return JSON.parse(new TextDecoder().decode(raw)) as string[][];
   const utf16=new Uint8Array(raw.length*2);
   for(let i=0;i<raw.length;i++){
@@ -95,14 +100,66 @@ function expand(level:Level,n:number,plates:BitPlate[]):Plate[]{
   });
 }
 
-// Keep private turn dictionaries and bit masks until an order is opened.
-// The byte string can be discarded immediately after reading each block.
+function buildOrder(ordinal:number,target:string[],plates:BitPlate[],history:Geometry['history']){
+  const id='IA-'+String(ordinal).padStart(4,'0');
+  const position=(ordinal-1)*stride;
+  const record=history[ordinal],revision=record?.[0]??1;
+  const decoded={id,revision,target} as Level;
+  deferPlates(decoded,plates,expand);
+  positions.set(decoded,position);
+  Object.defineProperty(decoded,'title',fields.title);
+  Object.defineProperty(decoded,'brief',fields.brief);
+  Object.defineProperty(decoded,'note',fields.note);
+  if(record?.[1]!==undefined)decoded.replayMigrations=record[1];
+  return decoded;
+}
+
+declare const __INKFOLD_GEOMETRY__:{
+  ids:string;idBits:number;poses:Turn[][];poseBits:number;history:Geometry['history'];
+  offsets:Record<number,number>;data:string;
+};
+function openBlocks(){
+  const {data,ids,offsets}=__INKFOLD_GEOMETRY__;
+  const raw=unbase64(data);
+  return {view:new DataView(raw.buffer,raw.byteOffset,raw.byteLength),names:ids.split(' '),
+    remaining:Object.keys(offsets).length};
+}
+let blocks:ReturnType<typeof openBlocks>|undefined;
+
+// Each generated module calls once per contiguous block. A 25-bit mask
+// plus at most 7 leading bits fits in a single unaligned little-endian word.
+export function decodeBlock(first:number,count:number):Level[]{
+  const table=blocks??=openBlocks();
+  const {view,names}=table;
+  const {idBits,poses,poseBits,history,offsets}=__INKFOLD_GEOMETRY__;
+  let cursor=offsets[first];
+  function take(width:number){
+    const start=cursor;
+    cursor+=width;
+    return (view.getUint32(start>>>3,true)>>>(start&7))&((1<<width)-1);
+  }
+  const orders:Level[]=[];
+  for(let index=first;index<first+count;index++){
+    const n=2+take(2),length=take(3);
+    const target=new Array<string>(n),plates=new Array<BitPlate>(length);
+    for(let y=0;y<n;y++)target[y]=targetRow(n,take(2*n));
+    for(let i=0;i<length;i++){
+      const key=take(take(1)?idBits:4),ink='BOK'[take(2)] as Ink;
+      const turns=poses[take(1)?take(poseBits):0];
+      plates[i]={id:names[key],ink,mask:take(n*n),turns};
+    }
+    orders.push(buildOrder(index,target,plates,history));
+  }
+  if(!--table.remaining)blocks=undefined;
+  return orders;
+}
+
+// Legacy byte-aligned blocks are independent of the production dictionary.
 function decodeShapes({ids,poses,data,history}:Geometry):Level[]{
   const bytes=atob(data),orders:Level[]=[];
   let offset=0;
   while(offset<bytes.length){
     const ordinal=bytes.charCodeAt(offset++)|bytes.charCodeAt(offset++)<<8;
-    const id='IA-'+String(ordinal).padStart(4,'0');
     const info=bytes.charCodeAt(offset++),n=info>>>4;
     const target=new Array<string>(n);
     for(let y=0;y<n;y++){
@@ -110,8 +167,6 @@ function decodeShapes({ids,poses,data,history}:Geometry):Level[]{
       if(n===5)bits|=bytes.charCodeAt(offset++)<<8;
       target[y]=targetRow(n,bits);
     }
-    const position=(ordinal-1)*stride;
-    const record=history[ordinal],revision=record?.[0]??1;
     const count=info&15,plates=new Array<BitPlate>(count);
     for(let i=0;i<count;i++){
       let key=bytes.charCodeAt(offset++);
@@ -121,14 +176,7 @@ function decodeShapes({ids,poses,data,history}:Geometry):Level[]{
         bytes.charCodeAt(offset++)<<16|bytes.charCodeAt(offset++)<<24;
       plates[i]={id:ids[key],ink:'BOK'[tag&3] as Ink,mask:bits,turns:poses[tag>>>2]};
     }
-    const decoded={id,revision,target} as Level;
-    deferPlates(decoded,plates,expand);
-    positions.set(decoded,position);
-    Object.defineProperty(decoded,'title',fields.title);
-    Object.defineProperty(decoded,'brief',fields.brief);
-    Object.defineProperty(decoded,'note',fields.note);
-    if(record?.[1]!==undefined)decoded.replayMigrations=record[1];
-    orders.push(decoded);
+    orders.push(buildOrder(ordinal,target,plates,history));
   }
   return orders;
 }

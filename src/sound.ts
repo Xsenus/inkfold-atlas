@@ -6,12 +6,17 @@ const lengths = {
   compare: 315, restore: 455, shelve: 365, map: 540, master: 900, journey: 1090,
   slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
   lift: 88, settle: 138, reveal: 960,
+  binding: 560, leaf: 105, swap: 260, bound: 590, // The cover closes after the last swap.
+  grip: 82, roller: 72,
   poster: 735, proof: 185, peel: 265, collect: 135,
   glass: 250, align: 445, illuminate: 1135,
 };
 type Cue = keyof typeof lengths;
 type Direction = 'left' | 'right' | 'up' | 'down';
-const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass']);
+const colored = new Set<Cue>([
+  'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
+  'leaf', 'swap', 'grip', 'roller',
+]);
 const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
@@ -112,7 +117,7 @@ function soundBuffer(ac: AudioContext, length: number, stereo: boolean, rate: nu
   return ac.createBuffer(1, length, rate);
 }
 
-function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction, size: number) {
+function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction, sizeOrRow: number) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
   const buffer = soundBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate' || cue === 'reveal', 24000);
   const {pcm, strike, rub, sweep, flex, pane} = instruments(buffer);
@@ -132,6 +137,74 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       strike(94, 51, latch * 1.21, variation ? .133 : .16);
       if (variation) strike(101, 44, bed * 2.68, .085);
       break;
+    case 'binding':
+      // The cloth strap slips free. The stitched spine resists, then opens
+      // section by section, and the board comes to rest on the desk.
+      rub(0, 97, .26, .134);
+      strike(23, 82, 318, .111);
+      strike(32, 63, 972, .039);
+      flex(57, 252, 172, 392, .128, .32);
+      for (const t of [92, 137, 159, 212, 235, 250]) {
+        rub(t, 42, .37, .091);
+        strike(t, 49, 227, .047);
+      }
+      rub(149, 294, .31, .124);
+      strike(351, 206, 122, .157);
+      strike(367, 149, 261, .083);
+      rub(373, 181, .14, .138);
+      break;
+    case 'leaf':
+      // A tacky corner breaks free and the thin printed leaf curls up.
+      rub(0, 76, grain, .09 * touch);
+      flex(5, 96, 173, 215 + latch * .62, .098 * touch);
+      for (const t of [16, 34, 46]) rub(t, 16, .71, .058);
+      strike(52, 51, latch * 1.23, .069);
+      break;
+    case 'swap': {
+      // Two sheets brush past each other. The leading sheet curls towards
+      // the light or flattens underneath. The second follows in opposition.
+      const up = direction === 'up', high = 394 + latch * .37;
+      strike(0, 47, up ? 261 : 434, .073);
+      flex(7, 177, up ? 146 : high, up ? high : 146, .109);
+      rub(13, 102, up ? .13 : .63, .122);
+      rub(41, 157, grain, .098 * touch);
+      flex(68, 165, up ? 390 : 157, up ? 157 : 390, .082);
+      rub(121, 114, up ? .63 : .13, .122);
+      strike(192, 67, up ? 331 : 158, .098);
+      strike(214, 45, latch, .065);
+      break;
+    }
+    case 'bound':
+      // Air leaves the book as the cover descends. The far corner touches
+      // down first, then the broad board, then the softened leather clasp.
+      rub(0, 276, .16, .145);
+      flex(21, 243, 367, 81, .137);
+      for (const t of [73, 137, 181, 205, 218]) rub(t, 58, .39, .086);
+      strike(216, 136, 214, .096);
+      strike(238, 344, 104, .132);
+      strike(251, 217, 171, .078);
+      rub(251, 217, .09, .124);
+      rub(362, 153, .29, .133);
+      strike(452, 127, 382, .076);
+      strike(460, 84, 891, .022);
+      break;
+    case 'grip':
+      // Take up slack in the axle before the rubber begins to roll.
+      rub(0, 68, .17, .104);
+      strike(5, 76, bed * 2.07, .082);
+      strike(16, 54, latch * 1.37, .054);
+      break;
+    case 'roller': {
+      // A short stroke only at a row boundary. Uneven seam positions give
+      // the roller a physical tread without creating a pitched sequence.
+      const seam = [13, 25, 17, 29, 21][sizeOrRow - 1];
+      const up = direction === 'up';
+      rub(0, 71, grain * .57, .078 * touch);
+      flex(0, 69, up ? 187 : 93, up ? 93 : 187, .082);
+      rub(up ? 43 - seam : seam, 25, grain, .057 * touch);
+      strike(up ? 33 - seam : seam, 38, bed * 1.84, .038);
+      break;
+    }
     case 'glass':
     case 'align':
     case 'illuminate': {
@@ -212,6 +285,7 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       // Release, travel along the felt, then seat the tile in the last 46 ms.
       // Larger tiles have lower resonances. Each edge crosses the runner
       // a little sooner as the row gains speed, even on a single speaker.
+      const size = sizeOrRow;
       const pitch = size === 2 ? .74 : size === 4 ? 1.29 : 1;
       const rail = {left: 317, right: 416, up: 537, down: 241}[direction] * pitch;
       const lift = direction === 'up' ? .51 : direction === 'down' ? -.48 :
@@ -432,20 +506,25 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
 }
 
 function gesture(ac: AudioContext, cache: Map<string, AudioBuffer>, cue: Cue,
-                 ink: Ink, direction: Direction, variation: number, boardSize = 3): AudioBuffer[] {
-  const size = boardSize === 2 || boardSize === 4 ? boardSize : 3;
+                 ink: Ink, direction: Direction, variation: number, sizeOrRow = 3): AudioBuffer[] {
+  const size = sizeOrRow === 2 || sizeOrRow === 4 ? sizeOrRow : 3;
+  const row = Number.isInteger(sizeOrRow) && sizeOrRow >= 1 && sizeOrRow <= 5 ? sizeOrRow : 3;
+  const vertical = direction === 'up' ? 'up' : 'down';
   function clip(name: Cue) {
     const color = colored.has(name) ? ink : 'B';
-    const key = name + color + (name === 'slide' ? direction + size : variation);
+    const key = name + color + (name === 'slide' ? direction + size :
+      name === 'swap' ? vertical : name === 'roller' ? vertical + row : variation);
     let buffer = cache.get(key);
     if (!buffer) {
-      buffer = render(ac, name, variation, color, direction, size);
+      buffer = render(ac, name, variation, color, direction, name === 'roller' ? row : size);
       cache.set(key, buffer);
     }
     return buffer;
   }
-  // Exact handoff on the audio clock. All winning moves share one frame tail.
-  return cue === 'frame' ? [clip('slide'), clip('frame')] : [clip(cue)];
+  // Each award adds one shared tail, starting exactly when the last move ends.
+  if (cue === 'frame') return [clip('slide'), clip('frame')];
+  if (cue === 'bound') return [clip('swap'), clip('bound')];
+  return [clip(cue)];
 }
 
 // Two one-pole filters bound the noise spectrum. Keep the six backgrounds
@@ -739,7 +818,7 @@ export function createWorkshopSound(blocked: () => boolean) {
     if (old && old.state !== 'closed') void old.close().catch(() => {});
   }
 
-  async function play(cue: Cue, ink: Ink = 'B', direction: Direction = 'right', boardSize = 3) {
+  async function play(cue: Cue, ink: Ink = 'B', direction: Direction = 'right', sizeOrRow = 3) {
     if (quiet() || (!effects && (!atmosphere || room === undefined))) return;
     const effectVersion = effects ? muteVersion : undefined;
     const ticket = ++request;
@@ -760,7 +839,7 @@ export function createWorkshopSound(blocked: () => boolean) {
         variation = nextTake.get(key) ?? 0;
         nextTake.set(key, (variation + 1) % count);
       }
-      const buffers = gesture(ac, cache, cue, ink, direction, variation, boardSize);
+      const buffers = gesture(ac, cache, cue, ink, direction, variation, sizeOrRow);
       // Keep a burst of rapid keyboard repeats below full scale.
       while (voices.size + buffers.length > 3) {
         const oldest = voices.values().next().value!;

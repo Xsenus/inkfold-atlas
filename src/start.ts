@@ -6,6 +6,10 @@ import './glass.css';
 import {mountGlass} from './glass.js';
 import './exhibit.css';
 import './lens.css';
+import './bindery.css';
+import './hand-roll.css';
+import {mountBinding} from './bindery.js';
+import {mountRoller} from './hand-roll.js';
 import {mountLens} from './lens-view.js';
 import {rubbing} from './rubbing.js';
 import {trialView,exhibition} from './exhibit.js';
@@ -308,15 +312,21 @@ export function startGame(catalog:Campaign){
     setText('live',status);
     showWarning();
     offerDrafts();
+    roller.cancel();
     updatePortal();
   }
 
   const folio=mountFolio(safeStore,tab,sound,motion,updatePortal);
   const glass=mountGlass(safeStore,tab,sound,motion,updatePortal);
+  const binding=mountBinding(catalog,safeStore,tab,sound,motion,updatePortal);
+  const roller=mountRoller(sheet,sound,motion,()=>{
+    if(!selected||btn('press').disabled)return null;
+    return {level:level(),before:cells,move:{id:selected,turn}};
+  },move=>printMove(move,false,undefined,true));
   function resumePuzzle(){
-    if(!glass.resume())folio.resume();
+    if(!binding.resume()&&!glass.resume())folio.resume();
   }
-  function playing(){return glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
+  function playing(){return binding.playing()||glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
   function updatePortal(){
     if(__INKFOLD_YANDEX__)portal?.update(playing());
   }
@@ -483,7 +493,7 @@ export function startGame(catalog:Campaign){
     const move=redos.at(-1);
     if(move)printMove(move,true);
   };
-  function printMove(move:Move,redo:boolean,prepare?:Move){
+  function printMove(move:Move,redo:boolean,prepare?:Move,manual=false){
     const stack=moves(),a=studio.active;
     if(won(level(),stack)||a&&stack.length>=fixed()+a.order.budget)return;
     const p=level().plates.find(p=>p.id===move.id);
@@ -513,7 +523,7 @@ export function startGame(catalog:Campaign){
     const previous=cells;
     message='Напечатано: '+p.title+'.'+(ready?' Выбрана «'+ready.title+'» · '+turn*90+'°.':'');
     render();
-    motion.print(coverage(p.mask,move.turn),ok,previous);
+    motion.print(coverage(p.mask,move.turn),ok,previous,manual);
     void sound.play(finished?'journey':medal?'master':ok?'win':'press',p.ink);
     const target=ready?btn('press'):ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
@@ -703,6 +713,8 @@ export function startGame(catalog:Campaign){
   if(__INKFOLD_YANDEX__)portal=installYandexPreview(playing(),()=>{
     folio.cancel();
     glass.cancel();
+    binding.cancel();
+    roller.cancel();
     stopReplay();
     sound.silence();
     motion.cancel();

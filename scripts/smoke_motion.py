@@ -77,6 +77,13 @@ TRACE = r"""async mode=>{
    if(checks[label].finished!==spans.length) throw Error(label+' incomplete');
    if(state().coats||logs.some(x=>x.a.playState==='running'))throw Error('leak after '+label);
  }
+ await action('bindings',()=>press('binding-open'),[210]);
+ await action('clock cover',()=>press('binding-01'),[195]);
+ await action('bound volume',()=>press('.exchange'),[245,248,280]);
+ await action('unbound volume',()=>press('binding-undo'),[245,248]);
+ await action('bind again',()=>press('binding-redo'),[245,248,280]);
+ const bindingClosed=new Promise(resolve=>by('binding').addEventListener('close',resolve,{once:true}));
+ press('binding-close');await bindingClosed;
  await action('magnifier',()=>press('lens-open'),[195]);
  await action('inspect paper',()=>press('.lens-desk .grid button:last-child'),[140]);
  await action('locate ink',()=>press('lens-next'),[140]);
@@ -87,6 +94,11 @@ TRACE = r"""async mode=>{
  press('exhibit-close');
  await action('street',()=>press('next'),[910,215]);
  await action('plate',()=>press('p-tower'),[110]);
+ await action('manual roller',()=>{
+    for(const key of ['End','Enter'])by('roll-handle').dispatchEvent(new KeyboardEvent('keydown',{key}));
+ },[140,190,395]);
+ if(state().coats||logs.some(x=>x.element.classList.contains('brayer')))throw Error('double roll');
+ await action('manual undo',()=>press('undo'),[215]);
  await action('press',()=>press('press'),[240,265,395]);
  await action('undo',()=>press('undo'),[215]);
  press('p-tower');press('press');press('p-square');press('press');

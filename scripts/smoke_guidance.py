@@ -14,6 +14,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--dist', type=Path, default=ROOT / 'dist')
 parser.add_argument('--channel', default=os.environ.get('SMOKE_CHANNEL', 'msedge'))
 parser.add_argument('--motion', action='store_true', help='check press, rotation and reward animations on every order')
+parser.add_argument('--roller', action='store_true', help='print every layer with the manual roller and verify its trial impression')
 parser.add_argument('--count', type=int, default=1000, help='play this many orders, starting at 1')
 args = parser.parse_args()
 DIST = args.dist.resolve()
@@ -23,7 +24,7 @@ assert len(orders) == 1000 and 1 <= args.count <= len(orders)
 orders = orders[:args.count]
 
 # No game imports, internal state injection, recipe or localStorage seeding.
-run = r"""({names, last, animate}) => {
+run = r"""({names, last, animate, roller}) => {
   const el = id => document.getElementById(id);
   const read = id => el(id).textContent;
   function check(condition, label) {
@@ -64,9 +65,22 @@ run = r"""({names, last, animate}) => {
         motion('.plate[aria-pressed=true] .miniature');
       }
       check(read('inspect').includes('», '+turn+'°'), 'unreachable turn');
-      click('press');
+      if(roller){
+        const handle=el('roll-handle');
+        check(!handle.hidden,'roller unavailable');
+        const key=k=>handle.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+        key('End');
+        const sample=document.querySelector('.roll-impression');
+        check(sample&&handle.getAttribute('aria-valuenow')==='100'&&before===sheet('sheet'),'trial');
+        const expected=sample.textContent;
+        key('Enter');
+        check(!sample.isConnected&&expected===sheet('sheet'),'trial and print differ');
+        check(!document.querySelector('.brayer').getAnimations().length,'second automatic pass');
+      }else{
+        click('press');
+        motion('.brayer');
+      }
       motion('#sheet');
-      motion('.brayer');
       motion('#sheet .cell:nth-child('+(clue+1)+')');
       layers++;
       check(sheet('sheet')[clue] === sheet('target')[clue] && !read('warning'), 'print/save');
@@ -144,10 +158,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
                 verify_alternative(browser, url, width)
             page.on('request', lambda req: errors.append(req.url) if not req.url.startswith(url) else None)
             page.goto(url)
+            print('Manual roller' if args.roller else 'Press', 'motion' if args.motion else 'reduced')
             presses = goals = 0
             for i in range(0, len(orders), 10):
                 rows = [{'id': r['id'], 'name': r['name']} for r in orders[i:i + 10]]
-                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id'], 'animate': args.motion})
+                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id'], 'animate': args.motion, 'roller': args.roller})
                 presses += counts['presses']
                 goals += counts['goals']
                 if i % 100 == 90 and len(rows) == 10:

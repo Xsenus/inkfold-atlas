@@ -139,6 +139,27 @@ export function workshopMotion(sheet: HTMLElement) {
         {transform:'translateY(6px)',opacity:.7},{transform:'none',opacity:1}
       ],170);
     },
+    exchange(front:HTMLElement,back:HTMLElement,dy:number,changed:Element[],badge:Element|null,dragged=0){
+      cancel();
+      // Both leaves have their final slots already. Continue from the drag
+      // position and slide one edge behind its neighbour as they cross.
+      run(front,[
+        {transform:'translateY('+(dy+dragged)+'px)',zIndex:3},
+        {transform:'translate(2%, '+((dy+dragged)*.4)+'px) rotate(1deg)',zIndex:3,offset:.44},
+        {transform:'none',zIndex:3}
+      ],245);
+      run(back,[{transform:'translateY('+(-dy)+'px)'},{transform:'translate(-2%, '+(-dy*.4)+'px) scale(.968)',offset:.44},
+        {transform:'none'}],245);
+      for(const cell of changed)run(cell,[{transform:'scale(.76)',opacity:.48},
+        {transform:'scale(1.04)',opacity:1,offset:.74},{transform:'none'}],248,34);
+      if(badge){
+        run(badge,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],280,200);
+        run(document.getElementById('binding-ribbon'),[
+          {clipPath:'inset(0 0 100%)'},{clipPath:'inset(0)',offset:.68},
+          {transform:'scaleY(1.1)',offset:.8},{transform:'none'}
+        ],350,195);
+      }
+    },
     pose(plate: HTMLElement, degrees: number) {
       cancel();
       run(plate.querySelector('.miniature'), [
@@ -148,14 +169,18 @@ export function workshopMotion(sheet: HTMLElement) {
       for (const spot of sheet.querySelectorAll('.preview'))
         run(spot, [{opacity:.6}, {opacity:1}], 110);
     },
-    print(indices: number[], success: boolean, previous: readonly Cell[]) {
+    print(indices: number[], success: boolean, previous: readonly Cell[], manual=false) {
       cancel();
       // Only inked cells develop. Layout, save and keyboard focus are already final.
-      run(sheet, [
+      if(manual){
+        run(sheet,[{transform:'translateY(1px)'},{transform:'none'}],140);
+        for(const index of indices)run(sheet.querySelector('.grid')!.children[index],
+          [{boxShadow:'inset 0 -3px 10px #ffe0a050'},{boxShadow:'none'}],190);
+      }else run(sheet, [
         {transform:'none'}, {offset:.6, transform:'translateY(3px) scale(.975)'},
         {offset:.92, transform:'translateY(-1px) scale(1.005)'}, {transform:'none'}
       ], 265);
-      const pass=run(sheet.querySelector('.brayer'), [
+      const pass=!manual&&run(sheet.querySelector('.brayer'), [
         {transform:'translateY(0)',opacity:0}, {opacity:1,offset:.09},
         {opacity:1,offset:.91}, {transform:'translateY(900%)',opacity:0}
       ],240,40,'linear');
