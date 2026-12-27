@@ -381,7 +381,16 @@
       <div class="comparison">
         <figure class="ticket"><div class="paper-sheet" id="target" title="Нажмите на клетку, чтобы подобрать пластину"></div><figcaption><button id="lens-open" aria-label="Образец заказа. Подобрать пластину по клетке" aria-haspopup="dialog" title="Подобрать пластину по клетке">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Образец заказа</button></figcaption></figure>
-        <figure><div class="paper-sheet" id="sheet"></div><figcaption>Ваш оттиск</figcaption></figure>
+        <figure><div class="paper-sheet" id="sheet"></div><figcaption>
+          <button id="light-switch" aria-pressed="false" aria-controls="sheet light-report"
+            title="Ваш оттиск. Посмотреть следующий слой без печати" aria-label="На просвет. Показать будущий оттиск без печати">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 26"><path d="M9 17C9 14 5 13 5 9A7 7 0 0 1 19 9C19 13 15 14 15 17ZM8 20H16M10 23H14"/><path d="M9 8L12 12L15 8M12 12V16M1 4L3 5M21 5L23 4M1 14L3 13M21 13L23 14"/></svg>
+            На просвет
+          </button>
+        </figcaption></figure>
+      </div>
+      <div id="light-report" role="status" aria-atomic="true" hidden>
+        <span id="light-count"></span><span id="light-note"></span>
       </div>
       <p id="inspect"></p>
     </div>
@@ -826,6 +835,10 @@
   </dialog>
   <dialog id="route-map" aria-labelledby="map-title">
     <div class="caption"><h2 id="map-title">Маршруты</h2><button id="route-close" autofocus>Закрыть</button></div>
+    <div class="map-pages" role="group" aria-label="Лист карты">
+      <button id="map-mainland" aria-controls="pins" aria-pressed="true">Материк · 1–8</button>
+      <button id="map-island" aria-controls="pins" aria-pressed="false">Острова · 9–12</button>
+    </div>
     <div class="cartography">
       <svg viewBox="0 0 800 264" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -902,6 +915,83 @@
           <path d="m0-29 5 24 24 5-24 5-5 24-5-24-24-5 24-5Z" fill="#294853"/>
           <path d="m0-29 5 24-5 5Z" fill="#c44928"/>
           <circle r="3" fill="#fff7d9"/>
+        </g>
+      </svg>
+      <svg id="island" viewBox="0 0 800 264" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="island-water" x2=".25" y2="1">
+            <stop stop-color="#17374c"/><stop offset=".57" stop-color="#295263"/><stop offset="1" stop-color="#214151"/>
+          </linearGradient>
+          <linearGradient id="island-ink" x2=".5" y2="1">
+            <stop stop-color="#ffc084"/><stop offset="1" stop-color="#c47c50"/>
+          </linearGradient>
+          <linearGradient id="island-beam" x1="1" x2="0" y2="0">
+            <stop stop-color="#fff9ac" stop-opacity=".97"/><stop offset="1" stop-color="#fff6a5" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="island-ripples" width="48" height="21" patternUnits="userSpaceOnUse">
+            <path d="M0 5H18M27 15H44M11 18H16" stroke="#c4e5d8" stroke-width="1.6" opacity=".32"/>
+          </pattern>
+          <g id="island-houses">
+            <path fill="#fff0c5" d="M0 1V-29L13-42H47L62-29V1Z"/>
+            <path fill="#cb583c" d="M13-42H47L64-28H28Z"/>
+            <path fill="#cc8150" d="M28-28H62V1H28Z"/>
+            <path d="M0 1V-29L13-42H47L62-29V1ZM28 1V-28L13-42M8 0V-17H19V0M37-11V-20M45-11V-20M53-11V-20"
+              fill="none" stroke="#30324a" stroke-width="3"/>
+          </g>
+          <g id="island-pine">
+            <path d="M-13 0L-4-11H-11L-3-24H-8L0-40L9-24H4L11-12H6L13 0Z" fill="#19494b"/>
+            <path d="M0 6V-28M-5-9L0-5L6-13" fill="none" stroke="#a4ba7b" stroke-width="2"/>
+          </g>
+          <path id="island-path" d="M104 166C120 84 199 163 221 99S254 55 304 82S445 221 496 174S603 189 626 135S666 123 696 82"/>
+          <g id="island-bank">
+            <path d="M-30 182L19 132L72 126L124 89L166 95L205 28L280-7H428L407 29L354 55L374 99L329 120L258 135L241 172L168 191L112 229L51 216L-8 279Z"/>
+            <path d="M360 272L397 205L465 196L509 136L558 127L597 64L670 46L703 19L800 4L818 222L745 202L733 180L669 181L632 221L560 212L492 240L456 265Z"/>
+          </g>
+        </defs>
+        <path d="M0 0H800V264H0Z" fill="url(#island-water)"/>
+        <path d="M0 0H800V264H0Z" fill="url(#island-ripples)"/>
+        <use href="#island-bank" fill="none" stroke="#a4d6c6" stroke-width="21" opacity=".29" stroke-linejoin="round"/>
+        <use href="#island-bank" fill="url(#island-ink)" stroke="#ffe4ac" stroke-width="6" stroke-linejoin="round"/>
+        <use href="#island-bank" fill="url(#stubble)" opacity=".52"/>
+        <path fill="#68875a" d="M0 197Q57 125 180 130L262 3H362L326 84L210 149L156 170L72 187L0 245ZM480 207L593 129L677 99L650 165L554 196ZM726 33L803 21V161L740 140Z"/>
+        <g>
+          <use href="#island-pine" x="40" y="155"/><use href="#island-pine" x="60" y="146"/>
+          <use href="#island-pine" x="66" y="165"/><use href="#island-pine" x="206" y="70"/>
+          <use href="#island-pine" x="225" y="80"/><use href="#island-pine" x="241" y="57"/>
+          <use href="#island-pine" x="485" y="224"/><use href="#island-pine" x="518" y="213"/>
+          <use href="#island-pine" x="541" y="195"/><use href="#island-pine" x="725" y="144"/>
+          <use href="#island-pine" x="745" y="128"/><use href="#island-pine" x="756" y="156"/>
+          <use href="#island-houses" transform="translate(121 128) scale(.7)"/>
+          <use href="#island-houses" transform="translate(148 171) scale(.84)"/>
+          <use href="#island-houses" transform="translate(309 39) scale(.7)"/>
+          <use href="#island-houses" transform="translate(624 81) scale(.68)"/>
+          <use href="#island-houses" transform="translate(666 162) scale(.91)"/>
+        </g>
+        <g id="island-boat">
+          <path d="M242 227H309L295 240H254Z" fill="#b65035" stroke="#ffe9bc" stroke-width="2"/>
+          <path d="M277 225V174L247 219Z" fill="#fff2c5"/>
+          <path d="M282 183V221H303Z" fill="#e9b569"/>
+          <path d="M277 176H259L277 183Z" fill="#ee7b39"/>
+          <path d="M231 246H281M296 250H320" fill="none" stroke="#a3dbcb" stroke-width="2"/>
+        </g>
+        <path fill="#482931" stroke="#401d29" stroke-width="3" d="M560 128L569 71H590L600 128Z"/>
+        <path fill="#fff4cf" d="M564 123L572 69H588L596 123Z"/>
+        <path fill="#bf4232" d="M568 94L570 82H590L592 94ZM565 116L567 105H593L595 116Z"/>
+        <path d="M566 75H594V55L580 41L566 55Z" fill="#1a2d3d" stroke="#fce3a4" stroke-width="2"/>
+        <path id="beacon-ray" fill="url(#island-beam)" d="M581 62L367 5V102L581 69Z"/>
+        <path d="M570 60H589V70H570Z" fill="#ffe389"/>
+        <path d="M580 59V72" stroke="#a34e2e" stroke-width="3"/>
+        <g stroke-linecap="round" fill="none">
+          <use href="#island-path" stroke="#fff1c8" stroke-width="12"/>
+          <use href="#island-path" stroke="#923323" stroke-width="4" stroke-dasharray="7 10"/>
+        </g>
+        <g transform="translate(79 58)" fill="#edf0ca">
+          <circle r="31" fill="none" stroke="#edf0ca" stroke-width="1.5"/>
+          <path d="M0-41L6-7L39 0L6 7L0 41L-6 7L-39 0L-6-7Z"/>
+          <g id="island-needle">
+            <path d="M0-33L6 0H-6Z" fill="#d1492d"/><path d="M0 33L6 0H-6Z" fill="#256169"/>
+            <circle r="4" fill="#f9c479" stroke="#522b2c"/>
+          </g>
         </g>
       </svg>
       <div id="pins" role="group" aria-label="Выбор маршрута"></div>

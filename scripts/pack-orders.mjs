@@ -30,14 +30,16 @@ export function packOrder(order){
   return packed;
 }
 
-function literal(node){
+function literal(node,allowFlags=false){
+  if(allowFlags&&(node.kind===ts.SyntaxKind.TrueKeyword||node.kind===ts.SyntaxKind.FalseKeyword))
+    return node.kind===ts.SyntaxKind.TrueKeyword;
   if(ts.isStringLiteralLike(node))return node.text;
   if(ts.isNumericLiteral(node)){
     const value=Number(node.text);
     if(!Number.isFinite(value))throw Error('campaign numeric literal must be finite: '+node.getText());
     return value;
   }
-  if(ts.isArrayLiteralExpression(node))return node.elements.map(literal);
+  if(ts.isArrayLiteralExpression(node))return node.elements.map(item=>literal(item,allowFlags));
   if(ts.isObjectLiteralExpression(node)){
     const value=Object.create(null);
     for(const property of node.properties){
@@ -45,7 +47,7 @@ function literal(node){
          !(ts.isIdentifier(property.name)||ts.isStringLiteral(property.name)))throw Error('campaign property is not an authored literal');
       const key=property.name.text;
       if(Object.hasOwn(value,key))throw Error('duplicate campaign property: '+key);
-      value[key]=literal(property.initializer);
+      value[key]=literal(property.initializer,allowFlags);
     }
     return value;
   }
@@ -145,6 +147,25 @@ export function packOrderModule(code,id,collect){
   return {code:"import {"+decoder+"} from './decode-orders.js';\n"+rewritten,map:null};
 }
 
+// Four bytes per five printable characters. Exclude quotes, dollar, backtick,
+// both slashes, angle brackets and ampersand so a page can be embedded in
+// the same JS literal standalone or inside the offline HTML. A final partial
+// word is padded with zero bytes, then emitted as n+1 digits for n bytes.
+export function encode85(bytes){
+  const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#%()*+,-.:;=?@[]^_{|}~';
+  let result='';
+  for(let i=0;i<bytes.length;i+=4){
+    let word=0,group='';
+    for(let j=0;j<4;j++)word=word*256+(bytes[i+j]??0);
+    for(let j=0;j<5;j++){
+      group=alphabet[word%85]+group;
+      word=Math.floor(word/85);
+    }
+    result+=group.slice(0,bytes.length-i+1);
+  }
+  return result;
+}
+
 const license=readFileSync(new URL('../LICENSE',import.meta.resolve('fflate')),'utf8');
 // Index UTF-16 code units, including both halves of a surrogate pair. For a
 // larger alphabet, use ordinary UTF-8 instead of narrowing or rejecting text.
@@ -158,7 +179,7 @@ function textPage(rows){
     source=new Uint8Array(json.length);
     for(let i=0;i<source.length;i++)source[i]=index.get(json[i]);
   }
-  return [alphabet,deflateRawSync(source,{level:9}).toString('base64')];
+  return [alphabet,encode85(deflateRawSync(source,{level:9})),85];
 }
 
 // Keep the editable job(...) and plate(...) calls in development. In the
@@ -178,10 +199,11 @@ function packRestorations(code,id){
       throw Error('expected literal '+name+' call in restoration table');
     return [...node.arguments];
   }
+  const values=nodes=>nodes.map(item=>literal(item));
   const rows=array.elements.map(node=>{
     const parts=args(node,'job');
     if(parts.length<7)throw Error('incomplete restoration job');
-    return [parts.slice(0,6).map(literal),parts.slice(6).map(p=>args(p,'plate').map(literal))];
+    return [values(parts.slice(0,6)),parts.slice(6).map(p=>values(args(p,'plate')))];
   });
   const expression='decodeWorkshop('+JSON.stringify(textPage(rows))+')'+
     '.map(([header,plates])=>job(...header,...plates.map(values=>plate(...values))))';
@@ -189,11 +211,46 @@ function packRestorations(code,id){
   return {code:"import {decodePage as decodeWorkshop} from './decode-orders.js';\n"+rewritten,map:null};
 }
 
+// The map eagerly reads only titles. Descriptions and stops travel together
+// in one small page, independent of the number of routes in this edition.
+function routePayload(rows){
+  const titles=[],data=[];
+  for(const row of rows){
+    requireShape(row,['title','intro','stops']);
+    const {title,intro,stops}=row;
+    if(typeof title!=='string'||typeof intro!=='string'||!Array.isArray(stops)||!stops.length)
+      throw Error('invalid route');
+    for(const stop of stops){
+      requireShape(stop,['order','tip','master']);
+      if(!Number.isSafeInteger(stop.order)||stop.order<1||typeof stop.tip!=='string'||typeof stop.master!=='boolean')
+        throw Error('invalid route stop');
+    }
+    titles.push(title);
+    data.push([intro,stops]);
+  }
+  return [titles,data];
+}
+
+function packRoutes(code,id){
+  const file=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true);
+  if(file.parseDiagnostics.length)throw Error('cannot parse route source');
+  const declarations=file.statements.flatMap(s=>ts.isVariableStatement(s)?[...s.declarationList.declarations]:[]);
+  const array=declarations.find(d=>ts.isIdentifier(d.name)&&d.name.text==='routes')?.initializer;
+  if(!array||!ts.isArrayLiteralExpression(array)||!array.elements.length)
+    throw Error('expected authored routes');
+  const [titles,rows]=routePayload(literal(array,true));
+  const expression='decodeRoutes('+JSON.stringify(titles)+','+JSON.stringify(textPage(rows))+')';
+  const rewritten=code.slice(0,array.getStart(file))+expression+code.slice(array.getEnd());
+  return {code:"import {decodeRoutes} from './decode-orders.js';\n"+rewritten,map:null};
+}
+
 export function compactCampaign(){
   return {
     name:'inkfold-compact-campaign',apply:'build',enforce:'pre',
     transform(code,id){
-      if(id.replaceAll('\\','/').endsWith('/src/restoration.ts'))return packRestorations(code,id);
+      const path=id.replaceAll('\\','/');
+      if(path.endsWith('/src/restoration.ts'))return packRestorations(code,id);
+      if(path.endsWith('/src/routes.ts'))return packRoutes(code,id);
       // Keep rows in Rollup's module metadata until chunk assembly. The
       // result depends on the included modules, never transform completion order.
       const text=[],blocks=[];

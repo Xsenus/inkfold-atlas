@@ -55,6 +55,12 @@ jobs:
           path: offline-dist/inkfold-atlas.html
           if-no-files-found: error
           retention-days: 7
+      - name: Check light table, projected inks and layer budgets
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python -Bu scripts/smoke_light_table.py --channel chrome --report evidence --thumbnails
+      - name: Play every stop on both route maps
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python -Bu scripts/smoke_routes.py --channel chrome
       - name: Check the clock prints at 320 and 1280 pixels
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_clockwork.py --channel chrome --report evidence

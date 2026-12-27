@@ -13,6 +13,8 @@ import './album-search.css';
 import {mountShadow} from './shadow-view.js';
 import {mountClock} from './clockwork-view.js';
 import './hand-roll.css';
+import './light-table.css';
+import {lightTable} from './light-table.js';
 import {mountBinding} from './bindery.js';
 import {mountRoller} from './hand-roll.js';
 import {mountLens} from './lens-view.js';
@@ -138,6 +140,13 @@ export function startGame(catalog:Campaign){
   let printedMoves:Move[]|undefined;
   let target:Cell[]=[];
   const plates=el('plates'),sheet=el('sheet');
+  const table=lightTable();
+  btn('light-switch').onclick=()=>{
+    const lit=table.toggle();
+    render();
+    motion.light(lit);
+    void sound.play(lit?'inspect':'leaf');
+  };
   const poseMap=new Map<string, Turn>();
   function mountOrder(l:Level){
     mounted=l;
@@ -255,6 +264,7 @@ export function startGame(catalog:Campaign){
     sheet.dataset.ink=p?.ink??'';
     const min=a?null:minimumLayers(l);
     const challenge=min!==null&&min<l.plates.length;
+    table.show(l,stack,p,turn,overlay,cells,matches,min,stack.length+left,on);
     setText('pose',a?'Основу снять нельзя':challenge?'Цель мастера · '+min+' '+(min===1?'слой':min<5?'слоя':'слоёв'):n+' × '+n);
     if(p){
       const name='Пунктир · «'+p.title+'», '+turn*90+'°';
@@ -535,8 +545,11 @@ export function startGame(catalog:Campaign){
     const previous=cells;
     message='Напечатано: '+p.title+'.'+(ready?' Выбрана «'+ready.title+'» · '+turn*90+'°.':'');
     render();
-    motion.print(coverage(p.mask,move.turn),ok,previous,manual);
-    void sound.play(finished?'journey':medal?'master':ok?'win':'press',p.ink);
+    const marks=coverage(p.mask,move.turn);
+    let overprint=0;
+    for(const i of marks)if(previous[i]!=='.'&&previous[i]!==p.ink)overprint++;
+    motion.print(marks,ok,previous,manual);
+    void sound.print(finished?'journey':medal?'master':ok?'win':'press',p.ink,marks.length,overprint);
     const target=ready?btn('press'):ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
   };

@@ -919,3 +919,106 @@ test('the lantern opens once in stereo or mono and stops on mute or pause', asyn
     assert.equal(active.size,0);
   }
 });
+
+test('contact area changes roller pressure and wet ink changes only the lift', async t => {
+  const reset = repeatNoise(t);
+  for (const ink of ['B','O','K']) {
+    const {sound, played} = fixture();
+    reset(142);
+    await sound.play('win', ink);
+    const original = played[0].getChannelData(0).slice();
+    const sample = async (area, wet) => {
+      reset(846);
+      await sound.print('win', ink, area, wet);
+      const b = played.at(-1), pcm = b.getChannelData(0);
+      assert.deepEqual([b.numberOfChannels, b.sampleRate, b.length], [1, 24000, 780*24]);
+      assert.ok(pcm.every(x => Math.abs(x) <= .29));
+      assert.deepEqual(pcm.slice(153*24,193*24), original.slice(153*24,193*24));
+      assert.deepEqual(pcm.slice(268*24), original.slice(268*24));
+      return pcm;
+    };
+    const point = await sample(1,0), full = await sample(25,0);
+    const spot = await sample(25,1), patch = await sample(25,9), wet = await sample(25,25);
+    const energy = (pcm, from, to) => {
+      let sum = 0;
+      for (let i = from*24; i < to*24; i++) sum += (pcm[i]-original[i])**2;
+      return sum;
+    };
+    assert.equal(energy(point,0,105),0);
+    assert.ok(energy(point,105,153) > 0);
+    assert.ok(energy(full,37,153) > 3*energy(point,37,153));
+    assert.equal(energy(full,193,268),0);
+    assert.deepEqual(full.slice(0,193*24),wet.slice(0,193*24));
+    assert.ok(energy(spot,193,268)>0);
+    assert.ok(energy(patch,193,268)>energy(spot,193,268));
+    assert.ok(energy(wet,193,268)>energy(patch,193,268));
+    assert.deepEqual(played[0].getChannelData(0),original);
+  }
+});
+
+test('an impression uses a single voice and preserves both takes and every award', async () => {
+  const {sound, played, active, contexts} = fixture();
+  for (const cue of ['press','win','master','journey']) {
+    const count = cue === 'press' ? 2 : 1;
+    for (let i=0; i<count; i++) await sound.play(cue,'K');
+    const base = played.slice(-count);
+    for (let i=0; i<2*count; i++) {
+      const before = played.length;
+      await sound.print(cue,'K',7,3);
+      const b = played.at(-1), ref = base[i%count];
+      assert.equal(played.length,before+1);
+      assert.equal(b.length,ref.length);
+      assert.equal(b.numberOfChannels,1);
+      assert.notEqual(b,ref);
+      if (i>=count) assert.equal(b,played.at(-1-count));
+      const pcm = b.getChannelData(0), dry = ref.getChannelData(0);
+      assert.deepEqual(pcm.slice(153*24,193*24),dry.slice(153*24,193*24));
+      assert.deepEqual(pcm.slice(268*24),dry.slice(268*24));
+      assert.notDeepEqual(pcm.slice(193*24,268*24),dry.slice(193*24,268*24));
+    }
+  }
+  assert.equal(active.size,3);
+  const journey = played.at(-1);
+  contexts[0].createBuffer = () => { throw Error('no memory'); };
+  await sound.print('journey','K',9,5);
+  const fallback = played.at(-1);
+  await sound.play('journey','K');
+  assert.notEqual(fallback,journey);
+  assert.equal(fallback,played.at(-1));
+});
+
+test('only three mixed impressions are retained and pause discards pending work', async () => {
+  const {sound, active, contexts, played, buses} = fixture();
+  sound.setMix(0,1);
+  await sound.print('journey','B',4,2);
+  assert.equal(contexts.length,0);
+  sound.setMix(.35,1);
+  const print = async (cells,wet) => {
+    await sound.print('journey','B',cells,wet);
+    return played.at(-1);
+  };
+  const clips = [await print(1,0),await print(25,1),await print(25,25)];
+  assert.equal(clips.reduce((n,b)=>n+b.length*4,0),313920);
+  assert.equal(await print(1,-3),clips[0]);
+  assert.equal(await print(25,1),clips[1]);
+  assert.equal(await print(30,26),clips[2]);
+  await print(5,2);
+  assert.notEqual(await print(1,0),clips[0]);
+  assert.equal(active.size,3);
+  assert.ok([...active].every(node=>node.output.gain.value===.35));
+  const count = played.length;
+  const muted = sound.print('master','B',6,1);
+  sound.setMix(0,1);
+  await muted;
+  assert.ok([...active].every(node=>node.end===contexts[0].currentTime+.04));
+  sound.setMix(1,1);
+  const paused = sound.print('press','K',5,2);
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  await paused;
+  document.hidden = true;
+  await sound.print('win','O',9,8);
+  assert.equal(played.length,count);
+  assert.equal(contexts[0].state,'closed');
+  assert.equal(active.size,0);
+  assert.equal(buses.size,0);
+});

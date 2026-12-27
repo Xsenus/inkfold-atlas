@@ -15,6 +15,8 @@ with sync_playwright() as pw:
     page.on('request',lambda r:failures.append(r.url) if r.url!=url else None)
     page.on('pageerror',lambda e:failures.append(str(e)))
     page.goto(url)
+    page.locator('#light-switch').click()
+    expect(page.locator('#light-report')).to_have_attribute('data-outcome','final')
     page.locator('#press').click()
     expect(page.locator('#progress')).to_have_attribute('value','1')
     page.locator('#clock-open').click()

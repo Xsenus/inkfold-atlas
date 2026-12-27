@@ -81,8 +81,10 @@ test('star hints distinguish a recoverable longer solution from a minimum', () =
 
 // Check every possible first impression, including the wrong orientations.
 // An imperfect start either needs exactly one undo, or still has a shortest win.
-test('every first move on all 28 starred sheets has a path back to the goal', () => {
-  for (const stop of routes.flatMap(r => r.stops).filter(stop => stop.master)) {
+test('every first move on all starred sheets has a path back to the goal', () => {
+  const starred = routes.flatMap(r => r.stops).filter(stop => stop.master);
+  assert.equal(starred.length, 49);
+  for (const stop of starred) {
     const l = entry(stop.order).level, goal = minimumLayers(l);
     for (const plate of l.plates) for (const turn of plate.turns) {
       const path = [{id:plate.id, turn}];
@@ -111,4 +113,30 @@ test('album navigation after another tab switched orders clears the old route', 
   s.levelId = id(1);
   map.select();
   assert.equal(load().current(), undefined);
+});
+
+test('second-page itineraries resume midway, wrap and count the right proofs', () => {
+  for (const [index, route] of routes.entries()) {
+    if (index < 8) continue;
+    const tab = createTab(), medals = new Set();
+    const first = route.stops[0], middle = route.stops[4];
+    const s = {levelId: id(middle.order), album: {}};
+    for (const stop of route.stops) {
+      if (stop !== first || stop.master) s.album[id(stop.order)] = [];
+      if (stop !== first && stop.master) medals.add(id(stop.order));
+    }
+    const load = () => createJourney(catalog, s, l => medals.has(l.id), tab);
+    load().select(index);
+    const active = load().current();
+    assert.equal(active.index, index);
+    assert.equal(active.number, 5);
+    assert.equal(active.count, 7);
+    assert.equal(active.next, entry(first.order));
+    s.levelId = id(first.order);
+    assert.equal(load().current().met, false);
+    if (first.master) medals.add(s.levelId);
+    else s.album[s.levelId] = [];
+    assert.equal(load().current().done, true);
+    assert.equal(load().progress(0).count, 0);
+  }
 });

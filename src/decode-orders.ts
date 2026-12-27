@@ -1,4 +1,5 @@
 import {inflateSync} from 'fflate';
+import type {routes} from './routes.js';
 import type {Ink,Level,Plate,ReplayMigration,Turn} from './core.js';
 import {deferPlates,type BitPlate} from './packed-plates.js';
 
@@ -11,7 +12,7 @@ type Geometry={
   history:Partial<Record<number,[revision:number,migrations?:ReplayMigration[]]>>;
   data:string;
 };
-type TextPage=[alphabet:string,encoded:string];
+type TextPage=[alphabet:string,encoded:string,radix?:85];
 
 // The build plugin puts the text table into the same chunk as the order data.
 // The opening series can be drawn without inflating any later series.
@@ -24,8 +25,32 @@ function unbase64(encoded:string){
   for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);
   return data;
 }
-export function decodePage([alphabet,encoded]:TextPage):unknown{
-  const raw=inflateSync(unbase64(encoded));
+
+// Only reached on demand. For a short group fill missing digits with 84
+// and read just the high bytes, reversing the build-time zero padding.
+export function decode85(encoded:string){
+  const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#%()*+,-.:;=?@[]^_{|}~';
+  const digit=new Int16Array(128).fill(-1);
+  for(let i=0;i<alphabet.length;i++)digit[alphabet.charCodeAt(i)]=i;
+  if(encoded.length%5===1)throw Error('Truncated base85 group');
+  const bytes=new Uint8Array(Math.floor(encoded.length*4/5));
+  let cursor=0;
+  for(let i=0;i<encoded.length;i+=5){
+    const width=Math.min(5,encoded.length-i);
+    let word=0;
+    for(let j=0;j<5;j++){
+      const value=j<width?digit[encoded.charCodeAt(i+j)]:84;
+      if(!(value>=0))throw Error('Invalid base85 digit');
+      word=word*85+value;
+    }
+    if(word>0xffffffff)throw Error('Invalid base85 word');
+    for(let j=1;j<width;j++)bytes[cursor++]=word>>>(32-8*j);
+  }
+  return bytes;
+}
+
+export function decodePage([alphabet,encoded,radix]:TextPage):unknown{
+  const raw=inflateSync(radix===85?decode85(encoded):unbase64(encoded));
   if(!alphabet)return JSON.parse(new TextDecoder().decode(raw));
   const utf16=new Uint8Array(raw.length*2);
   for(let i=0;i<raw.length;i++){
@@ -35,6 +60,22 @@ export function decodePage([alphabet,encoded]:TextPage):unknown{
   }
   return JSON.parse(new TextDecoder('utf-16le').decode(utf16));
 }
+
+// Reading a route title during map setup must not inflate a single tip.
+export function decodeRoutes(titles:string[],page:TextPage){
+  type Stops=(typeof routes)[number]['stops'];
+  type Row=[string,Stops];
+  let data:Row[]|undefined;
+  const row=(i:number)=>(data??=decodePage(page) as Row[])[i];
+  return titles.map((title,i)=>({
+    title,
+    get intro(){return row(i)[0]},
+    set intro(value:string){row(i)[0]=value},
+    get stops(){return row(i)[1]},
+    set stops(value:Stops){row(i)[1]=value}
+  }));
+}
+
 function orderText(index:number){
   const {first,size,pages}=__INKFOLD_TEXT__;
   if(index<first.length)return first[index];

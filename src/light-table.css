@@ -1,0 +1,72 @@
+/* A translucent test layer over the press. Text and geometry underneath
+   belong to the real ink and stay available to the manual roller. */
+.roll-station figcaption {display:flex;justify-content:center}
+#light-switch {
+  position:relative;min-width:0;margin:-.7rem 0;padding:0 .4rem;gap:.32rem;
+  font-weight:650;line-height:1.18;color:inherit;border:0;background:none;
+  text-decoration:underline dashed #ffdf998c;text-underline-offset:.25em;
+}
+#light-switch .icon {width:1.13rem;height:1.34rem;color:#ffda91}
+#light-switch:focus-visible {outline-color:#ffe1a6}
+#light-switch:hover {color:#ffe7b0}
+#light-switch[aria-pressed=true] {text-decoration:none;color:#ffe6aa}
+#light-switch[aria-pressed=true] .icon {fill:#ffdf79;filter:drop-shadow(0 0 4px #ffb627)}
+#light-report {
+  position:relative;display:flex;align-items:center;gap:.75rem;padding:.68rem 1.25rem;
+  background:linear-gradient(105deg,#fbd798,#fff2cf 65%,#f7dcab);
+  border-block:1px solid #a6652d;color:#3d291b;font-size:.875rem;line-height:1.35;
+}
+#light-count {font-variant-numeric:tabular-nums;flex:0 1 auto;color:#174a48;font-weight:750}
+#light-report[data-outcome=blocked] #light-note {color:#842c1d;font-weight:600}
+#light-report[data-outcome=final] {background:#dcf2d6}
+#light-report[data-outcome=final] #light-note {color:#19433e}
+#light-note {flex:1;min-width:42%;border-inline-start:1px solid #7c583977;padding-left:.75rem}
+#sheet.lit-sheet {outline:2px solid #ffd777;outline-offset:3px;box-shadow:0 0 22px #f4b24bc9}
+.test-ink {
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  background-image:repeating-linear-gradient(135deg,#fff1 0 3px,transparent 3px 6px);
+  box-shadow:inset 0 0 6px #34152a25;text-shadow:0 1px 1px #08232e;
+}
+.test-ink::before {content:attr(data-symbol)}
+.test-ink:not([data-change=same])::after {
+  position:absolute;right:0;bottom:0;z-index:1;display:grid;place-items:center;
+  width:clamp(8px,29%,1.2rem);aspect-ratio:1;border-radius:45% 0 0;
+  font:800 clamp(8px,calc(25cqw / var(--n)),.83rem)/1 system-ui;
+  text-shadow:none;color:#163c37;background:#c7ffcf;content:"✓";
+}
+.test-ink[data-change=cover]::after {content:"↺";background:#ffd991;color:#583119}
+.test-ink[data-change=stain]::after {content:"!";background:white;color:#972411}
+.soft-pattern .test-ink {background-image:none}
+.roll-station:has(.rolling) .test-ink {display:none}
+#sheet .cell.preview:has(.test-ink)::after {inset:2%;border:1px dashed #fff5bf;background:none}
+@media(max-width:520px){
+  #light-report {display:block;padding:.55rem .8rem;font-size:.82rem}
+  #light-count {display:block;margin-bottom:.12rem}
+  #light-note {padding:0;border:0}
+  #light-switch {font-size:.75rem;gap:.2rem;padding:0}
+  #light-switch .icon {width:.96rem}
+}
+@media(forced-colors:active){
+  #sheet.lit-sheet {outline-color:Highlight}
+  #light-switch[aria-pressed=true] {border:2px solid Highlight}
+  #sheet .cell.preview:has(.test-ink)::after {border-color:Highlight}
+  .test-ink {background:Canvas;color:CanvasText}
+}
+
+.map-pages {display:flex;gap:.5rem;margin:.7rem 0}
+.map-pages button {flex:1;padding:.45rem .25rem;font-weight:650}
+.map-pages [aria-pressed=true] {background:#20484c;border-color:#143440;color:#fff0c5}
+#route-map.islands .cartography>svg:first-child,#route-map:not(.islands) #island {display:none}
+#route-map.islands .cartography {border-color:#1e444a}
+#route-map.islands #pins button {box-shadow:0 0 0 4px #ffe1a177,0 4px 0 #132733,0 7px 9px #391c21a3}
+#route-map.islands #pins button[aria-pressed=true] {background:#762c32;outline:2px solid #532e25;outline-offset:0}
+#route-map.islands #pins button:focus-visible {outline:3px solid #ffe694;outline-offset:4px}
+#beacon-ray {transform-origin:580px 65px}
+#island-needle {transform-origin:0 0;transform:rotate(24deg)}
+@media(max-width:420px){
+  .map-pages button {font-size:.84rem}
+  #route-map.islands #pins button {font-size:1.1rem}
+}
+@media(forced-colors:active){
+  .map-pages [aria-pressed=true] {border:3px double Highlight}
+}

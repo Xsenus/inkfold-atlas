@@ -12,6 +12,8 @@ const lengths = {
   glass: 250, align: 445, illuminate: 1135,
 };
 type Cue = keyof typeof lengths;
+type PrintCue = 'press' | 'win' | 'master' | 'journey';
+type Impression = {base: AudioBuffer; contact: number; overprint: number; mix: AudioBuffer};
 type Direction = 'left' | 'right' | 'up' | 'down';
 const colored = new Set<Cue>([
   'select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'lift', 'settle', 'proof', 'glass',
@@ -544,6 +546,42 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
   return buffer;
 }
 
+// A wide plate loads the roller earlier. Once lifted, overlapping ink
+// stretches into short threads. Neither texture touches the bed strike
+// (160 ms), the award bell (270 ms) or the cached source samples.
+function impression(ac: AudioContext, base: AudioBuffer, ink: Ink, contact: number, overprint: number) {
+  const mix = ac.createBuffer(1, base.length, base.sampleRate);
+  const {pcm, rub, flex} = instruments(mix);
+  const {grain, touch, latch, bed} = inks[ink];
+  const spread = (Math.sqrt(contact) - 1) / 4;
+  const roll = Math.round(48 + 68 * spread);
+  rub(153 - roll, roll, .11 + grain * (.53 - .29 * spread), (.12 + .114 * spread) * touch);
+  flex(153 - roll, roll, 356 - 162 * spread, bed, .081 + .098 * spread, .43);
+
+  if (overprint) {
+    // Independent patches add in power. More wet area prolongs the pull,
+    // while the fraction already inked determines its strength.
+    const strength = Math.sqrt(overprint / contact) * (.7 + .3 * spread);
+    const lift = Math.round(39 + 7 * Math.sqrt(overprint));
+    flex(193, lift, 121, 231 + latch * .56, .19 * strength, .29);
+    rub(193, lift, .15, .183 * strength);
+    const threads = Math.ceil(Math.sqrt(overprint));
+    for (let i = 0; i < threads; i++) {
+      const start = 197 + Math.round((lift - 20) * Math.sqrt(i / threads));
+      rub(start, 14, .49, .116 * strength);
+    }
+  }
+
+  // Sum the two surfaces with a soft bound. Leave unaffected samples
+  // bit-identical, including the entire tail of a winning impression.
+  const dry = base.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) {
+    const x = dry[i], layer = pcm[i];
+    pcm[i] = layer ? x + layer * (1 - Math.abs(x) / .29) / (1 + Math.abs(layer) / .23) : x;
+  }
+  return mix;
+}
+
 function gesture(ac: AudioContext, cache: Map<string, AudioBuffer>, cue: Cue,
                  ink: Ink, direction: Direction, variation: number, sizeOrRow = 3): AudioBuffer[] {
   const size = sizeOrRow === 2 || sizeOrRow === 4 ? sizeOrRow : 3;
@@ -794,6 +832,9 @@ export function createWorkshopSound(blocked: () => boolean) {
   let background: ReturnType<typeof startRoom> | undefined;
   const cache = new Map<string, AudioBuffer>();
   const voices = new Set<AudioBufferSourceNode>();
+  // Reuse the last few impressions without multiplying the gesture cache
+  // by every possible combination of covered and re-inked cells.
+  const recent: Impression[] = [];
   const quiet = () => leaving || document.hidden || document.body.inert || blocked();
 
   function release(source: AudioBufferSourceNode) {
@@ -852,12 +893,38 @@ export function createWorkshopSound(blocked: () => boolean) {
     background?.stop(true);
     background = undefined;
     for (const source of voices) release(source);
+    recent.length = 0;
     effectsBus?.disconnect();
     effectsBus = undefined;
     if (old && old.state !== 'closed') void old.close().catch(() => {});
   }
 
-  async function play(cue: Cue, ink: Ink = 'B', direction: Direction = 'right', sizeOrRow = 3) {
+  function play(cue: Cue, ink: Ink = 'B', direction: Direction = 'right', sizeOrRow = 3) {
+    return perform(cue, ink, direction, sizeOrRow, 0, 0);
+  }
+
+  function mixImpression(ac: AudioContext, base: AudioBuffer, ink: Ink, contact: number, overprint: number) {
+    const hit = recent.find(item => item.base === base && item.contact === contact && item.overprint === overprint);
+    if (hit) return hit.mix;
+    try {
+      const mix = impression(ac, base, ink, contact, overprint);
+      if (recent.length === 3) recent.shift();
+      recent.push({base, contact, overprint, mix});
+      return mix;
+    } catch {
+      // A low-memory WebView may still play the original press.
+      return base;
+    }
+  }
+
+  function print(cue: PrintCue, ink: Ink, contact: number, overprint: number) {
+    const cells = Number.isInteger(contact) ? Math.max(0, Math.min(25, contact)) : 0;
+    const wet = Number.isInteger(overprint) ? Math.max(0, Math.min(cells, overprint)) : 0;
+    return perform(cue, ink, 'right', 3, cells, wet);
+  }
+
+  async function perform(cue: Cue, ink: Ink, direction: Direction, sizeOrRow: number,
+                         contact: number, overprint: number) {
     if (quiet() || (!effects && (!atmosphere || room === undefined))) return;
     const effectVersion = effects ? muteVersion : undefined;
     const ticket = ++request;
@@ -879,6 +946,7 @@ export function createWorkshopSound(blocked: () => boolean) {
         nextTake.set(key, (variation + 1) % count);
       }
       const buffers = gesture(ac, cache, cue, ink, direction, variation, sizeOrRow);
+      if (contact) buffers[0] = mixImpression(ac, buffers[0], ink, contact, overprint);
       // Keep a burst of rapid keyboard repeats below full scale.
       while (voices.size + buffers.length > 3) {
         const oldest = voices.values().next().value!;
@@ -910,5 +978,5 @@ export function createWorkshopSound(blocked: () => boolean) {
   window.addEventListener('xsen-channel-pause', silence);
   window.addEventListener('pagehide', () => { leaving = true; silence(); });
   window.addEventListener('pageshow', () => { leaving = false; });
-  return {play, silence, setAmbience, setMix};
+  return {play, print, silence, setAmbience, setMix};
 }

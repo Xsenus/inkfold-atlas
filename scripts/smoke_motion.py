@@ -103,6 +103,8 @@ TRACE = r"""async mode=>{
  await action('bind again',()=>press('binding-redo'),[245,248,280]);
  const bindingClosed=new Promise(resolve=>by('binding').addEventListener('close',resolve,{once:true}));
  press('binding-close');await bindingClosed;
+ await action('light table',()=>press('light-switch'),[215,190,365]);
+ await action('turn off table',()=>press('light-switch'),[215]);
  await action('magnifier',()=>press('lens-open'),[195]);
  await action('inspect paper',()=>press('.lens-desk .grid button:last-child'),[140]);
  await action('locate ink',()=>press('lens-next'),[140]);
@@ -148,6 +150,9 @@ TRACE = r"""async mode=>{
  ink('blue');
  await action('cable car',()=>press('press'),[1430,1320]);
  await action('map',()=>press('routes-open'),[265,185,170]);
+ await action('islands',()=>press('map-island'),[265,185,170,770,1080,1250]);
+ await action('switch route',()=>press('route-11'),[170]);
+ await action('mainland',()=>press('map-mainland'),[265,185,170]);
  press('route-close');
  await action('gallery',()=>press('folio-open'),[210]);
  await action('picture',()=>press('engraving-01'),[195]);

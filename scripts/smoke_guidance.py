@@ -39,6 +39,7 @@ run = r"""({names, last, animate, roller}) => {
     check(node && !!node.getAnimations().length === animate, 'motion ' + selector);
   }
   const sheet = id => Array.from(el(id).querySelectorAll('.cell'), c => c.textContent).join('');
+  if(!roller&&el('light-switch').getAttribute('aria-pressed')!=='true')click('light-switch');
   let presses = 0, goals = 0;
   for (const {id,name} of names) {
     check(read('title') === name, 'order');
@@ -65,6 +66,13 @@ run = r"""({names, last, animate, roller}) => {
         motion('.plate[aria-pressed=true] .miniature');
       }
       check(read('inspect').includes('», '+turn+'°'), 'unreachable turn');
+      const preview=roller?null:Array.from(el('sheet').querySelectorAll('.cell'),
+        c=>c.querySelector('.test-ink')?.dataset.symbol??c.textContent).join('');
+      if(!roller){
+        check(el('light-report').dataset.outcome!=='blocked','reachable hint rejected');
+        check(el('sheet').querySelectorAll('.test-ink').length>0,'missing light projection');
+        check(before===sheet('sheet'),'projection used ink');
+      }
       if(roller){
         const handle=el('roll-handle');
         check(!handle.hidden,'roller unavailable');
@@ -79,6 +87,8 @@ run = r"""({names, last, animate, roller}) => {
       }else{
         click('press');
         motion('.brayer');
+        check(preview===sheet('sheet'),'actual print differs from projection');
+        check(!el('sheet').querySelector('.test-ink'),'stale projection');
       }
       motion('#sheet');
       motion('#sheet .cell:nth-child('+(clue+1)+')');

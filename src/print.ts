@@ -159,13 +159,39 @@ export function workshopMotion(sheet: HTMLElement) {
         {transform:'none'},{transform:'scale(.977)',offset:.36},{transform:'scale(1.006)',offset:.76},{transform:'none'}
       ],320,240);
     },
+    light(lit:boolean){
+      cancel();
+      run(document.querySelector('#light-switch svg'),[
+        {transform:'rotate(-12deg)'},{transform:'rotate(7deg)'},{transform:'none'}
+      ],215);
+      if(!lit)return;
+      run(document.getElementById('light-report'),[
+        {opacity:.2,transform:'translateY(-4px)'},{opacity:1,transform:'none'}
+      ],190);
+      run(sheet,[
+        {filter:'brightness(.92)'},{filter:'brightness(1.15)',offset:.42},{filter:'none'}
+      ],365);
+    },
     map(opening:boolean){
       cancel();
       if(opening){
         run(document.querySelector('.cartography'),[
           {clipPath:'inset(0 40% 0 40%)'},{clipPath:'inset(0)'}
         ],265);
-        document.querySelectorAll('#pins button').forEach((b,i)=>run(b,[
+        if(document.getElementById('route-map')?.classList.contains('islands')){
+          run(document.getElementById('island-needle'),[
+            {transform:'rotate(-53deg)'},{transform:'rotate(40deg)',offset:.54},
+            {transform:'rotate(17deg)',offset:.8},{transform:'rotate(24deg)'}
+          ],770,180);
+          run(document.getElementById('island-boat'),[
+            {transform:'translate(-40px,-2px)'},{transform:'translate(-17px,3px)'},{transform:'none'}
+          ],1080,120);
+          run(document.getElementById('beacon-ray'),[
+            {transform:'rotate(-21deg)',opacity:.1},{transform:'rotate(10deg)',opacity:1,offset:.61},
+            {transform:'rotate(0)',opacity:1}
+          ],1250,145);
+        }
+        document.querySelectorAll('#pins button:not([hidden])').forEach((b,i)=>run(b,[
           {scale:.65,opacity:0},{scale:1.09,opacity:1,offset:.7},{scale:1}
         ],185,148+28*i));
       }

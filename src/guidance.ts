@@ -151,6 +151,39 @@ export function guide(level: Level, moves: readonly Move[], reveal = false, sele
   return null;
 }
 
+// One working stack, several possible angles. Compute the prefix once. The
+// cache lives only as long as this exact stack on the illuminated press.
+export function inspectStack(level: Level, stack: readonly Move[]) {
+  const target = level.target.join('');
+  const options = placements(level, target);
+  const blank = blankDifferences(target);
+  const find = (move: Move) => options.find(p => p.move.id === move.id && p.move.turn === move.turn);
+  let used = 0, missing = blank;
+  for (const move of stack) {
+    const p = find(move);
+    if (!p || used & p.plate) throw Error('Invalid layer');
+    used |= p.plate;
+    missing = (missing & ~p.footprint) | p.wrong;
+  }
+  const cache = new Map<Placement, {left: number | null; stain: number; matched: number}>();
+  return (move: Move) => {
+    const pose = find(move);
+    if (!pose || used & pose.plate || !missing) throw Error('Unavailable plate');
+    const cached = cache.get(pose);
+    if (cached) return cached;
+    const diff = (missing & ~pose.footprint) | pose.wrong;
+    const paper = diff & ~blank;
+    // An inked white margin cannot be restored by another ink.
+    const left = !diff ? 0 : paper ? null :
+      continuation(options, used | pose.plate, diff)?.layers ?? null;
+    let matched = target.length;
+    for (let bits = diff; bits; bits &= bits - 1) matched--;
+    const result = {left, stain: paper ? firstBit(paper) : -1, matched};
+    cache.set(pose, result);
+    return result;
+  };
+}
+
 // Short prompts for the press. The catalog retains its original briefs in
 // historical checkpoints, while the workshop can describe the actual controls.
 const prompts: Readonly<Record<string, string>> = {

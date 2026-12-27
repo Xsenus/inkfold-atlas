@@ -5,7 +5,8 @@ import type {Cell} from './core.js';
 import {miniature} from './print.js';
 import {minimumLayers} from './guidance.js';
 
-const points=[[8,66],[19,29],[31,65],[44,30],[56,69],[68,34],[80,66],[92,31]];
+const points=[[8,66],[19,29],[31,65],[44,30],[56,69],[68,34],[80,66],[92,31],
+              [13,63],[38,31],[62,66],[87,31]];
 export function mountMap(catalog:Campaign,journey:ReturnType<typeof createJourney>,
     visit:(order:Order,route:number)=>void,update:()=>void,turn:(open:boolean)=>void){
   const node=(id:string)=>document.getElementById(id)!;
@@ -25,10 +26,26 @@ export function mountMap(catalog:Campaign,journey:ReturnType<typeof createJourne
     return b;
   });
   pins.replaceChildren(...pinButtons);
+  const mainland=button('map-mainland'),island=button('map-island');
+  const selected=[0,8];
+  function switchPage(side:number){
+    if(Number(page>=8)===side)return;
+    page=selected[side];
+    draw();
+    turn(true);
+  }
+  mainland.onclick=()=>switchPage(0);
+  island.onclick=()=>switchPage(1);
   function draw(){
+    const second=page>=8;
+    selected[Number(second)]=page;
+    mainland.setAttribute('aria-pressed',String(!second));
+    island.setAttribute('aria-pressed',String(second));
+    dialog.classList.toggle('islands',second);
     const {route,flags,count,done}=journey.progress(page);
     const index=flags.indexOf(false);
     for(const [i,b] of pinButtons.entries()){
+      b.hidden=(i>=8)!==second;
       const {route:r,count:n,done:clear}=journey.progress(i);
       b.setAttribute('aria-label',(i+1)+'. '+r.title+' · '+n+' из '+r.stops.length);
       b.setAttribute('aria-pressed',String(i===page));

@@ -1,4 +1,4 @@
-"""Play all eight routes from a clean album, using the built game's hints."""
+"""Play all twelve routes from a clean album, using the built game's hints."""
 import argparse
 import os
 from pathlib import Path
@@ -44,7 +44,7 @@ PLAY = r"""({route, animated, review}) => {
     for (const b of all('#stops button'))
       check(b.scrollWidth <= b.clientWidth, 'overflow #' + b.id);
     // A completion badge intentionally hangs over the edge of each round pin.
-    for (const b of all('#pins button')) {
+    for (const b of all('#pins button:not([hidden])')) {
       const pin = b.getBoundingClientRect();
       check(pin.left >= rect.left && pin.right <= rect.right, 'pin outside map ' + b.id);
     }
@@ -52,7 +52,13 @@ PLAY = r"""({route, animated, review}) => {
   function opened() {
     check(dialog.open, 'map did not open');
     motion('.cartography');
-    motion('#pins button', 8);
+    const island=dialog.classList.contains('islands');
+    motion('#pins button:not([hidden])', island?4:8);
+    if(island){
+      motion('#beacon-ray');
+      motion('#island-needle');
+      motion('#island-boat');
+    }
     motion('#stops');
     layout();
   }
@@ -60,13 +66,19 @@ PLAY = r"""({route, animated, review}) => {
     check(el('route-' + route).classList.contains('charted'), 'missing route mark');
     check(read('route-score').includes('8 из 8') && el('follow').hidden, 'route incomplete');
     check(all('#stops .finished').length === 8 && !all('#stops [aria-current]').length, 'missing stops');
-    check(all('#pins .charted').length === (review ? 8 : route), 'wrong pin count');
+    check(all('#pins .charted').length === (review ? 12 : route), 'wrong pin count');
   }
   if (route === 1) {
     click('routes-open');
     opened();
   }
   check(dialog.open, 'expected map');
+  const side=route>8?'map-island':'map-mainland';
+  if(el(side).getAttribute('aria-pressed')!=='true'){
+    click(side);
+    opened();
+  }
+  check(el(side).getAttribute('aria-pressed')==='true','map tab');
   click('route-' + route);
   motion('#stops');
   layout();
@@ -143,21 +155,23 @@ def verify_routes(page, animated):
     assert page.locator('#progress').evaluate('e => e.value') == 0
     orders = set()
     presses = stars = medals = 0
-    for route in range(1, 9):
+    for route in range(1, 13):
         result = page.evaluate(PLAY, dict(route=route, animated=animated, review=False))
         orders.update(result['orders'])
         presses += result['presses']
         stars += result['stars']
         medals += result['medals']
-    assert (len(orders), presses, stars, medals) == (64, 244, 28, 42), (len(orders), presses, stars, medals)
+        if route == 8:
+            assert (len(orders), presses, stars, medals) == (64, 244, 28, 42)
+    assert (len(orders), presses, stars, medals) == (96, 394, 49, 63), (len(orders), presses, stars, medals)
     page.reload()
-    expect(page.locator('#issue')).to_contain_text('1000 из 1000')
+    expect(page.locator('#issue')).to_contain_text('250 из 1000')
     expect(page.locator('#trip-status')).to_have_text('Остановка 8 из 8')
     expect(page.locator('#master-total')).to_have_text(f'★ Знаки мастера · {medals}')
     assert page.locator('#progress').evaluate('e => e.value') == len(orders)
-    for route in range(1, 9):
+    for route in range(1, 13):
         page.evaluate(PLAY, dict(route=route, animated=animated, review=True))
-    print('64 stops, 244 presses, 28 required stars, 42 medals, 8 routes after reload', flush=True)
+    print('96 stops, 394 presses, 49 required stars, 63 medals, 12 routes after reload', flush=True)
 
 
 def verify_retry(page, touch):
@@ -169,7 +183,11 @@ def verify_retry(page, touch):
             else:
                 button.press('Enter')
 
-    play('routes-open', 'route-3')
+    play('routes-open', 'map-island', 'route-11')
+    expect(page.locator('#follow')).to_contain_text('№ 742')
+    play('map-mainland','route-3','map-island')
+    expect(page.locator('#route-11')).to_have_attribute('aria-pressed','true')
+    play('map-mainland')
     expect(page.locator('#follow')).to_contain_text('№ 248')
     play('follow')
     expect(page.locator('#issue')).to_have_text('Заказ 248 из 1000')

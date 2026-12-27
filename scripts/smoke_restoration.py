@@ -26,6 +26,7 @@ PLAY = """([index, animate, chapters])=>{
   const fixed=[...document.querySelectorAll('.plate.locked')];
   check(fixed.length && fixed.every(p=>p.disabled),'locked');
   if(index>32)check(fixed.length===([34,36,42,44].includes(index)?2:1),'fixed impressions');
+  if(id('light-switch').getAttribute('aria-pressed')!=='true')click('light-switch');
   const limit=ink(),base=cells('sheet'),target=cells('target');
   check(base!==target && limit>0,'unsolved');
   let count=0;
@@ -41,7 +42,12 @@ PLAY = """([index, animate, chapters])=>{
     click(plate.id);
     for(let i=0;i<4&&!id('inspect').textContent.includes('», '+angle+'°');i++)click('rotate');
     check(id('inspect').textContent.includes('», '+angle+'°'),'angle');
+    check(id('light-report').dataset.outcome!=='blocked','false budget warning');
+    const expected=[...id('sheet').querySelectorAll('.cell')].map(c=>
+      c.querySelector('.test-ink')?.dataset.symbol??c.textContent).join('');
+    check(cells('sheet')===before,'preview touched fixed layer');
     click('press');
+    check(cells('sheet')===expected,'preview differs from print');
     check(ink()===limit-++count,'count');
   }
   const scene=[0,1,3,2,3,4][chapter];
