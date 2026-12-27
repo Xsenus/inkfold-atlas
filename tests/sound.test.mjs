@@ -43,7 +43,7 @@ function fixture(output = 'stereo') {
 
 test('gestures have bounded non-silent mono samples and reuse a small cache', async () => {
   const {sound, played, active, contexts} = fixture();
-  const cues = ['select','rotate','press','win','undo','hint','page','page','page','toggle'];
+  const cues = ['select','select','rotate','rotate','press','win','undo','hint','page','page','page','toggle'];
   for (const cue of [...cues, ...cues]) {
     await sound.play(cue);
     assert.equal(active.size, 1);
@@ -69,7 +69,7 @@ test('gestures have bounded non-silent mono samples and reuse a small cache', as
 test('ink-specific sounds, comparison and archive occupy a bounded, reusable cache', async () => {
   const {sound, played} = fixture();
   const playAll = async () => {
-    for (const cue of ['select', 'rotate', 'press', 'win', 'master', 'journey']) {
+    for (const cue of ['select', 'rotate', 'press', 'win', 'master', 'journey', 'select', 'rotate']) {
       for (const ink of ['B', 'O', 'K']) await sound.play(cue, ink);
     }
     for (const cue of ['undo','hint','toggle','compare','shelve','restore','map','page','page','page'])
@@ -77,8 +77,8 @@ test('ink-specific sounds, comparison and archive occupy a bounded, reusable cac
   };
   await playAll();
   const unique = new Set(played);
-  assert.equal(unique.size, 28);
-  assert.ok(played.reduce((bytes, b) => bytes + b.length * 4, 0) < 1250 * 1024);
+  assert.equal(unique.size, 34);
+  assert.equal(played.reduce((bytes, b) => bytes + b.length * 4, 0), 1326240);
   for (const b of unique) {
     const pcm = b.getChannelData(0);
     assert.ok(pcm.every(v => Math.abs(v) <= .29));
@@ -86,13 +86,91 @@ test('ink-specific sounds, comparison and archive occupy a bounded, reusable cac
     assert.ok(Math.abs(pcm[0]) < .001 && Math.abs(pcm.at(-1)) < .001);
   }
   // Compare isolated resonances after the noisy attack, not random friction.
-  for (const [cue, ms] of [48, 112, 185, 185, 185, 185].entries()) {
+  for (const [cue, ms] of [48, 112, 185, 185, 185, 185, 48, 112].entries()) {
     const timbres = played.slice(3*cue, 3*cue+3).map(b => b.getChannelData(0).slice(ms*24, ms*24+30).join());
     assert.equal(new Set(timbres).size, 3);
   }
   await playAll();
-  assert.equal(played.length, 56);
+  assert.equal(played.length, 68);
   assert.ok(played.every(b => unique.has(b)));
+});
+
+test('each pigment cycles its own two grips and tooth patterns at the original contact time', async () => {
+  const {sound, played} = fixture();
+  for (const cue of ['select', 'rotate']) {
+    for (const ink of ['B', 'O', 'K', 'B', 'B', 'K', 'O']) await sound.play(cue, ink);
+    const [blue, orange, black, blue2, again, black2, orange2] = played.slice(-7);
+    assert.equal(blue, again);
+    for (const [one, two] of [[blue,blue2], [orange,orange2], [black,black2]]) {
+      assert.equal(one.duration, cue === 'select' ? .09 : .145);
+      assert.equal(two.duration, one.duration);
+      const start = (cue === 'select' ? 48 : 112) * 24;
+      assert.notDeepEqual(one.getChannelData(0).slice(start), two.getChannelData(0).slice(start));
+    }
+  }
+});
+
+test('three glass timbres, the pin and the opening window are distinct, level and cached', async () => {
+  const {sound, played} = fixture();
+  const play = async ink => {
+    for (const color of ['B','O','K']) await sound.play('glass', color);
+    await sound.play('align', ink);
+    await sound.play('illuminate', ink);
+  };
+  await play('B');
+  assert.deepEqual(played.map(b => b.duration), [.25,.25,.25,.445,1.135]);
+  // Compare only the free glass response after the randomized felt has stopped.
+  const rings = played.slice(0,3).map(b => b.getChannelData(0).slice(160*24,180*24).join());
+  assert.equal(new Set(rings).size, 3);
+  const levels = [];
+  let bytes = 0;
+  for (const b of played) {
+    for (let c=0; c<b.numberOfChannels; c++) {
+      const pcm = b.getChannelData(c);
+      bytes += pcm.byteLength;
+      const rms = Math.sqrt(pcm.reduce((sum, v) => sum + v*v, 0) / pcm.length);
+      assert.ok(rms > .019 && rms < .045);
+      assert.ok(pcm.every(v => Number.isFinite(v) && Math.abs(v) <= .29));
+      assert.equal(pcm[0], 0);
+      assert.equal(pcm.at(-1), 0);
+      levels.push(rms);
+    }
+  }
+  assert.ok(Math.max(...levels) / Math.min(...levels) < 1.5);
+  assert.equal(bytes, 332640);
+  const left = played[4].getChannelData(0), right = played[4].getChannelData(1);
+  assert.deepEqual(left.slice(0,225*24), right.slice(0,225*24));
+  assert.ok(left.some((v,i) => Math.abs(v-right[i]) > .02));
+  assert.ok(left.slice(850*24).some(v => Math.abs(v) > .005));
+  await play('K');
+  assert.equal(played.length, 10);
+  assert.ok(played.slice(5).every((b,i) => b === played[i]));
+});
+
+test('a glass victory survives mono fallback and a burst of turns stops on mute or pause', async () => {
+  for (const output of ['stereo', 'mono', 'rejectStereo']) {
+    const {sound, played, active, contexts, buses} = fixture(output);
+    for (let i=0; i<9; i++) await sound.play('glass', 'O');
+    await sound.play('align');
+    await sound.play('illuminate');
+    assert.equal(active.size, 3);
+    assert.equal(played.length, 11);
+    const victory = played.at(-1);
+    assert.equal(victory.numberOfChannels, output === 'stereo' ? 2 : 1);
+    assert.ok(victory.getChannelData(0).slice(540*24,600*24).some(v => Math.abs(v) > .08));
+    sound.setMix(0,1);
+    assert.ok([...active].every(s => s.end === contexts[0].currentTime+.04));
+    await sound.play('glass');
+    assert.equal(played.length, 11);
+    sound.setMix(1,1);
+    const pending = sound.play('illuminate');
+    window.dispatchEvent(new Event('xsen-channel-pause'));
+    await pending;
+    assert.equal(played.length, 11);
+    assert.equal(contexts[0].state, 'closed');
+    assert.equal(active.size, 0);
+    assert.equal(buses.size, 0);
+  }
 });
 
 test('poster delivery, proofs and loose sheets have bounded levels and reuse nine short clips', async () => {

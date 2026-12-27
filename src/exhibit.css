@@ -124,3 +124,18 @@
 @media(forced-colors:active){
   .comparison figure::after,.bench .comparison::after {display:none;}
 }
+
+.city .evening {display:none;}
+[data-light="1"] .city {--sky:#90c5d0;--haze:#f5ecce;}
+[data-light="2"] .city {--sky:#eb9373;--haze:#ffda89;}
+[data-light="3"] .city {--sky:#485278;--haze:#dfa89e;}
+[data-light="3"] .city .evening {display:block;}
+[data-light="3"] #tram {--paper:#ffe47e;}
+@media (forced-colors:none) {
+  .paper-sheet .cell {box-shadow:inset 0 1px #fff8,inset 0 -1px #40260010;}
+  .paper-sheet .cell:not(.paper) {box-shadow:inset 0 0 7px #16264030;}
+  .tools .plate:not(:disabled) .miniature {border-radius:2px;box-shadow:0 2px #978568,0 3px 4px #42221530;}
+  .tools .plate[aria-pressed=true] {background:linear-gradient(105deg,#d7e8e5,#f2f5e8);}
+  .tools .plate:not(:disabled) .swatch {box-shadow:0 0 0 2px #fffdf1,0 0 0 3px #15383c40;}
+  .primary:enabled {background-image:linear-gradient(#ffbe8033,transparent 54%);}
+}

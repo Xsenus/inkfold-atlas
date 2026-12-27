@@ -1,3 +1,4 @@
+import {createPuzzleBook,tiles,type Attempt,type Store} from './puzzle-book.js';
 import {SLOTS} from './save.js';
 
 export type Shift = {axis: 'row' | 'column'; line: number; dir: 1 | -1};
@@ -36,7 +37,6 @@ function encode(size: number, m: Shift) {
 // A tile's identity is its original offset in the artwork. Compact board keys
 // allow the hint to recognise loops without storing mutable copies of the grid.
 const target = (size: number) => '0123456789abcdef'.slice(0, size*size);
-const tiles = (key: string) => [...key].map(c => parseInt(c, 16));
 const boardKey = (p: Engraving) => p.initial.map(i => i.toString(16)).join('');
 function slide(key: string, size: number, letter: string) {
   const {axis, line, dir} = moves.get(letter)!;
@@ -112,7 +112,6 @@ function table(size: number) {
   return known;
 }
 
-type Attempt = {path: string; at: number; boards: string[]};
 function suggest(p: Engraving, a: Attempt): Shift | null {
   const board = a.boards[a.at];
   if (board === target(p.size)) return null;
@@ -131,189 +130,15 @@ function suggest(p: Engraving, a: Attempt): Shift | null {
   return moveAt(inverse(a.path[first-1]))!;
 }
 
-type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export const ENGRAVING_KEY = SLOTS[0] + '.engravings.v1.';
-const selection = ENGRAVING_KEY + 'selection';
-const proofKey = (p: Engraving) => ENGRAVING_KEY + p.id;
-const draftKey = (p: Engraving) => proofKey(p) + '.draft';
-// Limit untrusted input and storage work, never a player's number of moves.
-const maxSaved = 16384;
-const fresh = (p: Engraving): Attempt => ({path: '', at: 0, boards: [boardKey(p)]});
-
-function replay(p: Engraving, path: string) {
-  if (path.length > maxSaved) return;
-  const boards = [boardKey(p)], goal = target(p.size);
-  for (const c of path) {
-    const board = boards[boards.length-1], move = moves.get(c);
-    if (!move || move.line >= p.size || board === goal) return;
-    boards.push(slide(board, p.size, c));
-  }
-  return boards;
-}
-function validProof(p: Engraving, path: string) {
-  const boards = replay(p, path);
-  return boards && boards[boards.length-1] === target(p.size);
-}
-
-function decode(p: Engraving, raw: string) {
-  // Older drafts contain only cursor/path. A third field carries a verified
-  // win when storage rejected it and the new attempt no longer proves it.
-  if (raw.length > maxSaved * 2 + 7) return;
-  const fields = raw.split('/', 4);
-  if (fields.length !== 2 && fields.length !== 3) return;
-  const [cursor, path, pending] = fields, at = Number(cursor);
-  if (String(at) !== cursor || !Number.isInteger(at) || at < 0 || at > path.length) return;
-  if (pending !== undefined && !validProof(p, pending)) return;
-  const boards = replay(p, path);
-  if (boards) return {attempt:{path, at, boards}, pending};
-}
 
 export function createEngravings(storage: Store, tab: Store) {
-  let notice = '';
-  const unavailable = 'Не удалось подтвердить сохранение гравюры. После перезагрузки изменения могут исчезнуть.';
-  const damaged = 'Некоторые записи гравюр не распознаны и оставлены без изменений.';
-  const attempts = new Map<Engraving, Attempt>();
-  const records = new Map<Engraving, string>();
-  const checked = new Map<Engraving, string>();
-  const protectedKeys = new Set<string>();
-  function protect(key: string) {
-    protectedKeys.add(key);
-    notice = damaged;
-  }
-  function read(store: Store, key: string) {
-    try { return store.getItem(key); }
-    catch {
-      notice = unavailable;
-      return undefined;
-    }
-  }
-  function write(store: Store, key: string, value: string) {
-    if (protectedKeys.has(key)) return false;
-    try { store.setItem(key, value); } catch { /* Some stores throw after committing. */ }
-    if (read(store, key) === value) return true;
-    notice = unavailable;
-    return false;
-  }
-  const selected = read(tab, selection);
-  let index = Math.max(0, engravings.findIndex(p => p.id === selected));
-  const puzzle = () => engravings[index];
-
-  function remember(p: Engraving, path: string) {
-    if ((records.get(p)?.length ?? Infinity) > path.length) records.set(p, path);
-  }
-  function attempt(p: Engraving) {
-    const cached = attempts.get(p);
-    if (cached) return cached;
-    const key = draftKey(p), raw = read(tab, key);
-    const saved = raw == null ? undefined : decode(p, raw);
-    if (raw === undefined) protectedKeys.add(key);
-    if (raw != null && !saved) protect(key);
-    const a = saved?.attempt ?? fresh(p);
-    if (saved?.pending) remember(p, saved.pending);
-    // If persistent writes failed, a complete replay in this tab still proves
-    // a win, including when the player has just undone the last move.
-    if (a.boards[a.path.length] === target(p.size)) remember(p, a.path);
-    attempts.set(p, a);
-    return a;
-  }
-  function solved() {
-    const p = puzzle(), a = attempt(p);
-    return a.boards[a.at] === target(p.size);
-  }
-  // A later, slower win in another tab must not replace a better proof.
-  // Recheck the actual record before every write. Never trust a stored score.
-  function stored(p: Engraving) {
-    const key = proofKey(p);
-    if (protectedKeys.has(key)) return;
-    const raw = read(storage, key);
-    if (raw === undefined) return;
-    if (raw === null) return Infinity;
-    if (checked.get(p) !== raw) {
-      if (!validProof(p, raw)) {
-        protect(key);
-        return;
-      }
-      checked.set(p, raw);
-    }
-    remember(p, raw);
-    return raw.length;
-  }
-  function best(i: number) {
-    const p = engravings[i];
-    if (!p) return null;
-    stored(p);
-    attempt(p);
-    return records.get(p)?.length ?? null;
-  }
-  function save() {
-    const p = puzzle(), a = attempt(p);
-    if (solved()) remember(p, a.path);
-    // Retry the best proof independently of the current cursor. Reset and
-    // branching after undo can otherwise erase the tab's sole copy of a win.
-    const current = records.has(p) ? stored(p) : undefined;
-    const shortest = records.get(p);
-    let draft = a.at + '/' + a.path;
-    if (shortest && shortest.length <= maxSaved) {
-      const confirmed = current !== undefined && (current <= shortest.length ||
-        write(storage, proofKey(p), shortest));
-      if (!confirmed && shortest !== a.path) draft += '/' + shortest;
-    }
-    if (a.path.length <= maxSaved) write(tab, draftKey(p), draft);
-    else notice = unavailable;
-    return true;
-  }
-  function select(i: number) {
-    if (!Number.isInteger(i) || !engravings[i]) return false;
-    index = i;
-    attempt(puzzle());
-    write(tab, selection, puzzle().id);
-    return true;
-  }
-  function play(move: Shift) {
-    const p = puzzle(), letter = encode(p.size, move);
-    if (!letter || solved()) return false;
-    const a = attempt(p);
-    a.path = a.path.slice(0, a.at) + letter;
-    a.boards.length = a.at + 1;
-    a.boards.push(slide(a.boards[a.at], p.size, letter));
-    a.at++;
-    return save();
-  }
-  function undo() {
-    const a = attempt(puzzle());
-    if (!a.at) return false;
-    a.at--;
-    return save();
-  }
-  function redo() {
-    const a = attempt(puzzle());
-    if (a.at === a.path.length) return false;
-    a.at++;
-    return save();
-  }
-  function reset() {
-    const p = puzzle();
-    if (!attempt(p).path) return false;
-    attempts.set(p, fresh(p));
-    return save();
-  }
-  return {
-    select, play, undo, redo, reset, best,
-    hint: () => suggest(puzzle(), attempt(puzzle())),
-    count: () => engravings.filter((_, i) => best(i) !== null).length,
-    started: (i: number) => !!engravings[i] && attempt(engravings[i]).at > 0,
-    get puzzle() {return puzzle();},
-    get index() {return index;},
-    get board(): readonly number[] {
-      const a = attempt(puzzle());
-      return tiles(a.boards[a.at]);
-    },
-    get moves() {return attempt(puzzle()).at;},
-    get solved() {return solved();},
-    get last() {const a = attempt(puzzle()); return moveAt(a.path[a.at-1]);},
-    get nextRedo() {const a = attempt(puzzle()); return moveAt(a.path[a.at]);},
-    get canUndo() {return attempt(puzzle()).at > 0;},
-    get canRedo() {const a = attempt(puzzle()); return a.at < a.path.length;},
-    get notice() {return notice;},
-  };
+  return createPuzzleBook<Engraving,Shift>(storage,tab,{
+    puzzles: engravings, key: ENGRAVING_KEY, boardKey, moveAt, suggest,
+    target: p => target(p.size),
+    encode: (p, m) => encode(p.size, m),
+    apply: (p, board, c) => slide(board, p.size, c),
+    unavailable: 'Не удалось подтвердить сохранение гравюры. После перезагрузки изменения могут исчезнуть.',
+    damaged: 'Некоторые записи гравюр не распознаны и оставлены без изменений.'
+  });
 }

@@ -23,8 +23,11 @@ export function fresh(catalog:Level[]):Session {
 // One synchronous read or write can inspect the same receipt in both slots,
 // the live album and its new V2 encoding. Never trust a previous operation's
 // results: both the level definitions and the live recipes are mutable.
+type SharedProgress=Pick<Session,'album'|'held'|'muted'|'patterns'>&{suffix:string;canonical:()=>boolean};
 function inspection(catalog:Level[]){
-  return {catalog,all:new Map(catalog.map(l=>[l.id,l])),proofs:new Map<Level,Move[]>()};
+  const all=new Map<string,Level>();
+  for(const level of catalog)all.set(level.id,level);
+  return {catalog,all,proofs:new Map<Level,Move[]>(),shared:undefined as SharedProgress|undefined};
 }
 type Inspection=ReturnType<typeof inspection>;
 const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -71,11 +74,14 @@ function combineProgress(preferred:Progress,other:readonly (Progress|null)[],
   all:ReadonlyMap<string,Level>):Progress {
   // Usually the live album already contains every proof in both slots.
   // Copy it only when a missing proof must be added during reconciliation.
-  let album=preferred.album;
+  let album=preferred.album,previous=album;
   const held=[...preferred.held];
   for(const source of other){
     if(!source)continue;
     held.push(...source.held);
+    // Matching V2 suffixes can share an album but have different held items.
+    if(source.album===album||source.album===previous)continue;
+    previous=source.album;
     for(const id of Object.keys(source.album)){
       const moves=source.album[id],shown=album[id];
       if(!shown){
@@ -91,34 +97,71 @@ function combineProgress(preferred:Progress,other:readonly (Progress|null)[],
 }
 // Never overwrite an envelope that might belong to a newer version or is too large to inspect.
 class ProtectedPersistence extends Error {}
-function read(raw:string,{catalog,all,proofs}:Inspection):ReadResult {
+// A normal press changes the V2 header (active order and moves). Require an
+// exact reconstruction of the first envelope before reusing its verified
+// suffix. Never infer JSON boundaries by searching for a field name.
+function header({levelId,current}:Record<string,unknown>){
+  return JSON.stringify({schema:SCHEMA,data:{levelId,current}}).slice(0,-2);
+}
+function remember(raw:string,data:Record<string,unknown>,s:Session,check:Inspection){
+  // For small saves the split does not pay off. Raw recovery records can
+  // be anchored to the current order and must be rebuilt for each slot.
+  if(raw.length<4096||s.held.some(h=>h.kind==='raw'))return;
+  try{
+    const start=header(data);
+    if(!raw.startsWith(start))return;
+    const suffix=raw.slice(start.length);
+    const {album,muted,patterns,held}=data;
+    let checked:boolean|undefined;
+    const canonical=()=>checked??=suffix===','+JSON.stringify({album,muted,patterns,held}).slice(1)+'}';
+    check.shared={suffix,canonical,album:s.album,held:[...s.held],muted:s.muted,patterns:s.patterns};
+  }catch{ /* A deeply nested, opaque extension need not be serializable. */ }
+}
+function matchingHeader(raw:string,shared?:SharedProgress){
+  if(!shared||!raw.endsWith(shared.suffix))return;
+  try{
+    const prefix=raw.slice(0,-shared.suffix.length);
+    const obj:unknown=JSON.parse(prefix+'}}');
+    if(object(obj)&&object(obj.data)&&prefix===header(obj.data)&&shared.canonical())return obj;
+  }catch{ /* The ordinary parser retains its original error handling. */ }
+}
+function read(raw:string,check:Inspection,rememberFirst=false):ReadResult {
+  const {catalog,all,proofs,shared}=check;
   if(raw.length>MAX_LENGTH)throw new ProtectedPersistence('size');
-  const obj:unknown=JSON.parse(raw);
+  const current=matchingHeader(raw,shared);
+  const obj:unknown=current??JSON.parse(raw);
   if(!object(obj)||(obj.schema!==1&&obj.schema!==SCHEMA))throw new ProtectedPersistence('unknown schema');
   if(!object(obj.data))throw Error('session envelope');
   const data=obj.data, legacy=obj.schema===1;
-  if(typeof data.muted!=='boolean'||typeof data.patterns!=='boolean')throw Error('session');
-  const s=fresh(catalog);s.muted=data.muted;s.patterns=data.patterns;
+  const s=fresh(catalog);
   const legacyRecord=(id:string,moves:unknown)=>({revision:V1_IDS.has(id)?1:null,moves});
   const anchor=validId(data.levelId)?data.levelId:s.levelId;
   const keepRaw=(field:string,value:unknown)=>s.held.push({kind:'raw',id:anchor,value:{field,value:value??null}});
-  if(!object(data.album))keepRaw('album',data.album);
-  else for(const id of Object.keys(data.album)){
-    const value=data.album[id];
-    if(!validId(id)){keepRaw('album entry',{id,value});continue;}
-    const record=legacy?legacyRecord(id,value):value;
-    const moves=restore(all.get(id),record,proofs);
-    if(moves)s.album[id]=moves;else s.held.push({kind:'album',id,value:record});
-  }
-  if(!legacy){
-    if(!Array.isArray(data.held))keepRaw('held',data.held);
-    for(const h of Array.isArray(data.held)?data.held:[]){
-      if(!isHeld(h)){keepRaw('held entry',h);continue;}
-      // A recovered proof can occupy a vacant album slot. A different winning recipe
-      // for an occupied slot remains in its original archive record.
-      const moves=h.kind==='album'?restore(all.get(h.id),h.value,proofs):null;
-      if(moves)addProof(s,h.id,moves,h);else s.held.push(h);
+  if(current&&shared){
+    s.muted=shared.muted;s.patterns=shared.patterns;
+    s.album=shared.album;s.held=[...shared.held];
+  }else{
+    if(typeof data.muted!=='boolean'||typeof data.patterns!=='boolean')throw Error('session');
+    s.muted=data.muted;s.patterns=data.patterns;
+    if(!object(data.album))keepRaw('album',data.album);
+    else for(const id of Object.keys(data.album)){
+      const value=data.album[id];
+      if(!validId(id)){keepRaw('album entry',{id,value});continue;}
+      const record=legacy?legacyRecord(id,value):value;
+      const moves=restore(all.get(id),record,proofs);
+      if(moves)s.album[id]=moves;else s.held.push({kind:'album',id,value:record});
     }
+    if(!legacy){
+      if(!Array.isArray(data.held))keepRaw('held',data.held);
+      for(const h of Array.isArray(data.held)?data.held:[]){
+        if(!isHeld(h)){keepRaw('held entry',h);continue;}
+        // A recovered proof can occupy a vacant album slot. A different winning recipe
+        // for an occupied slot remains in its original archive record.
+        const moves=h.kind==='album'?restore(all.get(h.id),h.value,proofs):null;
+        if(moves)addProof(s,h.id,moves,h);else s.held.push(h);
+      }
+    }
+    if(rememberFirst&&!legacy)remember(raw,data,s,check);
   }
   let interrupted=false;
   if(validId(data.levelId)){
@@ -127,7 +170,11 @@ function read(raw:string,{catalog,all,proofs}:Inspection):ReadResult {
     if(l)s.levelId=l.id;
     if(l&&inFlight){
       s.moves=inFlight;
-      if(won(l,inFlight))addProof(s,l.id,inFlight,{kind:'album',id:l.id,value:record});
+      if(won(l,inFlight)){
+        // A win found only on this sheet must not appear in another slot.
+        if(check.shared?.album===s.album&&!s.album[l.id])s.album={...s.album};
+        addProof(s,l.id,inFlight,{kind:'album',id:l.id,value:record});
+      }
     }else {
       s.moves=(s.album[s.levelId]??[]).map(m=>({...m}));
       s.held.push({kind:'current',id:data.levelId,value:record??null});
@@ -150,7 +197,7 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
     try{raw=store.getItem(k);}catch{denied=true;return null;}
     bytes[i]=raw;
     if(raw===null)return null;
-    try{return read(raw,check);}catch(err){damaged=true;protectedSlot||=err instanceof ProtectedPersistence;return null;}
+    try{return read(raw,check,i===0);}catch(err){damaged=true;protectedSlot||=err instanceof ProtectedPersistence;return null;}
   });
   const [primary,backup]=slots, result=primary??backup;
   if(!result){
@@ -175,9 +222,9 @@ export function loadSession(store:Store,catalog:Level[]):{s:Session;warning:stri
   return {s,warning:warnings.join(' '),writable:!protectedSlot&&!denied};
 }
 
-function readForWrite(raw:string|null,check:Inspection):Session|null {
+function readForWrite(raw:string|null,check:Inspection,first=false):Session|null {
   if(raw===null)return null;
-  try{return read(raw,check).session;}
+  try{return read(raw,check,first).session;}
   catch(err){if(err instanceof ProtectedPersistence)throw err;return null;}
 }
 
@@ -190,7 +237,9 @@ function sameRecipe(a:readonly Move[]|undefined,b:readonly Move[]):boolean {
 }
 // Замена запасной копии не должна убрать единственный полный оттиск или архив.
 function coversProofs(candidate:Session,backup:Session):boolean {
-  for(const id of Object.keys(backup.album))if(!sameRecipe(candidate.album[id],backup.album[id]))return false;
+  if(candidate.album!==backup.album){
+    for(const id of Object.keys(backup.album))if(!sameRecipe(candidate.album[id],backup.album[id]))return false;
+  }
   const entries=new Set(candidate.held.map(heldKey));
   return backup.held.every(h=>entries.has(heldKey(h)));
 }
@@ -244,7 +293,7 @@ export function writeSession(store:Store,catalog:Level[],s:Session):SaveOutcome{
     if(expected&&(expected[0]!==old||expected[1]!==backup))return conflict;
     const check=inspection(catalog),{all}=check;
     if(s.held.some(h=>!isHeld(h)))return idle;
-    const primaryData=readForWrite(old,check), backupData=backup===old?primaryData:readForWrite(backup,check);
+    const primaryData=readForWrite(old,check,true), backupData=backup===old?primaryData:readForWrite(backup,check);
     if(!primaryData&&!backupData&&(old!==null||backup!==null))return idle;
     const progress=combineProgress(s,[primaryData,backup===old?null:historicalProofs(backupData,all)],all);
     const encoded=encodeSession(check,{...s,...progress});

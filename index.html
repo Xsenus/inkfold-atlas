@@ -44,6 +44,8 @@
         <span>Реставрация</span></button>
       <button id="folio-open" aria-haspopup="dialog">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM3 17l6-7 4 5 3-3 6 6"/><circle cx="16" cy="8" r="2"/></svg>Гравюры</button>
+      <button id="glass-open" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2Q4 12 12 22Q20 12 12 2ZM2 12Q12 4 22 12Q12 20 2 12Z"/></svg>Витражи</button>
     </nav>
   </header>
   <aside id="trip" hidden aria-label="Активный маршрут">
@@ -58,6 +60,24 @@
     </div>
     <svg class="city" viewBox="0 0 472 164" aria-hidden="true">
       <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky,#9fc8bf)"/><stop offset=".75" stop-color="var(--haze,#ffe1b5)"/>
+        </linearGradient>
+        <linearGradient id="horizon" x2=".1" y2=".9">
+          <stop stop-color="#ffe28b"/><stop offset="1" stop-color="var(--sun)"/>
+        </linearGradient>
+        <path id="cloud" d="M0 0H94Q90-9 75-8Q62-33 40-17Q29-21 21-9Q6-11 0 0ZM22 4H81V6H22ZM7 4H16V6H7Z"/>
+        <g id="hill">
+          <path fill="url(#sky)" d="M6 163Q17 90 84 84C105 37 164 29 215 30Q330-42 418 69Q457 83 467 163Z"/>
+          <g fill="var(--paper)" opacity=".73"><use href="#cloud" transform="translate(77 80) scale(.6)"/><use href="#cloud" transform="translate(320 54) scale(.87)"/></g>
+          <path class="evening" fill="#ffedaa" d="M161 51l2-6 2 6 5 2-5 1-2 6-2-6-5-1Zm104-27h3v3h-3zm128 47 1-5 2 5 6 1-6 2-2 5-1-5-5-2Zm19 8h3v3h-3z"/>
+          <path fill="var(--far)" opacity=".52" d="M38 118 113 83 136 96 185 62 228 94 311 57 382 87 406 74 451 118V148H38Z"/>
+        </g>
+        <g id="balloon">
+          <path d="M0 18Q-27-8 0-13Q27-8 0 18Z" fill="var(--sun)" stroke="currentColor" stroke-width="1.4"/>
+          <path fill="var(--paper)" d="M0 16Q-10-9 0-12Q10-9 0 16Z"/>
+          <path fill="currentColor" d="M-4 17h8l-1 6h-6Z"/>
+        </g>
         <pattern id="shading" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
           <path d="M0 0V4" stroke="currentColor" stroke-width="2"/>
         </pattern>
@@ -81,8 +101,10 @@
         </g>
       </defs>
       <g class="scene town">
+      <use href="#hill"/>
+      <g class="aerostat" fill="currentColor" color="inherit"><use href="#balloon" x="66" y="49"/></g>
       <g class="sun-disc">
-      <circle cx="311" cy="74" r="60" fill="var(--sun)"/>
+      <circle cx="311" cy="74" r="60" fill="url(#horizon)"/>
       <circle cx="311" cy="74" r="60" fill="url(#shading)" opacity=".17"/>
       </g>
       <g stroke="var(--paper)" stroke-width="3"><path d="M229 69h64m-76 6h72m58-23h45m-38 6h44"/></g>
@@ -130,7 +152,12 @@
           </g>
           <path id="light" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z"/>
         </defs>
-        <circle cx="188" cy="68" r="56" fill="var(--sun)"/>
+        <use href="#hill"/>
+        <circle cx="188" cy="68" r="56" fill="url(#horizon)"/>
+        <g class="butterflies" fill="var(--sun)" stroke="currentColor" stroke-width="1">
+          <path d="M72 67Q50 63 60 43Q75 46 72 67Q80 46 90 55Q93 71 72 67Z"/>
+          <path d="M378 33Q366 22 371 18Q379 18 378 33Q391 19 392 28Q391 34 378 33Z"/>
+        </g>
         <path stroke="var(--paper)" stroke-width="3" d="M100 51h74M113 58h51M197 41h74M204 34h45"/>
         <path fill="var(--far)" d="M19 149Q115 80 198 114T371 85Q420 56 469 111V164H30Z"/>
         <path fill="url(#shading)" d="M54 120Q112 82 179 131T366 80Q429 38 464 95V164H54Z"/>
@@ -163,12 +190,15 @@
         <path d="M0 161h472v3H0z"/>
       </g>
       <g class="scene stars" fill="currentColor">
+        <path d="M20 163C99-16 321-47 442 79L472 164Z" fill="url(#sky)"/>
         <path d="M41 163Q121 87 163 94A124 108 0 0 1 350 25Q454 54 472 164Z"/>
         <path fill="url(#shading)" d="M21 138q42-57 70-47 27-42 95-58l-80 129H21Z"/>
         <path fill="var(--sun)" d="M263 21a38 38 0 1 0 27 38q-47 14-27-38"/>
         <g fill="var(--paper)">
           <g class="glints"><use href="#light" x="190" y="65"/><use href="#light" x="306" y="34"/><use href="#light" x="422" y="87"/></g>
           <path d="M178 85h3v3h-3zM202 47h3v3h-3zM272 15h3v3h-3zM283 77h3v3h-3zM386 59h3v3h-3zM370 47h3v3h-3zM413 109h4v4h-4z"/>
+          <path fill="none" stroke="#ffd697" stroke-width=".9" opacity=".65" d="M341 38l29 9 16 12 17-7 19 35"/>
+          <path d="M339 36h4v4h-4zM401 50h4v4h-4Z"/>
           <path class="meteor" d="M297 55 337 31 302 56Z"/>
           <circle cx="298" cy="56" r="2"/>
         </g>
@@ -277,6 +307,49 @@
         <label id="shelf">Перейти к серии<select id="print-select"></select></label>
       </div>
     </div>
+  </dialog>
+  <dialog id="glass" aria-labelledby="glass-title">
+    <div class="glass-bar">
+      <button id="glass-back" aria-label="К выбору витража" hidden>←</button>
+      <h2 id="glass-title" tabindex="-1">Витражи</h2>
+      <span id="glass-tally"></span>
+      <button id="glass-sound" aria-pressed="false" aria-label="Звук"></button>
+      <button id="glass-close" autofocus aria-label="Закрыть витражи">×</button>
+    </div>
+    <section id="glass-list">
+      <div class="glass-pages"><button id="glass-prev" aria-label="Предыдущая глава">←</button>
+        <h3 id="glass-chapter" aria-live="polite"></h3>
+        <button id="glass-more" aria-label="Следующая глава">→</button>
+      </div>
+      <div id="glass-cards"></div>
+      <p>Поверните кольца так, чтобы все метки оказались под стрелкой. <b>★</b> за минимум ходов.</p>
+    </section>
+    <section id="glass-play" hidden>
+      <div class="glass-window">
+        <div id="rose" role="img" tabindex="0" aria-describedby="glass-help"></div>
+      </div>
+      <div class="glass-tools">
+        <div class="glass-counts"><span id="glass-id"></span><span id="glass-moves"></span></div>
+        <h3 id="glass-name"></h3>
+        <p id="glass-brief"></p>
+        <div id="glass-choice" role="group" aria-label="Выбор кольца от центра к краю"></div>
+        <p id="glass-link"></p>
+        <div class="glass-row">
+          <button id="glass-left" aria-label="Против часовой стрелки"><span aria-hidden="true">↶</span> Влево</button>
+          <button id="glass-right" aria-label="По часовой стрелке">Вправо <span aria-hidden="true">↷</span></button>
+        </div>
+        <p id="glass-result" role="status"></p>
+        <button id="glass-next" hidden>Следующий витраж →</button>
+        <div class="glass-actions">
+          <button id="glass-undo" aria-label="Отменить ход">Отмена</button>
+          <button id="glass-redo" aria-label="Повторить ход">Повтор</button>
+          <button id="glass-hint">Подсказка</button>
+          <button id="glass-reset">Сначала</button>
+        </div>
+        <p id="glass-help">Соберите метки под стрелкой наверху. Поверните кольцо пальцем или выберите его номер и нажмите стрелку. Клавиши ↑ и ↓ выбирают кольцо, ← и → поворачивают.</p>
+      </div>
+    </section>
+    <p id="glass-notice" role="status"></p>
   </dialog>
   <dialog id="folio" aria-labelledby="folio-title">
     <div class="folio-head">

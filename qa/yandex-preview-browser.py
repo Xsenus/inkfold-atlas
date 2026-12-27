@@ -176,6 +176,44 @@ def engraving_reload_and_pause(frame,page):
     assert state(frame)==["init","ready","start","stop","start","stop","start"]
 
 
+def glass_reload_and_pause(frame,page):
+    expect_last(frame,"init")
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    frame.locator("#glass-open").click()
+    expect_last(frame,"stop")
+    frame.locator("#rose-2").click()
+    expect_last(frame,"start")
+    frame.locator("#glass-left").click()
+    moves=frame.locator("#glass-moves")
+    expect(moves).to_have_text("Ходы 1 / минимум 2")
+    frame.goto(frame.url)
+    expect_last(frame,"init")
+    disabled(frame)
+    expect(frame.locator("#glass")).to_be_hidden()
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    playable(frame)
+    expect(frame.locator("#rose")).to_be_focused()
+    expect(moves).to_have_text("Ходы 1 / минимум 2")
+    frame.locator("#ring-2").click()
+    emit(frame,PAUSE)
+    disabled(frame)
+    expect(frame.locator("#glass")).to_have_attribute("inert","")
+    page.keyboard.press("ArrowRight")
+    frame.locator("#glass-right").evaluate("b=>b.click()")
+    expect(moves).to_have_text("Ходы 1 / минимум 2")
+    emit(frame,RESUME)
+    playable(frame)
+    expect(frame.locator("#ring-2")).to_be_focused()
+    page.keyboard.press("ArrowRight")
+    expect_last(frame,"stop")
+    expect(frame.locator("#glass-next")).to_be_visible()
+    frame.locator("#glass-undo").click()
+    expect_last(frame,"start")
+    assert state(frame)==["init","ready","start","stop","start","stop","start"]
+
+
 def solved_reload_and_replay(frame,page):
     expect_last(frame,"start")
     frame.locator("#press").press("Enter")
@@ -279,7 +317,8 @@ def main():
           "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
         try:
             cases=[("held",controls_ready_and_pause,"ru"),("ok",solved_reload_and_replay,"ru"),
-                   ("held",engraving_reload_and_pause,"ru"),("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
+                   ("held",glass_reload_and_pause,"ru"),("held",engraving_reload_and_pause,"ru"),
+                   ("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
                    ("reject",failed_connection,"ru"),("missing",failed_connection,"ru"),
                    ("malformed",failed_connection,"ru"),("timeout",failed_connection,"ru"),
                    ("throw-start",ambiguous_start_cleanup,"ru"),("throw-start-stop",ambiguous_start_cleanup,"ru")]

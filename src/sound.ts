@@ -6,11 +6,12 @@ const lengths = {
   compare: 315, restore: 455, shelve: 365, map: 540, master: 900, journey: 1090,
   slide: 240, unfold: 620, inspect: 285, frame: 620, // Frame follows the last slide.
   poster: 735, proof: 185, peel: 265, collect: 135,
+  glass: 250, align: 445, illuminate: 1135,
 };
 type Cue = keyof typeof lengths;
 type Direction = 'left' | 'right' | 'up' | 'down';
-const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'proof']);
-const variants = {page: 3, peel: 3, collect: 2};
+const colored = new Set<Cue>(['select', 'rotate', 'press', 'win', 'master', 'journey', 'slide', 'proof', 'glass']);
+const variants: Partial<Record<Cue, number>> = {page: 3, peel: 3, collect: 2, select: 2, rotate: 2};
 const random = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 function instruments(buffer: AudioBuffer) {
@@ -67,14 +68,40 @@ function instruments(buffer: AudioBuffer) {
       pcm[start + i] += volume * velocity * Math.sin(Math.PI * x);
     }
   }
-  return {pcm, strike, rub, sweep, flex};
+  // A pane clamped in a lead frame. Two close bending modes beat against
+  // one another. The higher, inharmonic modes lose energy more quickly.
+  function pane(at: number, ms: number, hz: number, volume: number, pan = 0) {
+    const start = samples(at), count = samples(ms);
+    const right = buffer.numberOfChannels === 2 ? buffer.getChannelData(1) : undefined;
+    const leftGain = right ? .8 - pan : 1;
+    function mode(ratio: number, weight: number, damping: number) {
+      // Advance a decaying oscillator with just two previous samples.
+      const step = radians * hz * ratio, decay = Math.exp(-damping / count);
+      const a = 2 * decay * Math.cos(step), b = decay * decay;
+      let prev = 0, current = Math.sin(step) * volume * weight;
+      for (let i = 1; i < count; i++) {
+        const sample = current * Math.min(1, i / 26, (count - i) / 96);
+        pcm[start + i] += sample * leftGain;
+        if (right) right[start + i] += sample * (.8 + pan);
+        const next = a * current - b * prev;
+        prev = current;
+        current = next;
+      }
+    }
+    mode(1, 1, 5);
+    mode(1.009, .34, 7);
+    mode(2.37, .22, 11);
+    mode(3.82, .096, 17);
+  }
+  return {pcm, strike, rub, sweep, flex, pane};
 }
 
 // Blue has a wet suction sound, vermilion is granular and black rolls on heavy felt.
 const inks = {
-  B: {latch: 420, bed: 115, grain: .34},
-  O: {latch: 681, bed: 148, grain: .71},
-  K: {latch: 292, bed: 89, grain: .18},
+  // Compensate for the brighter pigment's wider friction bandwidth.
+  B: {latch: 420, bed: 115, grain: .34, touch: 1},
+  O: {latch: 681, bed: 148, grain: .71, touch: .74},
+  K: {latch: 292, bed: 89, grain: .18, touch: 1.14},
 };
 function gestureBuffer(ac: AudioContext, length: number, stereo: boolean) {
   if (stereo && ac.destination?.channelCount !== 1) {
@@ -86,20 +113,65 @@ function gestureBuffer(ac: AudioContext, length: number, stereo: boolean) {
 
 function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, direction: Direction) {
   const horizontal = cue === 'slide' && (direction === 'left' || direction === 'right');
-  const buffer = gestureBuffer(context, lengths[cue] * 24, horizontal);
-  const {pcm, strike, rub, sweep, flex} = instruments(buffer);
-  const {latch, bed, grain} = inks[ink];
+  const buffer = gestureBuffer(context, lengths[cue] * 24, horizontal || cue === 'illuminate');
+  const {pcm, strike, rub, sweep, flex, pane} = instruments(buffer);
+  const {latch, bed, grain, touch} = inks[ink];
   switch (cue) {
     case 'select':
-      rub(0, 46, grain, .16);
-      strike(12, 70, latch, .15);
-      strike(27, 32, latch * 2.54, .065);
+      // Alternate a direct pickup with a softer grip on the far lip.
+      rub(0, 46, grain, touch * (variation ? .18 : .16));
+      strike(variation ? 18 : 12, 70, latch, variation ? .123 : .15);
+      strike(variation ? 34 : 27, 32, latch * 2.54, variation ? .044 : .065);
+      if (variation) strike(6, 76, bed * 1.72, .076);
       break;
     case 'rotate':
-      rub(0, 110, grain, .15);
-      for (const t of [0, 38, 69]) strike(t, 24, latch * 2.03, .08);
-      strike(94, 51, latch * 1.21, .16);
+      rub(0, 110, grain, touch * (variation ? .137 : .15));
+      for (const t of variation ? [0, 30, 66] : [0, 38, 69])
+        strike(t, 24, latch * 2.03, variation ? .063 : .08);
+      strike(94, 51, latch * 1.21, variation ? .133 : .16);
+      if (variation) strike(101, 44, bed * 2.68, .085);
       break;
+    case 'glass':
+    case 'align':
+    case 'illuminate': {
+      // The same catch releases on every turn. Sliding felt damps the glass
+      // until the wheel meets a stop or the two spring pins line up.
+      const hz = {B: 863, O: 1193, K: 571}[ink];
+      strike(0, 79, 322, .108);
+      rub(5, 145, .21, .153);
+      for (const t of [21, 47, 72, 104]) rub(t, 22, .39, .072);
+      strike(148, 95, 263, .119);
+      if (cue === 'glass') {
+        pane(7, 139, hz, .062);
+        pane(154, 94, hz * 1.018, .057);
+        break;
+      }
+      strike(159, 86, 609, .087);
+      strike(176, 112, 192, .093);
+      if (cue === 'align') {
+        pane(10, 138, 856, .044);
+        pane(161, 281, 751, .071);
+        pane(177, 163, 1327, .034);
+        break;
+      }
+      // The shutter lifts. Air enters through the widening opening, then
+      // the panes rattle at their own positions as the frame comes to rest.
+      rub(167, 686, .105, .179);
+      rub(288, 832, .043, .228);
+      strike(217, 310, 128, .107);
+      strike(536, 337, 109, .123);
+      strike(556, 162, 274, .066);
+      if (buffer.numberOfChannels === 2) buffer.getChannelData(1).set(pcm);
+      pane(10, 138, 856, .051);
+      pane(161, 332, 751, .082);
+      pane(225, 411, 528, .066, -.19);
+      pane(257, 351, 1143, .04, .2);
+      pane(316, 416, 703, .053, -.12);
+      pane(398, 307, 997, .033, .18);
+      pane(547, 574, 483, .074, .07);
+      pane(564, 463, 1261, .024, -.19);
+      break;
+    }
     case 'slide': {
       // Release, travel along the felt, then seat the tile in the last 46 ms.
       // The rail resonance and the change of texture also convey direction in mono.
@@ -284,8 +356,11 @@ function render(context: AudioContext, cue: Cue, variation: number, ink: Ink, di
       break;
   }
   // Leave headroom even when three impacts coincide.
-  for (let i = 0; i < pcm.length; i++) pcm[i] = .29 * Math.tanh(pcm[i] / .29);
-  if (buffer.numberOfChannels === 2) {
+  for (let c = 0; c < (horizontal ? 1 : buffer.numberOfChannels); c++) {
+    const data = buffer.getChannelData(c);
+    for (let i = 0; i < data.length; i++) data[i] = .29 * Math.tanh(data[i] / .29);
+  }
+  if (horizontal && buffer.numberOfChannels === 2) {
     // Pan through the centre, slowing down at the stop. Keep both channels in phase.
     const right = buffer.getChannelData(1), sign = direction === 'left' ? -1 : 1;
     for (let i = 0; i < pcm.length; i++) {
@@ -456,7 +531,7 @@ export function createWorkshopSound(blocked: () => boolean) {
   let context: AudioContext | undefined;
   let effectsBus: GainNode | undefined;
   let effects = 1, atmosphere = 1, muteVersion = 0;
-  const nextTake = {page: 0, peel: 0, collect: 0};
+  const nextTake = new Map<string, number>();
   let leaving = false, request = 0;
   let room: Room | undefined;
   let background: ReturnType<typeof startRoom> | undefined;
@@ -539,9 +614,12 @@ export function createWorkshopSound(blocked: () => boolean) {
         return;
       }
       let variation = 0;
-      if (cue === 'page' || cue === 'peel' || cue === 'collect') {
-        variation = nextTake[cue];
-        nextTake[cue] = (variation + 1) % variants[cue];
+      const count = variants[cue];
+      if (count) {
+        // Picking up an orange plate must not advance the next blue pickup.
+        const key = colored.has(cue) ? cue + ink : cue;
+        variation = nextTake.get(key) ?? 0;
+        nextTake.set(key, (variation + 1) % count);
       }
       const buffers = gesture(ac, cache, cue, ink, direction, variation);
       // Keep a burst of rapid keyboard repeats below full scale.

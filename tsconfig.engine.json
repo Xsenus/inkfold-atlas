@@ -15,6 +15,6 @@
     "src/guidance.ts",
     "src/solver.ts",
     "src/restoration.ts", "src/studio.ts",
-    "src/routes.ts", "src/journey.ts", "src/engravings.ts", "src/folio-art.ts", "src/poster-art.ts", "src/rubbing.ts", "src/mastery.ts"
+    "src/routes.ts", "src/journey.ts", "src/engravings.ts", "src/glass-book.ts", "src/rose-art.ts", "src/folio-art.ts", "src/poster-art.ts", "src/rubbing.ts", "src/mastery.ts"
   ]
 }

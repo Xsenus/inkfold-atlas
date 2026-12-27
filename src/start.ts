@@ -1,6 +1,8 @@
 import './style.css';
 import './atlas.css';
 import './folio.css';
+import './glass.css';
+import {mountGlass} from './glass.js';
 import './exhibit.css';
 import {trialView,exhibition} from './exhibit.js';
 import {mountFolio} from './folio.js';
@@ -311,7 +313,11 @@ export function startGame(catalog:Campaign){
   }
 
   const folio=mountFolio(safeStore,tab,sound,motion,updatePortal);
-  function playing(){return folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
+  const glass=mountGlass(safeStore,tab,sound,motion,updatePortal);
+  function resumePuzzle(){
+    if(!glass.resume())folio.resume();
+  }
+  function playing(){return glass.playing()||folio.playing()||(!won(level(),moves())&&!document.querySelector('dialog[open]'))}
   function updatePortal(){
     if(__INKFOLD_YANDEX__)portal?.update(playing());
   }
@@ -665,9 +671,10 @@ export function startGame(catalog:Campaign){
   // has enabled input, including after a reload in the middle of a puzzle.
   if(__INKFOLD_YANDEX__)portal=installYandexPreview(playing(),()=>{
     folio.cancel();
+    glass.cancel();
     stopReplay();
     sound.silence();
     motion.cancel();
-  },folio.resume);
-  else folio.resume();
+  },resumePuzzle);
+  else resumePuzzle();
 }

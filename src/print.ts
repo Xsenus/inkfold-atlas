@@ -70,6 +70,22 @@ export function workshopMotion(sheet: HTMLElement) {
       document.body.classList.toggle('still',value);
       if(still)cancel();
     },
+    // Each ring is already at its destination. A short recoil settles the
+    // linked gears together even at the seam between the last sector and zero.
+    spin(track:Element,from:number,to:number){
+      run(track,[
+        {transform:'rotate('+from+'deg)'},
+        {transform:'rotate('+(to+.035*(to-from))+'deg)',offset:.78},
+        {transform:'rotate('+to+'deg)'}
+      ],280,0,'cubic-bezier(.21,.78,.47,1)');
+    },
+    illuminate(board:HTMLElement){
+      run(board.querySelector('.rose-flash'),[
+        {opacity:0,transform:'scale(.1)'},{opacity:.58,offset:.36},
+        {opacity:.16,transform:'scale(1)',offset:.72},{opacity:0,transform:'scale(1)'}
+      ],760,180);
+      run(board,[{filter:'brightness(1)'},{filter:'brightness(1.32)',offset:.48},{filter:'brightness(1)'}],850,170);
+    },
     unfold(cards:HTMLElement[]){
       cancel();
       cards.forEach((b,i)=>run(b,[
@@ -165,6 +181,12 @@ export function workshopMotion(sheet: HTMLElement) {
       if (success) {
         // One short illustration in the visible panorama. No ambient render loop.
         const scene=document.body.dataset.edition;
+        if(scene==='0')run(document.querySelector('.aerostat'),[
+          {transform:'translate(0,14px)'},{transform:'translate(2px,-3px)',offset:.77},{transform:'none'}
+        ],1010,135);
+        if(scene==='1')run(document.querySelector('.butterflies'),[
+          {transform:'translateY(12px)',opacity:.2},{transform:'translate(-3px,-4px)',opacity:1,offset:.56},{transform:'none'}
+        ],890,180);
         if(scene==='0')run(document.querySelector('.streetcar'),[
           {transform:'translateX(-42px)'},{transform:'translateX(0)'}
         ],860,200);
