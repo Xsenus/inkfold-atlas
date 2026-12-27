@@ -142,6 +142,12 @@ PLAY = r"""({route, animated, review}) => {
       motion('#medal svg');
       medals++;
     }
+    const routeState=JSON.stringify(sessionStorage);
+    click('post-win');
+    check(read('post-title')===read('title'),'wrong stop on stamp');
+    click('post-go');
+    check(!el('trip').hidden&&read('trip-map')===title&&JSON.stringify(sessionStorage)===routeState,'stamp exited route');
+    check(document.activeElement===el('title'),'route focus after stamp');
     check(read('next').includes(index === 7 ? 'К карте маршрутов' : 'Следующая остановка'), 'next label');
     click('next');
   }

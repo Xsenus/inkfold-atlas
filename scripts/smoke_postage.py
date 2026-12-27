@@ -44,6 +44,9 @@ def check(browser, args, width):
     def storage():
         return page.evaluate('JSON.stringify([localStorage,sessionStorage])')
     def export(name):
+        # Unlike tap(), press('Enter') can run while new SVG plates are
+        # still decoding and the save button is disabled.
+        expect(find('#post-save')).to_be_enabled()
         with page.expect_download() as d:
             play('post-save')
         assert d.value.suggested_filename==name

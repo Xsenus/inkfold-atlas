@@ -529,7 +529,14 @@ export function startGame(catalog:Campaign){
   };
   const downloads=!__INKFOLD_YANDEX__&&!document.documentElement.hasAttribute('data-channel');
   const accepted=(l:Level)=>Object.hasOwn(s.album,l.id);
-  mountPostage(catalog,studio,accepted,sound,motion,order,openLevel,switchMode,updatePortal,downloads);
+  // Returning to the sheet already on the press must preserve its route,
+  // hint and undo stack. Only a different campaign order replaces the stop.
+  function visitStamp(entry:Order){
+    if(entry!==order())openLevel(entry);
+    else if(studio.active)switchMode();
+    else focusOrder();
+  }
+  mountPostage(catalog,studio,accepted,sound,motion,order,visitStamp,switchMode,updatePortal,downloads);
   const posters=exhibition(catalog,studio,accepted,sound,motion,updatePortal,downloads);
   btn('poster-win').onclick=btn('poster-open').onclick=()=>posters(level());
   preferences(sound,motion,safeStore,updatePortal);

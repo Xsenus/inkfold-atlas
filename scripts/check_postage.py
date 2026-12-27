@@ -27,9 +27,27 @@ CHECK = r"""async ({saved,restored})=>{
     const base=parse(card),seal=parse(mark),key=String(i+1).padStart(4,'0');
     expect(base.querySelector('[data-code]').textContent===(restored?'Р':'№')+key,'number');
     expect(base.querySelector('[data-title]').textContent===name,'title');
+    const titleWidth=Number(base.querySelector('[data-title]').getAttribute('textLength'));
+    expect(titleWidth>0&&titleWidth<=460&&base.querySelector('[data-code]').getAttribute('textLength')==='110','text gutters');
     expect(seal.querySelector('[data-id]').textContent===key,'seal');
     places.add(seal.querySelector('[data-place]').textContent);
     expect(card.naturalWidth===1440&&card.naturalHeight===960,'size');
+    if(!restored&&i===42){
+      expect(name==='Штамп можно спрятать','wide title');
+      // Render a wide fallback at full size. Neither gutter may contain ink.
+      base.querySelector('[data-title]').parentNode.setAttribute('font-family','DejaVu Serif, serif');
+      const proof=new Image();
+      proof.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(base));
+      await proof.decode();
+      const sheet=document.createElement('canvas');
+      sheet.width=1440;sheet.height=960;
+      const paint=sheet.getContext('2d');
+      paint.drawImage(proof,0,0);
+      for(const x of [524,544]){
+        const space=paint.getImageData(x*2,762,7,108).data;
+        for(let k=0;k<space.length;k+=4)expect(space[k]>230,'lettering over separator');
+      }
+    }
     ctx.clearRect(0,0,144,96);
     ctx.drawImage(card,0,0,144,96);
     const pixels=ctx.getImageData(0,0,144,96).data;

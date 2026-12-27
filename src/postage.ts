@@ -10,6 +10,8 @@ type Stamp={level:Level;number:number;done:boolean;open:()=>void};
 const sky=['#4a98a9','#ca6046','#8b80ad','#429c8e','#e68d55','#657aa0','#bd5d72','#5284aa'];
 const printer=['#123949','#124038','#1c2241','#15354a','#142e4b','#2c303c'];
 
+let lettering:CanvasRenderingContext2D|null;
+
 // The two images and the exported file use the same plates. XMLSerializer
 // escapes the titles. No external fonts, links or player data enter the SVG.
 function impression(stamp:Stamp,scene:number,restored:boolean){
@@ -27,7 +29,11 @@ function impression(stamp:Stamp,scene:number,restored:boolean){
   base.querySelector('[data-view]')!.append(views.children[scene].cloneNode(true));
   const title=base.querySelector('[data-title]')!;
   title.textContent=stamp.level.title;
-  if(stamp.level.title.length>20)title.setAttribute('textLength','460');
+  // Leave gutters around the divider even when a fallback font has wider glyphs.
+  const metrics=lettering??=document.createElement('canvas').getContext('2d');
+  if(metrics)metrics.font='bold 39px Georgia, serif';
+  const width=metrics?.measureText(stamp.level.title).width||460;
+  title.setAttribute('textLength',String(Math.min(width,460)));
   base.querySelector('[data-code]')!.textContent=(restored?'Р':'№')+code;
   // Use the accepted target even during a later replay of the same order.
   const square=base.querySelector('[data-mosaic]')!;
