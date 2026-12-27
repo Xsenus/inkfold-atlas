@@ -4,6 +4,10 @@ import {installYandexPreview} from './yandex-preview.js';
 declare const __INKFOLD_YANDEX__:boolean;
 import {createWorkshopSound} from './sound.js';
 import {guide,minimumLayers,workshopBrief,type Guidance} from './guidance.js';
+import {showProof} from './proof.js';
+import {restorationChapters,restorationHint} from './restoration.js';
+import {createStudio} from './studio.js';
+import {mountPicker} from './studio-picker.js';
 import {grid,miniature,workshopMotion} from './print.js';
 import {coverage,inks,replay,won,type Cell,type Move,type Turn,type Level} from './core.js';
 import type {Campaign,Order} from './campaign.js';
@@ -17,6 +21,12 @@ export function startGame(catalog:Campaign){
   const btn=(id:string)=>el<HTMLButtonElement>(id);
   const safeStore={getItem:(k:string)=>localStorage.getItem(k),setItem:(k:string,v:string)=>localStorage.setItem(k,v)};
   const state=loadSession(safeStore,levels), s=state.s;
+  const tab={getItem:(k:string)=>sessionStorage.getItem(k),setItem:(k:string,v:string)=>sessionStorage.setItem(k,v)};
+  const studio=createStudio(catalog,safeStore,tab);
+  const ambienceKey=SLOTS[0]+'.ambience.v1';
+  let ambience=false;
+  try {ambience=safeStore.getItem(ambienceKey)==='1'} catch { /* session only */ }
+  const redos:Move[]=[];
   let writeStatus:SaveOutcome['primary']='confirmed';
   const writesBlocked=()=>writeStatus==='uncertain'||writeStatus==='conflict';
   const draftDialog=el<HTMLDialogElement>('draft-dialog'),draftSelect=el<HTMLSelectElement>('draft-select');
@@ -31,7 +41,14 @@ export function startGame(catalog:Campaign){
   const sound=createWorkshopSound(()=>s.muted||(__INKFOLD_YANDEX__&&!!portal?.isBlocked()));
   let portal:ReturnType<typeof installYandexPreview>|undefined;
   const order=()=>catalog.get(s.levelId)!;
-  const level=()=>order().level;
+  const level=()=>studio.active?.order.level??order().level;
+  const moves=()=>studio.active?.moves??s.moves;
+  const fixed=()=>studio.active?.order.fixed.length??0;
+  const chapter=()=>studio.active?Math.floor(studio.active.index/8):order().chapterIndex;
+  function record(next:Move[]){
+    if(studio.active)studio.record(next);
+    else {s.moves=next;keep()}
+  }
   const setText=(id:string,t:string)=>{const node=el(id);if(node.textContent!==t)node.textContent=t};
   function keep(){
     if(state.writable&&!writesBlocked()){
@@ -46,14 +63,15 @@ export function startGame(catalog:Campaign){
       :writeStatus==='conflict'
       ?'Сохранение изменилось в другой вкладке. Новые ходы здесь не записываются. Обновите страницу, чтобы открыть сохранённый лист.'
       :writeStatus==='unchanged'?'В этой вкладке игра продолжается, но ход не удалось сохранить.':'';
-    setText('warning',[state.warning,storageWarning].filter(Boolean).join(' '));
+    setText('warning',[state.warning,storageWarning,studio.notice].filter(Boolean).join(' '));
   }
-  function chooseFirst(){const p=level().plates.find(p=>!s.moves.some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
+  function chooseFirst(){const p=level().plates.find(p=>!moves().some(m=>m.id===p.id));selected=p?.id??null;turn=p?.turns[0]??0;}
   function previewLabel(p:Level['plates'][number],t:Turn,indices:number[]){return 'Пластина «'+p.title+'», '+t*90+'°. Будущий отпечаток: '+describePreview(indices,p.mask.length)+'.';}
   function makeBtn(label:string,click:()=>void){const b=document.createElement('button');b.textContent=label;b.onclick=click;return b;}
   const draftPageSize=8;
   function offerDrafts(){
     if(lastDraftArchive!==s.held){lastDraftArchive=s.held;draftOffer=makeDraftOffer(levels,s);}
+    el('draft-offers').hidden=!!studio.active;
     const disabled=!state.writable||writesBlocked();
     const offer=btn('draft-open');offer.hidden=!draftOffer(s);offer.disabled=disabled;
     const historic=btn('draft-backup-open');historic.hidden=!hasBackup;historic.disabled=disabled;
@@ -96,14 +114,24 @@ export function startGame(catalog:Campaign){
   const poseMap=new Map<string, Turn>();
   function mountOrder(l:Level){
     mounted=l;
-    const n=l.target.length, chapterIndex=order().chapterIndex, chapter=catalog.chapters[chapterIndex].definition;
+    const n=l.target.length, idx=chapter(), a=studio.active;
+    const series=a?restorationChapters[idx]:catalog.chapters[idx].definition.title;
     document.title=l.title+' · Атлас оттисков';
-    document.body.dataset.edition=String(chapterIndex%3);
-    setText('series','Серия '+String(chapterIndex+1).padStart(2,'0')+' · '+chapter.title);
-    setText('series-footer','Серия «'+chapter.title+'»');
-    setText('issue','Заказ '+String(order().index+1).padStart(2,'0')+' из '+levels.length);
+    document.body.dataset.edition=String(idx%3);
+    document.body.classList.toggle('restoring',!!a);
+    setText('series',(a?'Глава ':'Серия ')+String(idx+1).padStart(2,'0')+' · '+series);
+    setText('series-footer', (a?'Реставрация':'Серия')+' «'+series+'»');
+    setText('issue',a?'Реставрация '+(a.index+1)+' из '+studio.orders().length:'Заказ '+String(order().index+1).padStart(2,'0')+' из '+levels.length);
     setText('title',l.title);
-    setText('brief',workshopBrief(l));
+    setText('brief',a?a.order.brief:workshopBrief(l));
+    setText('stamp',a?'Восстановлено':'Принято');
+    btn('next').firstChild!.textContent=a?'Следующий лист ':'Следующий заказ ';
+    btn('back-to-order').hidden=!a;
+    setText('to-studio',a?'Все реставрации':'Реставрация');
+    el('archive').hidden=el('to-album').hidden=!!a;
+    el<HTMLAnchorElement>('album-shortcut').href=a?'#to-studio':'#album-title';
+    setText('album-shortcut',a?'К списку реставраций':'К альбому заказов');
+    redos.length=0;
     target=l.target.join('').split('') as Cell[];
     el('target').replaceChildren(grid('Образец заказа',target,n));
     cells=[];
@@ -116,7 +144,7 @@ export function startGame(catalog:Campaign){
         message=previewLabel(plate,turn,coverage(plate.mask,turn));
         render();
         motion.pose(b,0);
-        void sound.play('select');
+        void sound.play('select',plate.ink);
       });
       b.id='p-'+plate.id;
       b.className='plate';
@@ -136,7 +164,9 @@ export function startGame(catalog:Campaign){
   function render(){
     const l=level(),n=l.target.length;
     if(mounted!==l)mountOrder(l);
-    const printed=replay(l,s.moves);
+    const a=studio.active,stack=moves(),base=fixed();
+    const left=a?a.order.budget-(stack.length-base):l.plates.length-stack.length;
+    const printed=replay(l,stack);
     if(printed.some((c,i)=>cells[i]!==c)){
       cells=printed;
       const g=grid('Ваш оттиск',cells,n);
@@ -147,10 +177,10 @@ export function startGame(catalog:Campaign){
       sheet.replaceChildren(g,roller);
     }
     const on=cells.every((c,i)=>c===target[i]);
-    const p=on?undefined:l.plates.find(p=>p.id===selected&&!s.moves.some(m=>m.id===p.id));
+    const p=on||!left?undefined:l.plates.find(p=>p.id===selected&&!stack.some(m=>m.id===p.id));
     document.body.classList.toggle('soft-pattern',!s.patterns);
     document.body.classList.toggle('accepted',on);
-    setText('counter','Слои: '+s.moves.length+' из '+l.plates.length);
+    setText('counter',a?'Запас: '+left+' из '+a.order.budget:'Слои: '+stack.length+' из '+l.plates.length);
     const overlay=p?coverage(p.mask,turn):[];
     for(const [i,cell] of Array.from(sheet.firstElementChild!.children).entries()){
       cell.classList.toggle('preview',overlay.includes(i));
@@ -158,9 +188,9 @@ export function startGame(catalog:Campaign){
       el('target').firstElementChild!.children[i].classList.toggle('clue',hint?.cell===i);
     }
     sheet.dataset.ink=p?.ink??'';
-    const min=minimumLayers(l);
+    const min=a?null:minimumLayers(l);
     const challenge=min!==null&&min<l.plates.length;
-    setText('pose',challenge?'Цель мастера · '+min+' '+(min===1?'слой':min<5?'слоя':'слоёв'):n+' × '+n);
+    setText('pose',a?'Основу снять нельзя':challenge?'Цель мастера · '+min+' '+(min===1?'слой':min<5?'слоя':'слоёв'):n+' × '+n);
     if(p){
       const name='Пунктир · «'+p.title+'», '+turn*90+'°';
       const details='. Будущий отпечаток: '+describePreview(overlay,n)+'.';
@@ -170,18 +200,24 @@ export function startGame(catalog:Campaign){
         el('inspect').replaceChildren(name,coords);
       }
     }else{
-      setText('inspect',on?(challenge&&s.moves.length===min?'✓ Цель мастера выполнена. Минимум слоёв!':'✓ Лист принят в альбом.'):
-        s.moves.length===l.plates.length?'Листы различаются. Отмените ход или откройте подсказку.':'Выберите пластину для следующего слоя.');
+      setText('inspect',on?(a?'✓ Рисунок восстановлен.':challenge&&stack.length===min?'✓ Цель мастера выполнена. Минимум слоёв!':'✓ Лист принят в альбом.'):
+        a&&!left?'Запас исчерпан. Снимите слой или откройте подсказку.':!left?'Листы различаются. Отмените ход или откройте подсказку.':'Выберите пластину для следующего слоя.');
     }
     l.plates.forEach(plate=>{
       const b=btn('p-'+plate.id);
-      const used=s.moves.find(m=>m.id===plate.id);
+      const used=stack.find(m=>m.id===plate.id);
       const angle=used?.turn??(p===plate?turn:plate.turns[0]);
       const label=b.querySelector('small')!;
-      const caption=(used?'Нанесена':inks[plate.ink].label)+' · '+angle*90+'°';
-      b.dataset.pose=(used?'✓':inks[plate.ink].symbol)+' · '+angle*90+'°';
-      if(label.textContent!==caption)label.textContent=caption;
-      b.disabled=!!used||on;
+      const locked=!!a?.order.fixed.some(m=>m.id===plate.id);
+      const caption=(locked?'Основа':used?'Нанесена':inks[plate.ink].label)+' · '+angle*90+'°';
+      b.dataset.pose=(locked?'◆':used?'✓':inks[plate.ink].symbol)+' · '+angle*90+'°';
+      if(label.textContent!==caption){
+        label.textContent=caption;
+        // Mobile also shows a compact pose via CSS. Announce the angle once.
+        b.setAttribute('aria-label',plate.title+', '+caption);
+      }
+      b.disabled=!!used||on||!left;
+      b.classList.toggle('locked',locked);
       b.setAttribute('aria-pressed',String(p===plate));
       b.classList.toggle('suggested',hint?.move?.id===plate.id);
       if(poseMap.get(plate.id)!==angle){
@@ -194,16 +230,21 @@ export function startGame(catalog:Campaign){
     });
     btn('rotate').disabled=!p||p.turns.length<2;
     btn('press').disabled=!p;
-    btn('undo').disabled=s.moves.length===0;
+    btn('undo').disabled=stack.length===base;
+    btn('redo').hidden=!redos.length||on;
     btn('undo').classList.toggle('suggested',!!hint?.undo);
     btn('hint').disabled=on;
     setText('hint-label',hint&&!hint.undo&&!hint.move?'Показать ход':'Подсказка');
-    btn('next').hidden=!on||order().index===levels.length-1;
+    btn('next').hidden=!on||(a?a.index===studio.orders().length-1:order().index===levels.length-1);
     btn('restart').hidden=!on;
     el('stamp').hidden=!on;
+    sound.setAmbience(ambience,chapter()%3);
+    btn('ambience').disabled=s.muted;
+    btn('ambience').setAttribute('aria-pressed',String(ambience&&!s.muted));
+    btn('ambience').title=s.muted?'Сначала включите звук':'Звуки окружения · '+['город','оранжерея','обсерватория'][chapter()%3];
     btn('sound').setAttribute('aria-pressed',String(!s.muted));
     btn('pattern').setAttribute('aria-pressed',String(s.patterns));
-    const status=on?(Object.keys(s.album).length===levels.length?'Все заказы приняты! ':'Заказ принят. ')+l.note:message;
+    const status=on?(a?'Реставрация завершена. ':Object.keys(s.album).length===levels.length?'Все заказы приняты! ':'Заказ принят. ')+l.note:message;
     el('live').classList.toggle('album-sr',!!p&&message.startsWith('Пластина «'));
     setText('live',status);
     showWarning();
@@ -212,7 +253,7 @@ export function startGame(catalog:Campaign){
   }
 
   function updatePortal(){
-    if(__INKFOLD_YANDEX__)portal?.update(!won(level(),s.moves)&&!document.querySelector('dialog[open]'));
+    if(__INKFOLD_YANDEX__)portal?.update(!won(level(),moves())&&!document.querySelector('dialog[open]'));
   }
 
   function focusOrder(){
@@ -223,6 +264,7 @@ export function startGame(catalog:Campaign){
 
   let pending:Order|undefined;
   function openLevel(entry:Order){
+    if(studio.active)return;
     if(s.levelId===entry.level.id){focusOrder();return;}
     if(s.moves.length&&!won(level(),s.moves)){
       pending=entry;
@@ -261,7 +303,7 @@ export function startGame(catalog:Campaign){
     render();
     focusOrder();
     motion.page();
-    void sound.play('page');
+    void sound.play(archive?'shelve':'page');
   }
   btn('stay').onclick=()=>switchOrder.close();
   btn('leave').onclick=()=>{if(pending)changeOrder(pending)};
@@ -270,29 +312,63 @@ export function startGame(catalog:Campaign){
     btn('leave').disabled=false;
     updatePortal();
   };
+  // Leaving the press to try a restoration must preserve the unprinted pose
+  // and undo history, including a partially rotated plate in the campaign.
+  const parked=new Map<Level,{selected:string|null,turn:Turn,redos:Move[],message:string,hint:Guidance|null,path:string}>();
+  function switchMode(index?:number){
+    if(studio.active?.index===index){focusOrder();return}
+    parked.set(level(),{selected,turn,redos:[...redos],message,hint,path:JSON.stringify(moves())});
+    studio.select(index);
+    const previous=parked.get(level());
+    parked.delete(level());
+    const restore=previous?.path===JSON.stringify(moves())?previous:undefined;
+    message=restore?.message??'';
+    hint=restore?.hint??null;
+    if(restore)({selected,turn}=restore);
+    else chooseFirst();
+    // Mounting a different board normally clears the redo stack.
+    mountOrder(level());
+    if(restore)redos.push(...restore.redos);
+    render();
+    focusOrder();
+    motion.page();
+    void sound.play(index===undefined?'page':'restore');
+  }
+  const picker=mountPicker(studio,switchMode,updatePortal,()=>void sound.play('page'));
+  btn('studio-open').onclick=btn('to-studio').onclick=picker;
+  btn('back-to-order').onclick=()=>switchMode();
   btn('press').onclick=e=>{
-    if(e.detail>1||won(level(),s.moves))return;
-    const p=level().plates.find(p=>p.id===selected);
-    if(!p||s.moves.some(m=>m.id===p.id))return;
-    const next:Move[]=[...s.moves,{id:p.id,turn}];
+    if(e.detail<=1&&selected)printMove({id:selected,turn},false);
+  };
+  btn('redo').onclick=()=>{
+    const move=redos.at(-1);
+    if(move)printMove(move,true);
+  };
+  function printMove(move:Move,redo:boolean){
+    const stack=moves(),a=studio.active;
+    if(won(level(),stack)||a&&stack.length>=fixed()+a.order.budget)return;
+    const p=level().plates.find(p=>p.id===move.id);
+    if(!p||stack.some(m=>m.id===p.id)||!p.turns.includes(move.turn))return;
+    const next=[...stack,move];
     const ok=won(level(),next);
-    s.moves=next;
-    const firstWin=ok&&!Object.hasOwn(s.album,s.levelId);
+    if(redo)redos.pop();
+    else redos.length=0;
+    const firstWin=!a&&ok&&!Object.hasOwn(s.album,s.levelId);
     if(firstWin)s.album[s.levelId]=next.map(m=>({...m}));
     // Commit the move and album synchronously; no animation callback owns game state.
-    keep();
+    record(next);
     if(firstWin)album.complete(order());
     selected=null;
     hint=null;
     message='Напечатано: '+p.title+'.';
     render();
-    motion.print(coverage(p.mask,turn),ok);
-    void sound.play(ok?'win':'press');
+    motion.print(coverage(p.mask,move.turn),ok);
+    void sound.play(ok?'win':'press',p.ink);
     const target=ok?(!btn('next').hidden?btn('next'):btn('undo')):(plates.querySelector('button:not(:disabled)') as HTMLButtonElement|null)??btn('undo');
     focusTool(target);
   };
-  // Holding Enter on the press must not activate the newly focused tool.
-  el('workspace').addEventListener('keydown',e=>{
+  // Holding Enter must not activate the new focus, including a dialog's close button.
+  document.querySelector('main')!.addEventListener('keydown',e=>{
     if(e.repeat&&e.key==='Enter'&&e.target instanceof HTMLButtonElement)e.preventDefault();
   });
   function focusTool(target:HTMLButtonElement){
@@ -326,36 +402,37 @@ export function startGame(catalog:Campaign){
     message=previewLabel(p,turn,coverage(p.mask,turn));
     render();
     motion.pose(btn('p-'+p.id),((turn-old+4)%4)*90);
-    void sound.play('rotate');
+    void sound.play('rotate',p.ink);
   };
   btn('undo').onclick=()=>{
-    const m=s.moves.at(-1);
-    if(!m)return;
-    s.moves=s.moves.slice(0,-1);
+    const stack=moves(),m=stack.at(-1);
+    if(!m||stack.length<=fixed())return;
+    redos.push(m);
+    record(stack.slice(0,-1));
     selected=m.id;
     turn=m.turn;
     hint=null;
     message='Последний слой снят.';
-    keep();
     render();
     motion.undo();
     void sound.play('undo');
     focusTool(btn('press'));
   };
   btn('restart').onclick=()=>{
-    if(!won(level(),s.moves))return;
-    s.moves=[];
+    if(!won(level(),moves()))return;
+    redos.length=0;
+    record(moves().slice(0,fixed()));
     hint=null;
-    message='Прошлый оттиск остался в альбоме.';
+    message=studio.active?'Основа сохранена. Начните заново.':'Прошлый оттиск остался в альбоме.';
     chooseFirst();
-    keep();
     render();
     motion.page();
     void sound.play('page');
     focusTool(btn('p-'+selected));
   };
   btn('hint').onclick=()=>{
-    hint=guide(level(),s.moves,!!hint&&!hint.move,selected?{id:selected,turn}:undefined);
+    const reveal=!!hint&&!hint.move, choice=selected?{id:selected,turn}:undefined;
+    hint=studio.active?restorationHint(studio.active.order,moves(),reveal,choice):guide(level(),moves(),reveal,choice);
     if(!hint)return;
     message=hint.message;
     render();
@@ -363,31 +440,31 @@ export function startGame(catalog:Campaign){
     el('live').scrollIntoView({block:'nearest',behavior:'instant'});
   };
   btn('compare').onclick=()=>{
-    const n=level().target.length;
-    const goal=grid('Образец заказа',target,n);
-    const proof=grid('Ваш оттиск',cells,n);
-    let count=0;
-    for(const [i,c] of cells.entries()){
-      if(c===target[i])continue;
-      count++;
-      goal.children[i].classList.add('clue');
-      proof.children[i].classList.add('clue');
-    }
-    setText('differences',count?'Рамкой отмечены различия. Клеток осталось: '+count+'.':'Все клетки совпадают с образцом.');
-    const pair=el('enlarged');
-    pair.replaceChildren();
-    for(const [i,g] of [goal,proof].entries()){
-      const wrap=document.createElement('div');
-      wrap.append(g,i?'Ваш оттиск':'Образец заказа');
-      pair.append(wrap);
-    }
-    compare.showModal();
-    compare.scrollTop=0;
+    showProof(compare,level(),moves(),fixed(),(sheet,back)=>{
+      motion.layer(sheet,back);
+      void sound.play(back?'undo':'page');
+    });
+    motion.compare();
+    void sound.play('compare');
     updatePortal();
   };
   btn('close-proof').onclick=()=>compare.close();
   compare.onclose=updatePortal;
-  btn('next').onclick=()=>{const next=catalog.orders[order().index+1];if(next)openLevel(next)};
+  btn('next').onclick=()=>{
+    if(studio.active){
+      const next=studio.active.index+1;
+      if(studio.orders()[next])switchMode(next);
+    }else{
+      const next=catalog.orders[order().index+1];
+      if(next)openLevel(next);
+    }
+  };
+  btn('ambience').onclick=()=>{
+    ambience=!ambience;
+    try {safeStore.setItem(ambienceKey,ambience?'1':'0')} catch { /* session only */ }
+    render();
+    void sound.play('toggle');
+  };
   btn('sound').onclick=()=>{
     s.muted=!s.muted;
     if(s.muted)sound.silence();
@@ -397,7 +474,7 @@ export function startGame(catalog:Campaign){
   };
   btn('pattern').onclick=()=>{s.patterns=!s.patterns;keep();render()};
   function showDrafts(origin:'primary'|'historical'){
-    if(!state.writable||writesBlocked()||draftDialog.open)return;
+    if(studio.active||!state.writable||writesBlocked()||draftDialog.open)return;
     const request=openHeldDrafts(safeStore,levels,s,origin);
     setText('draft-status','');
     if(request.status!=='ready'){
@@ -418,7 +495,7 @@ export function startGame(catalog:Campaign){
     if(draftView&&(draftPage+1)*draftPageSize<draftView.choices.length){draftPage++;draftList();draftSelect.focus();}
   };
   btn('draft-cancel').onclick=()=>draftDialog.close();
-  draftDialog.onclose=()=>{if(!draftDialog.open){draftView=null;setText('draft-error','');if(__INKFOLD_YANDEX__)portal?.update(!won(level(),s.moves));}};
+  draftDialog.onclose=()=>{if(!draftDialog.open){draftView=null;setText('draft-error','');updatePortal();}};
   btn('draft-apply').onclick=()=>{
     if(!draftView||!draftSelect.value||writesBlocked())return;
     const selectedDraft=Number(draftSelect.value);
@@ -433,14 +510,14 @@ export function startGame(catalog:Campaign){
     // Update the workspace only after exact primary read-back. Album receipts are not changed.
     Object.assign(s,result.s);writeStatus='confirmed';
     const loaded=loadSession(safeStore,levels);state.warning=loaded.warning;state.writable=loaded.writable;
-    album.select(order());chooseFirst();hint=null;
+    redos.length=0;album.select(order());chooseFirst();hint=null;
     message='Черновик восстановлен. Можно продолжить печать.';
-    draftDialog.close();render();focusOrder();motion.page();void sound.play('page');
+    draftDialog.close();render();focusOrder();motion.page();void sound.play('restore');
   };
   const album=mountAlbum(el('album'),catalog,Object.keys(s.album),order(),openLevel,()=>void sound.play('page'));
   chooseFirst();
   render();
-  if(__INKFOLD_YANDEX__)portal=installYandexPreview(!won(level(),s.moves),()=>{
+  if(__INKFOLD_YANDEX__)portal=installYandexPreview(!won(level(),moves()),()=>{
     sound.silence();
     motion.cancel();
   });

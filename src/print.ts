@@ -86,11 +86,33 @@ export function workshopMotion(sheet: HTMLElement) {
           {opacity:.32}, {opacity:1}
         ], 125, 55+Math.floor(index/n)*210/n);
       }
+      if (success) {
+        // One short illustration in the visible panorama. No ambient render loop.
+        const scene=document.body.dataset.edition;
+        if(scene==='0')run(document.querySelector('.streetcar'),[
+          {transform:'translateX(-42px)'},{transform:'translateX(0)'}
+        ],860,200);
+        if(scene==='1')run(document.querySelector('.petals'),[
+          {transform:'none'},{transform:'skewX(8deg)',offset:.3},{transform:'skewX(-3deg)',offset:.68},{transform:'none'}
+        ],670,215);
+        if(scene==='2')document.querySelectorAll('.glints use').forEach((star,i)=>
+          run(star,[{opacity:1},{opacity:.12},{opacity:1}],415,195+i*100));
+      }
       if (success) run(document.getElementById('stamp'), [
         {transform:'rotate(-12deg) scale(1.32)', opacity:0},
         {transform:'rotate(-5deg) scale(.94)', opacity:1, offset:.65},
         {transform:'rotate(-5deg)'}
       ], 195, 245);
+    },
+    compare() {
+      cancel();
+      const [target,proof]=document.querySelectorAll('#enlarged .grid');
+      run(target,[{transform:'translateX(-6px)',opacity:.65},{transform:'none',opacity:1}],175);
+      run(proof,[{transform:'translateX(6px)',opacity:.65},{transform:'none',opacity:1}],175);
+    },
+    layer(proof:HTMLElement,back:boolean){
+      cancel();
+      run(proof,[{transform:'translateY('+(back?'-':'')+'4px)',opacity:.6},{transform:'none',opacity:1}],140);
     },
     undo() {
       cancel();

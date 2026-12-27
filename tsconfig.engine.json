@@ -13,6 +13,7 @@
     "src/save.ts", "src/preview.ts",
     "src/sound.ts",
     "src/guidance.ts",
-    "src/solver.ts"
+    "src/solver.ts",
+    "src/restoration.ts", "src/studio.ts"
   ]
 }

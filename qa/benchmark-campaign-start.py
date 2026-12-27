@@ -68,7 +68,7 @@ def host(files):
         finally:server.shutdown();thread.join(5)
 
 
-def sample(browser,origin,rate):
+def sample(browser,origin,rate,measure_heap=False):
     outside=[];errors=[];bad_http=[]
     context=browser.new_context(viewport={"width":390,"height":840},service_workers="block",reduced_motion="reduce")
     try:
@@ -92,6 +92,11 @@ def sample(browser,origin,rate):
           }))})""")
         assert timings["js"] and not outside and not errors and not bad_http,(outside,errors,bad_http)
         assert page.locator("#press").is_enabled()
+        if measure_heap:
+            # Only after readiness, outside the first-input interval.
+            cdp.send("Emulation.setCPUThrottlingRate",{"rate":1})
+            cdp.send("HeapProfiler.collectGarbage")
+            timings["jsHeapUsedBytes"]=cdp.send("Runtime.getHeapUsage")["usedSize"]
         return timings
     finally:context.close()
 
@@ -168,30 +173,35 @@ def main():
     parser.add_argument("--report",type=Path,required=True)
     parser.add_argument("--pairs",type=int,default=10)
     parser.add_argument("--cpu",type=float,default=4)
+    parser.add_argument("--chromium",type=Path,help="Use this Chromium executable instead of Edge.")
+    parser.add_argument("--heap",action="store_true",help="Also record V8 used heap after GC, after each startup.")
     args=parser.parse_args()
     assert 3<=args.pairs<=30 and 1<=args.cpu<=10
     buildings={label:read_files(getattr(args,label)) for label in ("baseline","candidate")}
     summaries={label:measure_sizes(files) for label,files in buildings.items()}
     with host(buildings['baseline']) as before,host(buildings['candidate']) as after,sync_playwright() as p:
         origins={"baseline":before,"candidate":after}
-        browser=p.chromium.launch(channel="msedge",headless=True,args=[
+        binary={"executable_path":str(args.chromium)} if args.chromium else {"channel":"msedge"}
+        browser=p.chromium.launch(**binary,headless=True,args=[
             "--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run",
             "--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
         observed={"baseline":[],"candidate":[]}
         try:
             # Discard one warm-up per build. Each measured pair alternates first build.
-            for label in origins:sample(browser,origins[label],args.cpu)
+            for label in origins:sample(browser,origins[label],args.cpu,args.heap)
             for index in range(args.pairs):
                 order=("baseline","candidate") if index%2==0 else ("candidate","baseline")
                 for label in order:
-                    observed[label].append(sample(browser,origins[label],args.cpu))
+                    observed[label].append(sample(browser,origins[label],args.cpu,args.heap))
             receipt={"browser":browser.version,"cpu_rate":args.cpu,"pair_count":args.pairs,
-                     "scope":"Edge on one machine, loopback gzip, fresh guest contexts; no physical-device or WAN conclusions",
+                     "scope":("Chromium" if args.chromium else "Edge")+" on one machine, loopback gzip, fresh guest contexts; no physical-device or WAN conclusions",
                      "first_input_definition":"navigation start to first MutationObserver callback that sees an app plate and enabled Press; not click-response or paint latency",
                      "first_input_samples":observed,
                      "first_input_median_ms":{label:median(x["firstInputMs"] for x in runs) for label,runs in observed.items()},
                      "assets":summaries,
                      "upgrade_and_offline":upgrade_and_offline(browser,before,buildings["candidate"])}
+            if args.heap:
+                receipt["js_heap_used_median_bytes"]={label:median(x["jsHeapUsedBytes"] for x in runs) for label,runs in observed.items()}
         finally:browser.close()
     args.report.write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(receipt["first_input_median_ms"],sort_keys=True))

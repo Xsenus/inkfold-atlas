@@ -8,19 +8,28 @@ function fixture() {
   const contexts = [], played = [], active = new Set();
   globalThis.AudioContext = class {
     state = 'running';
+    currentTime = 1;
     constructor() { contexts.push(this); }
     async resume() {}
     async close() { this.state = 'closed'; }
     createBuffer(channels, length, sampleRate) {
-      const data = new Float32Array(length);
-      return {channels, sampleRate, getChannelData: () => data};
+      const data = Array.from({length: channels}, () => new Float32Array(length));
+      return {channels, length, sampleRate, getChannelData: i => data[i]};
+    }
+    createGain() {
+      const gain = {
+        setValueAtTime(v) { this.value = v; },
+        linearRampToValueAtTime(v) { this.value = v; },
+        cancelScheduledValues() {}
+      };
+      return {gain, connect() {}, disconnect() {}};
     }
     createBufferSource() {
       return {
         connect() { active.add(this); },
         disconnect() { active.delete(this); },
-        start() { played.push(this.buffer); },
-        stop() { this.stopped = true; }
+        start(time) { this.time = time; played.push(this.buffer); },
+        stop(time) { this.end = time; }
       };
     }
   };
@@ -52,6 +61,103 @@ test('gestures have bounded non-silent mono samples and reuse a small cache', as
     assert.ok(Math.abs(pcm[0]) < .001 && Math.abs(pcm.at(-1)) < .001);
   }
   assert.ok(bytes < 300 * 1024);
+});
+
+test('ink-specific sounds, comparison and archive occupy a bounded, reusable cache', async () => {
+  const {sound, played} = fixture();
+  const playAll = async () => {
+    for (const cue of ['select', 'rotate', 'press', 'win']) {
+      for (const ink of ['B', 'O', 'K']) await sound.play(cue, ink);
+    }
+    for (const cue of ['undo','hint','toggle','compare','shelve','restore','page','page','page'])
+      await sound.play(cue);
+  };
+  await playAll();
+  const unique = new Set(played);
+  assert.equal(unique.size, 21);
+  assert.ok(played.reduce((bytes, b) => bytes + b.length * 4, 0) < 640 * 1024);
+  for (const b of unique) {
+    const pcm = b.getChannelData(0);
+    assert.ok(pcm.every(v => Math.abs(v) <= .29));
+    assert.ok(pcm.some(v => Math.abs(v) > .04));
+    assert.ok(Math.abs(pcm[0]) < .001 && Math.abs(pcm.at(-1)) < .001);
+  }
+  // Compare isolated resonances after the noisy attack, not random friction.
+  for (const [cue, ms] of [48, 112, 185, 185].entries()) {
+    const timbres = played.slice(3*cue, 3*cue+3).map(b => b.getChannelData(0).slice(ms*24, ms*24+30).join());
+    assert.equal(new Set(timbres).size, 3);
+  }
+  await playAll();
+  assert.equal(played.length, 42);
+  assert.ok(played.every(b => unique.has(b)));
+});
+
+test('ambience requires opt-in and a permitted gesture; changing rooms retires both sources', async () => {
+  const {sound, settings, contexts, played, active} = fixture();
+  const roomSources = () => [...active].filter(s => s.buffer.sampleRate === 16000);
+  sound.setAmbience(false, 0);
+  await sound.play('toggle');
+  assert.equal(played.length, 1);
+  sound.silence();
+  settings.blocked = true;
+  sound.setAmbience(true, 0);
+  await sound.play('toggle');
+  assert.equal(contexts.length, 1);
+  settings.blocked = false;
+  for (const room of [0, 1, 2]) {
+    await sound.play('page');
+    const [wind, accent] = roomSources();
+    assert.equal(roomSources().length, 2);
+    assert.ok(wind.loop && !accent.loop);
+    assert.equal(accent.buffer.channels, 2);
+    assert.ok(accent.time > contexts.at(-1).currentTime);
+    for (const pcm of [wind.buffer.getChannelData(0), accent.buffer.getChannelData(0), accent.buffer.getChannelData(1)]) {
+      assert.ok(pcm.every(v => Math.abs(v) < .05));
+      const power = pcm.reduce((sum, v) => sum + v*v, 0) / pcm.length;
+      assert.ok(power > .0000001 && power < .000225);
+    }
+    sound.setAmbience(true, room);
+    await sound.play('hint');
+    assert.deepEqual(roomSources(), [wind, accent]);
+    accent.onended();
+    const later = roomSources()[1];
+    assert.notEqual(later.buffer, accent.buffer);
+    assert.ok(later.time >= contexts.at(-1).currentTime + 2.8);
+    const late = later.onended;
+    sound.setAmbience(room < 2, room + 1);
+    assert.equal(wind.end, later.end);
+    assert.ok(wind.end > contexts.at(-1).currentTime);
+    wind.onended();
+    late();
+    assert.deepEqual(roomSources(), []);
+  }
+  await sound.play('toggle');
+  assert.deepEqual(roomSources(), []);
+  assert.equal(contexts.at(-1).state, 'running');
+});
+
+test('pause and mute cancel idle work, scheduled events and future ambience', async () => {
+  const {sound, played, active, contexts} = fixture();
+  const idle = [], cancelled = [];
+  window.requestIdleCallback = fn => idle.push(fn);
+  window.cancelIdleCallback = id => cancelled.push(id);
+  sound.setAmbience(true, 1);
+  await sound.play('toggle');
+  assert.equal(played.length, 2);
+  window.dispatchEvent(new Event('xsen-channel-pause'));
+  assert.deepEqual(cancelled, [1]);
+  idle[0]();
+  assert.equal(played.length, 2);
+  assert.equal(active.size, 0);
+  await sound.play('select');
+  idle[1]();
+  assert.equal(played.length, 5);
+  const late = [...active].find(s => s.buffer.channels === 2).onended;
+  sound.silence();
+  late();
+  assert.equal(idle.length, 2);
+  assert.equal(active.size, 0);
+  assert.ok(contexts.every(c => c.state === 'closed'));
 });
 
 test('overlapping presses are bounded, and mute disconnects all sources', async () => {

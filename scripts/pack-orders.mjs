@@ -1,4 +1,6 @@
 import ts from 'typescript';
+import {deflateRawSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
 
 const orderModule=/(?:^|\/)src\/(?:levels|orders-[a-z0-9-]+)\.ts$/;
 const orderKeys=['id','revision','title','brief','note','target','plates'];
@@ -50,7 +52,7 @@ function literal(node){
   throw Error('campaign expression is not an authored literal');
 }
 
-export function packOrderModule(code,id){
+export function packOrderModule(code,id,collect){
   if(!orderModule.test(id.replaceAll('\\','/')))return null;
   const file=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true);
   if(file.parseDiagnostics.length)throw Error('cannot parse campaign source: '+id);
@@ -63,7 +65,8 @@ export function packOrderModule(code,id){
   let packed=[], replacement=[];
   function flush(){
     if(!packed.length)return;
-    replacement.push('...decodeOrders('+JSON.stringify(JSON.stringify(packed))+')');
+    const payload=collect?{rows:packed.map(collect)}:packed;
+    replacement.push('...decodeOrders('+JSON.stringify(JSON.stringify(payload))+')');
     packed=[];
   }
   for(const node of items){
@@ -79,6 +82,43 @@ export function packOrderModule(code,id){
   return {code:"import {decodeOrders} from './decode-orders.js';\n"+rewritten,map:null};
 }
 
+const license=readFileSync(new URL('../LICENSE',import.meta.resolve('fflate')),'utf8');
+const compress=data=>deflateRawSync(JSON.stringify(data),{level:9}).toString('base64');
+
 export function compactCampaign(){
-  return {name:'inkfold-compact-campaign',apply:'build',enforce:'pre',transform:packOrderModule};
+  return {
+    name:'inkfold-compact-campaign',apply:'build',enforce:'pre',
+    transform(code,id){
+      // Keep strings in Rollup's module metadata until chunk assembly. The
+      // result depends on the included modules, never transform completion order.
+      const text=[];
+      const result=packOrderModule(code,id,([id,rev,title,brief,note,n,target,plates,...migration])=>{
+        text.push([id,title,brief,note,plates.map(p=>p[1])]);
+        return [id,rev,n,target,plates.map(([id,,...parts])=>[id,...parts]),...migration];
+      });
+      if(result)return {...result,meta:{inkfold:text}};
+    },
+    renderChunk(code,chunk){
+      const text=Object.keys(chunk.modules).flatMap(id=>this.getModuleInfo(id).meta.inkfold??[]);
+      if(!text.length)return;
+      text.sort((a,b)=>a[0]===b[0]?0:a[0]<b[0]?-1:1);
+      text.forEach(([id],i)=>{
+        if(id!=='IA-'+String(i+1).padStart(4,'0'))throw Error('Invalid text index '+id);
+      });
+      // Only copy is lazy. IDs, shapes and moves still pass through the normal
+      // campaign validator before the first press. No extra assets or imports.
+      const copy=text.map(([,title,brief,note,plates])=>[title,brief,note,...plates]);
+      const data={first:copy.slice(0,8),size:256,pages:[]};
+      for(let i=data.first.length;i<copy.length;i+=data.size){
+        data.pages.push(compress(copy.slice(i,i+data.size)));
+      }
+      return {code:'const __INKFOLD_TEXT__='+JSON.stringify(data)+';\n'+code,map:null};
+    },
+    // Include the upstream MIT notice after minification, also in offline clients.
+    generateBundle(_options,bundle){
+      for(const file of Object.values(bundle)){
+        if(file.type==='chunk')file.code+='\n/*! fflate 0.8.2\n'+license+'\n*/\n';
+      }
+    }
+  };
 }

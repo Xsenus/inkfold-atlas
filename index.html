@@ -9,7 +9,7 @@
 </head>
 <body><main>
   <nav class="shortcuts" aria-label="Быстрый переход">
-    <a href="#workspace">К печатному станку</a><a href="#album-title">К альбому заказов</a>
+    <a href="#workspace">К печатному станку</a><a id="album-shortcut" href="#album-title">К альбому заказов</a>
   </nav>
   <header class="mast">
     <div class="imprint">
@@ -21,16 +21,23 @@
       <h1>Атлас <em>оттисков</em></h1>
     </div>
     <div class="toggles" role="group" aria-label="Настройки игры">
+      <button id="studio-open" aria-haspopup="dialog" title="Реставрация">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 13-3-3 8-8q3-2 3 1Zm-3-3C5 9 8 17 2 17q10 5 12-4M3 6h5M5.5 3.5v5"/></svg>
+        <span>Реставрация</span></button>
       <button id="pattern" aria-pressed="true" title="Узоры на краске">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11 11 3M3 17 17 3M7 21 21 7M13 21 21 13"/></svg>
         <span>Узоры</span></button>
       <button id="sound" aria-pressed="false" title="Звуки мастерской">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="sound-on" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path class="sound-off" d="m17 10 5 5m-5 0 5-5"/></svg>
         <span>Звук</span></button>
+      <button id="ambience" aria-pressed="false" disabled aria-label="Звуки окружения" title="Сначала включите звук">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2-4M4 16h9a3 3 0 1 1-3 3"/></svg>
+        <span>Окружение</span></button>
     </div>
   </header>
   <section class="order" aria-labelledby="title">
     <div class="commission">
+      <button id="back-to-order" hidden>← К заказу</button>
       <p class="kicker"><span id="issue"></span><span id="series"></span></p>
       <h2 id="title"></h2><p id="brief" class="brief"></p>
     </div>
@@ -58,6 +65,7 @@
           <path fill="currentColor" d="M4 24h71v3H4zM-1-2h82v3H-1z"/>
         </g>
       </defs>
+      <g class="scene town">
       <circle cx="311" cy="74" r="60" fill="var(--sun)"/>
       <circle cx="311" cy="74" r="60" fill="url(#shading)" opacity=".17"/>
       <g stroke="var(--paper)" stroke-width="3"><path d="M229 69h64m-76 6h72m58-23h45m-38 6h44"/></g>
@@ -80,12 +88,89 @@
         <path fill="url(#masonry)" d="M121 126h285v7H121Z"/>
         <path stroke="var(--paper)" stroke-width="2" d="M117 126h286"/>
         <path stroke="currentColor" stroke-width="1.5" fill="none" d="M243 76q64 8 135 0m-24-4v49m-97-49v49"/>
-        <use href="#tram" x="267" y="94"/>
+        <use class="streetcar" href="#tram" x="267" y="94"/>
         <use href="#tree" x="94" y="145"/><use href="#tree" transform="translate(65 143) scale(.6)"/>
         <use href="#tree" transform="translate(405 154) scale(1.45)"/>
         <use href="#tree" transform="translate(447 151) scale(1.18)"/>
         <path d="M382 143q38-16 75-3l15 24h-90Z"/>
         <path d="M0 161h479v3H0zm46-5h37v2H46zm111-4h42v2h-42zm-20 5h37v2h-37zm95-1h34v2h-34zm89-3h45v2h-45zm22 4h35v2h-35z"/>
+      </g>
+      </g>
+      <g class="scene garden" fill="currentColor">
+        <defs>
+          <g id="leaf">
+            <path d="M0 0Q-39-10-13-52 19-21 0 0"/>
+            <path d="M0 0-11-44M-5-19l-10-6M-7-26l4-9" stroke="var(--paper)" stroke-width="1.35" fill="none"/>
+          </g>
+          <g id="flower">
+            <path fill="var(--sun)" d="M0 0Q-21-21 0-23 20-21 0 0Q18-24 23-6 27 13 0 0Q28 5 15 19-2 28 0 0Q2 28-15 19-28 4 0 0Q-29 13-23-6-18-22 0 0"/>
+            <circle r="6"/>
+            <circle r="3" fill="var(--paper)"/>
+          </g>
+          <g id="palm">
+            <path d="M0 0Q-5-34 2-61M2-60Q-5-83-26-72M2-60Q27-86 32-65M2-60Q28-64 24-40M2-60Q-16-69-27-46M2-60 3-88" fill="none" stroke="currentColor" stroke-width="4"/>
+            <path d="M2-59Q-18-86-32-70-25-89 2-67 6-82-2-96 13-91 7-70 25-90 39-61 21-78 7-59 30-67 28-34 18-60 2-55-17-61-34-41-26-71 2-59Z"/>
+          </g>
+          <path id="light" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z"/>
+        </defs>
+        <circle cx="188" cy="68" r="56" fill="var(--sun)"/>
+        <path stroke="var(--paper)" stroke-width="3" d="M100 51h74M113 58h51M197 41h74M204 34h45"/>
+        <path fill="var(--far)" d="M19 149Q115 80 198 114T371 85Q420 56 469 111V164H30Z"/>
+        <path fill="url(#shading)" d="M54 120Q112 82 179 131T366 80Q429 38 464 95V164H54Z"/>
+        <use href="#bird" x="70" y="64"/><use href="#bird" transform="translate(104 52) scale(.72)"/>
+        <use href="#tree" transform="translate(403 140) scale(1.94)"/>
+        <use href="#tree" transform="translate(426 137) scale(1.48)"/>
+        <path stroke="currentColor" stroke-width="3" fill="var(--paper)" d="M119 150V95l29-28h45v-7h16q6-36 49-41V9h26v10q43 5 49 41h14v7h45l20 28v55Z"/>
+        <path fill="var(--far)" d="M123 98h284v49H123ZM212 60q10-38 59-38-20 13-18 38Zm59-38q21 15 19 38h39q-9-34-58-38"/>
+        <path fill="url(#shading)" d="M132 90l20-20h41v20zm214-20h43l16 20h-59z"/>
+        <g stroke="currentColor" stroke-width="2.6" fill="none">
+          <path d="M235 59q6-30 30-40M306 59q-5-30-30-40M270 19v41m-20-1q3-23 17-40m25 40q-3-23-19-40M192 59h155v92H192zM185 65h169M117 94h297m-292 21h289M119 135h292M208 60v90m21-90v90m83-90v90m20-90v90M152 69v81m18-81v81m200-81v81m18-81v81"/>
+          <path d="M259 19V8h24v11M272 8V1M215 43h111M270 59l-40 29h81z"/>
+        </g>
+        <use href="#palm" transform="translate(163 152) scale(.68)"/>
+        <use href="#palm" transform="translate(361 152) scale(.78)"/>
+        <path d="M106 144h316v12H106zm134 0v-25a31 31 0 0 1 62 0v25Z"/>
+        <path fill="var(--paper)" d="M248 144v-25a23 23 0 0 1 46 0v25Z"/>
+        <path d="M270 95h3v50h-3zM247 118h48v3h-48zM236 157h70v3h-70z"/>
+        <path d="M6 163Q60 138 102 145L129 156Q158 130 232 163ZM309 163q43-43 79-24 40-36 84 24Z"/>
+        <g class="petals">
+          <use href="#leaf" transform="translate(91 154) rotate(-45) scale(1.3)"/>
+          <use href="#leaf" transform="translate(100 157) rotate(30) scale(1.56)"/>
+          <use href="#leaf" transform="translate(98 146) rotate(77)"/>
+          <use href="#flower" transform="translate(79 101) scale(.85)"/>
+          <use href="#flower" transform="translate(137 134) scale(.56)"/>
+          <use href="#leaf" transform="translate(423 149) rotate(54) scale(1.24)"/>
+          <use href="#flower" transform="translate(403 130) scale(.77)"/>
+          <use href="#flower" transform="translate(450 143) scale(.46)"/>
+        </g>
+        <path d="M0 161h472v3H0z"/>
+      </g>
+      <g class="scene stars" fill="currentColor">
+        <path d="M41 163Q121 87 163 94A124 108 0 0 1 350 25Q454 54 472 164Z"/>
+        <path fill="url(#shading)" d="M21 138q42-57 70-47 27-42 95-58l-80 129H21Z"/>
+        <path fill="var(--sun)" d="M263 21a38 38 0 1 0 27 38q-47 14-27-38"/>
+        <g fill="var(--paper)">
+          <g class="glints"><use href="#light" x="190" y="65"/><use href="#light" x="306" y="34"/><use href="#light" x="422" y="87"/></g>
+          <path d="M178 85h3v3h-3zM202 47h3v3h-3zM272 15h3v3h-3zM283 77h3v3h-3zM386 59h3v3h-3zM370 47h3v3h-3zM413 109h4v4h-4z"/>
+          <path d="M297 55 337 31 302 56Z"/>
+          <circle cx="298" cy="56" r="2"/>
+        </g>
+        <path fill="var(--far)" d="m67 139 64-40 14 9 49-28 35 28 15-5 25 18 32-24 41 17 44-42 76 66v24H67Z"/>
+        <path fill="var(--paper)" d="m166 96 28-16 25 20-20-7-8 4-5-6Zm184 10 36-34 28 24-26-10-9 9-3-5Z"/>
+        <path d="m9 162 82-56 23 9 28-8 40 14 63-9 23 9 49-16 36 17 57-23 62 64Z"/>
+        <g fill="var(--paper)" stroke="currentColor" stroke-width="3">
+          <path d="M252 144V99a54 54 0 0 1 108 0v45Z"/>
+          <path d="M298 60 269 35l9-11 37 19zM264 35l14-17 7 5-15 18Z"/>
+          <path d="M293 95q-8-34 23-48 29 9 27 48Z" fill="var(--far)"/>
+          <path d="M247 97h118v8H247zm7 11h105v35H254Z"/>
+        </g>
+        <path fill="url(#shading)" d="M264 95q0-44 45-49-25 19-21 49zm-10 15h103v33H254Z"/>
+        <path d="M303 57q28 7 28 36h-21q1-18-16-23ZM261 114h91v18h-91zm-33 29h155v8H228Z"/>
+        <path fill="var(--sun)" d="M267 117h9v12h-9zm15 0h9v12h-9zm15 0h9v12h-9zm15 0h9v12h-9zm15 0h9v12h-9zm15 0h7v12h-7z"/>
+        <use href="#tree" transform="translate(170 149) scale(1.03)"/><use href="#tree" transform="translate(144 152) scale(1.26)"/>
+        <use href="#tree" transform="translate(397 151) scale(1.11)"/><use href="#tree" transform="translate(428 156) scale(.8)"/>
+        <path stroke="var(--far)" stroke-width="2" fill="none" d="M122 149q41-23 111-9M191 148q40-11 76 8m76-3q45-18 92 0"/>
+        <path d="M0 161h472v3H0Z"/>
       </g>
     </svg>
   </section>
@@ -117,16 +202,38 @@
       </div>
       <div class="aux">
         <button id="compare">Сравнить листы</button>
+        <button id="redo" hidden>Вернуть слой</button>
         <button id="restart" hidden>С начала</button>
-        <a href="#album-title">К альбому ↓</a>
+        <a href="#album-title" id="to-album">К альбому ↓</a>
+        <button id="to-studio">Все реставрации</button>
       </div>
     </div>
   </section>
   <dialog id="proof" aria-labelledby="proof-title">
     <div class="caption"><h2 id="proof-title">Сравнение</h2>
       <button id="close-proof" autofocus>К станку</button></div>
-    <p id="differences"></p>
+    <div class="proof-tools"><p id="differences"></p>
+      <button id="zoom" aria-pressed="false" aria-label="Увеличить листы" title="Увеличить листы">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="more" d="M10 7v6"/></svg>
+      </button>
+    </div>
     <div id="enlarged"></div>
+    <div id="sequence" hidden>
+      <p id="layer-description" aria-live="polite"></p>
+      <div id="layers" role="group" aria-label="Показать лист после выбранного слоя"></div>
+    </div>
+  </dialog>
+  <dialog id="studio" aria-labelledby="studio-title" aria-describedby="studio-info">
+    <div class="caption"><h2 id="studio-title">Реставрация</h2><button id="close-studio" autofocus>Закрыть</button></div>
+    <p id="studio-info">Восстановите рисунок поверх старой краски. Основа неснимаемая. Запас новых слоёв ограничен.</p>
+    <div class="studio-nav">
+      <button id="studio-prev" aria-label="Предыдущая глава">←</button>
+      <h3 id="studio-chapter" aria-live="polite"></h3>
+      <button id="studio-next" aria-label="Следующая глава">→</button>
+    </div>
+    <div id="studio-list" class="chapter-orders"></div>
+    <p id="studio-progress"></p>
+    <p class="studio-help">Заказ остаётся на станке. Попытки хранятся в этой вкладке, а победы сохраняются на устройстве.</p>
   </dialog>
   <dialog id="switch-order" aria-labelledby="switch-title">
     <h2 id="switch-title">Перейти к другому заказу?</h2>
@@ -134,7 +241,7 @@
     <div class="actions"><button id="stay" autofocus>Остаться</button><button id="leave" class="primary">Перейти</button></div>
   </dialog>
   <p id="warning" role="status"></p>
-  <div class="draft-offers"><button type="button" id="draft-open" hidden>Восстановить черновик</button><button type="button" id="draft-backup-open" hidden>Резервные черновики</button><p id="draft-status" role="status"></p></div>
+  <div class="draft-offers" id="draft-offers"><button type="button" id="draft-open" hidden>Восстановить черновик</button><button type="button" id="draft-backup-open" hidden>Резервные черновики</button><p id="draft-status" role="status"></p></div>
 <dialog id="draft-dialog" class="draft-dialog" aria-labelledby="draft-title">
   <h2 id="draft-title">Восстановление черновика</h2>
   <p>Это незаконченный отпечаток, не принятый заказ. Если на рабочем листе есть другой черновик, он останется в архиве.</p>
@@ -144,7 +251,7 @@
   <p id="draft-detail" role="status"></p><p id="draft-error" role="status"></p>
   <div class="actions"><button type="button" id="draft-cancel">Отмена</button><button type="button" class="primary" id="draft-apply" disabled>Восстановить выбранный черновик</button></div>
 </dialog>
-  <section class="archive"><div class="album-head"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><span id="total"></span></div>
+  <section class="archive" id="archive"><div class="album-head"><h2 id="album-title" tabindex="-1">Альбом заказов</h2><span id="total"></span></div>
     <progress id="progress" aria-label="Принятые заказы"></progress>
     <nav id="album" aria-label="Альбом заказов"></nav></section>
   <footer><span id="series-footer"></span> · Атлас оттисков</footer>
