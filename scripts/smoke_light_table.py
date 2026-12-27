@@ -64,13 +64,32 @@ def check(browser, width, args):
     before=snapshot()
     description=find('#sheet .grid').first.get_attribute('aria-label')
     details=find('#light-cells')
+    live=find('#light-live')
+    # The very first preview must update an existing, exposed live region.
+    # A snapshot taken only after clicking would also pass for a hidden one.
+    client=page.context.new_cdp_session(page)
+    client.send('Accessibility.enable')
+    root=client.send('DOM.getDocument')['root']['nodeId']
+    node=client.send('DOM.querySelector',{'nodeId':root,'selector':'#light-live'})['nodeId']
+
+    def status_id():
+        tree=client.send('Accessibility.getPartialAXTree',{'nodeId':node,'fetchRelatives':False})
+        status=tree['nodes'][0]
+        assert not status['ignored'] and status['role']['value']=='status',status
+        props={p['name']:p['value'].get('value') for p in status['properties']}
+        assert props.get('live')=='polite' and props.get('atomic'),props
+        return status['nodeId']
+
+    existing=status_id()
+    expect(details).to_be_empty()
     play('light-switch')
+    assert status_id()==existing
     expect(details).to_contain_text('Бумага будет закрашена — строка 2, столбец 2.')
     expect(find('#sheet .grid').first).to_have_attribute('aria-label',description)
     expect(report).to_have_attribute('data-outcome','blocked')
     expect(report).to_contain_text('Ряд 2, столбец 2')
     expect(find('.test-ink[data-change=stain]')).to_have_count(1)
-    assert 'Бумага будет закрашена' in report.aria_snapshot()
+    assert 'Бумага будет закрашена' in live.aria_snapshot()
     view('paper','.bench')
     play('rotate','rotate','rotate')
     expect(report).to_have_attribute('data-outcome','final')
@@ -80,6 +99,8 @@ def check(browser, width, args):
     expect(report).to_be_hidden()
     expect(find('.test-ink')).to_have_count(0)
     expect(details).to_be_empty()
+    assert status_id()==existing
+    client.detach()
     play('album-IA-0002','p-square','light-switch')
     expect(report).to_have_attribute('data-outcome','blocked')
     expect(report).to_contain_text('отмена')
@@ -87,7 +108,7 @@ def check(browser, width, args):
     expect(report).to_have_attribute('data-outcome','open')
     expect(find('.test-ink[data-change=cover]')).to_have_count(1)
     expect(details).to_contain_text('Исправятся — строка 1, столбец 2; строка 3, столбец 2.')
-    assert 'Нужно будет перекрыть — строка 2, столбец 2.' in report.aria_snapshot()
+    assert 'Нужно будет перекрыть — строка 2, столбец 2.' in live.aria_snapshot()
     before=snapshot()
     roller=find('#roll-handle')
     roller.press('ArrowDown')

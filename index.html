@@ -382,15 +382,17 @@
         <figure class="ticket"><div class="paper-sheet" id="target" title="Нажмите на клетку, чтобы подобрать пластину"></div><figcaption><button id="lens-open" aria-label="Образец заказа. Подобрать пластину по клетке" aria-haspopup="dialog" title="Подобрать пластину по клетке">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Образец заказа</button></figcaption></figure>
         <figure><div class="paper-sheet" id="sheet"></div><figcaption>
-          <button id="light-switch" aria-pressed="false" aria-controls="sheet light-report"
+          <button id="light-switch" aria-pressed="false" aria-controls="sheet light-live"
             title="Ваш оттиск. Посмотреть следующий слой без печати" aria-label="На просвет. Показать будущий оттиск без печати">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 26"><path d="M9 17C9 14 5 13 5 9A7 7 0 0 1 19 9C19 13 15 14 15 17ZM8 20H16M10 23H14"/><path d="M9 8L12 12L15 8M12 12V16M1 4L3 5M21 5L23 4M1 14L3 13M21 13L23 14"/></svg>
             На просвет
           </button>
         </figcaption></figure>
       </div>
-      <div id="light-report" role="status" aria-atomic="true" hidden>
-        <span id="light-count"></span> <span id="light-note"></span>
+      <div id="light-live" role="status" aria-live="polite" aria-atomic="true">
+        <div id="light-report" hidden>
+          <span id="light-count"></span> <span id="light-note"></span>
+        </div>
         <span id="light-cells" class="album-sr"></span>
       </div>
       <p id="inspect"></p>
