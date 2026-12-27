@@ -33,13 +33,15 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
     warning='Открытая задача может не восстановиться после перезагрузки.';
   }
 
+  const completed=new Set<number>();
   function optionName(i:number){
     const p=game.puzzles[i],best=game.best(i);
+    if(best!==null)completed.add(i);
     return (best===null?'':best===p.minimum?'★ ':'✓ ')+(i+1)+' · '+p.level.title;
   }
   function updateScore(){
-    text('score','Собрано '+game.count()+' из '+game.puzzles.length);
     list.options[game.index].textContent=optionName(game.index);
+    text('score','Собрано '+completed.size+' из '+game.puzzles.length);
   }
   function draw(previous?:readonly number[],back=false){
     const p=game.puzzle,board=game.board,n=p.level.target.length;
@@ -54,9 +56,12 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
     el('sheet').replaceChildren(sheet);
     if(previous)motion.layer(sheet,back);
     const whole=p.section?board[0]:0;
-    const parts=wheels(p);
+    const parts=wheels(p),solved=game.solved;
     parts.forEach((plate,i)=>{
       const dial=dials[i];
+      dial.classList.remove('clock-tip');
+      dial.disabled=solved;
+      if(previous&&previous[i]===board[i])return;
       const turn=plate?plate.turns[board[i]]:whole;
       const label=plate?.title??'Весь лист';
       let icon:SVGSVGElement|HTMLSpanElement;
@@ -83,9 +88,7 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
       dial.replaceChildren(ring,desc);
       dial.setAttribute('aria-label','Колесо '+(i+1)+'. '+label+', '+turn*90+'°'+
         (plate?', '+inks[plate.ink].label:'')+(linked?'. Повернёт назад колесо '+(i+2):''));
-      dial.classList.remove('clock-tip');
-      dial.disabled=game.solved;
-      if(previous&&previous[i]!==board[i]){
+      if(previous){
         const from=plate?plate.turns[previous[i]]:previous[i];
         const delta=(turn-from+4)%4;
         // Backward travel through a two-stop escapement is still half a turn.
@@ -106,17 +109,17 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
     text('steps','Ходы '+game.moves);
     text('min','Минимум '+p.minimum);
     text('best','Рекорд '+(best??'—'));
-    text('live',game.solved?(game.moves===p.minimum?'★ Точно в минимум!':'Оттиск готов!'):
+    text('live',solved?(game.moves===p.minimum?'★ Точно в минимум!':'Оттиск готов!'):
       'Не совпало клеток — '+wrong+'. Ищите уголки на оттиске.');
     btn('undo').disabled=!game.canUndo;
     btn('redo').disabled=!game.canRedo;
     btn('reset').disabled=!game.canUndo&&!game.canRedo;
-    btn('hint').hidden=game.solved;
-    btn('next').hidden=!game.solved;
+    btn('hint').hidden=solved;
+    btn('next').hidden=!solved;
     text('next',game.index===game.puzzles.length-1?'К началу':'Дальше →');
-    dialog.classList.toggle('clock-done',game.solved);
-    if(game.solved){
-      updateScore();
+    dialog.classList.toggle('clock-done',solved);
+    if(!previous||solved)updateScore();
+    if(solved){
       if(previous){
         motion.illuminate(sheet);
         btn('next').focus();
@@ -133,7 +136,7 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
     const ink=wheels(game.puzzle)[i]?.ink??'B';
     void sound.play(game.solved?'win':'detent',ink);
   }
-  function select(i:number){
+  function select(i:number,keepPicker=false){
     if(!dialog.open||!game.select(i))return;
     motion.cancel();
     const p=game.puzzle;
@@ -165,11 +168,12 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
     draw();
     motion.unfold(dials);
     dialog.scrollTop=0;
-    el('title').focus({preventScroll:true});
+    // A closed native picker fires change on every arrow press.
+    if(!keepPicker)el('title').focus({preventScroll:true});
   }
-  function navigate(i:number){
+  function navigate(i:number,keepPicker=false){
     if(!ready())return;
-    select(i);
+    select(i,keepPicker);
     void sound.play('page');
   }
   function rewind(undo:boolean){
@@ -180,7 +184,7 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
     if(!game.solved&&btn(undo?'undo':'redo').disabled)btn(undo?'redo':'undo').focus();
     void sound.play(undo?'undo':game.solved?'win':'detent');
   }
-  list.onchange=()=>navigate(Number(list.value));
+  list.onchange=()=>navigate(Number(list.value),true);
   btn('forward').onclick=()=>navigate(game.index+1);
   btn('prev').onclick=()=>navigate(game.index-1);
   btn('next').onclick=()=>navigate((game.index+1)%game.puzzles.length);
@@ -206,11 +210,11 @@ export function mountClock(catalog:Campaign,storage:Store,tab:Store,
   function launch(resume=false){
     if(dialog.open||main.inert||document.body.inert||document.querySelector('dialog[open]'))return;
     game??=createClockBook(catalog,storage,tab);
+    completed.clear();
     list.replaceChildren(...game.puzzles.map((_,i)=>new Option(optionName(i),String(i))));
     sync();
     dialog.showModal();
     remember('play');
-    updateScore();
     select(game.index);
     if(!resume)void sound.play('binding');
   }

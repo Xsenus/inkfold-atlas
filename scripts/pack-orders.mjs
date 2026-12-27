@@ -161,10 +161,39 @@ function textPage(rows){
   return [alphabet,deflateRawSync(source,{level:9}).toString('base64')];
 }
 
+// Keep the editable job(...) and plate(...) calls in development. In the
+// distribution, store only their literal arguments. Decode inside restorations()
+// so a fresh campaign never has to inflate the 48 workshop sheets.
+function packRestorations(code,id){
+  const file=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true);
+  if(file.parseDiagnostics.length)throw Error('cannot parse restoration source');
+  const factory=file.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='restorations');
+  const declarations=factory?.body?.statements.flatMap(s=>
+    ts.isVariableStatement(s)?[...s.declarationList.declarations]:[])??[];
+  const array=declarations.find(d=>ts.isIdentifier(d.name)&&d.name.text==='orders')?.initializer;
+  if(!array||!ts.isArrayLiteralExpression(array)||!array.elements.length)
+    throw Error('expected authored restoration jobs');
+  function args(node,name){
+    if(!ts.isCallExpression(node)||!ts.isIdentifier(node.expression)||node.expression.text!==name)
+      throw Error('expected literal '+name+' call in restoration table');
+    return [...node.arguments];
+  }
+  const rows=array.elements.map(node=>{
+    const parts=args(node,'job');
+    if(parts.length<7)throw Error('incomplete restoration job');
+    return [parts.slice(0,6).map(literal),parts.slice(6).map(p=>args(p,'plate').map(literal))];
+  });
+  const expression='decodeWorkshop('+JSON.stringify(textPage(rows))+')'+
+    '.map(([header,plates])=>job(...header,...plates.map(values=>plate(...values))))';
+  const rewritten=code.slice(0,array.getStart(file))+expression+code.slice(array.getEnd());
+  return {code:"import {decodePage as decodeWorkshop} from './decode-orders.js';\n"+rewritten,map:null};
+}
+
 export function compactCampaign(){
   return {
     name:'inkfold-compact-campaign',apply:'build',enforce:'pre',
     transform(code,id){
+      if(id.replaceAll('\\','/').endsWith('/src/restoration.ts'))return packRestorations(code,id);
       // Keep rows in Rollup's module metadata until chunk assembly. The
       // result depends on the included modules, never transform completion order.
       const text=[],blocks=[];

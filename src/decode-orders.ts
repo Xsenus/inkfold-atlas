@@ -24,23 +24,23 @@ function unbase64(encoded:string){
   for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);
   return data;
 }
-function readPage([alphabet,encoded]:TextPage){
+export function decodePage([alphabet,encoded]:TextPage):unknown{
   const raw=inflateSync(unbase64(encoded));
-  if(!alphabet)return JSON.parse(new TextDecoder().decode(raw)) as string[][];
+  if(!alphabet)return JSON.parse(new TextDecoder().decode(raw));
   const utf16=new Uint8Array(raw.length*2);
   for(let i=0;i<raw.length;i++){
     const code=alphabet.charCodeAt(raw[i]);
     utf16[i*2]=code;
     utf16[i*2+1]=code>>>8;
   }
-  return JSON.parse(new TextDecoder('utf-16le').decode(utf16)) as string[][];
+  return JSON.parse(new TextDecoder('utf-16le').decode(utf16));
 }
 function orderText(index:number){
   const {first,size,pages}=__INKFOLD_TEXT__;
   if(index<first.length)return first[index];
   index-=first.length;
   const page=Math.floor(index/size);
-  return (decodedPages[page]??=readPage(pages[page]))[index%size];
+  return (decodedPages[page]??=decodePage(pages[page]) as string[][])[index%size];
 }
 
 // One shared descriptor per field instead of a new closure for each plate.

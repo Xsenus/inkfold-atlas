@@ -110,3 +110,32 @@ test('one order with one pose and a high corner bit can end at an unaligned bit'
   const {fixtureOrders}=await bundle([level]);
   assert.deepEqual(fixtureOrders,[level]);
 });
+
+test('the deferred restoration table preserves every plate, angle, budget and description',async()=>{
+  const entry=normalizePath(fileURLToPath(new URL('../src/restoration.ts',import.meta.url)));
+  const result=await build({configFile:false,publicDir:false,logLevel:'silent',plugins:[compactCampaign()],
+    build:{write:false,lib:{entry,formats:['es']}}});
+  const output=[result].flat().flatMap(build=>build.output);
+  assert.equal(output.length,1);
+  const [chunk]=output;
+  assert.equal(chunk.type,'chunk');
+  assert.deepEqual(chunk.imports,[]);
+  assert.deepEqual(chunk.dynamicImports,[]);
+  const bundled=await import('data:text/javascript;base64,'+Buffer.from(chunk.code).toString('base64'));
+  const {catalog}=await import('../.test-build/levels.js');
+  const source=await import('../.test-build/restoration.js');
+  const before=source.restorations(catalog),after=bundled.restorations(catalog);
+  assert.equal(after.length,48);
+  assert.deepEqual(after,before);
+  after[0].level.plates[0].mask[0]='changed';
+  assert.deepEqual(bundled.restorations(catalog),before);
+  assert.throws(()=>bundled.restorations({get:()=>true}),/collides/);
+});
+
+test('restoration packing rejects expressions rather than serialising or running them',()=>{
+  const pack=entries=>compactCampaign().transform(
+    'export function restorations(){const orders=['+entries+'];return orders}', '/src/restoration.ts');
+  assert.throws(()=>pack('other()'),/expected literal job/);
+  assert.throws(()=>pack('job(1,2,3,4,5,6,plate(unknown()))'),/not an authored literal/);
+  assert.throws(()=>pack('job(1,2,3,4,5,6,...custom)'),/expected literal plate/);
+});

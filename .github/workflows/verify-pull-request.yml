@@ -38,27 +38,43 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - run: node scripts/export-offline.mjs
       - name: Install Playwright for the runner's Chrome
+        id: browser
         run: |
           python3 -m venv "$RUNNER_TEMP/inkfold"
           "$RUNNER_TEMP/inkfold/bin/pip" install playwright==1.56.0
           echo "$RUNNER_TEMP/inkfold/bin" >> "$GITHUB_PATH"
           google-chrome --version
+      - name: Run the standalone HTML without a network
+        run: python -Bu scripts/smoke_offline.py --channel chrome
+      - name: Keep the tested HTML for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: inkfold-atlas-offline
+          path: offline-dist/inkfold-atlas.html
+          if-no-files-found: error
+          retention-days: 7
       - name: Check the clock prints at 320 and 1280 pixels
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_clockwork.py --channel chrome --report evidence
       - name: Motion, sound and accessible controls
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: |
           python -Bu scripts/smoke_motion.py --channel chrome --report evidence/animation.json
           python -Bu scripts/smoke_soundscape.py --channel chrome
           python -Bu scripts/smoke_hand_roll.py --channel chrome
       - name: Play the special collections
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: |
           for suite in restoration engravings live_prints glass binding; do
             python -Bu "scripts/smoke_$suite.py" --channel chrome
           done
       - name: Print all 1000 orders with motion
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_guidance.py --channel chrome --motion
       - name: Print all 1000 orders with the manual roller and reduced motion
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_guidance.py --channel chrome --roller
       - name: Keep screenshots and animation reports for review
         if: always()

@@ -96,6 +96,9 @@
   background:linear-gradient(90deg,#dac492 0,#fff9e6 11%,#fffbee);border:1px solid #b29b70;border-radius:3px;
   box-shadow:0 2px 0 #d3be93,0 3px 4px #47250921;text-align:left;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;
 }
+/* At desktop scale a long name can occupy three lines. Keep the row
+   pitch independent of the fallback Cyrillic font and the drag handle. */
+#binding-stack .leaf .bind-title {min-width:0;font-size:.9375rem;line-height:1.06;overflow-wrap:anywhere;}
 #binding-stack .leaf:disabled {color:var(--ink);cursor:default;}
 #binding-stack .leaf::before {
   content:'';position:absolute;top:calc(50% - 4px);left:-13px;width:22px;height:8px;background:linear-gradient(#5d462c,#fff0a4 33%,#cd933d 65%,#564026);
