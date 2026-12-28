@@ -79,6 +79,7 @@ try:
             for control in (
                 "pattern", "sound", "mix-open", "orders-open", "routes-open",
                 "studio-open", "folio-open", "glass-open", "binding-open",
+                *(["desk-jump"] if width<=760 else []),
                 "lens-open", "light-switch", "roll-handle", "p-stamp", "press",
             ):
                 page.keyboard.press("Tab")

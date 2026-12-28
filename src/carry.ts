@@ -1,3 +1,4 @@
+import {sheetStayed,watchTravel} from './pointer-travel.js';
 import {inks,type Cell,type Level,type Move,type Plate,type Turn} from './core.js';
 import {clearGrip,onSheet,stencil} from './plate.js';
 import {grid,miniature,type workshopMotion} from './print.js';
@@ -121,7 +122,7 @@ export function carryPlates(rack:HTMLElement,sheet:HTMLElement,
     const hit=onSheet(x,y,f.rect);
     if(up){
       // A quick release may reach the sheet between two sampled moves.
-      const allow=hit&&document.elementFromPoint(x,y)?.closest('#sheet')===sheet;
+      const allow=hit&&sheetStayed(sheet,f.rect)&&document.elementFromPoint(x,y)?.closest('#sheet')===sheet;
       cancel();
       if(allow)commit({id:plate.id,turn});
       else void sound.play('withdraw',plate.ink);
@@ -172,7 +173,10 @@ export function carryPlates(rack:HTMLElement,sheet:HTMLElement,
   },true);
   window.addEventListener('keydown',cancel,true);
   for(const name of ['blur','resize','pagehide','xsen-channel-pause'])window.addEventListener(name,cancel);
-  window.addEventListener('scroll',cancel,{passive:true});
+  watchTravel(cancel);
+  document.addEventListener('focusin',e=>{
+    if(grip&&e.target!==grip.button)cancel();
+  });
   document.addEventListener('visibilitychange',cancel);
   return cancel;
 }

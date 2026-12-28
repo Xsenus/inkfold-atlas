@@ -17,6 +17,7 @@ import './light-table.css';
 import './trace.css';
 import './carry.css';
 import './postage.css';
+import './phone.css';
 import {mountPostage} from './postage.js';
 import {rotationArc,stencil} from './plate.js';
 import {angleRack,carryPlates} from './carry.js';
@@ -372,6 +373,22 @@ export function startGame(catalog:Campaign){
     if(__INKFOLD_YANDEX__)portal?.update(playing());
   }
 
+  // On a short screen, jump between the order and both sets of controls
+  // without taking over full screen, locking scroll or replacing the sheet.
+  const jump=btn('desk-jump'),brief=document.querySelector('.order')!;
+  const desk=el('workspace');
+  const trackDesk=()=>{
+    const up=brief.getBoundingClientRect().bottom<=6;
+    jump.classList.toggle('up',up);
+    jump.querySelector('span')!.textContent=up?'К заказу':'К игре';
+  };
+  const observer=new IntersectionObserver(trackDesk,{rootMargin:'-6px 0px 0px'});
+  observer.observe(brief);
+  jump.onclick=()=>{
+    if(brief.getBoundingClientRect().bottom<=6)focusOrder();
+    else desk.scrollIntoView({block:'start',behavior:'instant'});
+    trackDesk();
+  };
   function focusOrder(){
     el('title').tabIndex=-1;
     el('title').focus({preventScroll:true});

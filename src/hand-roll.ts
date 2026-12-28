@@ -1,3 +1,4 @@
+import {sheetStayed,watchTravel} from './pointer-travel.js';
 import type {Cell,Level,Move} from './core.js';
 import {grid,type workshopMotion} from './print.js';
 import {rubbing} from './rubbing.js';
@@ -120,7 +121,7 @@ export function mountRoller(sheet:HTMLElement,sound:ReturnType<typeof createWork
   function finish(p:Pass){
     if(!valid(p))return;
     cancel();
-    if(p.amount>=.94)commit(p.move);
+    if(p.amount>=.94&&(p.id===null||sheetStayed(sheet,p.bounds)))commit(p.move);
   }
 
   handle.addEventListener('pointerdown',e=>{
@@ -164,7 +165,7 @@ export function mountRoller(sheet:HTMLElement,sound:ReturnType<typeof createWork
   for(const event of ['blur','resize','pagehide','xsen-channel-pause'])window.addEventListener(event,stop);
   // Focus scrolling is expected on keyboard navigation. Cancel only pointer
   // travel if the viewport moves away from the captured origin.
-  window.addEventListener('scroll',()=>{if(pass&&pass.id!==null)cancel()},{passive:true});
+  watchTravel(()=>{if(pass&&pass.id!==null)cancel()});
   document.addEventListener('visibilitychange',stop);
   handle.addEventListener('blur',stop);
   return {cancel};

@@ -1,6 +1,7 @@
 """Exercise undo and restart, then replay orders using the on-screen hints."""
 import argparse
 from check_postage import check_postage
+from campaign_journal import write_journal
 import json
 import os
 from functools import partial
@@ -17,7 +18,10 @@ parser.add_argument('--channel', default=os.environ.get('SMOKE_CHANNEL', 'msedge
 parser.add_argument('--motion', action='store_true', help='check press, rotation and reward animations on every order')
 parser.add_argument('--roller', action='store_true', help='print every layer with the manual roller and verify its trial impression')
 parser.add_argument('--count', type=int, default=1000, help='play this many orders, starting at 1')
+parser.add_argument('--journal', type=Path, help='write a standalone, searchable HTML replay of the full campaign')
 args = parser.parse_args()
+if args.journal and (args.count != 1000 or args.roller):
+    parser.error('--journal requires a full campaign with the automatic press')
 DIST = args.dist.resolve()
 assert (DIST / 'index.html').is_file(), 'Run npm run build first'
 orders = json.loads((ROOT / 'docs/campaign-manifest.json').read_text(encoding='utf-8'))
@@ -25,7 +29,7 @@ assert len(orders) == 1000 and 1 <= args.count <= len(orders)
 orders = orders[:args.count]
 
 # No game imports, internal state injection, recipe or localStorage seeding.
-run = r"""({names, last, animate, roller}) => {
+run = r"""({names, last, animate, roller, journal}) => {
   const el = id => document.getElementById(id);
   const read = id => el(id).textContent;
   function check(condition, label) {
@@ -42,12 +46,16 @@ run = r"""({names, last, animate, roller}) => {
   const sheet = id => Array.from(el(id).querySelectorAll('.cell'), c => c.textContent).join('');
   if(!roller&&el('light-switch').getAttribute('aria-pressed')!=='true')click('light-switch');
   let presses = 0, goals = 0;
-  const stamps=[];
+  const stamps=[], logs=[];
+  const encode=id=>sheet(id).replace(/./gu,c=>({'·':'.','≋':'B','●':'O','×':'K'}[c]??'?'));
   for (const {id,name} of names) {
     check(read('title') === name, 'order');
     check(el('hint').disabled === false, 'order already complete');
     const goal = read('pose').match(/Цель мастера.*?(\d+)/);
     let layers = 0;
+    const steps = [];
+    if(journal)logs.push({id, goal:goal?Number(goal[1]):null, plates:el('plates').childElementCount,
+        target:encode('target'), steps});
     while (!el('hint').disabled) {
       check(layers < 6, 'too many moves');
       const before = sheet('sheet');
@@ -120,6 +128,13 @@ run = r"""({names, last, animate, roller}) => {
       motion('#sheet');
       motion('#sheet .cell:nth-child('+(clue+1)+')');
       layers++;
+      if(journal){
+        const plate = suggested.querySelector('.plate-name').firstChild.textContent;
+        const angle = Number(suggested.querySelector('small').textContent.match(/(\d+)°$/)?.[1]);
+        const actual = encode('sheet');
+        check(plate && angle===Number(turn) && /^[.BOK]+$/.test(actual) && actual.length===before.length,'journal layer');
+        steps.push({plate,angle,sheet:actual});
+      }
       check(sheet('sheet')[clue] === sheet('target')[clue] && !read('warning'), 'print/save');
     }
     check(read('album-'+id).startsWith('✓') && sheet('sheet') === sheet('target'), 'wrong proof');
@@ -143,7 +158,7 @@ run = r"""({names, last, animate, roller}) => {
     if (id !== last) click('next');
     presses += layers;
   }
-  return {presses, goals, stamps};
+  return {presses, goals, stamps, logs};
 }"""
 
 
@@ -227,11 +242,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
             page.on('request', lambda req: errors.append(req.url) if not req.url.startswith(url) else None)
             page.goto(url)
             print('Manual roller' if args.roller else 'Press', 'motion' if args.motion else 'reduced')
-            stamps = []
+            stamps, logs = [], []
             presses = goals = 0
             for i in range(0, len(orders), 10):
                 rows = [{'id': r['id'], 'name': r['name']} for r in orders[i:i + 10]]
-                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id'], 'animate': args.motion, 'roller': args.roller})
+                counts = page.evaluate(run, {'names': rows, 'last': orders[-1]['id'], 'animate': args.motion,
+                                             'roller': args.roller, 'journal': bool(args.journal)})
+                logs.extend(counts['logs'])
                 stamps.extend(counts['stamps'])
                 presses += counts['presses']
                 goals += counts['goals']
@@ -246,6 +263,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST))) 
                 assert presses == 4174, presses
                 if not args.roller:
                     check_postage(page,stamps)
+                if args.journal:
+                    write_journal(page, orders, logs, args.journal)
             assert not errors, errors
             print(f'{len(orders)} orders restored, {presses} presses, {goals} optional goals')
             browser.close()

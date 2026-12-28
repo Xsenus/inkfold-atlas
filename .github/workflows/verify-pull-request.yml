@@ -28,6 +28,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/inkfold-press"
           "$RUNNER_TEMP/inkfold-press/bin/pip" install playwright==1.56.0
           "$RUNNER_TEMP/inkfold-press/bin/python" -Bu scripts/smoke_carry.py --dist release-dist --channel chrome --report controls --thumbnails
+      - name: Test portrait and landscape touch controls and interrupted gestures
+        run: '"$RUNNER_TEMP/inkfold-press/bin/python" -Bu scripts/smoke_phone.py --dist release-dist --channel chrome --report controls --sweep'
       - name: Save the transfer previews
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -107,7 +109,7 @@ jobs:
           done
       - name: Print all 1000 orders with motion
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
-        run: python -Bu scripts/smoke_guidance.py --channel chrome --motion
+        run: python -Bu scripts/smoke_guidance.py --channel chrome --motion --journal evidence/atlas-levels.html
       - name: Print all 1000 orders with the manual roller and reduced motion
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: python -Bu scripts/smoke_guidance.py --channel chrome --roller

@@ -1,0 +1,197 @@
+/* The same controls stay in DOM order. Allow browser zoom and native scrolling
+   everywhere except on the two existing drag handles. */
+#desk-jump {display:none}
+@media (max-width:760px), (max-width:960px) and (max-height:540px) {
+  html {scroll-padding-bottom:env(safe-area-inset-bottom,0px)}
+  main {
+    padding-left:max(10px,env(safe-area-inset-left,0px));
+    padding-right:max(10px,env(safe-area-inset-right,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .workspace {gap:.5rem;scroll-margin-top:4px;overflow-anchor:none}
+  .mast {padding-top:.32rem;row-gap:.32rem}
+  .commission {padding-block:.45rem .6rem}
+  .brief,#trip-tip {line-height:1.37}
+  .bench .caption {
+    padding:0 4px 0 .65rem;min-height:44px;gap:.22rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .bench .caption h3 {display:none}
+  .bench .caption {display:grid;grid-template-columns:1fr auto auto;column-gap:.65rem}
+  .bench .caption #counter {text-align:right}
+  .bench .caption #desk-jump {min-width:5.3rem}
+  .bench .caption #accuracy {flex-wrap:wrap}
+  #accuracy {display:flex;gap:.35rem;color:#fff6dc}
+  #accuracy::before {width:clamp(22px,9vw,56px)}
+  .bench .caption :is(#accuracy,#counter) {font-size:.78rem}
+  #desk-jump {
+    display:inline-flex;padding:0 .42rem;gap:.26rem;color:#fff8e7;
+    font-size:.8rem;background:none;border:0;border-left:1px solid var(--rule);border-radius:0;
+  }
+  #desk-jump svg {width:16px;height:16px}
+  #desk-jump.up svg {transform:rotate(180deg)}
+  #desk-jump:focus-visible {outline:2px solid #ffdf99;outline-offset:-4px}
+  .bench .comparison {gap:12px;padding:41px 10px 1px}
+  .bench .comparison::after {bottom:19px;left:4px;right:4px}
+  .bench .paper-sheet {max-width:min(15rem,32svh)}
+  .bench figcaption {padding-top:4px}
+  #lens-open,#light-switch {margin:0;gap:.22rem;padding:0;font-size:.8rem}
+  .bench #inspect {
+    padding:.38rem .65rem;font-size:.84rem;line-height:1.32;background:var(--mat-dark);
+    text-align:center;
+  }
+  #inspect span,.plate-name small {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+  #light-report {padding:.38rem .62rem;gap:.5rem;font-size:.8rem}
+  .tools {display:flex;flex-direction:column}
+  .tools .caption {border:0;min-height:0;padding:0;gap:.2rem}
+  .tools .caption h3 {font-size:1.17rem}
+  #pose {font-size:.81rem}
+  #carry-help {order:1;font-size:.8rem;margin-top:.5rem}
+  .tools #plates {grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:5px;margin:.4rem 0 .5rem}
+  #plates .plate {
+    position:relative;justify-content:center;gap:.48rem;min-width:0;
+    padding:8px 4px;font-size:.875rem;line-height:1.18;
+  }
+  #plates .swatch {display:none}
+  #plates .plate .miniature {width:clamp(32px,10vw,44px);height:auto;aspect-ratio:1}
+  #plates .plate-name {padding:0;min-width:0}
+  #plates .plate::after {content:none}
+  #plates:has(> :nth-child(3)) .plate {flex-direction:column;gap:.42rem;padding:7px 0 3px}
+  #plates:has(> :nth-child(3)) .plate-name {display:none}
+  #plates:has(> :nth-child(3)) .plate::after {
+    content:attr(data-pose);position:static;letter-spacing:-.02em;white-space:nowrap;
+    font-size:.735rem;font-variant-numeric:tabular-nums;font-weight:600;
+  }
+  #plates .plate[aria-pressed=true] {box-shadow:inset 0 -4px var(--mat);border-color:var(--mat);background:#e0eee5}
+  #plates .plate.suggested {box-shadow:inset 0 0 0 3px #d58513;background:#fff1c1}
+  #plates .plate:disabled {border-style:dashed}
+  #angles {gap:4px;padding:4px 9px;margin:0 0 .45rem}
+  .tools #angles button {flex-direction:row;padding:1px;gap:.22rem;font-size:.8rem}
+  #angles .miniature {width:1.55rem;height:1.55rem}
+  #angles [aria-pressed=true]::after {bottom:-.36rem}
+  .tools .actions {margin:0;gap:7px}
+  .tools .actions button {min-width:0;padding-inline:.28rem;gap:.3rem;font-size:.89rem}
+  .tools .secondary {margin-top:7px}
+  .tools .secondary button {font-size:.855rem}
+  .tools .response:has(.status:not(:empty):not(.album-sr)) {padding:.55rem .7rem;margin-top:.55rem;font-size:.88rem}
+  .tools .aux {margin-top:.5rem}
+  #stamp {margin-bottom:.28rem}
+  #next {margin-top:.5rem}
+  dialog {overscroll-behavior:contain}
+  /* Keep iOS from zooming in on a number or a search term. */
+  main :is(input:not([type=range]),select) {font-size:1rem}
+}
+@media (max-width:539px) and (max-height:600px) {
+  .bench #inspect {padding-block:.22rem;font-size:.81rem}
+  #plates .plate {padding-block:4px}
+  .workspace {gap:.28rem}
+  .tools #plates {margin:.25rem 0 .35rem}
+  #plates:has(> :nth-child(3)) .plate {gap:.25rem;padding-top:4px}
+  #angles {padding-block:2px;margin-bottom:.28rem}
+  .tools .secondary {margin-top:5px}
+}
+@media (max-width:359px) {
+  .tools .actions button {font-size:.82rem}
+  #plates:has(> :nth-child(6)) .plate::after {font-size:.6875rem}
+  #accuracy::before {display:none}
+}
+@media (min-width:540px) and (max-width:960px) and (max-height:540px) {
+  .workspace {grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:12px}
+  .bench .comparison {gap:8px;padding-inline:6px}
+  .bench .paper-sheet {max-width:clamp(106px,calc(100svh - 192px),208px)}
+  .bench .caption {padding-inline:7px 0}
+  #accuracy::before {width:26px}
+  #plates .plate .miniature {width:clamp(30px,5.3vw,44px)}
+  #plates:has(> :nth-child(6)) .plate::after {font-size:.69rem}
+  .tools .actions button {font-size:.83rem;flex-basis:0}
+  .tools .actions .primary {flex-grow:1.24}
+  .tools .caption {padding-top:4px}
+  .tools #angles button {font-size:.78rem}
+  #angles .miniature {width:1.32rem;height:1.32rem}
+  #light-report {display:block}
+  #light-count {display:block}
+  #light-note {padding:0;border:0}
+  .bench #inspect {font-size:.8rem}
+  .bench :is(#lens-open,#light-switch) {font-size:.75rem}
+  .bench #lens-open .icon {display:none}
+  .tools .aux {gap:.15rem .5rem;justify-content:flex-start}
+}
+@media (min-width:540px) and (max-width:639px) and (max-height:540px) {
+  #accuracy::before {display:none}
+  .bench .caption {column-gap:.24rem}
+  .bench .caption :is(#accuracy,#counter,#desk-jump) {font-size:.735rem}
+  .bench .caption #desk-jump {min-width:0;padding-inline:.24rem}
+  .tools .actions .icon {display:none}
+  #plates {gap:4px}
+  #plates:has(> :nth-child(6)) {grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto)}
+  #plates:has(> :nth-child(6)) .plate {flex-direction:row;padding:5px 0;gap:.25rem}
+  #plates:has(> :nth-child(6)) .plate::after {font-size:.65rem}
+  #angles:has(> :nth-child(4)) .miniature {display:none}
+}
+
+/* Album shortcuts and search share the first screen, even on narrow phones. */
+@media (max-width:760px), (max-width:960px) and (max-height:540px) {
+  .archive {padding-top:.75rem}
+  .archive progress {margin:.65rem 0 .85rem}
+  .medal-bar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;align-items:stretch}
+  .medal-bar #master-total,.medal-bar #master-find {grid-column:1/-1}
+  .medal-bar button {font-size:.855rem;padding:.32rem .26rem;gap:.32rem}
+  .medal-bar #poster-open {order:0;width:100%}
+  #archive .medal-bar #master-find {justify-self:start;text-align:left}
+  #binding-stack {--pitch:48px}
+  #binding-stack .leaf {min-height:44px}
+  #shadow-room .shadow-controls {margin-bottom:.6rem}
+  .shadow-stage #shadow-line {margin:.4rem .6rem .6rem;min-height:0;line-height:1.24}
+  #shadow-rule,#shadow-live {margin:.25rem 0 .45rem}
+  #clock-room #clock-list,#shadow-room #shadow-list,#album-search,
+  .archive .order-jump input,.archive .album-jump input {font-size:1rem}
+}
+@media (max-width:539px) and (max-height:680px) {
+  #shadow-room .shadow-sky {max-height:3.5rem}
+  .shadow-layout {gap:.5rem}
+  .clock-bed {padding:.6rem}
+  #clock-rule {margin:.2rem 0 .5rem}
+}
+@media (min-width:540px) and (max-width:960px) and (max-height:540px) {
+  .medal-bar {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #shadow-room,#clock-room,#binding,#folio,#folio:has(#folio-live:not([hidden])) {
+    width:calc(100% - 12px);max-width:none;max-height:calc(100dvh - 12px)
+  }
+  .clock-main,.shadow-layout,#binding-play,#glass-play,#folio-player,#folio-live {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;
+  }
+  /* Only the illustration column follows vertical scrolling. It can never
+     cover actions, including when text is larger or the keyboard is open. */
+  .clock-main>div:first-child,.shadow-stage,#glass-play .glass-window,
+  #binding-play .bind-table,#folio-player #easel,#folio-live .live-mat {
+    position:sticky;top:4px;align-self:start;min-width:0;margin:0 auto;width:100%
+  }
+  #glass-play .glass-window {max-width:min(100%,82svh)}
+  #glass-play {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  #glass-play .glass-tools {min-width:0}
+  #glass-choice {gap:.28rem;flex-wrap:wrap}
+  #glass .glass-row button {padding-inline:.25rem}
+  #shadow-room .shadow-sky {max-height:3rem}
+  .shadow-stage .shadow-stands {width:min(100%,86svh);margin:auto}
+  #shadow-room .shadow-desk,.clock-page {padding:.55rem}
+  #shadow-room .shadow-keys,.clock-buttons {flex-wrap:wrap}
+  #shadow-lamps {gap:.3rem}
+  #shadow-lamps button {font-size:.8rem}
+  .clock-main>div:first-child {max-width:105svh}
+  .clock-bed {padding:.65rem}
+  #clock-room .clock-buttons button {padding-inline:.5rem}
+  #clock-room #clock-wheels button {flex-direction:column;text-align:center}
+  #binding-play {grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:0}
+  .bind-table,.bind-desk {padding:.55rem}
+  .bind-spread {width:min(100%,91svh)}
+  .bind-spread figure {padding:.45rem}
+  .bind-spread figcaption {font-size:.91rem}
+  .bind-line {min-width:0;width:100%;flex-wrap:wrap}
+  .bind-tools {flex-wrap:wrap}
+  #binding-stack .leaf {gap:.3rem;padding-inline:.9rem .25rem}
+  #folio-player #easel {max-width:max(16.5rem,calc(100svh - 48px))}
+  #folio-live .live-mat {max-width:79svh}
+  #folio-live .live-controls {flex-wrap:wrap}
+}
