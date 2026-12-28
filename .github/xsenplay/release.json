@@ -1,0 +1,15 @@
+{
+  "repo": "Xsenus/inkfold-atlas",
+  "base": "main",
+  "game": "inkfold",
+  "inputs": {
+    "web": "release-dist",
+    "yandex": "yandex-preview-dist",
+    "vk": "channel-dist/inkfold-vk.zip"
+  },
+  "pending": [
+    "xsenplay-integration",
+    "staging",
+    "rustore"
+  ]
+}
