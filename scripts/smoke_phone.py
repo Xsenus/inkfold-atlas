@@ -107,6 +107,35 @@ def check_campaign(page):
     print('phone', page.viewport_size, '1000 initial trays OK')
 
 
+def check_short_restoration(page):
+    find = page.locator
+    jump = find('#desk-jump')
+    page.set_viewport_size({'width':600, 'height':900})
+    find('#studio-open').tap()
+    find('#restore-1').tap()
+    # Allow for different system fonts. Leave only 60px to scroll after the
+    # order is aligned, too little to scroll the entire brief offscreen.
+    height = page.evaluate("""() => Math.round(document.documentElement.scrollHeight -
+        scrollY - document.querySelector('.order').getBoundingClientRect().top - 52)""")
+    page.set_viewport_size({'width':600, 'height':height})
+    page.locator('.order').evaluate('el=>el.scrollIntoView()')
+    expect(jump).to_be_visible()
+    expect(jump).to_have_text('К игре')
+    start = page.evaluate('scrollY')
+    jump.tap()
+    expect(jump).to_have_text('К заказу')
+    assert page.evaluate("scrollY") > start
+    assert page.locator('.order').evaluate('el=>el.getBoundingClientRect().bottom>6')
+    jump.tap()
+    expect(jump).to_have_text('К игре')
+    assert abs(page.evaluate('scrollY') - start) <= 1
+    page.set_viewport_size({'width':600, 'height':height+450})
+    expect(jump).to_be_hidden()
+    page.set_viewport_size({'width':390, 'height':640})
+    expect(jump).to_be_visible()
+    print('phone restoration clamped jump, return and resize OK')
+
+
 def exercise(browser, args, width, height):
     # WebKit applies offline mode before route interception. Both engines
     # still load only files in the distribution and abort non-local requests.
@@ -163,6 +192,8 @@ def exercise(browser, args, width, height):
     picture('tray')
     if args.sweep and min(width,height)==320:
         check_campaign(page)
+    if width == 390:
+        check_short_restoration(page)
     assert not errors, errors
     page.close()
     print(f'phone {width}x{height} touch, turn, undo, tray and press OK')

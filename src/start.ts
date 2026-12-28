@@ -377,22 +377,39 @@ export function startGame(catalog:Campaign){
   // without taking over full screen, locking scroll or replacing the sheet.
   const jump=btn('desk-jump'),brief=document.querySelector('.order')!;
   const desk=el('workspace');
-  const trackDesk=()=>{
-    const up=brief.getBoundingClientRect().bottom<=6;
-    jump.classList.toggle('up',up);
-    jump.querySelector('span')!.textContent=up?'К заказу':'К игре';
-  };
-  const observer=new IntersectionObserver(trackDesk,{rootMargin:'-6px 0px 0px'});
-  observer.observe(brief);
+  const orderAnchor=()=>el('trip').hidden?brief:el('trip');
+  function jumpDirection(){
+    // A restoration hides the album. Scrolling may end while the brief
+    // is still partly visible, or before either destination can move.
+    const root=document.documentElement;
+    const remaining=root.scrollHeight-root.clientHeight-window.scrollY;
+    if(remaining<=orderAnchor().getBoundingClientRect().top+1)return 'none';
+    return remaining<=1||brief.getBoundingClientRect().bottom<=6?'up':'down';
+  }
+  let shown:ReturnType<typeof jumpDirection>|undefined;
+  function trackDesk(){
+    if(!jump.offsetWidth)return;
+    const direction=jumpDirection();
+    if(shown===direction)return;
+    shown=direction;
+    // Keep the caption geometry stable even when there is nowhere to jump.
+    jump.style.visibility=direction==='none'?'hidden':'';
+    jump.classList.toggle('up',direction==='up');
+    jump.querySelector('span')!.textContent=direction==='up'?'К заказу':'К игре';
+  }
+  window.addEventListener('scroll',trackDesk,{passive:true});
+  window.addEventListener('resize',trackDesk);
+  new ResizeObserver(trackDesk).observe(document.body);
   jump.onclick=()=>{
-    if(brief.getBoundingClientRect().bottom<=6)focusOrder();
-    else desk.scrollIntoView({block:'start',behavior:'instant'});
+    const direction=jumpDirection();
+    if(direction==='up')focusOrder();
+    if(direction==='down')desk.scrollIntoView({block:'start',behavior:'instant'});
     trackDesk();
   };
   function focusOrder(){
     el('title').tabIndex=-1;
     el('title').focus({preventScroll:true});
-    (el('trip').hidden?document.querySelector('.order')!:el('trip')).scrollIntoView({block:'start',behavior:'instant'});
+    orderAnchor().scrollIntoView({block:'start',behavior:'instant'});
   }
 
   let pending:{entry:Order,route?:number,entered?:()=>void}|undefined;
