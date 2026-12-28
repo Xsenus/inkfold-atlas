@@ -117,8 +117,11 @@ def run(page,ctx,origin,path,i,j,out):
         x,y=a.bounding_box(),b.bounding_box()
         assert abs(x["y"]-y["y"])<=1 and abs(x["width"]-y["width"])<=1 and x["x"]+x["width"]<y["x"]
         assert a.get_attribute("aria-label").startswith("Образец заказа.") and b.get_attribute("aria-label").startswith("Ваш оттиск.")
-        assert a.locator(".cell").first.get_attribute("aria-hidden")=="true";expect(page.locator("figcaption")).to_have_text(["Образец заказа","Ваш оттиск"])
+        assert a.locator(".cell").first.get_attribute("aria-hidden")=="true";expect(page.locator("#workspace .comparison figcaption")).to_have_text(["Образец заказа","Ваш оттиск"])
         if i in [0,2,4]:page.screenshot(path=str(out/f"paired-{WIDTHS[i][0]}.png"), full_page=True)
+        page.locator("#try-print").click()
+        expect(page.locator(".trial-pair figcaption")).to_have_text(["На станке","После печати"])
+        page.locator("#trial-close").click()
     elif j==2:
         item=level(page,1000);expect(page.locator("#album-next-series")).to_be_disabled()
         page.locator("#album-prev-series").press("Enter");expect(page.locator("#title")).to_have_text(item["name"])

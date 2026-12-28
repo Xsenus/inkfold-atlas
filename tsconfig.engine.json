@@ -6,13 +6,15 @@
     "noEmit": false
   },
   "include": [
-    "src/core.ts",
+    "src/core.ts", "src/plate.ts", "src/ink-trail.ts", "src/lessons.ts",
     "src/decode-orders.ts",
     "src/campaign.ts",
     "src/levels.ts",
     "src/save.ts", "src/preview.ts",
     "src/sound.ts",
     "src/guidance.ts",
-    "src/solver.ts"
+    "src/solver.ts",
+    "src/restoration.ts", "src/studio.ts",
+    "src/routes.ts", "src/journey.ts", "src/engravings.ts", "src/glass-book.ts", "src/binding.ts", "src/clockwork.ts", "src/shadow.ts", "src/rose-art.ts", "src/folio-art.ts", "src/poster-art.ts", "src/lens.ts", "src/scenery.ts", "src/rubbing.ts", "src/mastery.ts"
   ]
 }

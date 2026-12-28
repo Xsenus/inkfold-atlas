@@ -1,0 +1,64 @@
+#album-filter {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:.65rem;
+  margin:.75rem 0 1rem;
+  padding:.8rem 1rem;
+  background:linear-gradient(100deg,#efe5cd,#f5ecd7);
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+#album-filter label {
+  position:relative;
+  padding-left:1.65rem;
+  font-weight:650;
+  font-size:.95rem;
+}
+#album-filter label::before,#album-filter label::after {
+  content:"";
+  position:absolute;
+  left:0;
+  top:calc(50% - .55rem);
+  width:.65rem;
+  height:.65rem;
+  border:2px solid var(--accent);
+  border-radius:50%;
+}
+#album-filter label::after {
+  width:.48rem;
+  height:0;
+  top:calc(50% + .35rem);
+  left:.69rem;
+  border-width:2px 0 0;
+  border-radius:0;
+  transform:rotate(45deg);
+}
+#album-search {
+  min-width:0;
+  width:100%;
+  min-height:44px;
+  padding:.55rem .75rem;
+  background:var(--sheet);
+  border:1px solid var(--frame);
+  border-radius:5px;
+}
+#album-search::placeholder {color:var(--muted);opacity:1;}
+#album-search::-webkit-search-cancel-button {display:none;}
+#album-search-clear {font-size:.9rem;}
+#album-orders[aria-busy=true] {min-height:8rem;}
+#album-orders small {
+  display:block;
+  margin-top:.18rem;
+  font-size:.8rem;
+  font-weight:500;
+  color:var(--muted);
+}
+#album-series-title,#album-orders button,#album-search {scroll-margin-block:1rem;}
+@media(max-width:620px){
+  #album-filter {grid-template-columns:minmax(0,1fr) auto;padding:.65rem;gap:.5rem;}
+  #album-filter label {grid-column:1/-1;}
+  #album-search {padding-inline:.5rem;}
+  #album-search:placeholder-shown {grid-column:1/-1;}
+  #album-search-clear {padding-inline:.55rem;}
+}

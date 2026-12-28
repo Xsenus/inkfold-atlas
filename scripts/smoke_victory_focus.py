@@ -76,9 +76,16 @@ try:
             for shortcut in ("#workspace", "#album-title"):
                 page.keyboard.press("Tab")
                 assert page.evaluate("document.activeElement.getAttribute('href')") == shortcut
-            for control in ("pattern", "sound", "p-stamp", "press"):
+            for control in (
+                "pattern", "sound", "mix-open", "orders-open", "routes-open",
+                "studio-open", "folio-open", "glass-open", "binding-open",
+                *(["desk-jump"] if width<=760 else []),
+                "lens-open", "light-switch", "roll-handle", "p-stamp", "press",
+            ):
                 page.keyboard.press("Tab")
-                assert page.evaluate("document.activeElement.id") == control
+                actual = page.evaluate("document.activeElement.id")
+                assert actual == control, (width, mode, control, actual)
+                assert page.evaluate("document.activeElement.matches(':focus-visible')"), (width, mode, control)
             if mode in ("edge-only", "already-visible", "above"):
                 assert absolute_bottom is not None
                 # Test a clipped ring, enough space with no scroll, and the opposite direction.
@@ -140,15 +147,20 @@ try:
 
             page.keyboard.press("Enter")
             assert page.locator("#title").inner_text() == "Башня на площади"
+            assert page.evaluate("document.activeElement.id") == "title"
             page.locator("#press").press("Enter")  # Start with the preselected square.
+            assert page.evaluate("document.activeElement.id") == "p-tower"
             assert page.locator("#counter").inner_text().startswith("Слои: 1 из ")
             assert page.evaluate("window.nextScrolls") == calls
             page.locator("#p-tower").press("Enter")
             page.locator("#press").press("Enter")  # This intentionally reverses the order.
+            assert page.evaluate("document.activeElement.id") == "undo"
             page.locator("#hint").press("Enter")
+            assert page.evaluate("document.activeElement.id") == "hint"
             assert "В образце: кирпичный круг." in page.locator("#live").inner_text()
             assert page.evaluate("window.nextScrolls") == calls
             page.locator("#undo").press("Enter")
+            assert page.evaluate("document.activeElement.id") == "press"
             assert page.evaluate("window.nextScrolls") == calls
 
             page.reload()

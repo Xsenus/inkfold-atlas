@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="ru"><meta charset=utf-8><title>Атлас оттисков · Журнал прохождения</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--paper:#f6f0df;--ink:#192e3a;--orange:#a33820;--line:#bbb29f;--mat:#204b4e;--sheet:#fffbef;color:var(--ink);font:16px/1.4 system-ui,sans-serif;background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1160px;padding:0 clamp(12px,4vw,42px) 34px}
+button,input,select{color:inherit;font:inherit;border:1px solid #847d6e;min-height:44px;border-radius:5px;background:var(--sheet);padding:6px 12px;min-width:0;max-width:100%}
+button,select{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #207ad6;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+@media(hover:hover){button:hover:enabled{background:#f8dfb2;color:var(--ink)}}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.1}
+h1{font-size:clamp(1.6rem,3.4vw,2.1rem);display:flex;align-items:center;gap:9px}em{color:var(--orange);font-weight:400}
+h2{font-size:clamp(1.8rem,4vw,2.75rem);overflow-wrap:anywhere}
+h3{font-size:1.5rem}.logo{width:40px;flex:none}
+header,.bar,.tools,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:3px double var(--ink)}
+#kicker,.tag,small{letter-spacing:.07em;font-size:.77rem;font-weight:720;text-transform:uppercase}
+#kicker{color:var(--orange);margin-bottom:6px}
+nav{display:grid;grid-template-columns:1fr 1.05fr auto;padding:18px 0;gap:10px}
+#view{border-top:1px solid var(--line);padding-top:20px}
+#brief{margin:8px 0 20px;max-width:80ch;text-wrap:pretty}
+.tools{gap:7px}.tools button{min-width:46px}
+nav>*,.bar>*{min-width:0}
+#row{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(14px,3vw,32px)}
+#bench{color:#fffbee;padding:clamp(13px,3vw,32px);border-radius:10px;border:1px solid #173c3f;box-shadow:0 3px #15383c;background:linear-gradient(90deg,#fff1c324 1px,transparent 1px) center/22px 22px,linear-gradient(#fff1c324 1px,transparent 1px) center/22px 22px,var(--mat);display:grid;grid-template-columns:1fr 1fr;gap:10%;align-content:center}
+figure{margin:0;text-align:center;min-width:0}
+figcaption{font-size:.95rem;font-weight:660;margin-bottom:16px}
+.grid{display:grid;aspect-ratio:1;background:#cabcaa;gap:2px;outline:9px solid var(--sheet);width:calc(100% - 18px);margin:9px auto 15px;box-shadow:0 7px 15px 6px #0004}
+#bench p{grid-column:1/-1;text-align:center;font-size:.94rem;font-weight:600}
+.cell{background:var(--sheet);position:relative;display:grid;place-items:center}.B{background:#265b96}.O{background:#b84628}.K{background:#27323e}
+.cell svg{width:58%;height:58%}
+#walk,#bench{min-width:0}
+#walk .bar{border-bottom:1px solid var(--line);padding-bottom:9px}
+#steps{display:grid;gap:5px;margin-top:10px}
+#steps button{display:grid;grid-template-columns:1.3em 1fr auto;text-align:left;align-items:center;gap:9px;font-size:.95rem;overflow-wrap:anywhere}
+#steps button b{opacity:.76;font-size:.85rem}
+#steps button span{font-weight:500;font-variant-numeric:tabular-nums}
+#steps button[aria-current=step],#replay{background:var(--ink);color:white}
+#note{margin-top:12px;font-size:.91rem}
+#ribbon{margin-top:26px;padding-block:16px 12px;border-top:3px double var(--ink)}
+#items{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:14px}
+#items button{padding:12px 6px 6px;font-size:.85rem}
+#items button[aria-current=true]{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange);color:var(--orange)}
+#items .grid{max-width:64px;gap:1px;outline:1px solid #bdaa93;box-shadow:none;margin:0 auto 9px}
+#empty{margin-top:10px}
+footer{font-size:.86rem;color:#495553;line-height:1.55;padding-top:12px}
+[hidden]{display:none!important}
+@media(max-width:815px){#row{grid-template-columns:1fr}#bench{padding:22px;gap:20px}#bench figure{width:min(100%,220px);margin:auto}nav{grid-template-columns:1fr auto}#find{grid-column:1/-1}#items{grid-template-columns:repeat(4,1fr)}#walk{margin-top:10px}header{gap:6px}#kicker{font-size:.73rem}}
+@media(max-width:460px){nav{grid-template-columns:1fr}nav .tools{justify-content:space-between}nav .tools button{flex:auto}#bench{padding:14px;gap:14px}#bench .grid{outline-width:5px}#items{gap:7px}#items button{font-size:.78rem;padding:11px 1px 6px}.tag{font-size:.69rem}.logo{width:32px}header{padding-block:13px}#steps button{font-size:.9rem}}
+</style>
+<header><h1>[[LOGO]]<span>Атлас <em>оттисков</em></span></h1><div class="tag">Журнал прохождения</div></header>
+<nav aria-label="Выбор заказа"><input id="find" type="search" placeholder="Номер или название заказа" aria-label="Номер или название заказа"><select id="type" aria-label="Отбор заказов"><option value="all">Все 1 000 заказов</option><option value="star">Со знаком мастера</option><option value="lesson">Практикум</option><option value="over">С перекрытием цвета</option></select><div class="tools"><button id="prev" aria-label="Предыдущий заказ">←</button><button id="next" aria-label="Следующий заказ">→</button><button id="clear">Сбросить</button></div></nav>
+<main id="view">
+<section aria-live="polite"><p id="kicker"></p><h2 id="title"></h2><p id="brief"></p></section>
+<div id="row">
+<section id="bench"><figure><figcaption>Образец</figcaption><div id="target" class="grid"></div></figure>
+<figure><figcaption id="layer">Оттиск</figcaption><div id="proof" class="grid"></div></figure>
+<p id="summary" role="status"></p></section>
+<section id="walk"><div class="bar"><h3>Ход печати</h3><button id="replay">▶︎ Повторить</button></div>
+<div id="steps"></div><p id="note"></p></section></div>
+<div id="ribbon"><div class="bar"><h3 id="count"></h3><div class="tools"><button id="back">← Лист</button><button id="forward">Лист →</button></div></div><div id="items"></div></div>
+</main><p id="empty" role="status" hidden>Заказы не найдены. Проверьте номер или сбросьте фильтр.</p>
+<footer>Запись автоматического прохождения в браузере по подсказкам игры. На каждом ходу сохранён вид листа после печати. Все 1 000 узоров совпали с образцами. Каждый заказ пройден за минимум ходов. Всего 4 174 оттиска и 691 знак мастера. Квадрат обозначает синюю краску, круг — кирпичную, крест — тёмную.</footer>
+<script>
+const data=[[DATA]], $=x=>document.getElementById(x);
+let hits=data,pos=1,timer;
+const symbol={B:'<path d="M3 3H17V17H3Z"/>',O:'<circle cx="10" cy="10" r="7"/>',K:'<path d="M3 3L17 17M3 17L17 3"/>'};
+function grid(el,s,mini=false){
+ el.style.gridTemplateColumns='repeat('+Math.sqrt(s.length)+',1fr)';
+ el.setAttribute('role','img');el.setAttribute('aria-label',Array.from(s,c=>({B:'синий',O:'кирпичный',K:'тёмный','.':'бумага'})[c]).join(', '));
+ el.replaceChildren(...Array.from(s,c=>{
+  const tile=document.createElement('div');tile.className='cell '+(c==='.'?'':c);
+  if(symbol[c]&&!mini)tile.innerHTML='<svg viewBox="0 0 20 20" stroke="#fffbef" stroke-width="2" fill="none" aria-hidden="true">'+symbol[c]+'</svg>';
+  return tile;
+ }));
+}
+function stop(){clearTimeout(timer);timer=null;$('replay').textContent='▶︎ Повторить'}
+function printStep(t){
+ const order=hits[pos];
+ const s=t?order.steps[t-1].sheet:'.'.repeat(order.target.length);
+ grid($('proof'),s);$('layer').textContent=t?'Слой '+t+' из '+order.steps.length:'Чистый лист';
+ for(const [i,b] of Array.from($('steps').children).entries())b.setAttribute('aria-current',i===t?'step':'false');
+ const exact=Array.from(s).filter((c,i)=>order.target[i]===c).length;
+ $('summary').textContent=exact===s.length?'✓ Все клетки совпали'+(order.goal?' · ★ Знак мастера':''):'Совпало '+exact+' из '+s.length+' клеток';
+}
+function show(i){
+ stop();pos=i;$('view').hidden=!hits.length;$('empty').hidden=!!hits.length;
+ $('prev').disabled=i<=0;$('next').disabled=i>=hits.length-1;
+ if(!hits.length)return;
+ const a=hits[i],num=Number(a.id.slice(3));
+ $('kicker').textContent='Заказ № '+num+'   /   '+a.series+(a.lesson?'   /   '+a.lesson:'');
+ $('title').textContent=a.name;$('brief').textContent=a.brief;
+ grid($('target'),a.target);
+ $('steps').replaceChildren(...[null,...a.steps].map((m,n)=>{
+  const b=document.createElement('button');b.innerHTML='<b>'+n+'</b><div></div><span>'+(m?m.angle+'°':'')+'</span>';
+  b.querySelector('div').textContent=m?m.plate:'Чистый лист';
+  b.onclick=()=>{stop();printStep(n)};return b;
+ }));
+ $('note').textContent='Пластин на выбор — '+a.plates+'. '+('Минимум ходов — '+a.minimum+'. ')+(a.over?'При печати одна краска закрывает другую.':'');
+ printStep(a.steps.length);
+ const start=Math.floor(i/8)*8;
+ $('back').disabled=!start;$('forward').disabled=start+8>=hits.length;
+ $('count').textContent=hits.length===1?'Найден один заказ':'Заказы '+(start+1)+'–'+Math.min(start+8,hits.length)+' из '+(hits.length===1000?'1 000':hits.length);
+ $('items').replaceChildren(...hits.slice(start,start+8).map((o,j)=>{
+  const b=document.createElement('button');b.setAttribute('aria-current',String(i===start+j));b.setAttribute('aria-label',o.id+' '+o.name);
+  b.title=o.name;b.innerHTML='<div class="grid"></div>№ '+o.id.slice(3);
+  grid(b.firstChild,o.target,true);
+  b.onclick=()=>{show(start+j);$('items').children[j].focus({preventScroll:true});$('view').scrollIntoView()};return b;
+ }));
+}
+$('replay').onclick=()=>{
+ if(timer){stop();return}
+ let i=0;printStep(i);$('replay').textContent='■ Остановить';
+ function next(){printStep(++i);if(i<hits[pos].steps.length)timer=setTimeout(next,1100);else stop()}
+ timer=setTimeout(next,750);
+};
+$('back').onclick=()=>show(Math.floor(pos/8)*8-8);
+$('forward').onclick=()=>show(Math.floor(pos/8)*8+8);
+$('prev').onclick=()=>show(pos-1);
+$('next').onclick=()=>show(pos+1);
+const norm=s=>s.toLowerCase().replaceAll('ё','е').trim();
+for(let n=1;n<=6;n++)$('type').add(new Option(n+' '+(n===1?'ход':n<5?'хода':'ходов'),String(n)));
+function filter(){
+ const t=$('type').value,f=norm($('find').value).replace(/^№\s*|^ia-/,'');
+ hits=data.filter(o=>(t==='all'||(t==='star'&&o.goal)||(t==='lesson'&&o.lesson)||(t==='over'&&o.over)||o.steps.length===Number(t))&&(!f||(/^\d+$/.test(f)?Number(o.id.slice(3))===Number(f):norm(o.name+' '+o.series+' '+o.lesson).includes(f))));
+ show(0)
+}
+$('type').onchange=$('find').oninput=filter;
+$('clear').onclick=()=>{$('find').value='';$('type').selectedIndex=0;filter();$('find').focus()};
+show(1);
+</script></html>

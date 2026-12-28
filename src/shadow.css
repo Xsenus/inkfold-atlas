@@ -1,0 +1,128 @@
+/* Paper cut-outs on a backlit amber screen. The mark in the corner is
+   separate from the outline that previews a shutter's entire footprint. */
+#shadow-open {
+  color:#fff2ce;background:#52203c;border-color:#a86846;font-weight:650;
+  box-shadow:0 2px #b1673c,inset 0 0 0 3px #52203c,inset 0 0 0 4px #ffcb766b;
+}
+#shadow-open:hover {background:#74334d}
+#shadow-room {
+  --berry:#60203b;--wine:#361b33;--cream:#fff1c7;
+  width:min(67rem,100% - 16px);max-width:none;max-height:calc(100% - 16px);
+  overscroll-behavior:contain;padding:0;border:1px solid #aa693d;
+  background:linear-gradient(120deg,#f1d6b0,#fff8e8 42%,#faedcf);
+  box-shadow:0 1rem 6rem #160817a6;
+}
+#shadow-room::backdrop {background:#241325c9}
+.shadow-marquee,.shadow-controls,.shadow-keys,.shadow-record {display:flex;align-items:center;gap:.5rem}
+.shadow-marquee {
+  background:radial-gradient(ellipse at 38% -50%,#983b4e 10%,var(--wine) 80%);
+  color:var(--cream);padding:.6rem 1.2rem;border-bottom:4px double #ecac65;
+}
+.shadow-marquee>div {flex:1;min-width:0}
+#shadow-heading {font-size:clamp(1.3rem,3.1vw,2rem);font-weight:500}
+#shadow-score {font-size:.85rem}
+#shadow-room button {padding:.45rem .65rem}
+#shadow-room .shadow-marquee button {background:none;border-color:#efae7d87}
+#shadow-room .shadow-marquee button:hover {background:#311529}
+#shadow-room .shadow-marquee button:focus-visible {outline-color:var(--cream)}
+#shadow-sound[aria-pressed=true] .sound-off,#shadow-sound[aria-pressed=false] .sound-on {display:none}
+.shadow-desk {padding:1rem 1.2rem 1.3rem}
+.shadow-controls {margin-bottom:1rem}
+#shadow-list {min-width:0;margin:0;flex:1;font-size:1rem;color:var(--wine)}
+.shadow-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:center;gap:1.6rem}
+.shadow-stage {
+  background:linear-gradient(#241731,#793549 38%,#401e39 54%,#27172c);
+  color:var(--cream);border:2px solid #682740;border-radius:14px;overflow:hidden;
+  box-shadow:0 2px #b2754d,0 6px 12px #48131224,inset 0 0 0 3px #f7bd71;
+}
+.shadow-sky {display:block;width:100%;overflow:hidden}
+#shadow-wing {transform-origin:239px 57px}
+#shadow-bird {transform-origin:240px 55px}
+#shadow-west {transform-origin:145px 14px}
+#shadow-east {transform-origin:335px 6px}
+.shadow-stands {
+  display:grid;grid-template-columns:1fr 1fr;gap:7%;
+  background:linear-gradient(#401e39,transparent);padding:1.5% 6% 0;text-align:center;
+}
+.shadow-stands figcaption {padding-top:0;margin-top:.65rem;font-size:.9rem;letter-spacing:.045em}
+.shadow-mask {
+  display:grid;grid-template-columns:repeat(5,1fr);aspect-ratio:1;
+  background:radial-gradient(ellipse at center,#fffad2,#ffd989 70%,#e79752);
+  box-shadow:0 0 0 1px #401222,0 0 0 3px #e9ad69,0 2px 0 5px #451727,0 0 17px #ffac4a88;
+  border-radius:1px;
+}
+.shadow-mask span {position:relative;box-shadow:inset 0 0 0 .5px #913e2838}
+.shadow-mask .dark {background:#27172c;box-shadow:inset 0 0 0 .5px #ffefc933}
+#shadow-goal .shadow-mask {background:linear-gradient(117deg,#ffeeca,#e8be8b)}
+#shadow-goal .dark {background:#503139}
+.shadow-miss::before {
+  content:"";position:absolute;inset:8% auto auto 8%;width:36%;height:36%;
+  clip-path:polygon(0 0,100% 0,0 100%);background:#9c222b;
+}
+.dark.shadow-miss::before {background:#ffda70}
+.shadow-aim::after {content:"";position:absolute;inset:8%;border:2px solid #0e696a}
+.dark.shadow-aim::after {border-color:#8cffe9}
+#shadow-line {margin:.7rem 6% 1.1rem;min-height:4.3em;text-align:center;font:1.02rem/1.4 var(--serif)}
+.shadow-rack {min-width:0}
+#shadow-chapter {color:#80344c;font-weight:660}
+#shadow-title {font-size:clamp(1.45rem,3vw,2.2rem);font-weight:550;margin:.23rem 0;color:var(--wine)}
+#shadow-rule {font-size:.95rem;margin:.5rem 0 .85rem}
+#shadow-lamps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+#shadow-room #shadow-lamps button {
+  font:600 .95rem var(--serif);min-width:0;padding:.48rem .15rem;gap:.3rem;
+  color:var(--cream);background:linear-gradient(135deg,#662841,#33192c);border-color:#64263d;
+  box-shadow:inset 0 0 0 2px #3b192b,inset 0 0 0 3px #c28653,0 2px 0 #782b38;
+}
+#shadow-lamps .shadow-mask {width:min(62%,3.2rem);flex:none;box-shadow:none;background:#f6d597}
+#shadow-lamps .dark {background:#411c33}
+#shadow-room #shadow-lamps button.shadow-tip,#shadow-room #shadow-lamps button:enabled:hover {background:#175354}
+#shadow-room #shadow-lamps button.shadow-tip {outline:3px solid #167279;outline-offset:2px}
+#shadow-room #shadow-lamps button:disabled {opacity:.68;box-shadow:none}
+#shadow-room #shadow-lamps button:enabled:active {transform:translateY(1px)}
+.shadow-record {justify-content:space-between;flex-wrap:wrap;font-weight:600;font-size:.9rem;margin:1rem 0 .4rem}
+#shadow-live {font-size:.92rem;margin:.4rem 0 .8rem;min-height:2.9em}
+#shadow-live.shadow-won {color:#20605b;font-weight:700}
+.shadow-finale #shadow-sheet .shadow-mask {box-shadow:0 0 0 3px #ffd782,0 0 24px #ffaf30}
+.shadow-keys {flex-wrap:wrap;gap:.4rem}
+.shadow-keys button {flex:auto}
+#shadow-warning:empty {display:none}
+#shadow-warning {color:#8f3419}
+#first-print {font-size:.96rem;margin:.2rem 0}
+#first-print[aria-pressed=true] {background:var(--mat);border-color:var(--mat-dark);color:white}
+#enlarged>div {min-width:0}
+@media(max-width:780px){
+  .shadow-layout {grid-template-columns:1fr;gap:.85rem}
+  #shadow-room {max-width:32rem}
+  .shadow-desk {padding:.75rem}
+  .shadow-controls {margin-bottom:.75rem}
+  .shadow-marquee {padding:.55rem .8rem}
+  #shadow-title {font-size:1.4rem}
+  .shadow-sky {max-height:6rem}
+  .shadow-stands {max-width:22rem;margin:auto}
+  #shadow-line {min-height:0;margin:.5rem 5% .75rem;font-size:.96rem}
+  #shadow-rule,#shadow-live {font-size:.875rem;min-height:0;margin:.35rem 0 .6rem}
+  .shadow-record {font-size:.825rem;margin:.8rem 0 .35rem}
+  #shadow-lamps {gap:.5rem}
+  #shadow-room button {padding:.38rem .45rem}
+}
+@media(max-width:420px){
+  .shadow-desk {padding:.55rem}
+  #shadow-lamps {gap:.45rem}
+  #shadow-list,.shadow-keys button {font-size:.85rem}
+  #shadow-room .shadow-marquee {padding:.45rem .55rem}
+  #shadow-close {font-size:.85rem}
+  #shadow-room #shadow-lamps button {gap:.17rem;padding:.35rem .08rem}
+  .shadow-stands figcaption {font-size:.78rem}
+  #shadow-line {font-size:.9rem}
+  .shadow-record {gap:.25rem}
+}
+@media(forced-colors:active){
+  .shadow-mask span {border:1px solid CanvasText}
+  .shadow-mask .dark {forced-color-adjust:none;background:Canvas!important}
+  .shadow-mask .lit {forced-color-adjust:none;background:CanvasText}
+  .shadow-miss::before {forced-color-adjust:none;background:Canvas}
+  .dark.shadow-miss::before {background:CanvasText}
+  .shadow-aim::after {border-color:Highlight!important}
+  .shadow-mask {outline:2px solid CanvasText}
+  #first-print[aria-pressed=true] {border:3px double Highlight}
+}

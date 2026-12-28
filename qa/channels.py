@@ -45,7 +45,10 @@ def unpack(channel):
             paths=[n for n in archive.namelist() if n.startswith("assets/")]
             assert sorted(paths)==sorted(expected.values()),paths
             files={name:archive.read(local) for name,local in expected.items()}
-            assert {n:sha256(f).hexdigest() for n,f in files.items()}==RECEIPT["input"]
+            tag=b'<html lang="ru" data-channel="android">'
+            assert files["index.html"].count(tag)==1
+            original={**files,"index.html":files["index.html"].replace(tag,b'<html lang="ru">')}
+            assert {n:sha256(f).hexdigest() for n,f in original.items()}==RECEIPT["input"]
         else:
             files={n:archive.read(n) for n in archive.namelist()}
             assert files["vk-bridge.js"]==(ROOT / "node_modules/@vkontakte/vk-bridge/dist/browser.min.js").read_bytes()
@@ -56,6 +59,16 @@ def interact(frame,channel):
     expect(frame.locator("#title")).to_have_text(re.compile(".+"))
     frame.locator("#press").click()
     expect(frame.locator("#next")).to_be_visible()
+    frame.locator("#poster-win").click()
+    expect(frame.locator("#poster")).to_be_visible()
+    frame.locator("#poster").evaluate("img=>img.decode()")
+    expect(frame.locator("#save-print")).to_be_hidden()
+    frame.locator("#exhibit-close").click()
+    frame.locator("#post-win").click()
+    expect(frame.locator("#post-picture")).to_be_visible()
+    frame.locator("#post-picture").evaluate("img=>img.decode()")
+    expect(frame.locator("#post-save")).to_be_hidden()
+    frame.locator("#post-close").click()
     prefix="" if channel=="android" else channel+"."
     key=prefix+GAME["storage"][0]
     expect(frame.locator("body")).not_to_have_attribute("inert","")

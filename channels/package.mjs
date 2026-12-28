@@ -50,7 +50,10 @@ for(const app of ['vk','ok']){
   await writeFile(out+'/'+name,zip)
   receipt.artifacts[name]=hash(zip)
 }
-const apk=await buildAndroid(copy,out,game.slug)
+// The offline WebView has no file download handler. Keep the original storage keys.
+const androidMarkup=html.replace('<html lang="ru">','<html lang="ru" data-channel="android">')
+if(androidMarkup===html)throw Error('Unexpected Android HTML')
+const apk=await buildAndroid({...copy,'index.html':Buffer.from(androidMarkup)},out,game.slug)
 receipt.artifacts[apk]=hash(await readFile(out+'/'+apk))
 await writeFile(out+'/build.json',JSON.stringify(receipt,null,2)+'\n')
 console.log(receipt.artifacts)

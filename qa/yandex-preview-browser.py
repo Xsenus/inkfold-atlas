@@ -139,6 +139,131 @@ def controls_ready_and_pause(frame,_):
     assert read_save(frame)==before
 
 
+def engraving_reload_and_pause(frame,page):
+    expect_last(frame,"init")
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    frame.locator("#folio-open").click()
+    expect_last(frame,"stop")
+    frame.locator("#engraving-12").click()
+    expect_last(frame,"start")
+    frame.locator("#shift-down-3").click()
+    expect(frame.locator("#folio-moves")).to_have_text("Ходов 1")
+    frame.goto(frame.url)
+    expect_last(frame,"init");disabled(frame)
+    expect(frame.locator("#folio")).to_be_hidden()
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start");playable(frame)
+    expect(frame.locator("#folio-title")).to_be_focused()
+    moves=frame.locator("#folio-moves")
+    expect(moves).to_have_text("Ходов 1")
+    assert state(frame)==["init","ready","start"]
+    board=frame.locator("#artboard").bounding_box()
+    x,y=board["x"]+30,board["y"]+30
+    page.mouse.move(x,y);page.mouse.down()
+    emit(frame,PAUSE);disabled(frame)
+    expect(frame.locator("#folio")).to_have_attribute("inert","")
+    emit(frame,RESUME);playable(frame)
+    page.mouse.move(x+60,y);page.mouse.up()
+    expect(moves).to_have_text("Ходов 1")
+    page.mouse.move(x,y);page.mouse.down()
+    page.mouse.move(x+60,y);page.mouse.up()
+    expect(moves).to_have_text("Ходов 2")
+    frame.locator("#folio-look").click()
+    expect_last(frame,"stop")
+    page.keyboard.press("Escape")
+    expect_last(frame,"start")
+    assert state(frame)==["init","ready","start","stop","start","stop","start"]
+
+
+def binding_reload_and_pause(frame,page):
+    expect_last(frame,"init")
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    handle=frame.locator("#roll-handle")
+    before=read_save(frame)
+    handle.press("End")
+    expect(handle).to_have_attribute("aria-valuenow","100")
+    emit(frame,PAUSE)
+    disabled(frame)
+    expect(frame.locator(".roll-impression")).to_have_count(0)
+    emit(frame,RESUME)
+    playable(frame)
+    expect(handle).to_be_focused()
+    page.keyboard.press("Enter")
+    assert read_save(frame)==before
+    frame.locator("#binding-open").click()
+    expect_last(frame,"stop")
+    frame.locator("#binding-03").click()
+    expect_last(frame,"start")
+    frame.locator("#binding-hint").click()
+    page.keyboard.press("Enter")
+    moves=frame.locator("#binding-steps")
+    expect(moves).to_have_text("Ходы 1")
+    frame.goto(frame.url)
+    expect_last(frame,"init")
+    disabled(frame)
+    expect(frame.locator("#binding")).to_be_hidden()
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    expect(moves).to_have_text("Ходы 1")
+    expect(frame.locator("#binding-name")).to_be_focused()
+    frame.locator("#binding-hint").click()
+    emit(frame,PAUSE)
+    disabled(frame)
+    expect(frame.locator("#binding")).to_have_attribute("inert","")
+    frame.locator("#binding .guided").evaluate("b=>b.click()")
+    expect(moves).to_have_text("Ходы 1")
+    emit(frame,RESUME)
+    playable(frame)
+    expect(frame.locator("#binding .guided")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect_last(frame,"stop")
+    expect(frame.locator("#binding-next")).to_be_visible()
+    frame.locator("#binding-undo").click()
+    expect_last(frame,"start")
+    assert state(frame)==["init","ready","start","stop","start","stop","start"]
+    assert read_save(frame)==before
+
+
+def glass_reload_and_pause(frame,page):
+    expect_last(frame,"init")
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    frame.locator("#glass-open").click()
+    expect_last(frame,"stop")
+    frame.locator("#rose-2").click()
+    expect_last(frame,"start")
+    frame.locator("#glass-left").click()
+    moves=frame.locator("#glass-moves")
+    expect(moves).to_have_text("Ходы 1 / минимум 2")
+    frame.goto(frame.url)
+    expect_last(frame,"init")
+    disabled(frame)
+    expect(frame.locator("#glass")).to_be_hidden()
+    frame.evaluate("window.__probe12.finish()")
+    expect_last(frame,"start")
+    playable(frame)
+    expect(frame.locator("#rose")).to_be_focused()
+    expect(moves).to_have_text("Ходы 1 / минимум 2")
+    frame.locator("#ring-2").click()
+    emit(frame,PAUSE)
+    disabled(frame)
+    expect(frame.locator("#glass")).to_have_attribute("inert","")
+    page.keyboard.press("ArrowRight")
+    frame.locator("#glass-right").evaluate("b=>b.click()")
+    expect(moves).to_have_text("Ходы 1 / минимум 2")
+    emit(frame,RESUME)
+    playable(frame)
+    expect(frame.locator("#ring-2")).to_be_focused()
+    page.keyboard.press("ArrowRight")
+    expect_last(frame,"stop")
+    expect(frame.locator("#glass-next")).to_be_visible()
+    frame.locator("#glass-undo").click()
+    expect_last(frame,"start")
+    assert state(frame)==["init","ready","start","stop","start","stop","start"]
+
+
 def solved_reload_and_replay(frame,page):
     expect_last(frame,"start")
     frame.locator("#press").press("Enter")
@@ -242,6 +367,8 @@ def main():
           "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
         try:
             cases=[("held",controls_ready_and_pause,"ru"),("ok",solved_reload_and_replay,"ru"),
+                   ("held",binding_reload_and_pause,"ru"),
+                   ("held",glass_reload_and_pause,"ru"),("held",engraving_reload_and_pause,"ru"),
                    ("ok",retained_page_transition,"ru"),("ok",russian_only_fallback,"en"),
                    ("reject",failed_connection,"ru"),("missing",failed_connection,"ru"),
                    ("malformed",failed_connection,"ru"),("timeout",failed_connection,"ru"),

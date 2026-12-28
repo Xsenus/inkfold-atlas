@@ -1,0 +1,138 @@
+/* Enamel clock case and cut brass rims. All working parts use the same
+   motion controller as the press and stop when the platform is paused. */
+#clock-open {
+  color:#fff2ce;background:#1a3e49;border-color:#745539;font-weight:650;
+  box-shadow:0 2px #ad7443,inset 0 0 0 3px #1a3e49,inset 0 0 0 4px #e0ad7066;
+}
+#clock-open:hover {background:#315660}
+#clock-room {
+  --night:#173747;--edge:#845029;--gold:#fcda96;
+  width:min(65rem,100% - 16px);max-width:none;max-height:calc(100% - 16px);
+  border:1px solid #b89159;padding:0;overscroll-behavior:contain;
+  background:linear-gradient(125deg,#fffaec,#f2e3c6);
+  box-shadow:0 1rem 5rem #10182466;
+}
+#clock-room::backdrop {background:#112534ce}
+.clock-top,.clock-line,.clock-bottom {display:flex;align-items:center;gap:.55rem}
+.clock-top {
+  padding:.65rem 1.2rem;color:var(--gold);border-bottom:4px double #c08a48;
+  background:radial-gradient(ellipse at 53% 108%,#386070,transparent 57%),var(--night);
+}
+.clock-top>div {flex:1;min-width:0}
+#clock-heading {font-size:clamp(1.3rem,3.1vw,2rem);font-weight:500}
+#clock-score {display:block;margin-top:.28rem;color:#fff8e6;font-size:.87rem}
+.clock-sky {width:36%;align-self:end;margin-bottom:-.65rem;margin-right:auto;overflow:hidden}
+#clock-room button {padding:.48rem .75rem}
+#clock-room .clock-top button {background:none;border-color:#ffe2b15e}
+#clock-room .clock-top button:focus-visible {outline-color:#ffe7b6}
+#clock-room .clock-top button:hover {background:#081b27}
+#clock-sound[aria-pressed=true] .sound-off,#clock-sound[aria-pressed=false] .sound-on {display:none}
+#clock-close {font-size:1.4rem}
+.clock-page {padding:1rem 1.2rem}
+#clock-list {flex:1;min-width:0;margin:0;font-size:1rem;text-overflow:ellipsis}
+.clock-main {margin-block:1.1rem;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}
+.clock-bed {
+  color:#fff3cf;border:3px solid var(--night);border-radius:9px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+  gap:clamp(.65rem,1.6vw,1.2rem);padding:clamp(.85rem,1.8vw,1.4rem);
+  box-shadow:0 3px #946338,inset 0 0 0 1px #c79250,inset 0 0 28px #0c253b77;
+  background:repeating-linear-gradient(45deg,transparent 0 5px,#00000008 5px 6px),
+    radial-gradient(ellipse at 50% 0%,#477577,#193c4a);
+}
+.clock-bed figcaption {padding-top:.7rem}
+#clock-goal,#clock-sheet {
+  background:#fff5d6;padding:4.5%;box-shadow:0 2px #a98054,1px 4px #ffedbc,1px 6px #a26c3c,0 10px 16px #081a26aa;
+}
+#clock-room .clock-miss::before {
+  content:'';position:absolute;top:0;right:0;width:32%;aspect-ratio:1;
+  background:linear-gradient(45deg,transparent 46%,#4c2020 46% 55%,#ffd276 55% 70%,#a82d18 70%);
+}
+#clock-room .clock-strip {
+  margin-top:.85rem;justify-content:space-between;flex-wrap:wrap;
+  font-size:.9rem;font-weight:620;color:#4a4136;font-variant-numeric:tabular-nums;
+}
+.clock-actions {align-self:center;min-width:0}
+#clock-act {color:#86381f;font-weight:690;text-transform:uppercase;letter-spacing:.065em}
+#clock-title {font-size:clamp(1.4rem,2.6vw,1.9rem);margin-block:.28rem;text-wrap:balance}
+#clock-rule {margin:.3rem 0 .75rem;text-wrap:pretty}
+#clock-wheels {
+  counter-reset:dial;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;
+}
+#clock-wheels button {
+  counter-increment:dial;position:relative;min-width:0;padding:.6rem .48rem;gap:.68rem;
+  text-align:left;font-weight:650;line-height:1.25;justify-content:flex-start;
+  background:linear-gradient(#fffbec,#f5e9c9);font-size:.92rem;border-color:#aa8658;
+  box-shadow:0 3px #b78754;
+}
+#clock-wheels button:only-child {grid-column:1/-1;justify-content:center}
+#clock-wheels button::before {
+  content:counter(dial);background:var(--night);color:#ffe7af;border-radius:50%;text-align:center;
+  position:absolute;left:.12rem;top:.1rem;font-size:.76rem;line-height:1.23rem;width:1.23rem;z-index:1;
+}
+#clock-wheels button:enabled:hover {background:#ffedbd;border-color:var(--edge)}
+#clock-wheels button:active:enabled {box-shadow:0 1px var(--edge);transform:translateY(2px)}
+#clock-wheels button.clock-tip {box-shadow:0 0 0 3px #b44616;background:#ffe59d}
+#clock-wheels button.clock-tip:focus-visible {outline-offset:5px}
+#clock-wheels button>span:last-child {min-width:0}
+#clock-wheels small {display:block;font-size:.8rem;margin-top:.24rem;color:#704021;font-variant-numeric:tabular-nums}
+.clock-hub {
+  border-radius:50%;flex:none;display:grid;place-items:center;position:relative;
+  width:clamp(3.3rem,5vw,4.2rem);aspect-ratio:1;
+  background:radial-gradient(#173747 58%,transparent 59%),
+    repeating-conic-gradient(#8a451f 0 2deg,transparent 2deg 15deg),
+    linear-gradient(135deg,#c37b3d,#ffe6a7 35%,#bd7432 68%,#ffeeb8);
+  border:1px solid #885022;box-shadow:0 1px 3px #502c2090;
+}
+.clock-hub .miniature {width:59%;height:59%;border:0}
+.clock-arrow {color:#fff0b5;line-height:1;font-size:1.8rem}
+#clock-live {margin-block:.75rem .6rem;color:#70361d;font-size:.92rem;font-weight:600}
+.clock-done #clock-live {color:#00594f}
+.clock-buttons {flex-wrap:wrap}
+#clock-hint,#clock-next {flex:1}
+#clock-room #clock-hint,#clock-room #clock-next {background:var(--night);color:#ffebbd;border-color:#112f3b}
+#clock-room #clock-next {background:#8f341b}
+#clock-room #clock-hint:hover,#clock-room #clock-next:hover {background:#315966}
+.clock-bottom {border-top:1px solid #bda67f;padding-top:.62rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+#clock-stack summary {cursor:pointer;min-height:44px;line-height:1.4;padding:.64rem 0;font-weight:600}
+#clock-stack summary:focus-visible {outline:3px solid var(--focus)}
+#clock-layers {font-size:.9rem;padding-left:1.65rem;margin:.2rem 0}
+#clock-warning:not(:empty) {background:#ffe3ac;padding:.55rem}
+@media(max-width:900px){
+  .clock-main {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem}
+  .clock-page,.clock-top {padding-inline:.8rem}
+  #clock-wheels button {gap:.4rem;font-size:.87rem}
+}
+@media(max-width:760px){
+  #clock-room {width:min(35rem,100% - 12px);max-height:calc(100% - 12px)}
+  .clock-main {display:block;margin-block:.65rem}
+  .clock-top {padding:.5rem .65rem}
+  .clock-sky {width:27%;margin-bottom:-.5rem}
+  .clock-page {padding:.55rem}
+  .clock-line {gap:.4rem}
+  #clock-room button {padding:.38rem .5rem}
+  #clock-room .clock-strip {font-size:.82rem;margin:.6rem 0 .45rem}
+  #clock-title {font-size:1.25rem}
+  #clock-act {font-size:.72rem}
+  #clock-rule,#clock-live {font-size:.88rem}
+  #clock-wheels button {font-size:.8rem;flex-direction:column;text-align:center}
+  #clock-wheels button:only-child {flex-direction:row}
+  #clock-wheels small {font-size:.77rem}
+  #clock-stack,#clock-order {font-size:.85rem}
+}
+@media(max-width:470px){
+  #clock-heading {font-size:1.12rem}
+  .clock-sky {display:none}
+  #clock-room .clock-strip {font-size:.77rem}
+  .clock-top {gap:.32rem}
+  #clock-room .clock-buttons {font-size:.84rem}
+  .clock-bed {padding:.75rem;gap:.7rem}
+  .clock-bed figcaption {font-size:.8rem}
+  #clock-wheels {gap:.5rem}
+  #clock-list {font-size:.9rem}
+  .clock-buttons button {flex:1 1 40%}
+  #clock-room .clock-buttons button:nth-child(-n+2) {flex:1 0 44px}
+}
+@media(forced-colors:active){
+  #clock-wheels button.clock-tip {outline:3px dashed Highlight}
+  #clock-room .clock-miss::before,.clock-hub {forced-color-adjust:none}
+}

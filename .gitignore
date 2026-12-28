@@ -6,3 +6,4 @@ yandex-preview-dist/
 .test-build/
 __pycache__/
 *.local
+offline-dist/

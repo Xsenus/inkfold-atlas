@@ -52,6 +52,15 @@ def run(browser, width, motion):
         }""", [button, selectors])
         assert actual == [motion != 'reduce'] * len(selectors), (button, actual)
 
+    for trigger, dialog in [('studio-open','studio'),('compare','proof')]:
+        page.locator('#'+trigger).focus()
+        page.keyboard.down('Enter')
+        page.keyboard.down('Enter')
+        page.keyboard.up('Enter')
+        expect(page.locator('#'+dialog)).to_be_visible()
+        page.keyboard.press('Escape')
+        expect(page.locator('#'+trigger)).to_be_focused()
+    expect(page.locator('#p-stamp')).to_have_accessible_name('Марка, синяя полоса · 0°')
     tap('compare')
     expect(page.locator('#close-proof')).to_be_focused()
     assert page.locator('#proof').evaluate('el=>el.scrollTop') == 0
