@@ -11,8 +11,8 @@ async function bundle(fixture){
   const plugins=[compactCampaign()];
   if(fixture)plugins.push({
     name:'campaign-fixture',
-    resolveId(id){if(id===entry)return id;},
-    load(id){if(id===entry)return 'export const fixtureOrders='+JSON.stringify(fixture);}
+    resolveId(id){if(normalizePath(id)===entry)return entry;},
+    load(id){if(normalizePath(id)===entry)return 'export const fixtureOrders='+JSON.stringify(fixture);}
   });
   const result=await build({configFile:false,publicDir:false,logLevel:'silent',plugins,
     build:{write:false,lib:{entry,formats:['es']}}});
