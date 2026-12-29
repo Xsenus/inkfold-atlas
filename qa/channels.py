@@ -10,10 +10,11 @@ import re
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--channel",choices=("msedge","chromium"),default="msedge")
+parser.add_argument("--social-only",action="store_true",help="Check only the separate VK and OK export")
 args=parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "channel-dist"
+OUT = ROOT / ("social-dist" if args.social_only else "channel-dist")
 GAME = json.loads((ROOT / "channels/game.json").read_text("utf-8"))
 RECEIPT = json.loads((OUT / "build.json").read_text("utf-8"))
 HOST = "http://127.0.0.1:17123"
@@ -209,8 +210,9 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(channel=args.channel,headless=True,args=["--disable-background-networking"])
     try:
         results=[run(browser,app,case) for app in ("vk","ok") for case in ("web","mobile","rejected")]
-        results.append(run(browser,"android","extracted-web-assets"))
-        report={"mode":"offline SDK host stubs and APK asset test, not a device or portal run",
+        if not args.social_only:
+            results.append(run(browser,"android","extracted-web-assets"))
+        report={"mode":"offline VK and OK host stubs" if args.social_only else "offline SDK host stubs and APK asset test, not a device or portal run",
                 "bridgePause":"audio shutdown, modal focus, draft choice, sound preference and local save",
                 "browser_channel":args.channel,"browser":browser.version,
                 "artifacts":RECEIPT["artifacts"],"results":results}

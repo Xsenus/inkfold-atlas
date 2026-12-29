@@ -2,6 +2,7 @@ node_modules/
 dist/
 release-dist/
 channel-dist/
+social-dist/
 yandex-preview-dist/
 .test-build/
 __pycache__/
