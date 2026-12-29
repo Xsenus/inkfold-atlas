@@ -29,7 +29,7 @@ const bridge=await readFile(fileURLToPath(import.meta.resolve('@vkontakte/vk-bri
 const license=await readFile(new URL('./LICENSE',import.meta.resolve('@vkontakte/vk-bridge/package.json')))
 const start=await readFile('channels/start.js')
 const receipt={game:game.slug,input:Object.fromEntries(Object.entries(copy).map(([name,b])=>[name,hash(b)])),artifacts:{}}
-await mkdir(out,{recursive:true})
+const archives=new Map()
 for(const app of ['vk','ok']){
   // Keep deployments on different HTTPS origins. Distinct keys are another
   // guard for local previews served under one loopback origin.
@@ -47,16 +47,19 @@ for(const app of ['vk','ok']){
   delete files[entry[1]]
   const zip=zipSync(files,{level:6,mtime:new Date(2026,0,1)})
   const name=game.slug+'-'+app+'.zip'
-  await writeFile(out+'/'+name,zip)
+  archives.set(name,zip)
   receipt.artifacts[name]=hash(zip)
 }
-// The offline WebView has no file download handler. Keep the original storage keys.
-const androidMarkup=html.replace('<html lang="ru">','<html lang="ru" data-channel="android">')
-if(androidMarkup===html)throw Error('Unexpected Android HTML')
+// Leave the last verified social archives intact if Android cannot build.
 if(!socialOnly){
   const {buildAndroid}=await import('./android/build.mjs')
+  // The offline WebView has no file download handler. Keep the original storage keys.
+  const androidMarkup=html.replace('<html lang="ru">','<html lang="ru" data-channel="android">')
+  if(androidMarkup===html)throw Error('Unexpected Android HTML')
   const apk=await buildAndroid({...copy,'index.html':Buffer.from(androidMarkup)},out,game.slug)
   receipt.artifacts[apk]=hash(await readFile(out+'/'+apk))
 }
+await mkdir(out,{recursive:true})
+for(const [name,zip] of archives)await writeFile(out+'/'+name,zip)
 await writeFile(out+'/build.json',JSON.stringify(receipt,null,2)+'\n')
 console.log(receipt.artifacts)
