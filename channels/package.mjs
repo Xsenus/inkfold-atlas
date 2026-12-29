@@ -2,10 +2,10 @@ import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {zipSync} from 'fflate'
-import {buildAndroid} from './android/build.mjs'
 
 const game=JSON.parse(await readFile('channels/game.json','utf8'))
-const out='channel-dist'
+const socialOnly=process.argv.includes('--social-only')
+const out=socialOnly?'social-dist':'channel-dist'
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const copy={}
 for(const path of await readdir(game.source,{recursive:true,withFileTypes:true})){
@@ -53,7 +53,10 @@ for(const app of ['vk','ok']){
 // The offline WebView has no file download handler. Keep the original storage keys.
 const androidMarkup=html.replace('<html lang="ru">','<html lang="ru" data-channel="android">')
 if(androidMarkup===html)throw Error('Unexpected Android HTML')
-const apk=await buildAndroid({...copy,'index.html':Buffer.from(androidMarkup)},out,game.slug)
-receipt.artifacts[apk]=hash(await readFile(out+'/'+apk))
+if(!socialOnly){
+  const {buildAndroid}=await import('./android/build.mjs')
+  const apk=await buildAndroid({...copy,'index.html':Buffer.from(androidMarkup)},out,game.slug)
+  receipt.artifacts[apk]=hash(await readFile(out+'/'+apk))
+}
 await writeFile(out+'/build.json',JSON.stringify(receipt,null,2)+'\n')
 console.log(receipt.artifacts)

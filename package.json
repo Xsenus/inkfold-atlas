@@ -13,6 +13,8 @@
     "check:release": "npm test && node scripts/release.mjs --release && node scripts/audit-guidance.mjs",
     "check:manifest": "npm test && node scripts/release.mjs",
     "build:channels": "npm run build:release && node channels/package.mjs",
+    "build:social": "npm run build:release && node channels/package.mjs --social-only",
+    "check:social": "python -B qa/channels.py --social-only",
     "check:channels": "python -B qa/channels.py"
   },
   "devDependencies": {
