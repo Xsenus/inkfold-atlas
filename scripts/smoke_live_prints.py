@@ -44,7 +44,23 @@ RUN = r"""async ({still,minimum})=>{
     const actors=[...art().querySelectorAll('[data-actor]')];
     expect(actors.length>=2,'missing parts');
     if(index===0){
-      await wait();
+      // A frame timestamp may predate play() while Chrome finishes the previous frame.
+      // Check two frames after opening, with a deadline even if no more frames arrive.
+      const opened = performance.now();
+      await new Promise((resolve,reject)=>{
+        let id, fresh=0;
+        const timer=setTimeout(()=>{
+          cancelAnimationFrame(id);
+          reject(Error('No fresh frames for '+name));
+        },2000);
+        const check=timestamp=>{
+          if(timestamp>opened+1 && ++fresh===2){
+            clearTimeout(timer);
+            resolve();
+          }else id=requestAnimationFrame(check);
+        };
+        id=requestAnimationFrame(check);
+      });
       expect((+el('live-track').value===0)===!!still,'autoplay');
       dispatchEvent(new Event('xsen-channel-pause'));
       const now=el('live-track').value;
