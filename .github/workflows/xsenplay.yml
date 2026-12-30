@@ -124,9 +124,31 @@ jobs:
           repo = os.environ['GITHUB_REPOSITORY']
           current = int(os.environ['GITHUB_RUN_ID'])
           workflow = 'actions/workflows/xsenplay.yml/runs'
+          # Preserve source-before-destination ordering for runs on older branches.
+          # The isolated worker can reuse one TLS connection across these GETs.
+          import http.client
+          client = None
+          if os.environ.get('RUNNER_ENVIRONMENT') == 'self-hosted':
+              client = http.client.HTTPSConnection('127.0.0.1', 3128, timeout=20)
+              client.set_tunnel('api.github.com',443)
+
           def read(path):
-              return json.loads(subprocess.check_output(
-                  ['gh','api','--method','GET','repos/'+repo+'/'+path], timeout=20))
+              if client is None:
+                  return json.loads(subprocess.check_output(
+                      ['gh','api','--method','GET','repos/'+repo+'/'+path], timeout=20))
+              headers = {'User-Agent':'XsenPlay-release', 'Accept':'application/vnd.github+json',
+                         'Authorization':'Bearer '+os.environ['GH_TOKEN']}
+              for attempt in range(2):
+                  try:
+                      client.request('GET','/repos/'+repo+'/'+path,headers=headers)
+                      response = client.getresponse()
+                      if response.status != 200:
+                          raise SystemExit(f'GitHub queue request failed (HTTP {response.status})')
+                      return json.loads(response.read())
+                  except (http.client.RemoteDisconnected, ConnectionResetError, BrokenPipeError):
+                      client.close()
+                      if attempt:
+                          raise
 
           def active_runs():
               # Query active states across commits, including old entries beyond the first history page.
@@ -255,7 +277,7 @@ jobs:
               if src['status'] != 'completed' or src['conclusion'] != 'success':
                   return
               run, attempt = str(int(src['id'])), str(int(src['run_attempt']))
-              label = f'xsenplay-{game}-{sha}-{attempt}'
+              label = f'xsenplay-web-{game}-{sha}-{attempt}'
               items = get('actions/runs/'+run+'/artifacts?per_page=100')
               require(items['total_count'] == len(items['artifacts']), 'Truncated artifact list')
               matches = [i for i in items['artifacts'] if i['name'] == label and not i['expired']]
@@ -279,9 +301,12 @@ jobs:
                               and m['production'] is False and m['tag'] is None and 'publication' not in m
                               and re.fullmatch(r'(?:0|[1-9][0-9]{0,5})(?:[.](?:0|[1-9][0-9]{0,5})){2}', m['version']),
                               'Unexpected main candidate')
-                      require(sorted(z.namelist()) == sorted([*m['files'], 'candidate.json'])
+                      require(sorted(z.namelist()) == sorted([*web, 'candidate.json'])
                               and set(m['files']) == {'vk.zip', 'web.zip', 'yandex.zip'}, 'Unexpected channels')
-                      for name, expected in m['files'].items():
+                      # The successful producer audited all platforms. This copy
+                      # includes its original manifest and only the deployable web ZIP.
+                      for name in web:
+                          expected = m['files'][name]
                           require(z.getinfo(name).file_size <= 100*1024**2 and digest(z.open(name)) == expected, 'Channel checksum')
                       dest = pathlib.Path(env['RUNNER_TEMP'])/'reuse'
                       dest.mkdir()
@@ -472,6 +497,17 @@ jobs:
         with:
           name: xsenplay-inkfold-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/candidate/
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+      - name: Keep a web-only copy for XsenPlay
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: xsenplay-web-inkfold-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/candidate/candidate.json
+            ${{ runner.temp }}/candidate/web.zip
           retention-days: 7
           if-no-files-found: error
           compression-level: 0
